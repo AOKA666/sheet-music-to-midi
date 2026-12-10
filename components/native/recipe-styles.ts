@@ -366,6 +366,30 @@ img{max-width:100%;height:auto}
   font-weight: 600;
   text-decoration: none;
 }
+.ss-plan-soon {
+  margin: auto 0 0;
+  padding: 11px 14px;
+  border-radius: var(--radius-control, 10px);
+  background: var(--paper, #f7f7f2);
+  color: var(--muted, #4b4c43);
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: inset 0 0 0 1px var(--line, #dcdcd0);
+}
+.ss-plans-note {
+  margin: 18px 0 0;
+  max-width: 64ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted, #4b4c43);
+}
+.ss-plan.is-recommended .ss-plan-soon {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e7ecf4;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
 .ss-plan.is-recommended { background: var(--navy, #22304a); color: #fff; }
 .ss-plan.is-recommended .ss-plan-unit,
 .ss-plan.is-recommended .ss-plan-terms,

@@ -32,10 +32,21 @@ export function BrandMark({ className = "ss-brand-mark" }: { className?: string 
   );
 }
 
-export function SiteHeader({ config, route }: { config: SiteConfig; route?: Route }) {
+export function SiteHeader({
+  config,
+  route,
+  currentPath,
+}: {
+  config: SiteConfig;
+  route?: Route;
+  /** The page's own path. A caller that already knows it passes it; it wins
+   * over the router's pathname, so a header rendered outside a route (a
+   * frozen copy, a static export) still marks the right link. */
+  currentPath?: string;
+}) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const here = normalise(pathname || route?.path || "/");
+  const here = normalise(currentPath || pathname || route?.path || "/");
   const logo = config.brandLogo;
   const nav = (config.nav ?? []) as Link[];
   const footerLinks = ((config.footerGroups ?? []) as { title: string; links: Link[] }[])

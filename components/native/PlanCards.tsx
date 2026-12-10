@@ -113,41 +113,13 @@ export function PlanCards({ t }: { t: UiStrings }) {
                 {t.readFree}
               </a>
             ) : (
-              <>
-                <a
-                  className="ss-btn ss-plan-buy"
-                  data-when="monthly"
-                  style={period === "annual" ? { display: "none" } : undefined}
-                  href={`/api/pay/checkout?plan=${tier.monthlyId}`}
-                  data-shipsite-checkout
-                  data-product={tier.monthlyId}
-                >
-                  {t.buyTier
-                    .replace("{plan}", tier.name)
-                    .replace(
-                      "{price}",
-                      `${money(priceOf(tier, "monthly"))} ${tier.oncePrice !== undefined ? t.perOnce : t.perMonthShort}`,
-                    )}
-                </a>
-                {tier.annualId ? (
-                  <a
-                    className="ss-btn ss-plan-buy"
-                    data-when="annual"
-                    style={period === "annual" ? undefined : { display: "none" }}
-                    href={`/api/pay/checkout?plan=${tier.annualId}`}
-                    data-shipsite-checkout
-                    data-product={tier.annualId}
-                  >
-                    {t.buyTier
-                      .replace("{plan}", tier.name)
-                      .replace("{price}", `${money(priceOf(tier, "annual"))} ${t.perYearShort}`)}
-                  </a>
-                ) : null}
-              </>
+              <p className="ss-plan-soon">{t.plansSoon}</p>
             )}
           </li>
         ))}
       </ul>
+
+      <p className="ss-plans-note">{t.plansSoonNote}</p>
     </div>
   );
 }
