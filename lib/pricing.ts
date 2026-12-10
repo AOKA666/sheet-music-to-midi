@@ -35,7 +35,7 @@ export const TIERS: Tier[] = [
     features: [
       "Up to 12 pages per score, read on your device",
       "Play the draft and export a MIDI file, no sign-in",
-      "As many scores a day as you like",
+      "No account and no card to read a score",
     ],
     free: true,
   },

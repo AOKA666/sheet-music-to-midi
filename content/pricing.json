@@ -91,7 +91,7 @@
     {
       "id": "checkout",
       "title": "Sign-in and checkout",
-      "body": "Checkout asks you to sign in first, so the plan and its pages attach to you; the plans and the free reading stay open to anyone. Payment runs through the site's checkout, where you pick Pro, Studio or the 48-Hour Pass.",
+      "body": "Checkout asks you to sign in first, so the plan and its pages attach to you. Payment runs through the site's checkout, where you pick Pro, Studio or the 48-Hour Pass.",
       "items": [
         {
           "title": "What counts as a page",
@@ -117,7 +117,7 @@
     {
       "id": "cancel-and-refund",
       "title": "Cancelling and refunds",
-      "body": "Cancel from the account at any time: a monthly plan runs to the end of its month, a yearly plan to the end of its year, and its pages stay usable until then."
+      "body": "Cancel from the account: a monthly plan runs to the end of its month, a yearly plan to the end of its year, and its pages stay usable until then."
     },
     {
       "id": "edge-cases",
@@ -136,14 +136,14 @@
     },
     {
       "id": "trust",
-      "title": "Sign in, pay, cancel anytime",
-      "body": "Checkout asks for a sign-in first. The plans and the reading on your device stay open to anyone."
+      "title": "Sign in, pay and cancel",
+      "body": "Checkout asks for a sign-in first, so a plan attaches to an account. The reading on your device needs no account."
     }
   ],
   "faq": [
     {
       "question": "Do I need a plan to use Sheet Music to MIDI?",
-      "answer": "No. Reading a score on your own device is free, with no sign-in and no page count. A plan buys only the cloud reading, where a stronger model reads the page on the site's servers."
+      "answer": "No. Reading a score on your own device is free, with no sign-in and no card. A plan buys only the cloud reading, where a stronger model reads the page on the site's servers."
     },
     {
       "question": "What happens when my cloud score pages run out?",
@@ -151,7 +151,7 @@
     },
     {
       "question": "How do I cancel a plan?",
-      "answer": "Cancel from your account, any time. Pro and Studio stop at the end of the period you paid for, and the plan's cloud score pages stay usable until then. The 48-Hour Pass has no renewal."
+      "answer": "Cancel from your account. Pro and Studio stop at the end of the period you paid for, and the plan's cloud score pages stay usable until then. The 48-Hour Pass has no renewal."
     },
     {
       "question": "Can I get a refund?",
@@ -159,7 +159,7 @@
     },
     {
       "question": "Is a yearly plan cheaper than paying monthly?",
-      "answer": "Yes. Pro is $99 a year against $9.99 a month; Studio is $199 a year against $19.99 a month. A yearly plan suits anyone who will send cloud pages every month of the year."
+      "answer": "Yes. Pro is $99 a year against $9.99 a month; Studio is $199 a year against $19.99 a month. A yearly plan suits a year of monthly cloud pages."
     }
   ],
   "schema": {

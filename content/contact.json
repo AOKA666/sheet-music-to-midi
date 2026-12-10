@@ -2,7 +2,7 @@
   "title": "Contact | Sheet Music to MIDI",
   "description": "Write to Sheet Music to MIDI about a score that read wrong, a missing feature, a cloud plan or a deletion request. The form on this page reaches the site directly.",
   "h1": "Contact Sheet Music to MIDI",
-  "heroText": "Write through the form below and your message goes straight to the person who runs this site. Every message gets read; what it should contain is set out below.",
+  "heroText": "Write through the form below and your message goes straight to the person who runs this site. What it should contain is set out below.",
   "ctas": [
     {
       "label": "Go to the message form",
@@ -35,7 +35,7 @@
       ],
       "steps": [
         {
-          "title": "What every message should include",
+          "title": "What a message should include",
           "body": "The page's address on this site, the browser you used, and one sentence on what you expected. Those three make most problems reproducible on the first reply."
         }
       ]

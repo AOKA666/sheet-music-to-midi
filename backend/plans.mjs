@@ -11,7 +11,7 @@ export const PLANS = [
     entitlements: [
       "12 pages per score, read on your device",
       "Play the draft and export a MIDI file",
-      "No sign-in, no limit on how many scores a day",
+      "No sign-in, and no card to read a score",
     ],
   },
   {

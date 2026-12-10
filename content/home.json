@@ -2,7 +2,7 @@
   "title": "Sheet Music to MIDI: Turn a Score PDF or Photo Into MIDI",
   "description": "Drop a printed score PDF or a phone photo of the page and get a playable MIDI file. Recognition runs in your browser, so the source file stays on your device.",
   "h1": "Sheet music to MIDI, read in your browser",
-  "heroText": "Drop in a printed score as a scanner PDF, a photo taken with your phone, or an export from notation software. The page is read into a playable draft right in front of you, the original and the result side by side, and you come away with a standard MIDI file you can open in any music program.",
+  "heroText": "Drop in a printed score as a scanner PDF, a photo taken with your phone, or an export from notation software. The page is read into a playable draft in front of you, original and result side by side, and you leave with a standard MIDI file.",
   "ctas": [
     {
       "label": "Convert my score to MIDI",
@@ -157,7 +157,7 @@
     {
       "id": "limits",
       "title": "Where the tool stops being accurate",
-      "body": "Recognition is a starting draft, not a finished engraving. Every score needs a pass through the flagged measures before you play it on stage or teach from it.",
+      "body": "Recognition is a starting draft, not a finished engraving. A score needs a pass through the flagged measures before you play it on stage or teach from it.",
       "items": [
         {
           "title": "One staff of eighth and sixteenth notes",
@@ -204,7 +204,7 @@
   "faq": [
     {
       "question": "Does the download work in my DAW?",
-      "answer": "Yes. The result is a standard MIDI file, and any standard MIDI player or DAW opens it without a plugin. It carries notes and timing, not printed text or dynamics."
+      "answer": "Yes. The result is a standard MIDI file, and a standard MIDI player or a DAW opens it without a plugin. It carries notes and timing, not printed text or dynamics."
     },
     {
       "question": "Does my score get uploaded?",

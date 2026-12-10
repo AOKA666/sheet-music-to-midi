@@ -19,7 +19,7 @@ function PriceLines({
         <p className="ss-plan-price">
           <span className="ss-plan-amount">{money(0)}</span>
         </p>
-        <p className="ss-plan-terms">{t.perForever}</p>
+        <p className="ss-plan-terms">{t.perFree}</p>
       </>
     );
   }
