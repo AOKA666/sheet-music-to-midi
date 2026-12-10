@@ -59,6 +59,11 @@
       "id": "changes",
       "title": "Changes to this policy",
       "body": "A change is dated on this page, and a change that widens what is held is described in one line before it takes effect."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "faq": [

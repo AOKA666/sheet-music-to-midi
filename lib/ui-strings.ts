@@ -10,26 +10,143 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
 //
 // The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // chrome
+  skipLink: "Skip to content",
+  navLabel: "Site",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  footerLabel: "Footer",
+  homeLabel: "Sheet Music to MIDI home",
+  faqTitle: "Questions players ask",
+  checkedLabel: "Checked",
+  backToTool: "Read another score",
+
+  // the tool, before a score
+  toolName: "Score to MIDI",
+  fileLabel: "Score file",
+  dropTitle: "Drop your score here",
+  dropHint: "A PDF, or a PNG, JPG or WebP photo of the page. It is read on your device and never uploaded.",
+  chooseFile: "Choose file",
+  chooseAnother: "Choose another file",
+  loadDemo: "Load a demo score",
+  startIdle: "Add a score first",
+  startReady: "Read this score",
+  whatComesBack: "What comes back",
+  whatRoll: "A piano roll of every bar the reader found",
+  whatFlag: "The bars it is unsure of, marked in yellow",
+  whatFile: "A standard MIDI file, playable here and anywhere else",
+
+  // the tool, while it reads
+  stageRender: "Rendering page {page} of {total}",
+  stageRead: "Reading the staves, page {page} of {total}",
+  stageBuild: "Writing the draft",
+  workingHint: "The reading runs in your browser, so a long score takes a while. Your file does not leave this device.",
+
+  // the tool, answered
+  summary: "{bars} bars · {tempo} BPM · {parts} parts",
+  summaryNoBars: "0 bars · {pages} pages read",
+  noStaves: "No printed staff notation turned up on these {pages} pages. It reads as text and figures rather than a score — try a page of music instead.",
+  play: "Play",
+  pause: "Pause",
+  seek: "Playback position",
+  exportMidi: "Export MIDI",
+  tryAnother: "Try another score",
+  tempo: "Tempo",
+  bpm: "BPM",
+  flaggedBars: "{count} bars need a look",
+  flaggedNone: "Every bar came out sure on this read.",
+  rollCaption: "The draft: {bars} bars, numbered along the top, the bars the reader is unsure of in yellow.",
+  selected: "Bar {bar} · {pitch}",
+  semitoneUp: "Up a semitone",
+  semitoneDown: "Down a semitone",
+  deleteNote: "Delete this note",
+  clearSelection: "Close the note editor",
+  sourceAlt: "The page you loaded, shown small beside the draft",
+  audioBlocked: "Your browser blocked the audio. Press Play once more.",
+  pagesRead: "{count} pages read",
+  totalTime: "{time} long",
+
+  // errors, each next to the control that caused it
+  errTooSmall: "This image is too small to read. Use a photo at least 1200 pixels wide.",
+  errUnsupported: "That is not a file this reader opens. Use a PDF, PNG, JPG or WebP.",
+  errDecode: "The file did not open. It may be damaged or password-protected.",
+  errEmpty: "The file came back empty. Try another copy.",
+  retry: "Try again",
+
+  // contact form
+  contactEmail: "Your email",
+  contactEmailHint: "So a reply can reach you.",
+  contactMessage: "Your message",
+  contactMessageHint: "The score page, what came out wrong, and the browser you used.",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactStored: "Thank you — your message is stored and will be read.",
+  contactFailed: "The message did not reach the site. Try again in a moment.",
+
+  // pricing
+  plansReady: "Prices and limits",
+  checkoutUnavailable: "Checkout is not open yet — write to us and we will tell you when it is.",
+  perMonth: "a month",
+  perYear: "a year",
+  oneTime: "one time",
+  choosePlan: "Choose {plan}",
+  processing: "Opening checkout…",
+
+  // page furniture
+  closingAction: "Read another score",
+  pricingLead: "Reading on your own device is free and unlimited. Cloud score pages are what you buy.",
+  billingMonthly: "Monthly",
+  billingAnnual: "Annual",
+  billingToggle: "Billing period",
+  saveYearly: "save {percent}%",
+  billedYearly: "billed {price} a year",
+  billedMonthly: "billed {price} a month",
+  perPlanColumn: "Plan",
+  legalIndex: "On this page",
+  legalPrint: "A copy you can keep",
+  readFree: "Read a score free",
+  recommended: "Picked most",
+  freeForever: "free on your device",
+  perMonthShort: "a month",
+  buyPlan: "Choose {plan}",
+  billingMonthlyNote: "Monthly plans renew each month until you cancel.",
+  billingAnnualNote: "A yearly plan is billed once for the year.",
+  plansSoon: "Not on sale yet",
+  plansSoonNote:
+    "Checkout is not open yet. Reading a score on your own device is free today, with no account and no page count.",
+  managePlan: "Manage or cancel your plan",
+  perMonthNote: "Renews each month until you cancel.",
+  perYearShort: "/year",
+  perForever: "Free for good, no account and no page count.",
+  perOnce: "once",
+  perOnceNote: "No renewal. Ends 48 hours after purchase.",
+  perYearBilled: "billed for the year",
+  savePct: "save {pct}%",
+  contactAsideTitle: "What makes a message useful",
+  contactAsideLead:
+    "One person reads this inbox. A message that names the score and the step that went wrong gets an answer the same or next working day.",
+  contactAsideOne:
+    "The file: what kind of score it is (PDF, a photo, a scan) and how many pages.",
+  contactAsideTwo:
+    "The step: what you pressed, what came back and what you expected instead. A screenshot helps.",
+  contactAsideThree:
+    "The browser and the device, because the reading runs on your own machine.",
+  formTitle: "Send a message",
+  formNote: "The message is stored on this site's own database and read by the person who runs it. Your score files are never part of it.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
 /** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+ * for that market, not translated word for word. A key left out shows the
+ * primary text, which QA reports on that locale's pages. */
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
@@ -38,7 +155,7 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots: formatMessage(t.errTooLarge, { limit: "50 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }
