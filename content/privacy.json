@@ -1,0 +1,91 @@
+{
+  "title": "Privacy Policy | Sheet Music to MIDI",
+  "description": "How Sheet Music to MIDI handles your score: the device reading is processed in your browser and the file is never uploaded; only cloud score pages go to the server.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy covers what Sheet Music to MIDI does with the score you bring, with the pages you buy, and with the few details an account and a checkout need.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "your-score",
+      "title": "Your score",
+      "body": "Reading on your own device is processed in your browser, and that file never leaves it. A cloud score page is different: the page you send goes to the site's server.",
+      "items": [
+        {
+          "title": "On your device",
+          "body": "A printed staff notation page, a sheet music PDF or a photo of a handwritten score is read in your browser: processed in your browser means nothing from that reading is uploaded, stored or sent anywhere."
+        }
+      ]
+    },
+    {
+      "id": "account-and-payment",
+      "title": "Account and payment",
+      "body": "An account exists only when you buy. It holds your sign-in and your page balance.",
+      "items": [
+        {
+          "title": "Sign-in",
+          "body": "Checkout asks you to sign in so the plan attaches to you. Reading on your own device asks for no account and leaves no record of which score you read."
+        },
+        {
+          "title": "Payment",
+          "body": "Card details go to the payment provider during checkout, not to Sheet Music to MIDI. The site keeps the plan name, the period and the page count that follow from it."
+        },
+        {
+          "title": "Messages",
+          "body": "A message sent through the [contact form](/contact/) is kept so one person can answer it in the order it arrived."
+        }
+      ]
+    },
+    {
+      "id": "cookies-and-measurement",
+      "title": "Cookies and measurement",
+      "body": "The site sets a few cookies. The [cookie policy](/cookies/) lists each one, what it does and how long it lasts.",
+      "items": [
+        {
+          "title": "Your choice",
+          "body": "The measuring cookie can be refused, and the free reading works the same without it."
+        },
+        {
+          "title": "No sale of data",
+          "body": "Sheet Music to MIDI does not sell your data. Payment and measurement providers run under their own policies."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "Write through the [contact form](/contact/) to see, correct or delete what the site holds about you. The request is answered by the same one person who answers other questions, in the order it arrives."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "A change is dated on this page, and a change that widens what is held is described in one line before it takes effect."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my sheet music PDF uploaded when I read it on my device?",
+      "answer": "No. That reading is processed in your browser and the file stays on your device. Only a cloud score page you buy sends a page image to the server."
+    },
+    {
+      "question": "Do you keep the pages I send to the cloud?",
+      "answer": "The page is processed to return your result, and the site does not keep it as part of a collection of your scores. Your account shows only how many pages you used."
+    },
+    {
+      "question": "Can I delete my account and its records?",
+      "answer": "Yes. Write through the contact form and name the account. The account and its records are deleted, apart from the payment figures the law requires be kept."
+    },
+    {
+      "question": "Does the site know which scores I read for nothing?",
+      "answer": "No. The device reading happens in your browser, so no score is sent, and the account has no record of it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy | Sheet Music to MIDI",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sheet Music to MIDI"
+    }
+  }
+}

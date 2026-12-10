@@ -1,0 +1,120 @@
+{
+  "title": "Cookie Policy | Sheet Music to MIDI",
+  "description": "The cookies Sheet Music to MIDI sets, what each does and how long it lasts, and how to refuse the measuring ones without losing the device reading.",
+  "h1": "Cookie Policy",
+  "heroText": "Sheet Music to MIDI sets a small number of cookies. None of them is needed to read a score on your own device, and that reading sets none.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-cookies-do-here",
+      "title": "What cookies do here",
+      "body": "Two jobs: keeping you signed in when you buy cloud score pages, and measuring which pages get read. The device reading needs no cookie and sets none.",
+      "items": [
+        {
+          "title": "Sign-in",
+          "body": "Set when you sign in at checkout, so a plan attaches to the right account and the page balance is right."
+        },
+        {
+          "title": "Measurement",
+          "body": "Records which pages are opened and where readers stop, so the copy and the tool can be improved. It holds no score and no payment detail."
+        },
+        {
+          "title": "Nothing for advertising",
+          "body": "No advertising cookie is set, and no score read on your device produces a cookie, because that score never leaves the browser."
+        }
+      ]
+    },
+    {
+      "id": "the-list",
+      "title": "The cookies",
+      "body": "One row is one cookie and the reason it exists.",
+      "table": {
+        "caption": "Cookies set by Sheet Music to MIDI",
+        "columns": [
+          "Cookie",
+          "Purpose",
+          "How long",
+          "Can be refused"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Session",
+              "Keeps you signed in during checkout and while you use cloud score pages",
+              "Until you sign out",
+              "No"
+            ]
+          },
+          {
+            "cells": [
+              "Page balance",
+              "Shows how many cloud score pages are left this month",
+              "To the end of the month",
+              "No"
+            ]
+          },
+          {
+            "cells": [
+              "Measurement",
+              "Counts a page view and how far the page was read",
+              "One year",
+              "Yes"
+            ]
+          },
+          {
+            "cells": [
+              "Choice",
+              "Remembers that you refused the measurement cookie",
+              "One year",
+              "Not needed"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "choosing",
+      "title": "Changing your choice",
+      "body": "The measurement cookie can be refused, and a refusal already given can be taken back. Clearing the browser's cookies clears all four.",
+      "items": [
+        {
+          "title": "What refusing costs",
+          "body": "Nothing in the tool. A score read on your device reads the same, and cloud score pages are bought and read as before."
+        },
+        {
+          "title": "Checkout",
+          "body": "The payment provider sets its own cookies while checkout is open, under its own policy and not this one."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "Where the rest is explained",
+      "body": "What the site holds about scores and accounts, and for how long, is in the [privacy policy](/privacy/). Questions about cookies go through the [contact form](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need cookies to convert sheet music to MIDI?",
+      "answer": "Not for a reading on your device, which sets no cookie. Cookies are set when you sign in to buy cloud score pages, and to measure pages."
+    },
+    {
+      "question": "How long does each cookie last?",
+      "answer": "The session cookie ends when you sign out. The page balance cookie ends with the month, and the measurement and choice cookies last a year."
+    },
+    {
+      "question": "Can I change my mind after refusing the measurement cookie?",
+      "answer": "Yes. The cookie box remembers the refusal for a year and lets you take it back, without touching your plan or your page balance."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy | Sheet Music to MIDI",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sheet Music to MIDI"
+    }
+  }
+}

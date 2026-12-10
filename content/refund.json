@@ -1,0 +1,96 @@
+{
+  "title": "Refund Policy | Sheet Music to MIDI",
+  "description": "When Sheet Music to MIDI refunds a plan: the 14-day window, what used pages change, how to ask through the form, and when a refund is not owed.",
+  "h1": "Refund Policy",
+  "heroText": "This page explains when a plan is refunded, how to ask for one, and when a refund is not owed, for Pro, Studio and the 48-Hour Pass alike.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "window",
+      "title": "The 14-day window",
+      "body": "Ask within 14 days of the charge. With no cloud score page used in that time, the refund is in full.",
+      "items": [
+        {
+          "title": "Pages already used",
+          "body": "Once cloud score pages have been used, the share of the charge they cover is kept and the unused share is refunded."
+        },
+        {
+          "title": "After the window",
+          "body": "A charge older than 14 days is not refunded. The plan can still be cancelled so it does not renew, which [pricing](/pricing/) explains."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Send the request through the [contact form](/contact/) and it is answered in the order it arrives, one person at a time.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The account's sign-in, the date and amount of the charge, and the plan's name. A refund asked for because a reading looked wrong also needs the page you sent."
+        },
+        {
+          "title": "Where the money goes",
+          "body": "Back to the card or account that paid, in the currency of the charge. How many days it takes is the payment provider's."
+        }
+      ]
+    },
+    {
+      "id": "not-refunded",
+      "title": "When a refund is not owed",
+      "body": "Two cases sit outside the window above.",
+      "items": [
+        {
+          "title": "A closed account",
+          "body": "An account closed for sharing pages, scraping or reselling keeps no refund for the period it was in. The [terms of service](/terms/) list what brings that."
+        },
+        {
+          "title": "A page that was read",
+          "body": "A cloud score page that was read and returned counts as delivered. If the reading looks wrong, the page is looked at again rather than refunded a second time."
+        }
+      ]
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling instead",
+      "body": "Cancelling stops the next charge, and the plan runs to the date it was paid to.",
+      "items": [
+        {
+          "title": "Monthly and yearly",
+          "body": "Pro and Studio cancel from the account at any time, and its cloud score pages stay usable to the end of the paid period."
+        },
+        {
+          "title": "The 48-Hour Pass",
+          "body": "The pass has no renewal. It ends after its 2 days, with its pages usable only in that time."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "I used one cloud score page. What is refunded?",
+      "answer": "The charge less the share that page covers. Ask within 14 days of the charge through the contact form, and give the page you sent."
+    },
+    {
+      "question": "How many days does a refund take?",
+      "answer": "It goes to the card or account that paid and the payment provider decides how many days it takes to appear."
+    },
+    {
+      "question": "I bought a year and stopped using it. What applies?",
+      "answer": "The 14-day window from the yearly charge. Inside it, the refund covers the pages you did not use, worked out from the pages left."
+    },
+    {
+      "question": "Does a wrong reading get my page back?",
+      "answer": "No. Send the page and what you expected through the contact form. The page is read again by the same cloud model; a page that fails the same way is refunded."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy | Sheet Music to MIDI",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sheet Music to MIDI"
+    }
+  }
+}

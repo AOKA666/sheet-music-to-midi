@@ -1,0 +1,88 @@
+{
+  "title": "Contact | Sheet Music to MIDI",
+  "description": "Write to Sheet Music to MIDI about a score that read wrong, a missing feature, a cloud plan or a deletion request. The form on this page reaches the site directly.",
+  "h1": "Contact Sheet Music to MIDI",
+  "heroText": "Write through the form below and your message goes straight to the person who runs this site. Every message gets read; what it should contain is set out below.",
+  "ctas": [
+    {
+      "label": "Go to the message form",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "write-about",
+      "title": "What to write about",
+      "body": "Most messages fall into one of these four, and each needs a different detail to be acted on.",
+      "items": [
+        {
+          "title": "A score that read wrong",
+          "body": "Attach the page you used and name the bar and part; the reader can then be checked against your case instead of a guess."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were doing and what you expected to come back: a format, a part, a kind of page."
+        },
+        {
+          "title": "A cloud plan or a bill",
+          "body": "Give the email address you signed in with and the date of the charge, and leave out your card number; billing records are checked by that address."
+        },
+        {
+          "title": "Storing or deleting your data",
+          "body": "Name what you want removed (an account, a message you sent) and the address it came from. What the site keeps is set out in the [privacy policy](/privacy/)."
+        }
+      ],
+      "steps": [
+        {
+          "title": "What every message should include",
+          "body": "The page's address on this site, the browser you used, and one sentence on what you expected. Those three make most problems reproducible on the first reply."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Two requests come in often and neither can be met from this side of the tool.",
+      "items": [
+        {
+          "title": "Copyright and publishing",
+          "body": "Clearing a piece for recording or performance is between you and the rights holder. A MIDI file of a protected work does not move that permission to you."
+        },
+        {
+          "title": "Making a score out of a recording",
+          "body": "Turning audio into notation is a different job from reading a printed page, and this tool does not do it. Handwritten manuscript pages are outside it too."
+        }
+      ]
+    },
+    {
+      "id": "reply-times",
+      "title": "When you hear back",
+      "body": "Questions are answered in the order they arrive, one person at a time.",
+      "items": [
+        {
+          "title": "A score that read wrong",
+          "body": "The quickest of the four, because a page and a bar number are enough to reproduce it."
+        },
+        {
+          "title": "A bill or a deletion",
+          "body": "Answered after the record is checked, so expect the slower of the two waits."
+        },
+        {
+          "title": "Before you write about a plan",
+          "body": "The [terms of service](/terms/) say how a subscription renews and how it is cancelled."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact | Sheet Music to MIDI",
+    "url": "https://site.example/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sheet Music to MIDI"
+    }
+  }
+}

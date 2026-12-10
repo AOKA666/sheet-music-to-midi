@@ -1,0 +1,16 @@
+{
+  "name": "Sheet Music to MIDI",
+  "short_name": "Sheet Music to MIDI",
+  "description": "Turn a printed score from a PDF or photo into a MIDI file you can play, check and download, with your score read in your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7f7f2",
+  "theme_color": "#f7f7f2",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

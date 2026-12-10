@@ -1,0 +1,20 @@
+{
+  "available": [
+    "/images/score-on-the-stand.png",
+    "/images/vision-manifest.json",
+    "/images/entities/notation-clef-key.svg",
+    "/images/entities/notation-time-signature.svg",
+    "/images/entities/notation-tempo.svg",
+    "/images/entities/notation-notes.svg",
+    "/images/entities/notation-not-carried.svg",
+    "/images/entities/pro.svg",
+    "/images/entities/studio.svg",
+    "/images/entities/48-hour-pass.svg",
+    "/images/entities/free-reading.svg",
+    "/images/entities/session.svg",
+    "/images/entities/page-balance.svg",
+    "/images/entities/measurement.svg",
+    "/images/entities/choice.svg"
+  ],
+  "missing": []
+}

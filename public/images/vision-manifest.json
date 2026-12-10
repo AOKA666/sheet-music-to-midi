@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T16:40:29.850Z",
+  "assets": {
+    "/images/score-on-the-stand.png": {
+      "path": "/images/score-on-the-stand.png",
+      "width": 868,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#b9b7b7",
+        "#0c0c0e",
+        "#aaa8a7",
+        "#9b9894",
+        "#7a675b"
+      ],
+      "contentDescription": "Two hands holding open sheet music on a piano's music stand, revealing the piano's internal strings and dampers in the background.",
+      "subjectTags": [
+        "sheet-music",
+        "piano",
+        "hands",
+        "music-stand",
+        "close-up"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T16:40:29.850Z",
+      "sourceEtag": "ba4be29ba2cdb858e979eaeef86e4add"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-10T16:40:29.850Z"
+  }
+}

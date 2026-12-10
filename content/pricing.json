@@ -1,0 +1,197 @@
+{
+  "title": "Pricing | Sheet Music to MIDI",
+  "description": "Pro is $9.99 a month for 120 cloud score pages, Studio $19.99 for 260, or a 48-Hour Pass for $4.99. Reading on your device needs no plan; cloud score pages are sold.",
+  "h1": "Sheet music to MIDI pricing",
+  "heroText": "The plans are for the people who need more pages read than their own device can do well: a full printed staff notation score, a long sheet music PDF, or a stack of handwritten scores.",
+  "ctas": [
+    {
+      "label": "Buy Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro"
+    },
+    {
+      "label": "Buy Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio"
+    },
+    {
+      "label": "Buy the 48-Hour Pass",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pass_48h"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "One thing is for sale: a stronger cloud model that reads your score page on the site's servers, twice per page, keeping the better reading.",
+      "items": [
+        {
+          "title": "Pro — $9.99 a month",
+          "body": "120 cloud score pages a month. Pay $99 a year."
+        },
+        {
+          "title": "Studio — $19.99 a month",
+          "body": "260 cloud score pages a month. Pay $199 a year."
+        },
+        {
+          "title": "48-Hour Pass — $4.99 once",
+          "body": "60 cloud score pages over 2 days, for one score you must finish this week."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "The page count, the period and the price are the only differences between them.",
+      "table": {
+        "caption": "Sheet Music to MIDI plans side by side",
+        "columns": [
+          "Plan",
+          "Price",
+          "Plan period",
+          "Cloud score pages"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro",
+              "$9.99",
+              "Monthly, or $99 yearly",
+              "120 a month, reset monthly"
+            ]
+          },
+          {
+            "cells": [
+              "Pro",
+              "$99",
+              "Yearly, or $9.99 monthly",
+              "120 a month, reset monthly"
+            ]
+          },
+          {
+            "cells": [
+              "Studio",
+              "$19.99",
+              "Monthly, or $199 yearly",
+              "260 a month, reset monthly"
+            ]
+          },
+          {
+            "cells": [
+              "Studio",
+              "$199",
+              "Yearly, or $19.99 monthly",
+              "260 a month, reset monthly"
+            ]
+          },
+          {
+            "cells": [
+              "48-Hour Pass",
+              "$4.99 once",
+              "2 days, no renewal",
+              "60 over 2 days"
+            ]
+          },
+          {
+            "cells": [
+              "Free reading",
+              "$0",
+              "No period",
+              "Read on your device"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "checkout",
+      "title": "Sign-in and checkout",
+      "body": "Checkout asks you to sign in first, so the plan and its pages attach to you; the plans and the free reading stay open to anyone. Payment runs through the site's checkout, where you pick Pro, Studio or the 48-Hour Pass.",
+      "items": [
+        {
+          "title": "What counts as a page",
+          "body": "One page of the score you send. A 40-page sonata uses 40 of the plan's pages, one by one, as you send them."
+        },
+        {
+          "title": "When pages run out",
+          "body": "The account says this month's pages are used, and gives two next steps: a larger plan, or the device reading that needs no pages."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the cloud page is read",
+      "body": "Each page goes to the site's servers, where the stronger model reads it twice with different preparation, and the better reading comes back.",
+      "items": [
+        {
+          "title": "What you get back",
+          "body": "A MIDI draft of the page with its notes, rhythms and parts, which you play beside the source, side by side, fix, and export as a standard MIDI file."
+        }
+      ]
+    },
+    {
+      "id": "cancel-and-refund",
+      "title": "Cancelling and refunds",
+      "body": "Cancel from the account at any time: a monthly plan runs to the end of its month, a yearly plan to the end of its year, and its pages stay usable until then."
+    },
+    {
+      "id": "edge-cases",
+      "title": "Two cases worth knowing",
+      "body": "Most scores read cleanly, and two cases are worth a look before you pick a plan.",
+      "items": [
+        {
+          "title": "A handwritten score",
+          "body": "Handwriting is read where it is clear; an uneven hand can return a wrong note or a rest in the wrong place, so plan on correcting more than you would on print."
+        },
+        {
+          "title": "The pick of the plans",
+          "body": "Pro suits a musician sending a full sheet music PDF each month; Studio suits a studio or a band library turning over many scores."
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "title": "Sign in, pay, cancel anytime",
+      "body": "Checkout asks for a sign-in first. The plans and the reading on your device stay open to anyone."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need a plan to use Sheet Music to MIDI?",
+      "answer": "No. Reading a score on your own device is free, with no sign-in and no page count. A plan buys only the cloud reading, where a stronger model reads the page on the site's servers."
+    },
+    {
+      "question": "What happens when my cloud score pages run out?",
+      "answer": "The account says this month's allowance is used. You can move to a larger plan, or keep working on your device, where reading needs no pages at all."
+    },
+    {
+      "question": "How do I cancel a plan?",
+      "answer": "Cancel from your account, any time. Pro and Studio stop at the end of the period you paid for, and the plan's cloud score pages stay usable until then. The 48-Hour Pass has no renewal."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Yes, within 14 days of a charge, for the pages you did not use. The [refund policy](/refund/) gives the steps and the terms."
+    },
+    {
+      "question": "Is a yearly plan cheaper than paying monthly?",
+      "answer": "Yes. Pro is $99 a year against $9.99 a month; Studio is $199 a year against $19.99 a month. A yearly plan suits anyone who will send cloud pages every month of the year."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Pricing | Sheet Music to MIDI",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sheet Music to MIDI"
+    }
+  }
+}

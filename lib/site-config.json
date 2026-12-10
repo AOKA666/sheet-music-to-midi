@@ -1,0 +1,1889 @@
+{
+  "title": "Sheet Music to MIDI",
+  "description": "Turn a printed score from a PDF or photo into a MIDI file you can play, check and download, with your score read in your browser.",
+  "brandName": "Sheet Music to MIDI",
+  "domain": "sheet-music-to-midi.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Sheet Music to MIDI: Turn a Score PDF or Photo Into MIDI",
+    "description": "Drop a printed score PDF or a phone photo of the page and get a playable MIDI file. Recognition runs in your browser, so the source file stays on your device.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Converter",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "fadda0278fcbabeec3f3557a3a84bd65d25d8c35ed09418513e670db4d74d338",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:42a5ef6e625e38726a605135d3c99e22fb39f8466a668678ea345337d408e987",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing | Sheet Music to MIDI",
+    "description": "Pro is $9.99 a month for 120 cloud score pages, Studio $19.99 for 260, or a 48-Hour Pass for $4.99. Reading on your device needs no plan; cloud score pages are sold.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "8d0b0454c7a9be6f6a0bccd8341041fd084d97102facfa91c2d7985803d75b3e",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:e2cc3247810070028b757b546bb9d4ccfa482c4e1e3d8b6f6a033692a6110428",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact | Sheet Music to MIDI",
+    "description": "Write to Sheet Music to MIDI about a score that read wrong, a missing feature, a cloud plan or a deletion request. The form on this page reaches the site directly.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "99647aca17bc0e4aec1041e17a439dcb91528581b841b2d5685cbeec2ca4b66c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:96963af9e78b893b1f7e469bc111268dddf21bf0bc5725ea81d5d8fee93de79e",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy | Sheet Music to MIDI",
+    "description": "How Sheet Music to MIDI handles your score: the device reading is processed in your browser and the file is never uploaded; only cloud score pages go to the server.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy Policy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a5f63627df56a5f1ef0f72b85752de468aa059e43ab8f56574a596cc4e5cd732",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:6db2bbbf89b2461de345cc1e3c16f259965c20fad92c19fb786519bf58514624",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service | Sheet Music to MIDI",
+    "description": "The rules for using Sheet Music to MIDI: the scores you may bring, what you may not do with the service, and what follows when an account breaks these terms.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms of Service",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b830b29e08a0bb12f8c76e568cc4b0886dc90a2fa5e5501fdecf377ae5a8dedd",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:f6521061751e24dd58a5892f733320e330158e74965d901f6e5046644b953a0e",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy | Sheet Music to MIDI",
+    "description": "The cookies Sheet Music to MIDI sets, what each does and how long it lasts, and how to refuse the measuring ones without losing the device reading.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy | Sheet Music to MIDI",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "4ba40e7d4d904313b3b1990e242caa5ab8fa550625f7076cd5b4bd65cd5edd8b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:8eb2a666a03a36a6e15fceb02102aa1e9f5608080549b1440cacd8897222e692",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy | Sheet Music to MIDI",
+    "description": "When Sheet Music to MIDI refunds a plan: the 14-day window, what used pages change, how to ask through the form, and when a refund is not owed.",
+    "index": true,
+    "canonical": "/refund/",
+    "navLabel": "Refund Policy | Sheet Music to MIDI",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a12e8403be45fa8b0fd7232feb200d936070b234aa717bf4e5250dcfc86d01b7",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:6edfc8b0f2b68d37eed6d25981f309759d28cd5fd9c30f195997ac5cb940d54d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  }
+],
+  "nav": [
+  {
+    "label": "Converter",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f7f7f2",
+  "surface": "#ffffff",
+  "text": "#16170f",
+  "accent": "#f2b705",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One vertical spine on every page: a marker-yellow field carr",
+  "navigationModel": "One header row on a desktop: mark and wordmark at the left,",
+  "heroComposition": "Marker-yellow field from under the header to the tool card's",
+  "radiusFamily": "Cards 16px, controls 10px, the flagged-bar bands and note bl",
+  "buttonGeometry": "52px tall, 10px corners, ink-filled with white words; the qu",
+  "surfaceTreatment": "Surfaces are fills one tone step from the ground: a white ca",
+  "backgroundTexture": "None: flat marker-yellow on the first screen, flat paper-gre",
+  "dataDisplay": "Tables carry an ink header with paper-coloured words, altern",
+  "iconLanguage": "Almost none: one upload arrow, one play/pause glyph, one dow",
+  "sectionSequence": [
+    "yellow-field-with-headline-and-tool-card",
+    "how-it-works",
+    "one-photograph-of-a-score-on-the-stand",
+    "what-you-get-table-and-items",
+    "a-stronger-reading",
+    "where-it-struggles",
+    "what-to-check-before-you-trust-it",
+    "questions",
+    "one-action-back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "The draft arrives: bar by bar the piano roll fades up over 2",
+    "While it reads: one bar for the whole job with the stage nam",
+    "While it plays: a 2px playhead crosses the roll in time with"
+  ],
+  "typeScale": 1.32,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#f7f7f2",
+    "surface": "#ffffff",
+    "text": "#16170f",
+    "accent": "#f2b705",
+    "secondary": "#22304a",
+    "gradient": {
+      "angle": 150,
+      "from": "#f6efd6",
+      "to": "#f6e4ab"
+    },
+    "font": "'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif",
+    "headingFont": "Spectral, Georgia, 'Times New Roman', serif"
+  },
+  "variantDefaults": {
+    "hero": "Yellow field; serif headline at display size in at most two",
+    "tool": "One white card across the container, split into an input hal",
+    "result": "The draft is a piano roll drawn in code: bar numbers along t",
+    "media": "One photograph, cut as a wide band across the container at a",
+    "table": "Ink header row with paper-coloured words; rows told apart by",
+    "cards": "Items are unboxed blocks on the ground: a 3px marker-yellow",
+    "steps": "Three moves stacked, each with a plain number at body size i",
+    "faq": "Questions in the serif at 1.25rem, answers at 1.0625rem in a",
+    "select": "No native select is left on the site: where one appears (the",
+    "slider": "The tempo is a number field with a 2px edge and a visible va"
+  },
+  "aestheticDirection": "highlighter proof — a printer's proof marked in yellow: one",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1,
+      "section": 1.15
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.22,0.61,0.36,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Sheet music to MIDI, read in your browser",
+    "lede": "Drop in a printed score and get a MIDI file you can play, check and keep — the reading happens on your own device."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "marker-yellow field: serif h1 in two lines, one sentence, th",
+                "emphasis": "lead",
+                "motion": "the card settles 8px up on load, 220ms"
+              },
+              {
+                "type": "tool",
+                "variant": "white proof-sheet card split into input half and draft half",
+                "capability": "score-to-midi"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-it-works",
+                "emphasis": "normal"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "steps",
+                "variant": "three plain-numbered moves, no boxes",
+                "source": "how-it-works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "media",
+                "variant": "one photograph cut as a wide band, about 2.4:1, 16px corners"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-you-get"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "table",
+                "source": "what-you-get",
+                "mobilePresentation": "cards"
+              },
+              {
+                "type": "cards",
+                "variant": "unboxed items, a 3px yellow flag before each heading",
+                "source": "what-you-get"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "prose",
+                "source": "stronger-reading"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "unboxed items, a 3px yellow flag before each heading",
+                "source": "stronger-reading"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "prose",
+                "source": "limits"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "unboxed items, a 3px yellow flag before each heading",
+                "source": "limits"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "prose",
+                "source": "before-you-trust-it"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "unboxed items, a 3px yellow flag before each heading",
+                "source": "before-you-trust-it",
+                "emphasis": "quiet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "faq"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "variant": "one underlined text action that scrolls back to #score-to-mi",
+        "label": "Convert my score to MIDI"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "short headline, one line, the monthly/annual toggle beside i",
+                  "emphasis": "lead"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "four plan columns side by side; Pro carries the only filled",
+                  "source": "plans"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "table",
+                  "source": "compare",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "checkout"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "cancel-and-refund"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "unboxed items",
+                  "source": "edge-cases"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "trust",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "faq"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "one headline and one line, the form immediately under it",
+                  "emphasis": "lead"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "form",
+                  "variant": "white card: name, reply address, what happened, one send but",
+                  "capability": "contact-message",
+                  "children": [
+                    {
+                      "type": "input",
+                      "label": "Your name",
+                      "name": "name",
+                      "required": true,
+                      "inputType": "text"
+                    },
+                    {
+                      "type": "input",
+                      "label": "Reply address",
+                      "name": "email",
+                      "required": true,
+                      "inputType": "email"
+                    },
+                    {
+                      "type": "textarea",
+                      "label": "What happened",
+                      "name": "message",
+                      "required": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "reply-times"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "unboxed items, a 3px yellow flag before each heading",
+                  "source": "write-about"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "unboxed items",
+                  "source": "what-we-cannot-help-with",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "a short legal opening: h1 and one line, no picture",
+                  "emphasis": "lead"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "your-score"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "account-and-payment"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "cookies-and-measurement"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "your-rights"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "changes",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "a short legal opening: h1 and one line, no picture",
+                  "emphasis": "lead"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-the-service-does"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-you-may-not-do"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "accounts-and-consequences"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "payment-and-periods"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "independence-and-law",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "a short legal opening: h1 and one line, no picture",
+                  "emphasis": "lead"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-cookies-do-here"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "table",
+                  "source": "the-list",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "choosing"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "more",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "a short legal opening: h1 and one line, no picture",
+                  "emphasis": "lead"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "window"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-to-ask"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "not-refunded"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "cancelling",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "marker-yellow field: serif h1 in two lines, one sentence, th",
+                  "emphasis": "lead",
+                  "motion": "the card settles 8px up on load, 220ms"
+                },
+                {
+                  "type": "tool",
+                  "variant": "white proof-sheet card split into input half and draft half",
+                  "capability": "score-to-midi"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-it-works",
+                  "emphasis": "normal"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "three plain-numbered moves, no boxes",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "one photograph cut as a wide band, about 2.4:1, 16px corners"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-you-get"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "table",
+                  "source": "what-you-get",
+                  "mobilePresentation": "cards"
+                },
+                {
+                  "type": "cards",
+                  "variant": "unboxed items, a 3px yellow flag before each heading",
+                  "source": "what-you-get"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "stronger-reading"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "unboxed items, a 3px yellow flag before each heading",
+                  "source": "stronger-reading"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "limits"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "unboxed items, a 3px yellow flag before each heading",
+                  "source": "limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "before-you-trust-it"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "unboxed items, a 3px yellow flag before each heading",
+                  "source": "before-you-trust-it",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "faq"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "one underlined text action that scrolls back to #score-to-mi",
+          "label": "Convert my score to MIDI"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "contact-message",
+    "title": "Write the message that reaches the site",
+    "summary": "Composes the contact message the visitor sends: the typed name, reply address and body are trimmed and normalised, then handed to the site's own contact form so a copy reaches the owner.",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim",
+        "collapse-whitespace"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The message is only sent when the visitor presses send; nothing is stored on this page.",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Your name",
+        "required": true
+      },
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Reply address",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "What happened",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Message ready to send"
+      }
+    ],
+    "states": {
+      "idle": "Empty fields, the send button drawn not ready.",
+      "working": "The message is being prepared; the button shows it is sending.",
+      "success": "A status line says the message was sent and when a reply comes.",
+      "error": "The status line says it did not send and keeps the visitor's words in the fields.",
+      "empty": "Nothing typed: a quiet hint names the one field that is missing."
+    },
+    "validation": [
+      {
+        "id": "message-empty",
+        "rule": "the message body is not empty",
+        "message": "Say what happened in a sentence so the reply can be useful."
+      },
+      {
+        "id": "email-shape",
+        "rule": "the reply address contains @ and a dot after it",
+        "message": "Check the reply address — that is where the answer goes."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 20000,
+      "notes": "A message longer than 20,000 characters is cut with a note; attachments are not accepted."
+    },
+    "telemetry": [
+      "contact-sent",
+      "contact-failed"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "score-to-midi",
+    "title": "Read a printed score into a playable MIDI draft",
+    "jtbd": "Recognize pitches, rhythms and parts from a printed score PDF or photo in the browser, play the draft beside the source, let the visitor correct notes, and export the corrected result as a standard MIDI file.",
+    "inputs": [
+      {
+        "id": "score-file",
+        "kind": "file",
+        "label": "Score PDF or photo",
+        "required": true
+      },
+      {
+        "id": "tempo",
+        "kind": "number",
+        "label": "Playback tempo, 40 to 200 BPM (default 96)"
+      }
+    ],
+    "output": {
+      "label": "Draft and MIDI file"
+    },
+    "acceptance": [
+      {
+        "id": "demo-draft-play-pause-export",
+        "given": {
+          "tempo": "96"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "Load a demo score"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool]",
+            "attr": "data-state",
+            "value": "ready",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "bars"
+          },
+          {
+            "do": "click",
+            "target": "[data-play]"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-play]",
+            "contains": "Pause"
+          },
+          {
+            "do": "expect-audio"
+          },
+          {
+            "do": "click",
+            "target": "[data-play]"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-play]",
+            "contains": "Play"
+          },
+          {
+            "do": "download",
+            "target": "Export MIDI",
+            "type": "mid"
+          }
+        ]
+      },
+      {
+        "id": "tempo-carried-into-draft",
+        "given": {
+          "tempo": "120"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "Load a demo score"
+          },
+          {
+            "do": "wait-for",
+            "target": "[data-tool]",
+            "attr": "data-state",
+            "value": "ready",
+            "timeoutMs": 8000
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "120 BPM"
+          }
+        ]
+      },
+      {
+        "id": "unreadable-photo",
+        "given": {
+          "tempo": "96"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "too small"
+          }
+        ],
+        "files": {
+          "score-file": {
+            "name": "page.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        },
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The score is decoded on the visitor's own device with a WebAssembly reader; the file never leaves the browser and no copy is stored. Only an account's cloud score pages are sent to the site's server."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Recognize pitches, rhythms and parts from a printed score PDF or photo in the browser, play the draft beside the source, let the visitor correct notes, and export the corrected result as a standard MIDI file."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "d2f39063bb349a7b5339388660ea4d92baf66cab61d4182170dd0f5be46f52be",
+  "assetPlan": [
+  {
+    "path": "/images/score-on-the-stand.png",
+    "subject": "An open printed score resting on a piano's music stand, page flat and lit, no hands.",
+    "purpose": "",
+    "alt": "An open printed score resting on a piano's music stand.",
+    "source": "https://images.pexels.com/photos/18940652/pexels-photo-18940652.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-shuffling-pages-of-sheet-music-at-a-piano-18940652/",
+    "license": "pexels-license",
+    "attribution": "Галина Ласаева via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set as a wide band across the container under the three moves, about 2.4:1, corners 16px, no caption and no frame; it sits on the paper-grey ground as the one p",
+    "shape": "a wide landscape band, about 2.4:1"
+  },
+  {
+    "path": "/images/entities/notation-clef-key.svg",
+    "subject": "Clef and key signature",
+    "purpose": "",
+    "alt": "Clef and key signature",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "notation-clef-key",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/notation-time-signature.svg",
+    "subject": "Time signature",
+    "purpose": "",
+    "alt": "Time signature",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "notation-time-signature",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/notation-tempo.svg",
+    "subject": "Tempo marking",
+    "purpose": "",
+    "alt": "Tempo marking",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "notation-tempo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/notation-notes.svg",
+    "subject": "Notes and rests",
+    "purpose": "",
+    "alt": "Notes and rests",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "notation-notes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/notation-not-carried.svg",
+    "subject": "Dynamics, lyrics, articulation marks",
+    "purpose": "",
+    "alt": "Dynamics, lyrics, articulation marks",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "notation-not-carried",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pro.svg",
+    "subject": "Pro",
+    "purpose": "",
+    "alt": "Pro",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Pro",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/studio.svg",
+    "subject": "Studio",
+    "purpose": "",
+    "alt": "Studio",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Studio",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/48-hour-pass.svg",
+    "subject": "48-Hour Pass",
+    "purpose": "",
+    "alt": "48-Hour Pass",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "48-Hour Pass",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/free-reading.svg",
+    "subject": "Free reading",
+    "purpose": "",
+    "alt": "Free reading",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Free reading",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/session.svg",
+    "subject": "Session",
+    "purpose": "",
+    "alt": "Session",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Session",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/page-balance.svg",
+    "subject": "Page balance",
+    "purpose": "",
+    "alt": "Page balance",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Page balance",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/measurement.svg",
+    "subject": "Measurement",
+    "purpose": "",
+    "alt": "Measurement",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Measurement",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/choice.svg",
+    "subject": "Choice",
+    "purpose": "",
+    "alt": "Choice",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Choice",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#F7F7F2;--surface:#FFFFFF;--surface-alt:#EDEEE6;--text:#16170F;--muted:#585B50;--line:#D4D6C8;--accent:#F2B705;--on-accent:#16170F;--secondary:#22304A;--radius:16px;--radius-control:10px}\nhtml{background:var(--background);color:var(--text)}\nbody{font-family:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.62}\nh1,h2,h3,h4{font-family:'Spectral',Georgia,'Times New Roman',serif;font-weight:600;letter-spacing:-0.015em;text-wrap:balance}\np{text-wrap:pretty}\na{color:var(--text);text-decoration-line:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}\n.ss-hero{background:var(--accent);color:var(--on-accent)}\n.ss-hero .ss-hero-lead{color:var(--on-accent)}\n.ss-primary{background:var(--text);color:#FFFFFF;border:2px solid var(--text);border-radius:var(--radius-control)}\n.ss-primary:hover{background:#000000;border-color:#000000}\n.ss-primary:active{background:#31331F;border-color:#31331F}\n.ss-primary[aria-disabled=true]{background:#6B6D5C;border-color:#6B6D5C;color:#FFFFFF}\n:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}\n.ss-tool{background:var(--surface);border-radius:var(--radius);box-shadow:0 18px 40px rgba(22,23,15,0.14)}\n.ss-drop{border:2px dashed #8A8C7A;border-radius:14px;background:#FFFFFF}\n.ss-drop.is-over{border-color:var(--text);background:#FFF3C4}\n.ss-field-control{border:2px solid #8A8C7A;border-radius:var(--radius-control);background:#FFFFFF}\n.ss-field-control:hover{border-color:var(--text)}\n.ss-field-control:focus-visible{border-color:var(--secondary)}\n.ss-bar--flagged{background:var(--accent)}\n.ss-note{background:var(--text);border-radius:3px}\n.ss-playhead{background:var(--secondary)}\n.ss-table thead th{background:var(--text);color:#FFFFFF}\n.ss-table tbody tr:nth-child(even){background:var(--surface-alt)}\n.ss-flag::before{content:'';display:inline-block;width:3px;height:1.1em;background:var(--accent);margin-right:10px;vertical-align:-0.15em}\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "contact-message",
+    "score-to-midi"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Spectral:wght@400;700&display=swap"],
+  "ogImage": "/images/score-on-the-stand.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Converter",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Help",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Refund policy",
+        "href": "/refund/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of service",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie policy",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Sheet Music to MIDI is an independent site, not affiliated with any publisher, notation software or rights holder. A recognition result is a starting draft: check the flagged bars before you play or teach from it."
+}
