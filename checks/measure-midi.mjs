@@ -99,12 +99,18 @@ function parseMidi(buf) {
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 page.setDefaultTimeout(180000);
-await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
+await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
 await page.waitForSelector("[data-tool]");
 
-const demo = page.getByRole("button", { name: /demo/i }).first();
-if (await demo.count()) {
-  await demo.click();
+// The demo control only answers once the page has hydrated: press it and look
+// at the tool's state, pressing again if it is still idle, rather than waiting
+// on a result that will never come.
+for (let attempt = 0; attempt < 20; attempt += 1) {
+  const state = await page.getAttribute("[data-tool]", "data-state");
+  if (state && state !== "idle") break;
+  const demo = page.getByRole("button", { name: /demo/i }).first();
+  if (await demo.count()) await demo.click({ timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(1500);
 }
 // The tool prints its result summary into [data-tool-output]; wait for it to
 // carry text rather than guessing at a state attribute the markup never had.

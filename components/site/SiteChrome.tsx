@@ -2,6 +2,7 @@
 
 // The site's shared header and footer: the brand, one row of links, the plan
 // link, and on a phone one drawer. Every page renders both.
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import type { Route, SiteConfig } from "../../lib/site-config";
 
@@ -13,9 +14,7 @@ function normalise(path: string): string {
   return withSlash.length > 1 && withSlash.endsWith("/") ? withSlash.slice(0, -1) : withSlash;
 }
 
-function currentPath(route?: Route): string {
-  return normalise(route?.path ?? "/");
-}
+
 
 export function BrandMark({ className = "ss-brand-mark" }: { className?: string }) {
   return (
@@ -35,7 +34,9 @@ export function BrandMark({ className = "ss-brand-mark" }: { className?: string 
 
 export function SiteHeader({ config, route }: { config: SiteConfig; route?: Route }) {
   const [open, setOpen] = useState(false);
-  const here = currentPath(route);
+  const pathname = usePathname();
+  const here = normalise(pathname || route?.path || "/");
+  const logo = config.brandLogo;
   const nav = (config.nav ?? []) as Link[];
   const footerLinks = ((config.footerGroups ?? []) as { title: string; links: Link[] }[])
     .flatMap((group) => group.links ?? [])
@@ -46,8 +47,12 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route?: Rout
     <header className="ss-header" data-site-header>
       <div className="ss-wrap ss-header-inner">
         <a className="ss-brand" href="/" aria-label={`${config.brandName} home`}>
-          <BrandMark />
-          <span className="ss-brand-name">Sheet music to MIDI</span>
+          {logo ? (
+            <img className="brand-logo" src={logo} alt="" width={38} height={38} />
+          ) : (
+            <BrandMark />
+          )}
+          <span className="ss-brand-name">{config.brandName}</span>
         </a>
         <nav className="ss-nav" aria-label="Main">
           {nav.map((link) => (

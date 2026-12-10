@@ -18,6 +18,9 @@ export type Tier = {
   pass?: boolean;
 };
 
+/** Pages of one score the free plan reads on the visitor's device (the free tier's limit). */
+export const FREE_PAGE_LIMIT = 12;
+
 export const TIERS: Tier[] = [
   {
     id: "free",

@@ -3,8 +3,9 @@
 //
 // What is open at launch: the free tool runs in the visitor's browser, the
 // contact form stores its message in D1, and the measurement kit posts events.
-// Sales are paused in the pricing contract (public_sales: false), so the pay
-// routes answer without opening a checkout and no page shows a buy control.
+// The site launches free first (owner-accounts.md): sign-in is not offered and
+// lib/site-config.json keeps publicSalesAllowed false, so the pay routes answer
+// without opening a checkout and no page shows a buy control.
 import { planPayload } from "./plans.mjs";
 
 const JSON_TYPE = "application/json; charset=utf-8";
@@ -127,22 +128,52 @@ export async function handleApi(request, env) {
     // provider from retrying a delivery it can never fulfil.
     return json({ ok: true, ignored: true, reason: "public_sales_paused" });
   }
-  // The cloud reading lane belongs to the paid plans, which are paused; the
-  // free reading runs in the browser and never calls these.
+  // The cloud reading lane belongs to the paid plans, which are paused, and its
+  // OCR key is not on the Worker; the free reading runs in the browser and never
+  // calls these. The answers follow the backend contract: a lane with no key
+  // answers cloud_ocr_not_connected, and a caller with no session is told to
+  // sign in.
   if (path === "/api/cloud/recognize") {
-    return json(
-      {
-        error: "sales_paused",
-        message: "The cloud reading lane is part of the paid plans and sales are paused. The free reading runs in your browser.",
-      },
-      503,
-    );
+    if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    if (!env.REPLICATE_API_TOKEN) {
+      return json(
+        {
+          error: "cloud_ocr_not_connected",
+          message:
+            "The cloud reading lane is not connected on this site yet. The free reading runs entirely in your browser and needs no account.",
+        },
+        503,
+      );
+    }
+    return json({ error: "sign_in_required" }, 401);
   }
-  if (path.startsWith("/api/cloud/result/")) return json({ error: "not_found" }, 404);
-  // Sign-in is deferred until the site has its own domain; the header shows no
-  // account area, and these answer honestly if an old page asks.
-  if (path === "/api/auth/config" && get) return json({ enabled: false, provider: "google", reason: "free_first_launch" });
+  if (path.startsWith("/api/cloud/result/")) {
+    // A job is only readable by the account that started it; no account can be
+    // signed in while sign-in is not configured, so every read is anonymous.
+    return json({ error: "sign_in_required" }, 401);
+  }
+  // Sign-in is deferred on the free-first launch; the header shows no account
+  // area, and these answer honestly if a page or a person asks for it.
+  if (path === "/api/auth/config" && get) {
+    return json({
+      sign_in_ready: false,
+      enabled: false,
+      provider: "google",
+      methods: ["google"],
+      reason: "google_auth_not_configured",
+    });
+  }
   if (path === "/api/auth/me" && get) return json({ user: null });
+  if (path === "/api/auth/google/start") {
+    // A person who opens this address gets the page, not raw JSON; a script
+    // calling it gets the reason as JSON.
+    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+      if ((request.headers.get("accept") ?? "").includes("text/html")) return redirect("/#score-tool", 302);
+      return json({ error: "google_auth_not_configured" }, 409);
+    }
+    if ((request.headers.get("accept") ?? "").includes("text/html")) return redirect("/#score-tool", 302);
+    return json({ error: "sign_in_unavailable" }, 409);
+  }
 
   return json({ error: "not_found" }, 404);
 }

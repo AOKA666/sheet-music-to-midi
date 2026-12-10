@@ -1,36 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { annualMonthlyEquivalent, annualSavingPct, money, TIERS, type Tier } from "../../lib/pricing";
+import { annualMonthlyEquivalent, annualSavingPct, money, priceOf, TIERS, type Tier } from "../../lib/pricing";
 import type { UiStrings } from "../../lib/ui-strings";
-
-function CheckoutLink({
-  tier,
-  period,
-  t,
-}: {
-  tier: Tier;
-  period: "monthly" | "annual";
-  t: UiStrings;
-}) {
-  const id = period === "annual" && tier.annualId ? tier.annualId : tier.monthlyId;
-  const price =
-    period === "annual" && tier.annual !== null ? tier.annual : tier.monthly;
-  const label =
-    tier.oncePrice !== undefined
-      ? `${t.choosePlan} ${tier.name} — ${money(tier.oncePrice)} ${tier.unit}`
-      : `${t.choosePlan} ${tier.name} — ${money(price)} ${period === "annual" ? t.perYearShort : t.perMonthShort}`;
-  return (
-    <a
-      className={tier.recommended ? "ss-btn ss-btn--accent ss-plan-buy" : "ss-btn ss-plan-buy"}
-      href={`/api/pay/checkout?plan=${encodeURIComponent(id)}`}
-      data-shipsite-checkout
-      data-product={id}
-    >
-      {label}
-    </a>
-  );
-}
 
 function PriceLines({
   tier,
@@ -90,7 +62,8 @@ function PriceLines({
 }
 
 // The four plans of the pricing contract, the monthly/yearly twin switching in
-// place. Each paid plan's button is its own checkout, never a trip to this page.
+// place. Sales are paused while the site launches free first: a paid plan shows
+// its price and reads "Not on sale yet", with nothing to buy today.
 export function PlanCards({ t }: { t: UiStrings }) {
   const [period, setPeriod] = useState<"monthly" | "annual">("monthly");
 
@@ -140,7 +113,37 @@ export function PlanCards({ t }: { t: UiStrings }) {
                 {t.readFree}
               </a>
             ) : (
-              <CheckoutLink tier={tier} period={tier.oncePrice !== undefined ? "monthly" : period} t={t} />
+              <>
+                <a
+                  className="ss-btn ss-plan-buy"
+                  data-when="monthly"
+                  style={period === "annual" ? { display: "none" } : undefined}
+                  href={`/api/pay/checkout?plan=${tier.monthlyId}`}
+                  data-shipsite-checkout
+                  data-product={tier.monthlyId}
+                >
+                  {t.buyTier
+                    .replace("{plan}", tier.name)
+                    .replace(
+                      "{price}",
+                      `${money(priceOf(tier, "monthly"))} ${tier.oncePrice !== undefined ? t.perOnce : t.perMonthShort}`,
+                    )}
+                </a>
+                {tier.annualId ? (
+                  <a
+                    className="ss-btn ss-plan-buy"
+                    data-when="annual"
+                    style={period === "annual" ? undefined : { display: "none" }}
+                    href={`/api/pay/checkout?plan=${tier.annualId}`}
+                    data-shipsite-checkout
+                    data-product={tier.annualId}
+                  >
+                    {t.buyTier
+                      .replace("{plan}", tier.name)
+                      .replace("{price}", `${money(priceOf(tier, "annual"))} ${t.perYearShort}`)}
+                  </a>
+                ) : null}
+              </>
             )}
           </li>
         ))}

@@ -438,19 +438,26 @@ function canvasToThumb(canvas: HTMLCanvasElement, maxWidth = 520): string {
   return out.toDataURL("image/jpeg", 0.72);
 }
 
-export type Source = { pages: Gray[]; thumbs: string[]; kind: "pdf" | "image"; fileName: string };
+export type Source = {
+  pages: Gray[];
+  thumbs: string[];
+  kind: "pdf" | "image";
+  fileName: string;
+  /** Pages the file really has, when more were skipped than the plan reads. */
+  totalPages?: number;
+};
 
 function isPdf(file: File): boolean {
   const name = (file.name || "").toLowerCase();
   return file.type === "application/pdf" || name.endsWith(".pdf");
 }
 
-async function decodePdf(file: File, onStage: (s: Stage) => void): Promise<Source> {
+async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: number): Promise<Source> {
   const pdfjs = await import("pdfjs-dist");
   pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
   const data = new Uint8Array(await file.arrayBuffer());
   const doc = await pdfjs.getDocument({ data }).promise;
-  const total = Math.min(doc.numPages, MAX_PAGES);
+  const total = Math.min(doc.numPages, maxPages, MAX_PAGES);
   const pages: Gray[] = [];
   const thumbs: string[] = [];
   for (let i = 0; i < total; i++) {
@@ -471,7 +478,7 @@ async function decodePdf(file: File, onStage: (s: Stage) => void): Promise<Sourc
     if (i === 0) thumbs.push(canvasToThumb(canvas));
     page.cleanup();
   }
-  return { pages, thumbs, kind: "pdf", fileName: file.name };
+  return { pages, thumbs, kind: "pdf", fileName: file.name, totalPages: doc.numPages };
 }
 
 async function decodeImage(file: File): Promise<Source> {
@@ -495,12 +502,22 @@ async function decodeImage(file: File): Promise<Source> {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
-  return { pages: [grayFromCanvas(canvas)], thumbs: [canvasToThumb(canvas)], kind: "image", fileName: file.name };
+  return {
+    pages: [grayFromCanvas(canvas)],
+    thumbs: [canvasToThumb(canvas)],
+    kind: "image",
+    fileName: file.name,
+    totalPages: 1,
+  };
 }
 
-export async function decodeSource(file: File, onStage: (s: Stage) => void): Promise<Source> {
+export async function decodeSource(
+  file: File,
+  onStage: (s: Stage) => void,
+  maxPages: number = MAX_PAGES,
+): Promise<Source> {
   try {
-    if (isPdf(file)) return await decodePdf(file, onStage);
+    if (isPdf(file)) return await decodePdf(file, onStage, maxPages);
     return await decodeImage(file);
   } catch (error) {
     if (error instanceof ReadError) throw error;

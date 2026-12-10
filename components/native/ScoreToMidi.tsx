@@ -15,6 +15,7 @@ import {
   type Stage,
 } from "../../lib/omr/engine";
 import { midiBlob } from "../../lib/omr/midi";
+import { FREE_PAGE_LIMIT } from "../../lib/pricing";
 
 type Phase = "idle" | "working" | "ready" | "error";
 
@@ -41,6 +42,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   const [thumb, setThumb] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
+  const [loadedSource, setLoadedSource] = useState<Source | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [stage, setStage] = useState<Stage>({ label: "render", done: 0, total: 1 });
   const [playing, setPlaying] = useState(false);
@@ -48,6 +50,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   const [selected, setSelected] = useState<number | null>(null);
   const [audioBlocked, setAudioBlocked] = useState(false);
   const [over, setOver] = useState(false);
+  const [pageCut, setPageCut] = useState<{ read: number; total: number } | null>(null);
 
   const fileInput = useRef<HTMLInputElement | null>(null);
   const tempoInput = useRef<HTMLInputElement | null>(null);
@@ -59,6 +62,8 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
 
   const beatsPerBar = draft?.beatsPerBar ?? 4;
   const total = draft ? Math.max(1, noteSeconds({ ...draft, tempo })) : 0;
+
+  const resultRef = useRef<HTMLDivElement | null>(null);
 
   const stopAll = useCallback(() => {
     for (const pair of nodesRef.current) {
@@ -79,6 +84,16 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   }, []);
 
   useEffect(() => () => stopAll(), [stopAll]);
+
+  // On a phone the answer lands below the fold; bring it to where the visitor
+  // is looking as soon as it exists. Desktop already shows it in place.
+  useEffect(() => {
+    if (phase !== "ready") return;
+    const el = resultRef.current;
+    if (!el || typeof window === "undefined" || window.innerWidth > 860) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }, [phase]);
 
   const absSeconds = useCallback(
     (note: ScoreNote, bpm: number) => ((note.bar * beatsPerBar + note.start) * 60) / Math.max(20, bpm),
@@ -174,6 +189,8 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       // A page full of tables and rules can look like a couple of stray notes.
       // Read that as "no notation here" rather than publishing a wrong score.
       const pagesRead = Math.max(1, source.pages.length);
+      const totalPages = Math.max(pagesRead, source.totalPages ?? pagesRead);
+      setPageCut(totalPages > pagesRead ? { read: pagesRead, total: totalPages } : null);
       const sparse = raw.notes.length === 0 || (pagesRead >= 4 && raw.notes.length < pagesRead * 2);
       const next = sparse ? { ...raw, notes: [], bars: 0, parts: 0 } : raw;
       setTempo(bpm);
@@ -201,7 +218,8 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       setFileName(picked.name);
       setStage({ label: "render", done: 0, total: 1 });
       try {
-        const source = await decodeSource(picked, (s) => setStage(s));
+        const source = await decodeSource(picked, (s) => setStage(s), FREE_PAGE_LIMIT);
+        setLoadedSource(source);
         await readSource(source);
       } catch (err) {
         fail(err);
@@ -221,6 +239,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
     setStage({ label: "render", done: 0, total: 1 });
     try {
       const source = demoSource();
+      setLoadedSource(source);
       await readSource(source);
     } catch (err) {
       fail(err);
@@ -228,12 +247,17 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   }, [fail, readSource, stopAll]);
 
   const onStart = useCallback(() => {
-    if (!file) {
-      fileInput.current?.click();
+    if (file) {
+      void runFile(file);
       return;
     }
-    void runFile(file);
-  }, [file, runFile]);
+    // A demo score is already loaded: reading it is the visitor's start.
+    if (loadedSource) {
+      void readSource(loadedSource);
+      return;
+    }
+    fileInput.current?.click();
+  }, [file, loadedSource, readSource, runFile]);
 
   const onExport = useCallback(() => {
     if (!draft) return;
@@ -267,7 +291,9 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   const summary = draft
     ? draft.bars > 0 && notes.length > 0
       ? formatMessage(t.summary, { bars: draft.bars, tempo, parts: Math.max(1, draft.parts) })
-      : formatMessage(t.summaryNoBars, { pages })
+      : pageCut
+        ? formatMessage(t.summaryNoBarsCut, { read: pageCut.read, total: pageCut.total })
+        : formatMessage(t.summaryNoBars, { pages })
     : "";
   const working = phase === "working";
   const progressPct = working ? Math.round((Math.min(stage.done, stage.total) / Math.max(1, stage.total)) * 100) : 0;
@@ -324,7 +350,9 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
               id="ss-score-file"
               ref={fileInput}
               type="file"
-              className="ss-file"
+              className="ss-file-input"
+              tabIndex={-1}
+              aria-hidden="true"
               accept="application/pdf,image/png,image/jpeg,image/webp,image/*,application/pdf"
               data-tool-input="score-file"
               onChange={(e) => {
@@ -371,17 +399,20 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
             type="button"
             className="ss-primary ss-start"
             data-jtbd-action
-            aria-disabled={file ? "false" : "true"}
+            aria-disabled={file || loadedSource ? "false" : "true"}
             onClick={onStart}
           >
-            {file ? t.startReady : t.startIdle}
+            {file || loadedSource ? t.startReady : t.startIdle}
           </button>
-          <button type="button" className="ss-demo" onClick={() => void runDemo()}>
+          <button type="button" className="ss-demo" data-shipsite-example onClick={() => void runDemo()}>
             {t.loadDemo}
           </button>
+          <p className="ss-demo-credit" data-shipsite-example-credit>
+            {t.demoCredit}
+          </p>
         </div>
 
-        <div className="ss-result">
+        <div className="ss-result" ref={resultRef}>
           {phase === "idle" ? (
             <div className="ss-what">
               <h3>{t.whatComesBack}</h3>
@@ -436,8 +467,28 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                 ) : null}
               </div>
 
+              {pageCut && notes.length > 0 ? (
+                <div className="ss-limit" data-limit>
+                  <p className="ss-limit-line">
+                    {formatMessage(t.limitPages, { free: FREE_PAGE_LIMIT, total: pageCut.total, read: pageCut.read })}
+                  </p>
+                  <p className="ss-limit-line">{t.limitPlans}</p>
+                  <a className="ss-limit-link" href="/pricing/">
+                    {t.limitSee}
+                  </a>
+                </div>
+              ) : null}
+
               {notes.length === 0 ? (
-                <p className="ss-empty">{formatMessage(t.noStaves, { pages })}</p>
+                <div className="ss-empty-state">
+                  <p className="ss-empty">{formatMessage(t.noStaves, { pages })}</p>
+                  <p className="ss-empty-hint">{t.exportEmptyHint}</p>
+                  <div className="ss-empty-actions">
+                    <button type="button" className="ss-demo" onClick={() => void runDemo()}>
+                      {t.loadDemo}
+                    </button>
+                  </div>
+                </div>
               ) : (
                 <>
                   <div className="ss-transport">

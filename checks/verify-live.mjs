@@ -74,9 +74,13 @@ function watch(page) {
   page.on("requestfailed", (request) => {
     if (!request.url().startsWith(BASE)) return;
     const why = request.failure()?.errorText ?? "";
-    // A navigation or prefetch the browser itself cancelled (ERR_ABORTED) is
-    // not a broken resource; a 4xx/5xx or a real network error still counts.
-    if (/ERR_ABORTED/.test(why)) return;
+    // A navigation or prefetch the browser itself cancelled is not a broken
+    // resource: Chromium says ERR_ABORTED, WebKit says "Load request
+    // cancelled". A 4xx/5xx or a real network error still counts.
+    if (/ERR_ABORTED|cancell?ed/i.test(why)) return;
+    // Next's router prefetches the next route's RSC payload and drops it when
+    // the test navigates on; nothing a visitor asked for failed.
+    if (/_rsc=|__next\.\$c\$path|__PAGE__/.test(request.url())) return;
     result.failedRequests.push(`${request.url().replace(BASE, "")} ${why}`);
   });
   page.on("response", (response) => {

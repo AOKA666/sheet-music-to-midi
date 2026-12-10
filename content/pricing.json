@@ -3,29 +3,6 @@
   "description": "Pro is $9.99 a month for 120 cloud score pages, Studio $19.99 for 260, or a 48-Hour Pass for $4.99. Reading on your device needs no plan; cloud score pages are sold.",
   "h1": "Sheet music to MIDI pricing",
   "heroText": "The plans are for the people who need more pages read than their own device can do well: a full printed staff notation score, a long sheet music PDF, or a stack of handwritten scores.",
-  "ctas": [
-    {
-      "label": "Buy Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
-    },
-    {
-      "label": "Buy Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Buy the 48-Hour Pass",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pass_48h"
-    }
-  ],
   "sections": [
     {
       "id": "plans",

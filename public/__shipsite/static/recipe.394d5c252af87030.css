@@ -219,7 +219,7 @@ img{max-width:100%;height:auto}
 .ss-note-mark{display:block;flex:0 0 13px;width:13px;height:13px;margin-top:.4em;border-radius:3px;background:var(--accent)}
 .ss-table-wrap{overflow-x:auto;margin-top:18px}
 .ss-source{font-size:.85rem;white-space:nowrap}
-.ss-end-wrap{padding:6px 0 56px}
+.ss-end-wrap{padding-top:6px;padding-bottom:56px}
 .ss-end-action{width:auto;min-width:240px}
 .ss-legal h2{max-width:34ch}
 .ss-legal .ss-section-body{max-width:74ch}
@@ -264,7 +264,7 @@ img{max-width:100%;height:auto}
    --------------------------------------------------------------------------- */
 
 /* Pricing ---------------------------------------------------------------- */
-.ss-pricing { display: block; margin: 0; padding: 34px 0 8px; }
+.ss-pricing { display: block; padding-top: 34px; padding-bottom: 8px; }
 .ss-plans { display: block; margin: 0; }
 .ss-plans-toggle {
   display: inline-flex;
@@ -359,7 +359,9 @@ img{max-width:100%;height:auto}
 .ss-plan.is-recommended { background: var(--navy, #22304a); color: #fff; }
 .ss-plan.is-recommended .ss-plan-unit,
 .ss-plan.is-recommended .ss-plan-terms,
-.ss-plan.is-recommended .ss-plan-blurb { color: #d9dfea; }
+.ss-plan.is-recommended .ss-plan-blurb,
+.ss-plan.is-recommended .ss-plan-soon,
+.ss-plan.is-recommended .ss-plan-tag { color: #e7ecf4; }
 .ss-plan.is-recommended .ss-plan-features li::before { background: var(--mark, #f2b705); }
 
 /* Policy documents ------------------------------------------------------- */
@@ -389,7 +391,8 @@ img{max-width:100%;height:auto}
   grid-template-columns: 216px minmax(0, 1fr);
   gap: 56px;
   align-items: start;
-  padding: 40px 0 64px;
+  padding-top: 40px;
+  padding-bottom: 64px;
 }
 .ss-doc-index { position: sticky; top: 86px; align-self: start; }
 .ss-doc-index h2 {
@@ -420,7 +423,7 @@ img{max-width:100%;height:auto}
 .ss-doc-back a { color: var(--ink, #16170f); font-weight: 600; text-underline-offset: 3px; }
 
 /* Contact ---------------------------------------------------------------- */
-.ss-contact-wrap { padding: 40px 0 4px; }
+.ss-contact-wrap { padding-top: 40px; padding-bottom: 4px; }
 .ss-contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
@@ -443,7 +446,7 @@ img{max-width:100%;height:auto}
 
 @media (max-width: 1000px) {
   .ss-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ss-doc-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 28px 0 48px; }
+  .ss-doc-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 28px; padding-bottom: 48px; }
   .ss-doc-index { position: static; }
   .ss-doc-index ol { display: flex; flex-wrap: wrap; gap: 4px 16px; }
   .ss-contact-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
@@ -494,3 +497,22 @@ img{max-width:100%;height:auto}
   .ss-demo { margin-top: 4px; }
 }
 
+
+/* --- Brand image, paused sales --- */
+.brand-logo{display:block;width:38px;height:38px;border-radius:10px;flex:0 0 38px}
+.ss-plan-soon{display:flex;align-items:center;min-height:48px;margin:0;font-size:.98rem;font-weight:600;color:#4a4b42}
+
+/* --- Empty read, example credit --- */
+.ss-demo-credit{margin:6px 0 0;font-size:.82rem;line-height:1.4;color:var(--muted);max-width:52ch}
+.ss-empty-state{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.ss-empty-state .ss-empty{margin:0}
+.ss-empty-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ss-empty-actions .ss-demo{margin:0;min-height:40px;padding:8px 14px}
+.ss-empty-hint{margin:0;font-size:.82rem;line-height:1.4;color:var(--muted);max-width:56ch}
+.ss-file-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* --- Free page limit note under a cut result --- */
+.ss-limit{margin-top:14px;padding:14px 16px;border-radius:var(--radius-control);background:var(--surface-alt);display:flex;flex-direction:column;gap:6px;max-width:52ch}
+.ss-limit-line{font-size:15px;line-height:1.5;color:var(--text);margin:0}
+.ss-limit-link{align-self:flex-start;display:inline-flex;align-items:center;min-height:24px;font-weight:600;color:var(--secondary);text-decoration-line:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.ss-limit-link:hover{text-decoration-color:var(--secondary)}
