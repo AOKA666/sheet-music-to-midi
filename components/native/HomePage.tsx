@@ -49,12 +49,15 @@ export function HomePage({
       <section className="ss-hero ss-lines" id="converter" aria-labelledby="converter-title">
         <div className="ss-hero-head">
           <h1 id="converter-title">{c.h1}</h1>
-          {lead.first ? <p className="ss-hero-lead">{lead.first}</p> : null}
         </div>
         <div className="ss-hero-tool">
           <ScoreToMidi t={t} />
         </div>
-        {lead.rest ? <p className="ss-hero-lead ss-hero-lead--after">{lead.rest}</p> : null}
+        {lead.rest ? (
+          <p className="ss-hero-lead ss-hero-lead--after">
+            {lead.first ? `${lead.first} ${lead.rest}` : lead.rest}
+          </p>
+        ) : null}
       </section>
 
       <ContentSections sections={sections} />

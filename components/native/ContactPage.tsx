@@ -1,5 +1,6 @@
-// Contact: the message form is the page's subject, beside what to write about
-// and what the converter cannot help with.
+// Contact: the message form is the page's subject. It opens the page, states
+// what to include in three short lines, and the sections beside it name the
+// reply route and the two things the owner cannot do.
 
 import { Section } from "../Layout";
 import type { PageContent } from "../../lib/content";

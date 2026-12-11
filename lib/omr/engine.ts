@@ -42,6 +42,21 @@ export type Draft = {
 
 export type Stage = { label: string; done: number; total: number };
 
+/**
+ * The visitor's reading settings. They are real settings: each one changes
+ * what the reader produces, so the tool never shows a control it ignores.
+ */
+export type ReadSettings = {
+  /** Beats in a bar, from the chosen time signature. */
+  beatsPerBar: number;
+  /** How many staves (parts) of the page to read. */
+  voices: number;
+  /** How many bars of the score to keep. */
+  bars: number;
+  /** How many pages of the file to read. */
+  pages: number;
+};
+
 export type ReadErrorCode = "too-small" | "unsupported" | "decode" | "empty";
 
 export class ReadError extends Error {
@@ -394,20 +409,36 @@ function diatonicMidi(baseLetter: number, baseOctave: number, steps: number): nu
 export type PageAnalysis = { notes: ScoreNote[]; staves: number; bars: number; staffBars: number[] };
 
 /** Read one page's staves into notes (beats, not seconds). */
-export function analyzePage(g: Gray, pageNo: number, barOffset: number, forcedClef?: "treble" | "bass"): PageAnalysis {
+export function analyzePage(
+  g: Gray,
+  pageNo: number,
+  barOffset: number,
+  forcedClef?: "treble" | "bass",
+  beatsPerBar: number = BEATS_PER_BAR,
+  maxVoices: number = 0,
+  maxBars: number = 0,
+): PageAnalysis {
   const bin = binarize(g);
   const staffs = findStaffs(bin, g.w, g.h);
   const notes: ScoreNote[] = [];
   const staffBars: number[] = [];
   let bars = 0;
-  staffs.forEach((staff, part) => {
+  // The visitor picks how many staves of the page to read: the top staves of
+  // a piano score are the ones a piano part is written on.
+  const readStaffs = maxVoices > 0 ? staffs.slice(0, maxVoices) : staffs;
+  // Bars already read across earlier pages: the visitor's bar limit counts the
+  // whole score, not the page.
+  const barAllowance = maxBars > 0 ? Math.max(0, maxBars - barOffset) : 0;
+  readStaffs.forEach((staff, part) => {
     const clef = forcedClef ?? detectClef(bin, g.w, g.h, staff);
     const ends = findBarlines(bin, g.w, staff);
     const cuts = ends.filter((x) => x > staff.x0 + staff.spacing * 2);
     // The last barline closes the system; the staff's right edge is not a bar.
     if (cuts.length > 0 && staff.x1 - cuts[cuts.length - 1] < staff.spacing * 2.5) cuts.pop();
     const bounds = [staff.x0, ...cuts, staff.x1];
-    const barCount = Math.max(1, bounds.length - 1);
+    let barCount = Math.max(1, bounds.length - 1);
+    // The bar limit truncates the score: bars past it are not read.
+    if (barAllowance > 0 && barAllowance < barCount) barCount = barAllowance;
     bars = Math.max(bars, barCount);
     staffBars.push(barCount);
     const heads = findHeads(bin, g.w, g.h, staff);
@@ -426,8 +457,8 @@ export function analyzePage(g: Gray, pageNo: number, barOffset: number, forcedCl
       const left = bounds[barIndex];
       const right = bounds[barIndex + 1];
       const span = Math.max(1, right - left);
-      const raw = ((head.x - left) / span) * BEATS_PER_BAR;
-      const beat = Math.min(BEATS_PER_BAR - 0.25, Math.max(0, Math.round(raw * 4) / 4));
+      const raw = ((head.x - left) / span) * beatsPerBar;
+      const beat = Math.min(beatsPerBar - 0.25, Math.max(0, Math.round(raw * 4) / 4));
       const residual = Math.abs(raw - beat);
       const steps = Math.round((staff.bottom - head.y) / (staff.spacing / 2));
       if (steps < -9 || steps > 13) return;
@@ -442,9 +473,9 @@ export function analyzePage(g: Gray, pageNo: number, barOffset: number, forcedCl
     for (let i = 0; i < placed.length; i++) {
       const cur = placed[i];
       const next = placed[i + 1];
-      let dur = BEATS_PER_BAR - cur.beat;
+      let dur = beatsPerBar - cur.beat;
       if (next && next.bar === cur.bar) dur = next.beat - cur.beat;
-      dur = Math.min(4, Math.max(0.25, Math.round(dur * 4) / 4));
+      dur = Math.min(beatsPerBar, Math.max(0.25, Math.round(dur * 4) / 4));
       notes.push({
         part,
         page: pageNo,
@@ -456,7 +487,7 @@ export function analyzePage(g: Gray, pageNo: number, barOffset: number, forcedCl
       });
     }
   });
-  return { notes, staves: staffs.length, bars, staffBars };
+  return { notes, staves: readStaffs.length, bars, staffBars };
 }
 
 /* -------------------------------------------------------------- decoding */
@@ -571,20 +602,42 @@ export async function decodeSource(
   }
 }
 
-/** Read a decoded source into the draft the visitor plays and edits. */
+/** Read a decoded source into the draft the visitor plays and edits.
+ *
+ *  Every setting the visitor chose reaches the reader here: the page count
+ *  bounds how much of the file is read, the bar count bounds how much of the
+ *  score is kept, and the time signature and the voice count decide how the
+ *  staves are read. */
 export function readDraft(
   source: Source,
   tempo: number,
   onStage: (s: Stage) => void,
   forcedClef?: "treble" | "bass",
+  settings?: ReadSettings,
 ): Draft {
+  const read: ReadSettings = {
+    beatsPerBar: settings?.beatsPerBar ?? BEATS_PER_BAR,
+    voices: settings?.voices ?? 2,
+    bars: settings?.bars ?? 64,
+    pages: settings?.pages ?? source.pages.length,
+  };
   const notes: ScoreNote[] = [];
   const pages: PageReport[] = [];
   let barOffset = 0;
   let parts = 0;
-  source.pages.forEach((gray, index) => {
-    onStage({ label: "read", done: index, total: source.pages.length });
-    const result = analyzePage(gray, index + 1, barOffset, forcedClef);
+  const pageLimit = Math.max(1, Math.min(read.pages, source.pages.length));
+  for (let index = 0; index < pageLimit; index += 1) {
+    const gray = source.pages[index];
+    onStage({ label: "read", done: index, total: pageLimit });
+    const result = analyzePage(
+      gray,
+      index + 1,
+      barOffset,
+      forcedClef,
+      read.beatsPerBar,
+      read.voices,
+      read.bars,
+    );
     notes.push(...result.notes);
     parts = Math.max(parts, result.staves);
     pages.push({
@@ -596,9 +649,10 @@ export function readDraft(
       notes: result.notes.length,
     });
     barOffset += result.bars;
-  });
-  onStage({ label: "build", done: source.pages.length, total: source.pages.length });
-  return { tempo, beatsPerBar: BEATS_PER_BAR, parts, bars: barOffset, notes, pages };
+    if (barOffset >= read.bars) break;
+  }
+  onStage({ label: "build", done: pageLimit, total: pageLimit });
+  return { tempo, beatsPerBar: read.beatsPerBar, parts, bars: barOffset, notes, pages };
 }
 
 /* ---------------------------------------------------------------- the demo */

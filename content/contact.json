@@ -25,8 +25,8 @@
           "body": "Say the job you were trying to finish, not the feature name. Whether it was a longer document, a batch of pages or a second voice, the use case explains what to build."
         },
         {
-          "title": "A plan, a payment or a privacy request",
-          "body": "A question about a paid plan or a billing receipt: include the date, the amount and the reference you received. A privacy or deletion request: name the account and the data you want removed."
+          "title": "A privacy or a deletion request",
+          "body": "Name the data you want removed and where you found it on the site. The converter keeps your file on your own device, so most deletion requests are about the anonymous job summary this site stores."
         }
       ]
     },
@@ -41,7 +41,7 @@
         },
         {
           "title": "No account is needed to write",
-          "body": "You do not have to sign in to use the form. If you already have an account, the address on it is the one we reply to."
+          "body": "There is no sign-in on this site and no paid plan on sale, so the form takes your name and your email address and nothing else. The reply goes to the address you type into the form."
         }
       ]
     },

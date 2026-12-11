@@ -14,23 +14,19 @@
     {
       "id": "what-we-set",
       "title": "What we set",
-      "body": "Four kinds, and the first two are the ones the site cannot work without.",
+      "body": "One kind, and it is the smallest one that lets the site count a visit instead of counting a person.",
       "items": [
         {
-          "title": "Session cookie",
-          "body": "Keeps you signed in while you convert a page and while you are at the payment step. It ends when the browser session ends."
+          "title": "No cookies at all",
+          "body": "Sheet Music to MIDI sets no cookies. There is no session cookie, no checkout cookie and no advertising cookie, because there is no account to sign in to and no payment to carry through. The converter runs in your own browser and needs nothing kept about you."
         },
         {
-          "title": "Checkout cookie",
-          "body": "Carries a purchase through to the payment provider and back with the receipt reference. Without it, a plan cannot be attached to an address."
+          "title": "One session identifier, kept in your browser",
+          "body": "Page views are counted with a short random identifier held in your browser's session storage for the visit. It carries no page content, no filename and no score, and it is discarded when you close the tab."
         },
         {
-          "title": "Consent record",
-          "body": "Stores the choice you made about analytics, so the notice does not ask you again on every page."
-        },
-        {
-          "title": "Analytics identifier",
-          "body": "A single identifier that lets usage measurements be counted as one session rather than as many. It holds no page content and no score."
+          "title": "No advertising cookies",
+          "body": "This site sets no advertising or cross-site tracking cookies, and it does not sell or share browsing data with advertising networks."
         }
       ]
     },
@@ -60,11 +56,11 @@
       "items": [
         {
           "title": "In your browser",
-          "body": "Every major browser has a setting for cookies and site data. Blocking them for this site removes the sign-in and checkout cookies, so a purchase cannot be completed without allowing them."
+          "body": "Every major browser has a setting for site data. Blocking it for this site stops the session identifier from being kept, so visits are counted one by one rather than as a visit."
         },
         {
           "title": "Clearing them",
-          "body": "Clearing site data for this domain removes the session, checkout, consent and analytics cookies at once. You will be asked to agree to analytics again on the next page."
+          "body": "Clearing site data for this domain removes the session identifier and the consent record at once. You will be asked to agree to analytics again on the next page."
         }
       ]
     },
@@ -78,8 +74,8 @@
           "body": "What is collected, what stays on your device and how long each kind of data is kept are set out in the [privacy policy](/privacy/), which also explains that a score file is processed in your browser and never sent to us."
         },
         {
-          "title": "No advertising cookies",
-          "body": "This site sets no advertising or cross-site tracking cookies, and it does not sell or share browsing data with advertising networks."
+          "title": "Your score never leaves your device",
+          "body": "The page you convert is read in the browser tab you opened it in. It is not uploaded, and it is not attached to any measurement we take."
         },
         {
           "title": "When this notice changes",

@@ -2,7 +2,7 @@
   "title": "Privacy | Sheet Music to MIDI",
   "description": "What Sheet Music to MIDI collects, what stays on your device, how long each kind of data is kept, and how to ask for access, correction or deletion.",
   "h1": "Privacy for Sheet Music to MIDI",
-  "heroText": "Your score file is processed in your browser, so the page you upload is not sent to us to be read. What reaches us is what you type to us, what you sign in with, and what a payment tells us.",
+  "heroText": "Your score file is processed in your browser, so the page you upload is not sent to us to be read. What reaches us is what you type to us, and an anonymous count of which pages are read.",
   "ctas": [
     {
       "label": "Read the cookie notice",
@@ -21,16 +21,12 @@
           "body": "What you write in the form on the [contact page](/contact/), with the email address you give as the reply address. We keep it to answer you."
         },
         {
-          "title": "Account details",
-          "body": "The email address you sign in with, if you hold an account, and the plan attached to it. The password itself is never stored in readable form."
-        },
-        {
-          "title": "Payment references",
-          "body": "A payment gives us the date, the amount, the currency and a receipt reference. Card numbers stay with the payment provider."
-        },
-        {
           "title": "Usage measurements",
-          "body": "Page views, which pages are read and which tools are used, recorded in aggregate so the site can be improved. No score, filename or image is part of this."
+          "body": "Which pages are read and which tools are used, recorded in aggregate with a short-lived session identifier so the site can be improved. No score, filename or image is part of this, and the measurements run only where you have agreed to them."
+        },
+        {
+          "title": "Nothing else, because there is nothing else",
+          "body": "There is no account to sign in to and no payment to make, so no account details and no payment records are held. When a plan goes on sale, this page will say what it collects before it does."
         }
       ]
     },
@@ -63,16 +59,12 @@
           "body": "A contact message and its reply thread are kept for two years so a question asked twice can be answered consistently."
         },
         {
-          "title": "Accounts: as long as the account exists",
-          "body": "An account's email address and plan record live until you close the account or ask us to delete them."
-        },
-        {
-          "title": "Payment records: seven years",
-          "body": "Accounting rules require us to keep a receipt reference and its amount for seven years. The card number is not among them."
-        },
-        {
           "title": "Measurements: fourteen months",
-          "body": "Aggregate usage records are deleted after fourteen months, which is long enough to see a season and short enough not to build a profile of you."
+          "body": "Aggregate usage records are deleted after fourteen months, which is long enough to see a season and short enough not to build a profile of you. The session identifier is discarded when you close the tab."
+        },
+        {
+          "title": "The score itself: not at all",
+          "body": "A converted file is never stored on this site, so there is no shelf life to give it. It exists in your browser tab until you download it or close the tab."
         }
       ]
     },
@@ -83,15 +75,15 @@
       "items": [
         {
           "title": "Send the request in writing",
-          "body": "Use the form on the [contact page](/contact/). Say which account or which data you mean, and we reply in writing once the request is processed."
+          "body": "Use the form on the [contact page](/contact/). Say which data you mean, and we reply in writing once the request is processed."
         },
         {
           "title": "What we can hand back",
-          "body": "The messages you sent us, the account details we hold, and the payment references for your own transactions. We cannot hand back a page of a score, because we never had it."
+          "body": "The messages you sent us, and the aggregate measurements held about your visit. We cannot hand back a page of a score, because we never had it."
         },
         {
           "title": "How long a request takes",
-          "body": "We work through requests in the order they arrive, and most are completed within a month. A deletion request also removes the account's saved records."
+          "body": "We work through requests in the order they arrive, and most are completed within a month. A deletion request also removes the records held about the visit it names."
         }
       ]
     },
@@ -101,12 +93,8 @@
       "body": "A few outside services handle the parts of the site we do not run ourselves.",
       "items": [
         {
-          "title": "Payment provider",
-          "body": "Payments are processed by Waffo. They receive the amount, the currency and the card details needed to take the payment, and they keep the receipt."
-        },
-        {
           "title": "Analytics",
-          "body": "An analytics service measures which pages are read. It runs only where you have agreed to it, and the cookie notice explains how to withdraw that agreement."
+          "body": "An analytics service processes the page measurements on our behalf. It runs only where you have agreed to it, and the [cookie notice](/cookies/) explains how to withdraw that agreement."
         },
         {
           "title": "Hosting and delivery",

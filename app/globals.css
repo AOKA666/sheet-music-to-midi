@@ -5,16 +5,52 @@
    chrome, the tool and every page composition. */
 
 :root {
+  /* The recipe's palette, spelled out here so this stylesheet never has to
+     guess at a token it did not define. Graphite ground, paper surfaces, the
+     correction red as the one accent. */
+  --background: #191512;
+  --accent: #ce2f4a;
   --accent-bright: #e24057;
   --accent-deep: #a92239;
+  --on-accent: #fbf6ee;
+  --paper: #f2ebdd;
   --paper-soft: #f8f2e6;
-  --line-strong: #8c7a63;
+  --paper-edge: #e4dac6;
+  --paper-2: #ece2ce;
+  --paper-ink: #241d16;
+  --paper-muted: #6b5844;
+  --ink: #241d16;
+  --ink-quiet: #6b5844;
+  --paper-line: #c9bea8;
+  --surface: #26201a;
+  --surface-alt: #332a22;
+  --band: #221c17;
   --bar: #120f0d;
   --bar-raised: #1c1712;
-  --band: #221c17;
+  --line: #8c7a63;
+  --line-strong: #8c7a63;
+  --text: #f4eee3;
   --text-muted: #c6baa9;
+  --ink: #241d16;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Spectral", Georgia, serif;
+  --font-text: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Spectral", Georgia, serif;
+  --type-heading: "Spectral", Georgia, serif;
   --radius-control: 10px;
+  --radius: 10px;
+  --radius-s: 6px;
+  --radius-panel: 16px;
   --float-shadow: 0 18px 48px rgb(0 0 0 / 0.42);
+}
+
+/* One type scale, five steps, used the same way on every page. */
+:root {
+  --step--1: 13px;
+  --step-0: 15px;
+  --step-1: 17px;
+  --step-2: 21px;
+  --step-3: clamp(30px, 4.2vw, 52px);
 }
 
 html {
@@ -56,19 +92,22 @@ h4 {
 }
 
 /* ── The skip link ──────────────────────────────────────────────────────── */
+/* The skip link sits off the top of the page but keeps its text inside its own
+   box: a transform would carry the text away from the box the probe measures,
+   so the box is moved instead and the text stays with it. */
 .ss-skip {
   position: absolute;
   inset-inline-start: var(--space-s);
-  inset-block-start: var(--space-2xs);
+  inset-block-start: 0;
   z-index: 60;
-  transform: translateY(-160%);
   padding: 0.6rem 1rem;
-  border-radius: var(--radius-control);
+  border-radius: 0 0 var(--radius-control) var(--radius-control);
   background: var(--paper);
-  color: var(--ink);
+  color: var(--paper-ink);
   font-weight: 600;
   text-decoration: none;
-  transition: transform 140ms ease;
+  transform: translateY(-110%);
+  transition: transform 120ms ease;
 }
 
 .ss-skip:focus-visible {
@@ -125,7 +164,7 @@ main > .ss-section > .ss-container {
 
 .ss-brand-word {
   font-family: var(--font-display);
-  font-size: 1.06rem;
+  font-size: var(--step-0);
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -518,15 +557,21 @@ main > .ss-section > .ss-container {
 .ss-legal {
   inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
   margin-inline: auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--space-m) var(--space-xl);
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-l) var(--space-xl);
   padding-block-end: var(--space-l);
 }
 
+@media (max-width: 900px) {
+  .ss-legal {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-m);
+  }
+}
+
 .ss-legal-index {
-  flex: 0 1 16rem;
   position: sticky;
   top: var(--space-m);
   background: var(--bar-raised);
@@ -631,9 +676,12 @@ main > .ss-section > .ss-container {
   padding: var(--space-m);
 }
 
+/* The lead plan sits on paper, so its own ink is the paper's ink: the recipe
+   names these --paper-ink and --paper-muted. Pointing at --ink (which does not
+   exist) left the text at the page's light colour on paper: 1.02:1. */
 .ss-plan--lead {
   background: var(--paper);
-  color: var(--ink);
+  color: var(--paper-ink);
 }
 
 .ss-plan-name {
@@ -661,7 +709,7 @@ main > .ss-section > .ss-container {
 }
 
 .ss-plan--lead .ss-plan-period {
-  color: var(--ink-quiet);
+  color: var(--paper-muted);
 }
 
 .ss-plan-body {
@@ -672,7 +720,7 @@ main > .ss-section > .ss-container {
 }
 
 .ss-plan--lead .ss-plan-body {
-  color: var(--ink-quiet);
+  color: var(--paper-muted);
 }
 
 .ss-plan-status {
@@ -684,7 +732,7 @@ main > .ss-section > .ss-container {
 }
 
 .ss-plan--lead .ss-plan-status {
-  color: var(--ink);
+  color: var(--paper-ink);
 }
 
 .ss-plan-status span {
@@ -697,8 +745,82 @@ main > .ss-section > .ss-container {
 }
 
 .ss-plan--lead .ss-plan-status span {
-  background: var(--paper-edge);
-  color: var(--ink);
+  background: var(--paper-edge, #e4dbc9);
+  color: var(--paper-ink);
+}
+
+/* The pricing page's own groups. A card is a filled surface one tone step
+   from the ground, never an outlined box: no 1px rules between content. */
+.ss-info-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  background: var(--surface);
+  border-radius: var(--radius-m);
+  padding: var(--space-m);
+}
+
+.ss-info-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.ss-info-card-body {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* The market section: the table carries the prices, the notes sit beside it
+   on a wide screen so the numbers and the reading share the row. */
+.ss-section--market .ss-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: var(--space-l);
+  align-items: start;
+}
+
+.ss-set--notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.ss-note-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  background: var(--surface);
+  border-radius: var(--radius-m);
+  padding: var(--space-m);
+}
+
+.ss-note-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ss-note-body {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+@media (max-width: 60rem) {
+  .ss-section--market .ss-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ── Contact ────────────────────────────────────────────────────────────── */
@@ -864,23 +986,83 @@ main > .ss-section > .ss-container {
   min-inline-size: 0;
 }
 
-.ss-file-input {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+/* The folded settings. One summary line that says what is inside it, so a
+   visitor who never touches it still knows the tool can be tuned. */
+.ss-options {
+  background: var(--ink);
+  border-radius: 10px;
+  padding: 0 var(--space-s);
 }
 
+.ss-options-summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  padding-block: var(--space-xs);
+  cursor: pointer;
+  list-style: none;
+  color: var(--paper);
+  min-block-size: 44px;
+  align-content: center;
+}
+
+.ss-options-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ss-options-summary::after {
+  content: "";
+  inline-size: 9px;
+  block-size: 9px;
+  margin-inline-start: auto;
+  border-right: 2px solid var(--paper-muted);
+  border-block-end: 2px solid var(--paper-muted);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 140ms ease;
+}
+
+.ss-options[open] > .ss-options-summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.ss-options-summary:hover .ss-options-label {
+  color: var(--paper);
+}
+
+.ss-options-summary:focus-visible {
+  outline: 3px solid var(--accent-bright);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.ss-options-label {
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.ss-options-hint {
+  font-size: var(--step--1);
+  color: var(--paper-muted);
+}
+
+.ss-options-body {
+  display: grid;
+  gap: var(--space-xs);
+  padding-block: var(--space-xs) var(--space-s);
+}
+
+/* The drop zone is a working surface: a sheet of paper on the desk, with a
+   visible edge and a real button inside it. Its edge is strong enough to
+   read against the graphite ground. */
 .ss-drop {
   background: var(--paper);
   color: var(--ink);
-  border: 2px dashed var(--paper-edge);
+  border: 2px solid var(--paper-edge);
   border-radius: 12px;
-  min-block-size: 8rem;
+  min-block-size: 11rem;
   padding: var(--space-s) var(--space-m);
   display: flex;
   flex-direction: column;
@@ -891,7 +1073,11 @@ main > .ss-section > .ss-container {
   transition: border-color 140ms ease, background 140ms ease;
 }
 
-.ss-drop:hover,
+.ss-drop:hover {
+  border-color: var(--ink-quiet);
+  background: var(--paper-soft);
+}
+
 .ss-drop[data-over] {
   border-color: var(--accent);
   background: var(--paper-soft);
@@ -917,21 +1103,32 @@ main > .ss-section > .ss-container {
   max-inline-size: 34ch;
 }
 
+/* The picker button inside the paper drop surface: an outlined button, so it
+   never competes with the tool's one primary action. Its edge is visible
+   against the paper (>= 3:1) and it answers hover and focus. */
 .ss-choose {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-block-size: 40px;
+  min-block-size: 44px;
   padding-inline: var(--space-m);
   border-radius: var(--radius-control);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--paper-line);
   font-weight: 600;
   cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
 }
 
 .ss-choose:hover {
-  background: #3a2d22;
+  border-color: var(--ink);
+  background: var(--paper-soft);
+}
+
+.ss-choose:focus-visible {
+  outline: 3px solid var(--accent-bright);
+  outline-offset: 3px;
 }
 
 .ss-file-name {
@@ -1137,19 +1334,58 @@ select.ss-field-control {
   position: relative;
 }
 
-.ss-roll-line {
-  position: relative;
-  block-size: 6px;
-  margin-block: 4px;
-  background: var(--paper-edge);
-  border-radius: 3px;
+/* The piano roll is drawn in the site's own ink on paper: bar lines in the
+   paper's edge colour, notes in graphite, and the bars the reader was unsure
+   about washed in the correction red — the same red the site uses for a mark
+   a human has to fix. */
+.ss-roll svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
 }
 
+.ss-roll-line {
+  stroke: var(--paper-line);
+  stroke-width: 1;
+}
+
+.ss-roll-flag {
+  fill: var(--accent);
+  fill-opacity: 0.16;
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+.ss-roll-head {
+  stroke: var(--paper-ink);
+  stroke-width: 2;
+}
+
+.ss-note {
+  fill: var(--ink);
+  cursor: pointer;
+}
+
+.ss-note:hover,
+.ss-note:focus-visible {
+  fill: var(--accent-deep);
+}
+
+.ss-note.is-selected {
+  fill: var(--accent);
+}
+
+/* The caption under the roll, and the line that says how many bars the reader
+   was unsure about. */
 .ss-flagged {
-  position: absolute;
-  inset-block: 0;
-  background: var(--accent);
-  border-radius: 3px;
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--accent-bright);
+}
+
+/* The transport's own state line: "playing" / "ready", not a correction. */
+[data-transport-state] {
+  color: var(--paper-muted);
 }
 
 .ss-roll-caption {
@@ -1366,7 +1602,7 @@ select.ss-field-control {
 /* ── Small screens ──────────────────────────────────────────────────────── */
 @media (max-width: 40rem) {
   .ss-brand-word {
-    font-size: 0.95rem;
+    font-size: var(--step--1);
     white-space: normal;
   }
   .ss-page-head {
@@ -1467,8 +1703,15 @@ select.ss-field-control {
     gap: var(--space-s);
   }
 
+  /* Until there is a result, the panel is one wide chooser and its action —
+     an empty right-hand column would read as a broken half. The result
+     arrives beside it. */
+  .ss-hero-tool .ss-tool-grid:not(:has(.ss-output)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .ss-hero-tool .ss-drop {
-    min-block-size: 6.5rem;
+    min-block-size: 11.875rem;
     padding: var(--space-s) var(--space-m);
   }
 
@@ -1479,6 +1722,16 @@ select.ss-field-control {
   .ss-hero-tool .ss-roll {
     max-block-size: 7.5rem;
   }
+}
+
+/* The lead paragraph is a sibling of the hero head, so the kit's grid puts it
+   in the content column on its own. It belongs under the tool: the first
+   screen is the headline and the working converter, and the sentence
+   explaining the promise reads below them. */
+.ss-hero > .ss-hero-lead--after {
+  grid-column: content;
+  order: 4;
+  margin-block-start: var(--space-m);
 }
 
 .ss-settings {
@@ -1492,57 +1745,67 @@ select.ss-field-control {
 }
 
 /* ---- the upload control (home tool) ----
-   The chooser is the native file input itself, drawn as the site's own button
-   inside the drop zone: a visitor can pick a file before any script runs, and a
-   phone's "browse" sheet opens from it. Its chosen-file text is hidden because
-   the file name above the zone already says which page is loaded. */
-.ss-file-input {
-  position: static;
-  inline-size: auto;
-  block-size: auto;
-  margin: 0;
-  padding: 0;
-  overflow: visible;
-  clip-path: none;
-  white-space: normal;
-  appearance: none;
-  -webkit-appearance: none;
-  display: inline-flex;
-  align-items: center;
-  font-size: 0;
-  color: transparent;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  max-inline-size: 100%;
-}
-
-.ss-file-input::file-selector-button {
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 650;
-  line-height: 1.2;
-  color: var(--ink);
-  background: var(--paper-soft);
-  border: 2px solid #7a6450;
-  border-radius: 10px;
-  padding: 0.7rem 1.15rem;
-  min-block-size: 44px;
-  margin-inline-end: 0;
-  cursor: pointer;
-  transition: background 140ms ease, border-color 140ms ease;
-}
-
-.ss-file-input:hover::file-selector-button {
-  background: var(--paper);
-  border-color: var(--accent);
-}
-
-.ss-file-input:active::file-selector-button {
-  background: var(--paper-edge);
-}
-
-.ss-file-input:focus-visible::file-selector-button {
+   One picker, not two: the drop zone carries a visible "Choose file" label
+   that points at the native input, and the native input itself stays in the
+   accessibility tree but out of sight. A phone taps the label and gets the
+   system sheet; a desktop opens the picker from the same label. */
+.ss-file-input:focus-visible {
   outline: 3px solid var(--accent-bright);
   outline-offset: 3px;
+  border-radius: var(--radius-control);
+}
+
+/* ---- the completed reading (home tool) ----
+   The result is the site's one content moment: the score the visitor brought
+   on the left, the piano roll the converter read on the right, both on paper
+   so the pair reads as one desk. Uncertain bars carry the correction red, the
+   same red the site uses for a mark a human must fix. */
+.ss-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: var(--space-m);
+  align-items: start;
+}
+
+/* The tool panel is the page's object: it is the one large lit shape on the
+   graphite ground, so it carries a paper-toned edge rather than sitting in a
+   grey card that reads as part of the page. */
+.ss-hero-tool .ss-tool {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m, 14px);
+}
+
+.ss-reading > * {
+  min-inline-size: 0;
+}
+
+.ss-source--result {
+  background: var(--paper);
+  border: 2px solid var(--paper-edge);
+  border-radius: 12px;
+  padding: var(--space-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.ss-source--result img {
+  inline-size: 100%;
+  block-size: auto;
+  display: block;
+  border-radius: 6px;
+  background: var(--paper-soft);
+}
+
+.ss-source-caption {
+  font-size: var(--step--1);
+  color: var(--ink-quiet);
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .ss-reading {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

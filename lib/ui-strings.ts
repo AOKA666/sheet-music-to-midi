@@ -50,6 +50,7 @@ const primary = {
 
   // the tool, answered
   summary: "{bars} bars · {tempo} BPM · {parts} staves",
+  readInBrowser: "Read in your browser — the file never left this device.",
   summaryNoBars: "0 bars · {pages} pages read",
   summaryNoBarsCut: "0 bars · read {read} of {total} pages",
   limitPages: "Free reads {free} pages per score, so this {total}-page file was read up to page {read}.",
@@ -67,12 +68,24 @@ const primary = {
   seek: "Playback position",
   transportReady: "Ready to play — press Play to hear it",
   transportPlaying: "Playing the draft",
-  exportMidi: "Download MIDI",
+  exportMidi: "Download .mid",
+  exportMidiShort: "Download MIDI",
   exportEmptyHint:
     "There is nothing to download yet, because no notes were found. A PDF with a text layer or a sharp photo of the printed page reads best — or open the demo score to see what a finished reading gives you.",
   exportEmptyMidi: "Download the empty MIDI",
   tryAnother: "Try another score",
   tempo: "Tempo",
+  pageCount: "Pages to read",
+  timeSignature: "Time signature",
+  voiceCount: "Staves",
+  barCount: "Bars to read",
+  moreOptions: "More options",
+  fewerOptions: "Fewer options",
+  optionsSummary: "Tempo, clef, pages and time signature",
+  pagesHint: "How many pages of the score to read.",
+  barsHint: "How many bars of the draft to keep.",
+  voicesHint: "How many staves the score has.",
+  sigHint: "The time signature of the score.",
   clef: "Clef",
   clefAuto: "Detected",
   clefTreble: "Treble",
@@ -87,6 +100,7 @@ const primary = {
   deleteNote: "Delete this note",
   clearSelection: "Close the note editor",
   sourceAlt: "The page you loaded, shown small beside the draft",
+  sourceCaption: "The page you loaded, beside the draft the reader drew from it",
   audioBlocked: "Your browser blocked the audio. Press Play once more.",
   pagesRead: "{count} pages read",
   totalTime: "{time} long",
@@ -94,8 +108,9 @@ const primary = {
   // errors, each next to the control that caused it
   errTooSmall: "This image is too small to read. Use a photo at least 1000 pixels wide.",
   errUnsupported: "That is not a file this reader opens. Use a PDF, PNG, JPG or WebP.",
-  errDecode: "The file did not open. It may be damaged or password-protected.",
-  errEmpty: "The file came back empty. Try another copy.",
+  errDecode: "The file could not be opened. It may be damaged or password-protected.",
+  errEmpty: "The file could not be read: it came back empty. Try another copy.",
+  errGeneric: "This score could not be read. Try another copy, or a sharper photo of the printed page.",
   retry: "Try again",
 
   // contact form

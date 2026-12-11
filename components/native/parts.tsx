@@ -62,6 +62,22 @@ export function StepList({ steps }: { steps: Step[] }) {
   );
 }
 
+/**
+ * A cell that is nothing but a link address becomes a real link: a source the
+ * page names must be followable, not a row of plain text.
+ */
+function CellText({ text }: { text: string }) {
+  const url = /^(?:https?:\/\/|www\.)[^\s]+$/i.test(text.trim()) ? text.trim() : null;
+  if (!url) return <>{text}</>;
+  const href = url.startsWith("www.") ? `https://${url}` : url;
+  const shown = url.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+  return (
+    <a className="ss-table-source" href={href} rel="noopener noreferrer" target="_blank">
+      {shown}
+    </a>
+  );
+}
+
 /** The approved comparison table. A phone reads it as labelled rows. */
 export function CopyTable({ table }: { table: CopyTable }) {
   const columns = table.columns ?? [];
@@ -91,7 +107,7 @@ export function CopyTable({ table }: { table: CopyTable }) {
                     </th>
                   ) : (
                     <td key={c} data-label={columns[c]}>
-                      {cell}
+                      <CellText text={cell} />
                     </td>
                   ),
                 )}

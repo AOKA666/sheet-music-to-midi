@@ -1,15 +1,17 @@
 // Pricing: the page states plainly that the converter is free and that paid
-// plans are not on sale yet, then the approved sections in the owner's order,
-// then the FAQ, and a closing that comes back to the tool. No card carries a
-// checkout control: sales are paused, so each plan states its status instead.
+// plans are not on sale yet, then the approved sections in the drawing's order:
+// a group of cards for what a plan would add, the market's prices as a table,
+// a group of cards for how a purchase would work, and the FAQ. No card carries
+// a checkout control: sales are paused, so the page names what a plan would
+// add instead of selling one.
 
-import { Section } from "../Layout";
+import { Cards, Section } from "../Layout";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { PageShell } from "./PageShell";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { label } from "../../lib/labels";
-import { ContentSections, FaqList, PageHead, type CSection } from "./parts";
+import { CopyTable, FaqList, PageHead, type CSection } from "./parts";
 import { RichText } from "../../lib/rich-text";
 
 type PricingContent = {
@@ -20,22 +22,16 @@ type PricingContent = {
   ctas?: { label?: string; href?: string }[];
 };
 
-/** The one price each plan states, with its period. Nothing is invented: the
- *  amount and the period are read out of the approved copy. */
-const PRICE = /\$\s?\d+(?:\.\d{1,2})?/;
-
-function planPrice(body?: string) {
-  if (!body) return null;
-  const found = body.match(new RegExp(PRICE.source, "g"));
-  if (!found?.length) return null;
-  const headline = found[0].replace(/\s+/g, "");
-  const rest = found.slice(1);
-  const period = /one[- ]off|\bonce\b|single/i.test(body)
-    ? "one-off"
-    : /year|annual/i.test(body)
-      ? "a year"
-      : "a month";
-  return { headline, rest, period };
+/** A card of the page's own groups: a title, its prose, and nothing else. */
+function InfoCard({ title, body }: { title?: string; body?: string }) {
+  return (
+    <article className="ss-info-card">
+      {title ? <h3 className="ss-info-card-title">{title}</h3> : null}
+      <p className="ss-info-card-body">
+        <RichText text={body ?? ""} />
+      </p>
+    </article>
+  );
 }
 
 export function PricingPage({
@@ -52,14 +48,11 @@ export function PricingPage({
   const t = uiStringsFor(language);
   const sections = c.sections ?? [];
   const faq = c.faq ?? [];
+  const cta = c.ctas?.[0];
 
-  // The plan list is the section whose items each name a plan. It keeps its own
-  // id and its own title: the cards are composed inside that section, not
-  // instead of it.
-  const plansSection = sections.find(
-    (section) => section.id === "plans" || section.items?.some((item) => !!planPrice(item.body)),
-  );
-  const planItems = plansSection?.items ?? [];
+  // The market's prices are the one comparison the page carries, so they stay a
+  // real table: the names, the amounts and the units in the approved copy.
+  const marketSection = sections.find((section) => section.table);
 
   return (
     <PageShell path={route.path}>
@@ -77,56 +70,56 @@ export function PricingPage({
         }
       />
 
-      {plansSection ? (
-        <Section id={plansSection.id} title={plansSection.title}>
-          {planItems.length ? (
-            <div className="ss-plans">
-              {planItems.map((plan, index) => {
-                const price = planPrice(plan.body);
-                return (
-                  <article
-                    key={plan.title ?? index}
-                    className={index === 0 ? "ss-plan ss-plan--lead" : "ss-plan"}
-                  >
-                    <h3 className="ss-plan-name">{plan.title}</h3>
-                    {price ? (
-                      <p className="ss-plan-price">
-                        {price.headline}
-                        <span className="ss-plan-period">
-                          {price.period === "one-off"
-                            ? " one-off"
-                            : `/ ${price.period === "a month" ? "month" : "year"}`}
-                        </span>
-                      </p>
-                    ) : null}
-                    {price?.rest.length ? (
-                      <p className="ss-plan-note">
-                        {price.rest.map((amount) => (
-                          <span key={amount}>{amount} </span>
-                        ))}
-                      </p>
-                    ) : null}
-                    <p className="ss-plan-body">
-                      <RichText text={plan.body ?? ""} />
-                    </p>
-                    <p className="ss-plan-status">
-                      <span>{label(t, "notOnSale", "Not on sale yet")}</span>
-                    </p>
-                  </article>
-                );
-              })}
-            </div>
-          ) : plansSection.body ? (
-            <RichText text={plansSection.body} />
-          ) : null}
-        </Section>
-      ) : null}
+      {sections.map((section) => {
+        if (section.id === marketSection?.id) {
+          return (
+            <Section
+              key={section.id}
+              id={section.id}
+              title={section.title}
+              lead={section.body}
+              band
+              className="ss-section--market"
+            >
+              <div className="ss-body">
+                {section.table ? <CopyTable table={section.table} /> : null}
+                {section.items?.length ? (
+                  <div className="ss-set ss-set--notes">
+                    {section.items.map((item, index) => (
+                      <div className="ss-note-item" key={item.title ?? index}>
+                        {item.title ? <h3 className="ss-note-title">{item.title}</h3> : null}
+                        <p className="ss-note-body">
+                          <RichText text={item.body ?? ""} />
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            </Section>
+          );
+        }
 
-      <ContentSections
-        sections={sections}
-        skip={plansSection ? [plansSection.id] : []}
-        bandFrom={1}
-      />
+        // The other approved sections are groups of cards: three entitlements,
+        // then three notes on how a purchase would work.
+        return (
+          <Section
+            key={section.id}
+            id={section.id}
+            title={section.title}
+            lead={section.body}
+            className="ss-section--cards"
+          >
+            {section.items?.length ? (
+              <Cards>
+                {section.items.map((item, index) => (
+                  <InfoCard key={item.title ?? index} title={item.title} body={item.body} />
+                ))}
+              </Cards>
+            ) : null}
+          </Section>
+        );
+      })}
 
       {faq.length ? (
         <Section id="questions" title={label(t, "faqTitle", "Questions about plans")} band>
@@ -137,7 +130,7 @@ export function PricingPage({
       <Section id="back-to-converter" className="ss-closing">
         <div className="ss-closing-action">
           <a className="ss-primary" href="/#converter">
-            {label(t, "ctaAgain", "Read a score now")}
+            {cta?.label ?? label(t, "ctaAgain", "Read a score now")}
           </a>
         </div>
       </Section>
