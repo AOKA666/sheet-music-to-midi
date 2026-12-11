@@ -1,9 +1,12 @@
-// Pricing: the page states plainly that the converter is free and that paid
-// plans are not on sale yet, then the approved sections in the drawing's order:
-// a group of cards for what a plan would add, the market's prices as a table,
-// a group of cards for how a purchase would work, and the FAQ. No card carries
-// a checkout control: sales are paused, so the page names what a plan would
-// add instead of selling one.
+// Pricing: the page states what the converter actually does and what it
+// actually costs — which is nothing — with the site's own record of the last
+// seven days' readings beside it, then the approved sections in order: a group
+// of cards for what a visitor gets, a group for how the job is sold elsewhere,
+// a group for billing, and the FAQ.
+//
+// No card carries a checkout control and no price appears: the pricing
+// contract has no paid tier, so a price on this page would be one the site
+// does not charge.
 
 import { Cards, Section } from "../Layout";
 import type { PageContent } from "../../lib/content";
@@ -11,8 +14,9 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import { PageShell } from "./PageShell";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { label } from "../../lib/labels";
-import { CopyTable, FaqList, PageHead, type CSection } from "./parts";
+import { FaqList, PageHead, type CSection } from "./parts";
 import { RichText } from "../../lib/rich-text";
+import { ResultsCount } from "./ResultsCount";
 
 type PricingContent = {
   h1?: string;
@@ -50,79 +54,45 @@ export function PricingPage({
   const faq = c.faq ?? [];
   const cta = c.ctas?.[0];
 
-  // The market's prices are the one comparison the page carries, so they stay a
-  // real table: the names, the amounts and the units in the approved copy.
-  const marketSection = sections.find((section) => section.table);
-
   return (
     <PageShell path={route.path}>
       <PageHead
         title={c.h1 ?? label(t, "pricingTitle", "Pricing")}
         lead={c.heroText}
         aside={
-          <p className="ss-small-note">
-            {label(
-              t,
-              "pricingStatus",
-              "Paid plans are not on sale yet. The converter on the home page works without an account and without a plan.",
-            )}
-          </p>
+          <div className="ss-plans-aside">
+            {/* The site's own count of the last seven days' completed readings:
+                nothing on this page is written by hand. */}
+            <ResultsCount t={t} days={7} />
+            <p className="ss-plans-note">
+              There is no subscription here, so there is nothing to renew and
+              nothing to cancel. The <a href="/refund/">refund policy</a> covers
+              anything you paid for elsewhere.
+            </p>
+          </div>
         }
       />
 
-      {sections.map((section) => {
-        if (section.id === marketSection?.id) {
-          return (
-            <Section
-              key={section.id}
-              id={section.id}
-              title={section.title}
-              lead={section.body}
-              band
-              className="ss-section--market"
-            >
-              <div className="ss-body">
-                {section.table ? <CopyTable table={section.table} /> : null}
-                {section.items?.length ? (
-                  <div className="ss-set ss-set--notes">
-                    {section.items.map((item, index) => (
-                      <div className="ss-note-item" key={item.title ?? index}>
-                        {item.title ? <h3 className="ss-note-title">{item.title}</h3> : null}
-                        <p className="ss-note-body">
-                          <RichText text={item.body ?? ""} />
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-            </Section>
-          );
-        }
-
-        // The other approved sections are groups of cards: three entitlements,
-        // then three notes on how a purchase would work.
-        return (
-          <Section
-            key={section.id}
-            id={section.id}
-            title={section.title}
-            lead={section.body}
-            className="ss-section--cards"
-          >
-            {section.items?.length ? (
-              <Cards>
-                {section.items.map((item, index) => (
-                  <InfoCard key={item.title ?? index} title={item.title} body={item.body} />
-                ))}
-              </Cards>
-            ) : null}
-          </Section>
-        );
-      })}
+      {sections.map((section) => (
+        <Section
+          key={section.id}
+          id={section.id}
+          title={section.title}
+          lead={section.body}
+          className="ss-section--cards"
+        >
+          {section.items?.length ? (
+            <Cards>
+              {section.items.map((item, index) => (
+                <InfoCard key={item.title ?? index} title={item.title} body={item.body} />
+              ))}
+            </Cards>
+          ) : null}
+        </Section>
+      ))}
 
       {faq.length ? (
-        <Section id="questions" title={label(t, "faqTitle", "Questions about plans")} band>
+        <Section id="questions" title={label(t, "faqTitle", "Questions about the tool")} band>
           <FaqList entries={faq} />
         </Section>
       ) : null}
