@@ -5,6 +5,7 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { InlineText } from "./InlineText";
 import { PageSections } from "./PageSections";
 import { PlanCards } from "./PlanCards";
+import { ResultsCount } from "./ResultsCount";
 
 // Pricing: the plans are the object of the page and sit under the headline, the
 // detail the copy carries follows in its own order, and the FAQ closes it.
@@ -40,6 +41,7 @@ export function PricingPage({
 
         <div className="ss-wrap ss-pricing">
           <PlanCards t={t} />
+          <ResultsCount t={t} />
         </div>
 
         <PageSections sections={content.sections} checkedLabel={t.checkedLabel} />

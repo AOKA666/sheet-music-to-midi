@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { annualMonthlyEquivalent, annualSavingPct, money, priceOf, TIERS, type Tier } from "../../lib/pricing";
 import type { UiStrings } from "../../lib/ui-strings";
+import { InlineText } from "./InlineText";
 
 function PriceLines({
   tier,
@@ -119,6 +120,9 @@ export function PlanCards({ t }: { t: UiStrings }) {
         ))}
       </ul>
 
+      <p className="ss-plans-note">
+        <InlineText text={t.plansRefund} />
+      </p>
       <p className="ss-plans-note">{t.plansSoonNote}</p>
     </div>
   );

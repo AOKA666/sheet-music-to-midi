@@ -131,6 +131,13 @@ const primary = {
   plansSoon: "Not on sale yet",
   plansSoonNote:
     "Checkout is not open yet. Reading a score on your own device is free, with no account and no card.",
+  plansRefund:
+    "Cancel any time: a plan runs to the end of the period you paid for, and cancelling stops the next charge. Within 14 days of a charge you can ask for a refund on the cloud score pages you did not use; the [refund policy](/refund/) gives the steps and the terms.",
+  resultsWeekOne: "{count} score read on this site in the last 7 days",
+  resultsWeekMany: "{count} scores read on this site in the last 7 days",
+  resultsWeekNone:
+    "No completed reading in the last 7 days yet. This count is added up from the site's own records, and nothing on it is made up.",
+  resultsWeekLoading: "Counting the readings of the last 7 days…",
   managePlan: "Manage or cancel your plan",
   perMonthNote: "Renews each month until you cancel.",
   perFree: "Free, with no account and no card.",

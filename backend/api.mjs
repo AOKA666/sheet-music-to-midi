@@ -20,9 +20,21 @@ const redirect = (location, status = 303) =>
 
 const noBody = () => new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
 
+const PAYMENT_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const MAX_EVENT_PROPS = 4_000;
+
+const newEventId = () => {
+  const hex = [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return `evt_${hex}`;
+};
+
 async function readJson(request) {
+  // navigator.sendBeacon with a Blob of type application/json, and a plain
+  // fetch, both land here; text/plain is the type a Blob loses in some older
+  // browsers, so it is read too.
   const type = request.headers.get("content-type") ?? "";
-  if (!type.includes("application/json")) return null;
+  if (!type.includes("application/json") && !type.includes("text/plain")) return null;
   try {
     return await request.json();
   } catch {
@@ -45,14 +57,48 @@ async function storeContact(env, row) {
   }
 }
 
+// The contract's table: shipsite_events, read by Shipsite and QA (owner-accounts.md).
 async function storeEvent(env, event) {
-  if (!env.DB) return;
+  if (!env.DB) return false;
   try {
-    await env.DB.prepare("INSERT INTO site_events (created_at, name, path, props, sid) VALUES (?, ?, ?, ?, ?)")
-      .bind(new Date().toISOString(), event.name, event.path ?? "", JSON.stringify(event.props ?? {}), event.sid ?? "")
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(newEventId(), event.name, event.path ?? "", JSON.stringify(event.props ?? {}), new Date().toISOString(), event.sid ?? "")
       .run();
+    // The contract keeps the table bounded: events older than 90 days are
+    // dropped as the table is written to, not on every single write.
+    if (Math.random() < 0.025) {
+      try {
+        const cutoff = new Date(Date.now() - 90 * 86_400_000).toISOString();
+        await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(cutoff).run();
+      } catch (error) {
+        console.warn(`event-prune-failed: ${error?.message ?? error}`);
+      }
+    }
+    return true;
   } catch (error) {
     console.warn(`event-store-failed: ${error?.message ?? error}`);
+    return false;
+  }
+}
+
+// The real result count the pages show beside the offer: completed readings the
+// tool itself reported in the window, counted on this site's own server. Never
+// a made-up number: an unavailable table answers 503 and the page renders
+// nothing rather than a figure.
+async function handleStats(env, url) {
+  const days = Math.min(90, Math.max(1, Number.parseInt(url.searchParams.get("days") ?? "7", 10) || 7));
+  const since = new Date(Date.now() - days * 86_400_000).toISOString();
+  if (!env.DB) return json({ results: 0, days, since, available: false }, 503);
+  try {
+    const row = await env.DB.prepare(
+      "SELECT count(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at >= ?",
+    )
+      .bind(since)
+      .first();
+    return json({ results: Number(row?.n ?? 0), days, since, available: true });
+  } catch (error) {
+    console.warn(`stats-failed: ${error?.message ?? error}`);
+    return json({ results: 0, days, since, available: false }, 503);
   }
 }
 
@@ -83,18 +129,24 @@ async function handleContact(request, env) {
 }
 
 async function handleEvents(request, env) {
-  if (request.method !== "POST") return noBody();
+  if (request.method === "GET" || request.method === "HEAD") return noBody();
+  if (request.method !== "POST") return json({ stored: false, error: "method_not_allowed" }, 405);
   const body = await readJson(request);
   const name = typeof body?.name === "string" ? body.name : "";
-  if (/^[a-z][a-z0-9_]{1,39}$/.test(name)) {
-    await storeEvent(env, {
-      name,
-      path: String(body.path ?? ""),
-      props: body.props && typeof body.props === "object" ? body.props : {},
-      sid: String(body.sid ?? "").slice(0, 64),
-    });
-  }
-  return noBody();
+  if (!EVENT_NAME.test(name)) return json({ stored: false, error: "bad_event_name" }, 400);
+  // A payment is only ever written by the Worker itself (a signed webhook): a
+  // browser can send anything, and a payment the page reported is no payment.
+  if (PAYMENT_EVENTS.has(name)) return json({ stored: false, error: "server_only_event" }, 400);
+  const props = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  const propsJson = JSON.stringify(props);
+  if (propsJson.length > MAX_EVENT_PROPS) return json({ stored: false, error: "props_too_large" }, 400);
+  const stored = await storeEvent(env, {
+    name,
+    path: String(body.path ?? "").slice(0, 300),
+    props,
+    sid: String(body.sid ?? "").slice(0, 64),
+  });
+  return new Response(null, { status: 204, headers: { "cache-control": "no-store", "x-stored": stored ? "1" : "0" } });
 }
 
 export async function handleApi(request, env) {
@@ -107,6 +159,7 @@ export async function handleApi(request, env) {
   // The contact form (components/native/ContactForm.tsx).
   if (path === "/api/contact" || path === "/api/_site/contact") return handleContact(request, env);
   if (path === "/api/_site/events") return handleEvents(request, env);
+  if (path === "/api/stats/results" && get) return handleStats(env, url);
 
   if (path === "/api/pay/plan" && get) return json(planPayload(env));
   if (path === "/api/pay/status" && get) {

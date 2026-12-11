@@ -7,6 +7,11 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+// The measurement kit's watcher: page_view on every page, the tool's steps from
+// its data-state, exports and the selling funnel. The site's own header and
+// footer are not the platform's kit chrome, so the watcher is mounted here,
+// once per document, and renders nothing.
+import { SiteEvents } from "../components/SiteEvents";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -14,5 +19,10 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <SiteEvents />
+      {children}
+    </>
+  );
 }
