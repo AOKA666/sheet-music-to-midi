@@ -1,0 +1,760 @@
+// Reading printed staff notation in the visitor's browser.
+//
+// Nothing here uploads anything: the file is decoded with the DOM and
+// pdf.js, the page is binarised, its staves, barlines and note heads are
+// measured from the pixels, and the result is a draft of notes. It is a
+// draft on purpose — a printed page is a picture, and the reader says which
+// bars it is unsure about instead of pretending.
+
+export type ScoreNote = {
+  /** 0-based staff index across the score (staff 1 of the page, staff 2 …). */
+  part: number;
+  /** 1-based page number the note was read from. */
+  page: number;
+  /** 0-based bar index across the whole score. */
+  bar: number;
+  /** Beats from the first beat of the bar. */
+  start: number;
+  /** Length in beats. */
+  dur: number;
+  midi: number;
+  /** The reader is not sure this note sits where it put it. */
+  flagged: boolean;
+};
+
+export type PageReport = {
+  page: number;
+  width: number;
+  height: number;
+  staves: number;
+  bars: number;
+  notes: number;
+};
+
+export type Draft = {
+  tempo: number;
+  beatsPerBar: number;
+  parts: number;
+  bars: number;
+  notes: ScoreNote[];
+  pages: PageReport[];
+};
+
+export type Stage = { label: string; done: number; total: number };
+
+export type ReadErrorCode = "too-small" | "unsupported" | "decode" | "empty";
+
+export class ReadError extends Error {
+  code: ReadErrorCode;
+  constructor(code: ReadErrorCode, message: string) {
+    super(message);
+    this.name = "ReadError";
+    this.code = code;
+  }
+}
+
+type Gray = { w: number; h: number; data: Uint8Array };
+
+const LETTERS = ["C", "D", "E", "F", "G", "A", "B"];
+const SEMITONES = [0, 2, 4, 5, 7, 9, 11];
+/** A printed page narrower than this carries no readable staff. */
+export const MIN_READABLE_WIDTH = 320;
+const MAX_PAGES = 60;
+const BEATS_PER_BAR = 4;
+
+export function pitchName(midi: number): string {
+  const names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  return `${names[((midi % 12) + 12) % 12]}${Math.floor(midi / 12) - 1}`;
+}
+
+export function noteSeconds(draft: Draft): number {
+  const beats = draft.bars * draft.beatsPerBar;
+  return (beats * 60) / Math.max(20, draft.tempo);
+}
+
+/* ------------------------------------------------------------------ pixels */
+
+function toGray(data: Uint8ClampedArray): Uint8Array {
+  const out = new Uint8Array(data.length >> 2);
+  for (let i = 0, j = 0; i < data.length; i += 4, j++) {
+    out[j] = (data[i] * 77 + data[i + 1] * 151 + data[i + 2] * 28) >> 8;
+  }
+  return out;
+}
+
+function binarize(g: Gray): Uint8Array {
+  const hist = new Uint32Array(256);
+  for (let i = 0; i < g.data.length; i++) hist[g.data[i]]++;
+  const total = g.data.length;
+  let sum = 0;
+  for (let i = 0; i < 256; i++) sum += i * hist[i];
+  let sumB = 0;
+  let wB = 0;
+  let best = -1;
+  let thr = 160;
+  for (let t = 0; t < 256; t++) {
+    wB += hist[t];
+    if (!wB) continue;
+    const wF = total - wB;
+    if (!wF) break;
+    sumB += t * hist[t];
+    const mB = sumB / wB;
+    const mF = (sum - sumB) / wF;
+    const between = wB * wF * (mB - mF) * (mB - mF);
+    if (between > best) {
+      best = between;
+      thr = t;
+    }
+  }
+  if (thr < 40) thr = 40;
+  if (thr > 200) thr = 200;
+  const bin = new Uint8Array(total);
+  for (let i = 0; i < total; i++) bin[i] = g.data[i] <= thr ? 1 : 0;
+  return bin;
+}
+
+type StaffGeom = { top: number; bottom: number; spacing: number; lines: number[]; x0: number; x1: number };
+
+function findStaffs(bin: Uint8Array, w: number, h: number): StaffGeom[] {
+  const rows = new Int32Array(h);
+  for (let y = 0; y < h; y++) {
+    let c = 0;
+    const off = y * w;
+    for (let x = 0; x < w; x++) c += bin[off + x];
+    rows[y] = c;
+  }
+  const minCount = Math.max(24, w * 0.3);
+  const cands: { y: number; c: number }[] = [];
+  for (let y = 0; y < h; y++) {
+    if (rows[y] < minCount) continue;
+    const last = cands[cands.length - 1];
+    if (last && y - last.y <= 1) {
+      last.y = (last.y * last.c + y * rows[y]) / (last.c + rows[y]);
+      last.c += rows[y];
+    } else {
+      cands.push({ y, c: rows[y] });
+    }
+  }
+  const staffs: StaffGeom[] = [];
+  let i = 0;
+  while (i + 4 < cands.length) {
+    const five = cands.slice(i, i + 5);
+    const gaps: number[] = [];
+    for (let k = 1; k < 5; k++) gaps.push(five[k].y - five[k - 1].y);
+    const med = [...gaps].sort((a, b) => a - b)[2];
+    let ok = med >= 3 && med <= 60;
+    if (ok) for (const g of gaps) if (g < med * 0.62 || g > med * 1.55) ok = false;
+    if (!ok) {
+      i++;
+      continue;
+    }
+    const top = five[0].y;
+    const bottom = five[4].y;
+    const my = Math.round(five[2].y);
+    let reached = 0;
+    let x0 = -1;
+    let x1 = -1;
+    for (let x = 0; x < w; x++) {
+      let dark = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        const yy = my + dy;
+        if (yy >= 0 && yy < h && bin[yy * w + x]) dark++;
+      }
+      if (dark >= 2) {
+        if (x0 < 0) x0 = x;
+        x1 = x;
+        reached++;
+      }
+    }
+    if (x0 < 0 || x1 - x0 < med * 18 || reached < (x1 - x0) * 0.5) {
+      i++;
+      continue;
+    }
+    staffs.push({ top, bottom, spacing: (bottom - top) / 4, lines: five.map((c) => c.y), x0, x1 });
+    i += 5;
+  }
+  return staffs;
+}
+
+function detectClef(bin: Uint8Array, w: number, h: number, s: StaffGeom): "treble" | "bass" {
+  const sp = s.spacing;
+  const from = Math.floor(s.x0);
+  const to = Math.min(w - 1, Math.floor(s.x0 + sp * 4.5));
+  const yTop = Math.max(0, Math.floor(s.top - 2.4 * sp));
+  const yBottom = Math.min(h - 1, Math.ceil(s.bottom + 2.4 * sp));
+  let minY = Number.POSITIVE_INFINITY;
+  let maxY = Number.NEGATIVE_INFINITY;
+  for (let x = from; x <= to; x++) {
+    for (let y = yTop; y <= yBottom; y++) {
+      if (!bin[y * w + x]) continue;
+      let onLine = false;
+      for (const ly of s.lines) {
+        if (Math.abs(y - ly) <= 1.3) {
+          onLine = true;
+          break;
+        }
+      }
+      if (onLine) continue;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+  }
+  if (!Number.isFinite(minY)) return "treble";
+  if (maxY > s.bottom + sp * 1.0) return "treble";
+  if (minY > s.top + sp * 0.5) return "bass";
+  return "treble";
+}
+
+function findBarlines(bin: Uint8Array, w: number, s: StaffGeom): number[] {
+  const from = Math.floor(s.x0 + s.spacing * 4.5);
+  const to = Math.min(w - 1, Math.ceil(s.x1));
+  const height = s.bottom - s.top;
+  // The five staff lines are dark in every column, so they cannot tell a
+  // barline from a note stem. The pixels between the lines can: a barline
+  // crosses the staff from its top line to its bottom one, while a stem is
+  // three spaces long and reaches one edge of the staff at most.
+  const lines = Array.from({ length: 5 }, (_, i) => s.top + (i * height) / 4);
+  const onStaffLine = (y: number) => lines.some((ly) => Math.abs(y - ly) <= 1.4);
+  // A barline touches the top line and the bottom line and leaves no gap on
+  // the way: a stem stops a space short of one edge, or is broken where a
+  // ledger line or a beam crosses it. Requiring both ends plus no gap of more
+  // than a pixel keeps the stems out, which a plain dark-pixel count lets in.
+  const touch = Math.max(1.5, s.spacing * 0.2);
+  const edge = Math.max(2, s.spacing * 0.45);
+  void edge;
+  const nearTop = s.top + touch;
+  const nearBottom = s.bottom - touch;
+  const need = height * 0.45;
+  const top = Math.floor(s.top - 1);
+  const bottom = Math.ceil(s.bottom + 1);
+  const out: number[] = [];
+  let start = -1;
+  let end = -1;
+  for (let x = from; x <= to; x++) {
+    let c = 0;
+    let firstDark = Number.POSITIVE_INFINITY;
+    let lastDark = Number.NEGATIVE_INFINITY;
+    let prevDark = Number.NEGATIVE_INFINITY;
+    let maxGap = 0;
+    for (let y = top; y <= bottom; y++) {
+      if (onStaffLine(y) || !bin[y * w + x]) continue;
+      c += 1;
+      if (y < firstDark) firstDark = y;
+      if (y > lastDark) lastDark = y;
+      if (prevDark > Number.NEGATIVE_INFINITY && y - prevDark > maxGap) maxGap = y - prevDark;
+      prevDark = y;
+    }
+    const runsStaff = firstDark <= nearTop && lastDark >= nearBottom;
+    if (c >= need && runsStaff) {
+      if (start < 0) start = x;
+      end = x;
+    } else if (start >= 0) {
+      out.push((start + end) / 2);
+      start = -1;
+    }
+  }
+  if (start >= 0) out.push((start + end) / 2);
+  // A barline broken by antialiasing (or a scan's speck) reads as two runs a
+  // couple of pixels apart; it is one line, and counting it twice invents a bar.
+  const merged: number[] = [];
+  for (const x of out) {
+    const last = merged.length - 1;
+    if (last >= 0 && x - merged[last] < 4) merged[last] = (merged[last] + x) / 2;
+    else merged.push(x);
+  }
+  return merged;
+}
+
+type Head = { x: number; y: number; open: boolean };
+
+function isOpen(band: Uint8Array, bw: number, bh: number, cx: number, cy: number): boolean {
+  let dark = 0;
+  for (let dy = -1; dy <= 1; dy++) {
+    for (let dx = -1; dx <= 1; dx++) {
+      const x = cx + dx;
+      const y = cy + dy;
+      if (x < 0 || y < 0 || x >= bw || y >= bh) continue;
+      if (band[y * bw + x]) dark++;
+    }
+  }
+  return dark <= 2;
+}
+
+function findHeads(bin: Uint8Array, w: number, h: number, s: StaffGeom): Head[] {
+  const sp = s.spacing;
+  const y0 = Math.max(0, Math.floor(s.top - 3.2 * sp));
+  const y1 = Math.min(h - 1, Math.ceil(s.bottom + 3.2 * sp));
+  const x0 = Math.max(0, Math.floor(s.x0));
+  const x1 = Math.min(w - 1, Math.ceil(s.x1));
+  const bw = x1 - x0 + 1;
+  const bh = y1 - y0 + 1;
+  if (bw < 16 || bh < 16) return [];
+  const band = new Uint8Array(bw * bh);
+  for (let y = 0; y < bh; y++) {
+    const src = (y + y0) * w + x0;
+    band.set(bin.subarray(src, src + bw), y * bw);
+  }
+  // Take the staff lines out where nothing stands on them, so a note head
+  // reads as one blob rather than as the line it sits on.
+  for (const ly of s.lines) {
+    const centre = Math.round(ly) - y0;
+    for (let d = -1; d <= 1; d++) {
+      const r = centre + d;
+      if (r < 3 || r >= bh - 3) continue;
+      const o = r * bw;
+      for (let x = 0; x < bw; x++) {
+        if (!band[o + x]) continue;
+        const up = band[o + x - 2 * bw];
+        const down = band[o + x + 2 * bw];
+        const up3 = band[o + x - 3 * bw];
+        const down3 = band[o + x + 3 * bw];
+        if (!((up && down) || (up3 && down3))) band[o + x] = 0;
+      }
+    }
+  }
+  const seen = new Uint8Array(bw * bh);
+  const heads: Head[] = [];
+  const stack: number[] = [];
+  const pixels: number[] = [];
+  for (let p = 0; p < band.length; p++) {
+    if (!band[p] || seen[p]) continue;
+    stack.length = 0;
+    pixels.length = 0;
+    stack.push(p);
+    seen[p] = 1;
+    while (stack.length) {
+      const q = stack.pop() as number;
+      pixels.push(q);
+      const qx = q % bw;
+      const qy = (q - qx) / bw;
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue;
+          const nx = qx + dx;
+          const ny = qy + dy;
+          if (nx < 0 || ny < 0 || nx >= bw || ny >= bh) continue;
+          const r = ny * bw + nx;
+          if (band[r] && !seen[r]) {
+            seen[r] = 1;
+            stack.push(r);
+          }
+        }
+      }
+      if (pixels.length > 6000) break;
+    }
+    if (pixels.length < 8 || pixels.length > 6000) continue;
+    const rowMin: number[] = [];
+    const rowMax: number[] = [];
+    let miny = Number.POSITIVE_INFINITY;
+    let maxy = Number.NEGATIVE_INFINITY;
+    for (const idx of pixels) {
+      const x = idx % bw;
+      const y = (idx - x) / bw;
+      if (y < miny) miny = y;
+      if (y > maxy) maxy = y;
+      if (rowMin[y] === undefined || x < rowMin[y]) rowMin[y] = x;
+      if (rowMax[y] === undefined || x > rowMax[y]) rowMax[y] = x;
+    }
+    const wide = (y: number): boolean => {
+      if (y < miny || y > maxy) return false;
+      const wd = rowMax[y] - rowMin[y] + 1;
+      return wd >= sp * 0.62 && wd <= sp * 1.95;
+    };
+    let start = -1;
+    for (let y = miny; y <= maxy + 1; y++) {
+      const on = wide(y);
+      if (on && start < 0) start = y;
+      if (!on && start >= 0) {
+        const bandHeight = y - start;
+        if (bandHeight >= sp * 0.52 && bandHeight <= sp * 1.3) {
+          const cy = (start + y - 1) / 2;
+          const row = Math.round(cy);
+          const cx = (rowMin[row] + rowMax[row]) / 2;
+          heads.push({
+            x: cx + x0,
+            y: cy + y0,
+            open: isOpen(band, bw, bh, Math.round(cx), row),
+          });
+        }
+        start = -1;
+      }
+    }
+  }
+  heads.sort((a, b) => a.x - b.x);
+  return heads;
+}
+
+function diatonicMidi(baseLetter: number, baseOctave: number, steps: number): number {
+  const idx = baseLetter + steps;
+  const letter = ((idx % 7) + 7) % 7;
+  const octave = baseOctave + Math.floor(idx / 7);
+  return 12 * (octave + 1) + SEMITONES[letter];
+}
+
+export type PageAnalysis = { notes: ScoreNote[]; staves: number; bars: number; staffBars: number[] };
+
+/** Read one page's staves into notes (beats, not seconds). */
+export function analyzePage(g: Gray, pageNo: number, barOffset: number, forcedClef?: "treble" | "bass"): PageAnalysis {
+  const bin = binarize(g);
+  const staffs = findStaffs(bin, g.w, g.h);
+  const notes: ScoreNote[] = [];
+  const staffBars: number[] = [];
+  let bars = 0;
+  staffs.forEach((staff, part) => {
+    const clef = forcedClef ?? detectClef(bin, g.w, g.h, staff);
+    const ends = findBarlines(bin, g.w, staff);
+    const cuts = ends.filter((x) => x > staff.x0 + staff.spacing * 2);
+    // The last barline closes the system; the staff's right edge is not a bar.
+    if (cuts.length > 0 && staff.x1 - cuts[cuts.length - 1] < staff.spacing * 2.5) cuts.pop();
+    const bounds = [staff.x0, ...cuts, staff.x1];
+    const barCount = Math.max(1, bounds.length - 1);
+    bars = Math.max(bars, barCount);
+    staffBars.push(barCount);
+    const heads = findHeads(bin, g.w, g.h, staff);
+    const baseLetter = clef === "treble" ? 2 : 4; // E4 on the bottom line, G2 for bass
+    const baseOctave = clef === "treble" ? 4 : 2;
+    const placed: { beat: number; midi: number; flagged: boolean; bar: number }[] = [];
+    heads.forEach((head) => {
+      let barIndex = 0;
+      for (let b = 0; b < barCount; b++) {
+        if (head.x >= bounds[b] && head.x < bounds[b + 1]) {
+          barIndex = b;
+          break;
+        }
+        if (head.x >= bounds[barCount]) barIndex = barCount - 1;
+      }
+      const left = bounds[barIndex];
+      const right = bounds[barIndex + 1];
+      const span = Math.max(1, right - left);
+      const raw = ((head.x - left) / span) * BEATS_PER_BAR;
+      const beat = Math.min(BEATS_PER_BAR - 0.25, Math.max(0, Math.round(raw * 4) / 4));
+      const residual = Math.abs(raw - beat);
+      const steps = Math.round((staff.bottom - head.y) / (staff.spacing / 2));
+      if (steps < -9 || steps > 13) return;
+      placed.push({
+        beat,
+        midi: diatonicMidi(baseLetter, baseOctave, steps),
+        flagged: residual > 0.3,
+        bar: barIndex,
+      });
+    });
+    placed.sort((a, b) => a.bar - b.bar || a.beat - b.beat);
+    for (let i = 0; i < placed.length; i++) {
+      const cur = placed[i];
+      const next = placed[i + 1];
+      let dur = BEATS_PER_BAR - cur.beat;
+      if (next && next.bar === cur.bar) dur = next.beat - cur.beat;
+      dur = Math.min(4, Math.max(0.25, Math.round(dur * 4) / 4));
+      notes.push({
+        part,
+        page: pageNo,
+        bar: barOffset + cur.bar,
+        start: cur.beat,
+        dur,
+        midi: cur.midi,
+        flagged: cur.flagged,
+      });
+    }
+  });
+  return { notes, staves: staffs.length, bars, staffBars };
+}
+
+/* -------------------------------------------------------------- decoding */
+
+function grayFromCanvas(canvas: HTMLCanvasElement): Gray {
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) throw new ReadError("decode", "canvas");
+  const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  return { w: canvas.width, h: canvas.height, data: toGray(img.data) };
+}
+
+function canvasToThumb(canvas: HTMLCanvasElement, maxWidth = 520): string {
+  const scale = Math.min(1, maxWidth / canvas.width);
+  const out = document.createElement("canvas");
+  out.width = Math.max(1, Math.round(canvas.width * scale));
+  out.height = Math.max(1, Math.round(canvas.height * scale));
+  const ctx = out.getContext("2d");
+  if (!ctx) return "";
+  ctx.drawImage(canvas, 0, 0, out.width, out.height);
+  return out.toDataURL("image/jpeg", 0.72);
+}
+
+export type Source = {
+  pages: Gray[];
+  thumbs: string[];
+  kind: "pdf" | "image";
+  fileName: string;
+  /** Pages the file really has, when more were skipped than the plan reads. */
+  totalPages?: number;
+};
+
+function isPdf(file: File): boolean {
+  const name = (file.name || "").toLowerCase();
+  return file.type === "application/pdf" || name.endsWith(".pdf");
+}
+
+async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: number): Promise<Source> {
+  const pdfjs = await import("pdfjs-dist");
+  pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
+  const data = new Uint8Array(await file.arrayBuffer());
+  const doc = await pdfjs.getDocument({
+    data,
+    cMapUrl: "/pdfjs/cmaps/",
+    cMapPacked: true,
+    standardFontDataUrl: "/pdfjs/standard_fonts/",
+  }).promise;
+  const total = Math.min(doc.numPages, maxPages, MAX_PAGES);
+  const pages: Gray[] = [];
+  const thumbs: string[] = [];
+  for (let i = 0; i < total; i++) {
+    onStage({ label: "render", done: i, total });
+    const page = await doc.getPage(i + 1);
+    const base = page.getViewport({ scale: 1 });
+    const scale = Math.min(3, Math.max(1, 1900 / Math.max(1, base.width)));
+    const viewport = page.getViewport({ scale });
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) throw new ReadError("decode", "canvas");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, viewport } as unknown as Parameters<typeof page.render>[0]).promise;
+    pages.push(grayFromCanvas(canvas));
+    if (i === 0) thumbs.push(canvasToThumb(canvas));
+    page.cleanup();
+  }
+  return { pages, thumbs, kind: "pdf", fileName: file.name, totalPages: doc.numPages };
+}
+
+async function decodeImage(file: File): Promise<Source> {
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    throw new ReadError("unsupported", "bitmap");
+  }
+  if (bitmap.width < MIN_READABLE_WIDTH || bitmap.height < MIN_READABLE_WIDTH / 3) {
+    bitmap.close();
+    throw new ReadError("too-small", `${bitmap.width}x${bitmap.height}`);
+  }
+  const scale = Math.min(1, 2000 / bitmap.width);
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) throw new ReadError("decode", "canvas");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return {
+    pages: [grayFromCanvas(canvas)],
+    thumbs: [canvasToThumb(canvas)],
+    kind: "image",
+    fileName: file.name,
+    totalPages: 1,
+  };
+}
+
+export async function decodeSource(
+  file: File,
+  onStage: (s: Stage) => void,
+  maxPages: number = MAX_PAGES,
+): Promise<Source> {
+  try {
+    if (isPdf(file)) return await decodePdf(file, onStage, maxPages);
+    return await decodeImage(file);
+  } catch (error) {
+    if (error instanceof ReadError) throw error;
+    throw new ReadError("decode", error instanceof Error ? error.message : "decode");
+  }
+}
+
+/** Read a decoded source into the draft the visitor plays and edits. */
+export function readDraft(
+  source: Source,
+  tempo: number,
+  onStage: (s: Stage) => void,
+  forcedClef?: "treble" | "bass",
+): Draft {
+  const notes: ScoreNote[] = [];
+  const pages: PageReport[] = [];
+  let barOffset = 0;
+  let parts = 0;
+  source.pages.forEach((gray, index) => {
+    onStage({ label: "read", done: index, total: source.pages.length });
+    const result = analyzePage(gray, index + 1, barOffset, forcedClef);
+    notes.push(...result.notes);
+    parts = Math.max(parts, result.staves);
+    pages.push({
+      page: index + 1,
+      width: gray.w,
+      height: gray.h,
+      staves: result.staves,
+      bars: result.bars,
+      notes: result.notes.length,
+    });
+    barOffset += result.bars;
+  });
+  onStage({ label: "build", done: source.pages.length, total: source.pages.length });
+  return { tempo, beatsPerBar: BEATS_PER_BAR, parts, bars: barOffset, notes, pages };
+}
+
+/* ---------------------------------------------------------------- the demo */
+
+const DEMO_MELODY = [
+  [64, 64, 65, 67],
+  [67, 65, 64, 62],
+  [60, 60, 62, 64],
+  [64, 62, 62, 62],
+  [64, 64, 65, 67],
+  [67, 65, 64, 62],
+  [60, 60, 62, 64],
+  [62, 64, 60, 60],
+  [64, 64, 65, 67],
+  [67, 65, 64, 62],
+  [60, 60, 62, 64],
+  [62, 64, 60, 60],
+];
+
+const DEMO_BASS = [
+  [48, 55],
+  [50, 57],
+  [48, 55],
+  [43, 50],
+  [48, 55],
+  [50, 57],
+  [48, 55],
+  [43, 50],
+  [48, 55],
+  [50, 57],
+  [48, 55],
+  [43, 50],
+];
+
+/** Draw a clean engraved page so the reader can be tried without a file.
+ *  It is drawn, not loaded as a picture: the reader reads it as it would
+ *  read any other page. */
+export function drawDemoPage(): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  const w = 1240;
+  const h = 720;
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new ReadError("decode", "canvas");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = "#111111";
+  ctx.strokeStyle = "#111111";
+  const sp = 11;
+  const left = 74;
+  const right = 1166;
+  const barWidth = (right - left) / 12;
+  const staffTops = [150, 470];
+  staffTops.forEach((top, staffIndex) => {
+    ctx.lineWidth = 1.7;
+    for (let l = 0; l < 5; l++) {
+      const y = top + l * sp;
+      ctx.beginPath();
+      ctx.moveTo(left, y);
+      ctx.lineTo(right, y);
+      ctx.stroke();
+    }
+    // barlines, the last one closing the system
+    ctx.lineWidth = 2.2;
+    for (let b = 1; b <= 12; b++) {
+      const x = left + b * barWidth;
+      ctx.beginPath();
+      ctx.moveTo(x, top);
+      ctx.lineTo(x, top + 4 * sp);
+      ctx.stroke();
+    }
+    // clef, drawn as a stroke so the reader does not take it for a note head
+    ctx.lineWidth = 2.4;
+    if (staffIndex === 0) {
+      ctx.beginPath();
+      ctx.moveTo(left + 26, top + 4 * sp + 2.2 * sp);
+      ctx.bezierCurveTo(left + 40, top + 4.6 * sp, left + 40, top + 1.4 * sp, left + 26, top + 1.6 * sp);
+      ctx.bezierCurveTo(left + 12, top + 1.9 * sp, left + 15, top + 4.4 * sp, left + 28, top + 4.1 * sp);
+      ctx.bezierCurveTo(left + 40, top + 3.7 * sp, left + 40, top - 0.3 * sp, left + 30, top - 0.9 * sp);
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(left + 34, top + 1 * sp);
+      ctx.bezierCurveTo(left + 46, top + 1.1 * sp, left + 44, top + 3.1 * sp, left + 32, top + 3.2 * sp);
+      ctx.bezierCurveTo(left + 22, top + 3.2 * sp, left + 22, top + 1.4 * sp, left + 32, top + 1.3 * sp);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(left + 50, top + 1 * sp, 2.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(left + 50, top + 3 * sp, 2.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // notes
+    const bottomLine = top + 4 * sp;
+    const bassBase = 43; // G2 on the bottom line
+    const trebleBase = 64; // E4 on the bottom line
+    for (let bar = 0; bar < 12; bar++) {
+      const pitches = staffIndex === 0 ? DEMO_MELODY[bar] : DEMO_BASS[bar];
+      const steps = pitches.map((midi) => {
+        const base = staffIndex === 0 ? trebleBase : bassBase;
+        return diatonicSteps(base, midi);
+      });
+      pitches.forEach((midi, i) => {
+        const beat = staffIndex === 0 ? i : i === 0 ? 0 : 2;
+        const fx = (beat + 0.55) / 4;
+        const x = left + bar * barWidth + fx * barWidth + 14;
+        const y = bottomLine - steps[i] * (sp / 2);
+        // ledger lines where the note leaves the staff
+        const above = steps[i] > 8;
+        const below = steps[i] < 0;
+        if (above || below) {
+          const ledgerY = above ? bottomLine - (Math.floor(steps[i] / 2) * 2) * (sp / 2) - (steps[i] % 2 ? sp / 2 : 0) : bottomLine + Math.ceil(-steps[i] / 2) * sp;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(x - 11, ledgerY);
+          ctx.lineTo(x + 11, ledgerY);
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.ellipse(x, y, 6.2, 4.6, -0.18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x + 5.4, y + 0.6);
+        ctx.lineTo(x + 5.4, y + 0.6 + 3.1 * sp);
+        ctx.stroke();
+      });
+      if (staffIndex === 0) {
+        void midiUnused;
+      }
+    }
+  });
+  return canvas;
+}
+
+const midiUnused = 0;
+
+function diatonicSteps(baseMidi: number, midi: number): number {
+  const base = midiToDiatonic(baseMidi);
+  const target = midiToDiatonic(midi);
+  return target - base;
+}
+
+function midiToDiatonic(midi: number): number {
+  const names = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6];
+  const pc = ((midi % 12) + 12) % 12;
+  const octave = Math.floor(midi / 12) - 1;
+  return octave * 7 + names[pc];
+}
+
+/** The demo as a decoded source, ready for readDraft. */
+export function demoSource(): Source {
+  const canvas = drawDemoPage();
+  return { pages: [grayFromCanvas(canvas)], thumbs: [canvasToThumb(canvas)], kind: "image", fileName: "demo-score.png" };
+}
+
+export { LETTERS };
