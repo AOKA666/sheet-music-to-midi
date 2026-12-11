@@ -1,119 +1,196 @@
 {
   "title": "Terms of Service | Sheet Music to MIDI",
-  "description": "The rules for using Sheet Music to MIDI: the scores you may bring, what you may not do with the service, and what follows when an account breaks these terms.",
-  "h1": "Terms of Service",
-  "heroText": "These terms are the agreement between you and Sheet Music to MIDI, covering the device reading you can do without an account and the cloud score pages you buy.",
-  "ctas": [],
+  "description": "The agreement for using Sheet Music to MIDI: what you may upload, the cloud page reads you buy, how to cancel, and what happens if these rules are broken.",
+  "h1": "Terms of service",
+  "heroText": "These terms are the agreement between you and Sheet Music to MIDI when you use the tool or buy a plan. Read them beside [the privacy policy](/privacy/), which explains what happens to a score on your own device and on the server.",
+  "ctas": [
+    {
+      "label": "Read the refund policy",
+      "href": "/refund/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-the-service-does",
-      "title": "What the service does",
-      "body": "Sheet Music to MIDI reads a printed score into a MIDI file. The reading on your device is open to anyone; cloud score pages are sold.",
+      "id": "the-service",
+      "title": "What the service is",
+      "body": "",
       "items": [
         {
-          "title": "The result is a draft",
-          "body": "You get the pitches, rhythms and parts the tool recognised, which you correct beside the source. A score it reads badly is a limit of recognition, not a promise of an exact transcription."
+          "title": "A reading, not an authority",
+          "body": "The tool returns a reading of printed staff notation from your file and a MIDI file built from that reading. Music recognition is uncertain work, so treat the result as a draft to check by ear."
         },
         {
-          "title": "Scores you bring",
-          "body": "Bring only scores you have the right to use. Recognising a copyrighted sheet music PDF does not give you rights to the composition or to the edition you scanned."
+          "title": "What it opens",
+          "body": "A [sheet music PDF](/), PNG, JPG, WebP or TIFF. One page of a score is one cloud page read; a PDF with many pages spends one read for each page you send to the stronger model."
+        },
+        {
+          "title": "Changes to the service",
+          "body": "Features, formats and plan limits may change. A change that shrinks what you already paid for comes with a fair alternative or a refund for the unused part."
+        }
+      ]
+    },
+    {
+      "id": "your-content",
+      "title": "Your files and your rights",
+      "body": "",
+      "items": [
+        {
+          "title": "You keep your rights",
+          "body": "A score you open stays yours. You give us only the limited permission to read it and return the result, and to keep a cloud page for the retention period in [the privacy policy](/privacy/)."
+        },
+        {
+          "title": "What you may upload",
+          "body": "Only material you own or have permission to process. Your own compositions, public-domain editions, and scores a school, choir or publisher lets you copy are all fine."
         }
       ]
     },
     {
       "id": "what-you-may-not-do",
       "title": "What you may not do",
-      "body": "These terms forbid breaking the law and breaking the service.",
+      "body": "",
       "items": [
         {
-          "title": "Prohibited material",
-          "body": "No using the site to copy, share or resell scores you hold no rights to. No sending anything unlawful, malicious or built to attack the service."
+          "title": "No unlawful copying",
+          "body": "Do not open a score you have no right to copy, and do not turn a scan of a copyrighted edition into a file you distribute or resell."
         },
         {
-          "title": "Prohibited use of the service",
-          "body": "No scraping, bulk automated requests, reselling cloud score pages, sharing an account, or working around the page count you bought."
+          "title": "No attack on the service",
+          "body": "No bulk-converting a catalogue through the tool, no sharing a paid account, no reaching another customer's pages or bypassing the allowance, and no probing or breaking the server."
+        },
+        {
+          "title": "No misuse of the result",
+          "body": "Do not present a reading as an authentic edition of a work, and do not use the service to strip a rights notice from a piece of music."
         }
       ]
     },
     {
-      "id": "accounts-and-consequences",
-      "title": "Accounts and what follows a breach",
-      "body": "An account that breaks these terms can be limited, suspended or closed, and a subscription can be cancelled.",
+      "id": "plans-and-payment",
+      "title": "Plans, payment and renewal",
+      "body": "",
       "items": [
         {
-          "title": "Limiting a plan",
-          "body": "A breach can bring a limit on the account, a stop to cloud score page use, or a freeze of the account while it is checked. The site says what was found and what follows."
+          "title": "Who sells it",
+          "body": "Waffo processes every payment on this site and is the merchant you see at checkout. Prices are in US dollars."
         },
-        {
-          "title": "Frozen and closed accounts",
-          "body": "The site may freeze or close an account, and cancel a plan, for a serious or repeated breach. The unused part of a cancelled plan is not refunded in that case; the [refund policy](/refund/) gives the terms for an ordinary refund."
-        },
-        {
-          "title": "Your end",
-          "body": "You can stop at any time. Cancelling ends a plan at the end of the period you paid for."
-        }
-      ]
-    },
-    {
-      "id": "payment-and-periods",
-      "title": "Payment and periods",
-      "body": "Pro is $9.99 a month or $99 a year, Studio is $19.99 a month or $199 a year, and the 48-Hour Pass is $4.99 once for 2 days.",
-      "items": [
         {
           "title": "Renewal",
-          "body": "Pro and Studio renew each month or each year until you cancel, and the charge for the next period is the price this page states."
+          "body": "Pro and Studio renew at the end of each period at the price of the plan you chose; the yearly plans renew once a year. The 3-Day Pass is a one-time payment and does not renew."
         },
         {
-          "title": "Pages in a period",
-          "body": "Pro carries 120 cloud sheet music pages a month, Studio 260 a month, the 48-Hour Pass 60 over its 2 days. Monthly pages reset each month and do not carry over."
+          "title": "Introductory offers",
+          "body": "A new customer's first month of Pro costs $2.99 and renewals charge the plan's normal price. One introductory price per customer, not combined with another offer."
         },
         {
-          "title": "A new price",
-          "body": "A price change applies from your next period, and is stated here or in a message before it charges."
+          "title": "The allowance",
+          "body": "A plan includes a set number of cloud page reads for its period. Reads do not roll over to the next period, and a 3-Day Pass allowance lasts the 3 days of the pass."
         }
       ]
     },
     {
-      "id": "independence-and-law",
-      "title": "Independence and liability",
-      "body": "Sheet Music to MIDI is independent: not affiliated with, endorsed by or sponsored by any music publisher, notation software maker or the institutions that teach printed staff notation. It names them only to describe what the tool does.",
+      "id": "cancelling",
+      "title": "Cancelling and ending the agreement",
+      "body": "",
       "items": [
         {
-          "title": "What it is not",
-          "body": "The tool is not a publisher's edition and not an editor's reading. It cannot make you the owner of music you did not write, and it takes a score's tempo marking and key signature as signs of speed and key, never a promise of how the piece is performed."
+          "title": "You can cancel any time",
+          "body": "Cancel in your account before the next renewal and no further charge is made. What you paid for already stays, including the reads left in the period, until the period ends."
         },
         {
-          "title": "Changes to these terms",
-          "body": "A change is dated on this page. A change that narrows what you may do, or changes what a plan costs, is stated in one line before it takes effect, and applies from your next period."
+          "title": "We can end it too",
+          "body": "We may limit or suspend the service for an account that breaks these terms, after a warning where the breach allows one, and act at once on a serious breach. An account we terminate loses its reads."
+        },
+        {
+          "title": "What follows a breach",
+          "body": "On a breach handled this way we can cancel the subscription and keep the used part of the period. Reads not yet spent are credited back only where these terms or your local consumer law requires it."
         }
       ]
+    },
+    {
+      "id": "money-back",
+      "title": "Money back",
+      "body": "",
+      "items": [
+        {
+          "title": "Spent reads",
+          "body": "A cloud page read that returned a reading is spent, even if you never download the file. [The refund policy](/refund/) sets out what that leaves repayable."
+        },
+        {
+          "title": "A fault on our side",
+          "body": "An error, an empty result or a page returned as something it plainly is not earns the read back on your allowance."
+        },
+        {
+          "title": "Your statutory right",
+          "body": "Where your country's consumer law gives a cancellation right on a digital service, we honour it under the rules that apply to a service already started."
+        }
+      ]
+    },
+    {
+      "id": "limits-and-law",
+      "title": "Liability and the law",
+      "body": "",
+      "items": [
+        {
+          "title": "No warranty of accuracy",
+          "body": "We do not promise a correct reading of every page. A wrong key signature or tempo marking is a known outcome of recognition and is what the review step is for."
+        },
+        {
+          "title": "Limit of liability",
+          "body": "Where the law allows, our liability for a claim connected to the service is capped at what you paid us in the three months before it."
+        },
+        {
+          "title": "Governing law",
+          "body": "These terms are read under the law named in Waffo's merchant terms, and consumer rights in your own country still apply where local law gives them."
+        },
+        {
+          "title": "Independence",
+          "body": "Sheet Music to MIDI is independent of every score publisher, notation software maker and music brand its pages mention, and is endorsed by none of them."
+        }
+      ]
+    },
+    {
+      "id": "the-owner",
+      "title": "Who runs this site",
+      "body": "Sheet Music to MIDI is an independent site run by its owner, and [the contact form](/contact/) is the way to reach it. These terms bind that same operator."
     }
   ],
   "faq": [
     {
-      "question": "Who owns the MIDI file the tool writes?",
-      "answer": "You keep the MIDI file it writes from a score you may use. The composition and the edition stay with the people who hold those rights, so the file is for your own use of that score."
+      "question": "Can I use a converted file in a paid performance?",
+      "answer": "The MIDI file is yours to use, but the right to perform a piece belongs to its composer or publisher. For a work whose copyright has run out that question does not arise; for anything else, clear it with the rights holder first."
     },
     {
-      "question": "What happens if I share my account?",
-      "answer": "Sharing an account is a breach. It can be limited or frozen while it is checked, and a repeated breach can close it."
+      "question": "May I open a score I scanned from a library book?",
+      "answer": "Only if that edition is in the public domain or you have permission to copy it. A modern edition of an old piece carries its own copyright, so the work being old is not enough on its own."
     },
     {
-      "question": "Can I resell cloud score pages?",
-      "answer": "No. Cloud score pages belong to the account that bought them. Reselling them, or letting other people use them, breaks these terms."
-    },
-    {
-      "question": "Whom do I write to about a breach or a dispute?",
-      "answer": "Use the contact form. A message that names the account, the date and what happened is handled first, by the same one person, in the order it arrived."
+      "question": "Does buying a plan give me rights to the music?",
+      "answer": "No. A plan sells readings of your pages, not the music. Nothing in these terms gives you a licence to publish, sell or distribute a copyrighted piece because you converted it here."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service | Sheet Music to MIDI",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Sheet Music to MIDI"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/terms/#webpage",
+        "url": "https://site.example/terms/",
+        "name": "Terms of Service | Sheet Music to MIDI",
+        "description": "The agreement for using Sheet Music to MIDI: what you may upload, the cloud page reads you buy, how to cancel, and what happens if these rules are broken.",
+        "inLanguage": "en",
+        "about": {
+          "@id": "https://site.example/#organization"
+        },
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Sheet Music to MIDI",
+        "url": "https://site.example/"
+      }
+    ]
   }
 }

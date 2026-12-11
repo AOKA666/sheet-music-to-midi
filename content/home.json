@@ -1,245 +1,215 @@
 {
-  "title": "Sheet Music to MIDI: Turn a Score PDF or Photo Into MIDI",
-  "description": "Drop a printed score PDF or a phone photo of the page and get a playable MIDI file. Recognition runs in your browser, so the source file stays on your device.",
-  "h1": "Sheet music to MIDI, read in your browser",
-  "heroText": "Drop in a printed score as a scanner PDF, a photo taken with your phone, or an export from notation software. The page is read into a playable draft in front of you, original and result side by side, and you leave with a standard MIDI file.",
+  "title": "Sheet Music to MIDI: Turn a Printed Score Into a Playable File",
+  "description": "Turn printed sheet music to MIDI in your browser. A score of up to six pages is read on your own device, saves as a standard MIDI file, and marks the bars to check.",
+  "h1": "Convert Sheet Music to MIDI in Your Browser",
+  "heroText": "Drop a printed score as a PDF or a photo and get a playable draft in the same screen, with the original page beside the notes read from it. A score of up to six pages is read on your own device and the file never leaves it. What you download is a standard MIDI file, openable in any DAW or piano app, and the review view marks the flagged measures worth checking first.",
   "ctas": [
     {
-      "label": "Convert my score to MIDI",
+      "label": "Convert my score",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See pricing",
+      "label": "See the paid plans",
       "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "From page to MIDI in three moves",
-      "body": "Recognition here is optical music recognition run on your own machine: the page is read as staff notation, not as a picture.",
-      "steps": [
+      "id": "what-you-get",
+      "title": "What you get back",
+      "body": "Every page turns into a draft score you can hear and a MIDI file you keep.",
+      "items": [
         {
-          "title": "Add the score",
-          "body": "A PDF from a scanner, a photo taken with your phone, or a print export from notation software. Sharp edges and even light give the reader more to work with."
+          "title": "A playable draft",
+          "body": "Press play and hear the pitches, chords and rhythms the reader found, with the tempo the page prints. Pitches, chords and rests are what an optical music recognition pass reconstructs."
         },
         {
-          "title": "Listen beside the source",
-          "body": "The draft score and its playback appear side by side with your page, so an octave slip or a wrong bass note shows up in seconds."
+          "title": "Bar numbers to check",
+          "body": "Flagged measures are listed beside the page they came from, so the uncertain bars get fixed before the file reaches your editor. Listen for wrong rhythm first; that is where most errors land."
         },
         {
-          "title": "Correct and download",
-          "body": "Click a note to fix it, then download the MIDI file and open it in your DAW, notation app or practice player. [Pricing](/pricing/) shows what the cloud reading adds when the device reading is not enough."
+          "title": "A downloadable MIDI file",
+          "body": "The save is a standard .mid with one track per staff. A piano score arrives as two hands, a band score as one track per instrument, so the parts stay apart."
+        },
+        {
+          "title": "Phone photos and scans",
+          "body": "A PDF, PNG, JPG, WebP or TIFF of printed staff notation works. One crisp phone photo is enough for a single page when the paper is flat and evenly lit. [PureMIDI](https://puremidi.com/sheet-music-to-midi) lists the same image formats for its scanner; we read its page on 10 Dec 2026."
+        },
+        {
+          "title": "Editing after the export",
+          "body": "The [MusicXML export](/pricing/) travels with a stronger cloud reading, and it is the format to pick when the work continues in MuseScore, Sibelius or Dorico and gets printed again."
         }
       ]
     },
     {
-      "id": "what-you-get",
-      "title": "What you get",
-      "body": "The tool returns a MIDI file that keeps the notes, the pitch and the timing written on the page.",
-      "items": [
+      "id": "how-a-score-gets-read",
+      "title": "How a page becomes notes",
+      "body": "The reader finds the staves on each page, then the clefs, noteheads and stems, and turns them into timed notes with their rhythm. It runs inside the browser tab: the pages you drop stay on the machine you dropped them from.",
+      "steps": [
         {
-          "title": "Notes, pitch and rhythm",
-          "body": "Each note comes back with its written starting bar and length, so a melody you have played by ear and then written down can be compared against the printed version."
+          "title": "Pick your file",
+          "body": "Choose a PDF or a page image of printed notation. The file picker names the six-page point before you commit to anything."
         },
         {
-          "title": "Parts kept apart",
-          "body": "Two hands, a melody line and a bass staff, or a short ensemble score arrive as separate parts, so a bass player can mute everything else."
+          "title": "Let the page be read",
+          "body": "Reading takes about two minutes a page on a laptop, and a progress line says which page is being worked on. The reader is built on an [open recognition project](https://github.com/Luckolite/Sheet-Music-Recognition) whose code and weights allow commercial use; we read its project page on 10 Dec 2026. Keep the tab open until the draft appears."
         },
         {
-          "title": "Timing from the page",
-          "body": "The time signature and the printed tempo marking set the bar lengths and the playback speed, which saves you setting a tempo by hand after the import."
+          "title": "Check the score",
+          "body": "The review view sets the scan and the draft side by side over each bar. [Tell us about a bar that reads wrong](/contact/) with its number and we can trace it."
         },
         {
-          "title": "Parts edited before export",
-          "body": "A wrong note is corrected in place and the correction goes into the file you save from it."
-        }
-      ],
-      "table": {
-        "caption": "What a printed page carries into the MIDI file",
-        "columns": [
-          "Mark on the page",
-          "What happens to it in the file",
-          "Where you check it"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Clef and key signature",
-              "Read off the first bar of each staff and applied to every note that follows",
-              "First draft, before playback"
-            ],
-            "status": "working",
-            "recordKey": "notation-clef-key",
-            "evidenceRefs": [
-              "ev_087"
-            ],
-            "observedAt": "2026-12-10",
-            "sourceUrl": "https://github.com/Luckolite/Sheet-Music-Recognition"
-          },
-          {
-            "cells": [
-              "Time signature",
-              "Sets where bars begin and end in the file",
-              "Bar numbers in the playback"
-            ],
-            "status": "working",
-            "recordKey": "notation-time-signature",
-            "evidenceRefs": [
-              "ev_087"
-            ],
-            "observedAt": "2026-12-10",
-            "sourceUrl": "https://github.com/Luckolite/Sheet-Music-Recognition"
-          },
-          {
-            "cells": [
-              "Tempo marking",
-              "Sets the speed of the draft playback and of the saved file",
-              "Listen against the metronome count"
-            ],
-            "status": "working",
-            "recordKey": "notation-tempo",
-            "evidenceRefs": [
-              "ev_087"
-            ],
-            "observedAt": "2026-12-10",
-            "sourceUrl": "https://github.com/Luckolite/Sheet-Music-Recognition"
-          },
-          {
-            "cells": [
-              "Notes and rests",
-              "Become note-on and note-off events, with a rest as silence",
-              "The flagged measures"
-            ],
-            "status": "working",
-            "recordKey": "notation-notes",
-            "evidenceRefs": [
-              "ev_087"
-            ],
-            "observedAt": "2026-12-10",
-            "sourceUrl": "https://github.com/Luckolite/Sheet-Music-Recognition"
-          },
-          {
-            "cells": [
-              "Dynamics, lyrics, articulation marks",
-              "Left out of the file",
-              "Not shown, because they do not travel"
-            ],
-            "status": "working",
-            "recordKey": "notation-not-carried",
-            "evidenceRefs": [
-              "ev_050"
-            ],
-            "observedAt": "2026-12-10",
-            "sourceUrl": "https://www.soundslice.com/help/en/creating/slice-manager/161/exporting/"
-          }
-        ],
-        "lastCheckedAt": "2026-12-10"
-      }
-    },
-    {
-      "id": "stronger-reading",
-      "title": "Scores the device finds hard",
-      "body": "A dense piano page, a small scan or a blurry phone photo can come back with notes missing or extra. A stronger cloud model reads those pages twice with different preparation and keeps the better reading.",
-      "items": [
-        {
-          "title": "Tough pages",
-          "body": "Heavy chordal writing, faint print and photo skew are the pages worth sending on; a clean lead sheet is not."
-        },
-        {
-          "title": "Before you buy the reading",
-          "body": "Try the page on your own device first: how badly it reads is easier to judge from your own draft than from a description of it. The plan's page count is on [pricing](/pricing/)."
+          "title": "Download the .mid",
+          "body": "The download MIDI file step saves one standard file, next to the [MusicXML export](/pricing/) the cloud reading adds. Open either in your DAW, load the .mid on a digital piano, or keep it for practice; how long a copy stays beside your account is set out in the [terms of service](/terms/)."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "Where the tool stops being accurate",
-      "body": "Recognition is a starting draft, not a finished engraving. A score needs a pass through the flagged measures before you play it on stage or teach from it.",
+      "title": "Where the reader stops",
+      "body": "The reader handles printed scores, and it says where it guessed rather than hiding it.",
       "items": [
         {
-          "title": "One staff of eighth and sixteenth notes",
-          "body": "The first result is made for a single staff line with a plain rhythm. Piano music in two hands is done properly on the cloud reading, where both staves are read at once."
+          "title": "Pages beyond six",
+          "body": "A score of up to six pages finishes on your device. Page seven onwards waits for a cloud reading on the paid plans, and the plans page says how many cloud pages each one carries."
         },
         {
-          "title": "Blurry phone photos",
-          "body": "Folded pages, an angled phone shot or print that bleeds makes the reader miss stems and beams. A flat, well-lit shot or a PDF export is worth the extra minute."
+          "title": "Printed notation only",
+          "body": "Handwritten scores, tabs without a staff and text PDFs do not read. Dense polyphony and faint, low-resolution scans are where notes go missing."
         },
         {
-          "title": "Handwritten scores",
-          "body": "Pencil on manuscript paper is not printed staff notation and the reader is not built for it; expect very little to come back."
+          "title": "What a cloud page sends",
+          "body": "A cloud reading sends that one page image to the site's server. Nothing is sent on the device path, and no cloud page is included in it."
         },
         {
-          "title": "Scanned tab and percussion parts",
-          "body": "Tab-only and drum-clef pages are not this reader's job."
-        }
-      ]
-    },
-    {
-      "id": "before-you-trust-it",
-      "title": "What to check in the draft",
-      "body": "Play your source once through against the draft before you download it; the first wrong note is usually in the bar you would have guessed.",
-      "items": [
-        {
-          "title": "Flagged measures first",
-          "body": "The bars the reader is least sure of are marked, so start your check where the tool is unsure rather than from the top."
-        },
-        {
-          "title": "Bar lines and repeats",
-          "body": "A missed repeat sign or a pickup bar throws every later bar off; check those in the draft before correcting single notes."
-        },
-        {
-          "title": "Pickup notes and tied notes",
-          "body": "Two tied notes are played as one sustained note, so if they arrive as one long note the phrasing on playback is unchanged."
-        },
-        {
-          "title": "Before you download",
-          "body": "Exporting the MIDI file is one step and needs no account; the [privacy page](/privacy/) says what happens to a page you add and what is kept."
+          "title": "Text that prints as a word",
+          "body": "A printed time signature and key signature come through and set the bars. A tempo marking printed as \"Allegro\" can land at the reader's default speed, so check the tempo in your software before you rehearse it."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Does the download work in my DAW?",
-      "answer": "Yes. The result is a standard MIDI file, and a standard MIDI player or a DAW opens it without a plugin. It carries notes and timing, not printed text or dynamics."
+      "question": "Does the MIDI file keep repeats and the tempo?",
+      "answer": "Repeats, key changes and a printed tempo number come through, and playback follows them. A tempo marking written as a word can arrive at the default speed, so open the tempo in your DAW and set it to the one on the page. [Klangio Scan2Notes](https://klang.io/scan2notes/) scans printed scores too; we read its page on 10 Dec 2026."
     },
     {
-      "question": "Does my score get uploaded?",
-      "answer": "Not on the free path: recognition runs in your browser, processed on your device, and the file you add is never uploaded. The cloud reading is the exception, and it sends the pages you choose to the site's server. [Pricing](/pricing/) lists what each cloud plan covers."
+      "question": "Can I convert a phone photo of a score?",
+      "answer": "Yes, one page per photo. Take it straight on with the page flat and the light even, then choose the image file on this page. It is slow on a phone and a long score can run out of memory there, so a laptop is safer past a couple of pages."
     },
     {
-      "question": "Does a MusicXML export exist?",
-      "answer": "No. The only download here is the MIDI file. A notation program that accepts MusicXML can usually import MIDI instead; a score you want as editable notation is a later feature, not something this page hides behind a plan."
+      "question": "Do I need an account to convert a score?",
+      "answer": "No. The device path takes no sign-in, no count and no payment before the first use. Signing in happens only when you buy a cloud reading, because the purchase is tied to an email."
     },
     {
-      "question": "What makes a page read badly?",
-      "answer": "Folded paper, a shot taken at an angle, print that bleeds into the staves, or chords packed tight. The reader marks the measures it is least sure of instead of guessing silently, so the flags tell you where your own ear has to decide."
+      "question": "Which program opens the .mid on a Mac or an iPad?",
+      "answer": "GarageBand opens it directly, and a digital piano or keyboard app that accepts standard MIDI files loads it from a stick or the file browser. On a computer MuseScore opens it for editing, and Logic imports it as separate tracks."
     },
     {
-      "question": "Can I use the file in a recording, a lesson handout or a video?",
-      "answer": "The tool gives you a file; what you may do with the music in it is the publisher's call, not the tool's. A public domain score or one you wrote yourself is the simple case. For a protected piece, check the rights before you publish or record."
+      "question": "What happens to a score with pencil marks on it?",
+      "answer": "A pencilled fingering or a circled note is usually ignored, but a printed note under a heavy mark can drop out. Treat marked-up pages as the ones to check in the review view, bar by bar, before you trust the file."
+    },
+    {
+      "question": "Why do some bars come back wrong?",
+      "answer": "Recognition is a best reading, not a transcription promise. The open project behind this reader reports a note-level precision under 80% on its own 30-page test, so a few bars per score need a hand. The flagged measures list is where those bars show up first."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Sheet Music to MIDI",
-    "url": "https://site.example/",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web browser",
-    "description": "Turns a printed score PDF or photo into a playable, editable MIDI file.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Sheet Music to MIDI"
-    },
-    "featureList": "Reads a printed score in the browser, plays the draft beside the source, corrects notes, downloads a standard MIDI file"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "name": "Sheet Music to MIDI",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "Sheet Music to MIDI",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern browser",
+        "description": "Converts a printed sheet-music PDF or photo into a playable draft and a downloadable standard MIDI file, with the reading done in the visitor's own browser.",
+        "featureList": [
+          "Printed sheet-music PDF, PNG, JPG, WebP or TIFF input",
+          "On-device reading of scores up to six pages",
+          "Playback with the original page beside the draft",
+          "Flagged measures to review",
+          "Standard MIDI file download with one track per staff"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD",
+          "description": "Scores up to six pages convert on the visitor's own device without an account."
+        },
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#org",
+        "name": "Sheet Music to MIDI",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the MIDI file keep repeats and the tempo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Repeats, key changes and a printed tempo number come through, and playback follows them. A tempo marking written as a word can arrive at the default speed, so open the tempo in your DAW and set it to the one on the page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert a phone photo of a score?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, one page per photo. Take it straight on with the page flat and the light even, then choose the image file on this page. It is slow on a phone and a long score can run out of memory there, so a laptop is safer past a couple of pages."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to convert a score?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The device path takes no sign-in, no count and no payment before the first use. Signing in happens only when you buy a cloud reading, because the purchase is tied to an email."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which program opens the .mid on a Mac or an iPad?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GarageBand opens it directly, and a digital piano or keyboard app that accepts standard MIDI files loads it from a stick or the file browser. On a computer MuseScore opens it for editing, and Logic imports it as separate tracks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to a score with pencil marks on it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A pencilled fingering or a circled note is usually ignored, but a printed note under a heavy mark can drop out. Treat marked-up pages as the ones to check in the review view, bar by bar, before you trust the file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do some bars come back wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Recognition is a best reading, not a transcription promise. The open project behind this reader reports a note-level precision under 80% on its own 30-page test, so a few bars per score need a hand. The flagged measures list is where those bars show up first."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

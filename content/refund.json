@@ -1,96 +1,126 @@
 {
   "title": "Refund Policy | Sheet Music to MIDI",
-  "description": "When Sheet Music to MIDI refunds a plan: the 14-day window, what used pages change, how to ask through the form, and when a refund is not owed.",
-  "h1": "Refund Policy",
-  "heroText": "This page explains when a plan is refunded, how to ask for one, and when a refund is not owed, for Pro, Studio and the 48-Hour Pass alike.",
-  "ctas": [],
+  "description": "When Sheet Music to MIDI refunds a plan, what is not refundable, how the first-month price and the 3-Day Pass are treated, and how long a refund takes.",
+  "h1": "Refund policy",
+  "heroText": "Sheet Music to MIDI converts a printed sheet-music PDF or image entirely in your browser into a playable, reviewable score and a downloadable MIDI file. This page says which charges are repayable and how to ask.",
+  "ctas": [
+    {
+      "label": "Ask for a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "window",
-      "title": "The 14-day window",
-      "body": "Ask within 14 days of the charge. With no cloud score page used in that time, the refund is in full.",
+      "id": "what-is-refundable",
+      "title": "What we refund",
+      "body": "",
       "items": [
         {
-          "title": "Pages already used",
-          "body": "Once cloud score pages have been used, the share of the charge they cover is kept and the unused share is refunded."
+          "title": "A conversion that failed",
+          "body": "If the converter returned an error, an empty result or a score that plainly is not the page you sent, write in and the conversion goes back on your allowance."
         },
         {
-          "title": "After the window",
-          "body": "A charge older than 14 days is not refunded. The plan can still be cancelled so it does not renew, which [pricing](/pricing/) explains."
+          "title": "A charge you did not mean",
+          "body": "A renewal you meant to cancel before its date, and a duplicate payment, are refunded once the Waffo record shows them."
+        },
+        {
+          "title": "Your statutory right",
+          "body": "Where consumer law in your country gives a cancellation right on a digital service, we honour it under the rules that apply to a service already started."
+        }
+      ]
+    },
+    {
+      "id": "what-is-not",
+      "title": "What is not refundable",
+      "body": "",
+      "items": [
+        {
+          "title": "Conversions already used",
+          "body": "A conversion that returned a score is spent, even if you never downloaded the MIDI file. That conversion is the work you bought."
+        },
+        {
+          "title": "A wrong result you could fix",
+          "body": "A misread key signature or a missing tempo marking is what the review step is for: correct the measure and export again. It is not on its own a failed conversion."
+        },
+        {
+          "title": "Unused days of a pass",
+          "body": "The 3-Day Pass charges once and ends after 3 days. Conversions left inside those 3 days are not repayable."
+        }
+      ]
+    },
+    {
+      "id": "intro-and-yearly",
+      "title": "Intro price and yearly plans",
+      "body": "",
+      "items": [
+        {
+          "title": "The first month",
+          "body": "A new customer pays $2.99 for the first month once. The charge after it is $7.99, and refunding the intro month does not by itself end the plan."
+        },
+        {
+          "title": "A yearly plan, part used",
+          "body": "A refund after the first month of a yearly plan is worked out as a monthly plan for the months used, and the remaining months are repaid."
+        },
+        {
+          "title": "Where to ask",
+          "body": "One message through [the contact form](/contact/) with the email on the account, the plan name and the charge date covers it."
         }
       ]
     },
     {
       "id": "how-to-ask",
       "title": "How to ask",
-      "body": "Send the request through the [contact form](/contact/) and it is answered in the order it arrives, one person at a time.",
+      "body": "",
       "items": [
         {
-          "title": "What to include",
-          "body": "The account's sign-in, the date and amount of the charge, and the plan's name. A refund asked for because a reading looked wrong also needs the page you sent."
+          "title": "One message",
+          "body": "Send it through [the contact form](/contact/) with the email on the account, the plan name and the date Waffo charged you."
         },
         {
-          "title": "Where the money goes",
-          "body": "Back to the card or account that paid, in the currency of the charge. How many days it takes is the payment provider's."
-        }
-      ]
-    },
-    {
-      "id": "not-refunded",
-      "title": "When a refund is not owed",
-      "body": "Two cases sit outside the window above.",
-      "items": [
-        {
-          "title": "A closed account",
-          "body": "An account closed for sharing pages, scraping or reselling keeps no refund for the period it was in. The [terms of service](/terms/) list what brings that."
+          "title": "What happens next",
+          "body": "We answer within a few days. An agreed refund goes back through Waffo to the method you paid with."
         },
         {
-          "title": "A page that was read",
-          "body": "A cloud score page that was read and returned counts as delivered. If the reading looks wrong, the page is looked at again rather than refunded a second time."
-        }
-      ]
-    },
-    {
-      "id": "cancelling",
-      "title": "Cancelling instead",
-      "body": "Cancelling stops the next charge, and the plan runs to the date it was paid to.",
-      "items": [
-        {
-          "title": "Monthly and yearly",
-          "body": "Pro and Studio cancel from the account at any time, and its cloud score pages stay usable to the end of the paid period."
-        },
-        {
-          "title": "The 48-Hour Pass",
-          "body": "The pass has no renewal. It ends after its 2 days, with its pages usable only in that time."
+          "title": "Cancelling is separate",
+          "body": "Cancelling the renewal is its own step, and [the terms of service](/terms/) say how cancelling leaves the rest of your period intact."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "I used one cloud score page. What is refunded?",
-      "answer": "The charge less the share that page covers. Ask within 14 days of the charge through the contact form, and give the page you sent."
+      "question": "How long does a refund take to arrive?",
+      "answer": "Once we agree it, the refund is issued through Waffo and lands back on the original payment method. Your bank or card issuer usually takes a few more business days to show it, and that part is out of our hands."
     },
     {
-      "question": "How many days does a refund take?",
-      "answer": "It goes to the card or account that paid and the payment provider decides how many days it takes to appear."
-    },
-    {
-      "question": "I bought a year and stopped using it. What applies?",
-      "answer": "The 14-day window from the yearly charge. Inside it, the refund covers the pages you did not use, worked out from the pages left."
-    },
-    {
-      "question": "Does a wrong reading get my page back?",
-      "answer": "No. Send the page and what you expected through the contact form. The page is read again by the same cloud model; a page that fails the same way is refunded."
+      "question": "Can I get a refund and keep my account?",
+      "answer": "Yes. A refund and a cancelled renewal do not close the account. The browser converter at [the converter](/) stays open to you after the refund, and you can buy a plan again when you need to convert another score."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy | Sheet Music to MIDI",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Sheet Music to MIDI"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/refund/#webpage",
+        "url": "https://site.example/refund/",
+        "name": "Refund Policy | Sheet Music to MIDI",
+        "description": "When Sheet Music to MIDI refunds a plan, what is not refundable, how the first-month price and the 3-Day Pass are treated, and how long a refund takes.",
+        "inLanguage": "en",
+        "about": {
+          "@id": "https://site.example/#organization"
+        },
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Sheet Music to MIDI",
+        "url": "https://site.example/"
+      }
+    ]
   }
 }

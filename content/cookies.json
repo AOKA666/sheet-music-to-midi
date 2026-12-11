@@ -1,120 +1,106 @@
 {
   "title": "Cookie Policy | Sheet Music to MIDI",
-  "description": "The cookies Sheet Music to MIDI sets, what each does and how long it lasts, and how to refuse the measuring ones without losing the device reading.",
-  "h1": "Cookie Policy",
-  "heroText": "Sheet Music to MIDI sets a small number of cookies. None of them is needed to read a score on your own device, and that reading sets none.",
-  "ctas": [],
+  "description": "The cookies Sheet Music to MIDI sets, what each one does, which ones checkout adds, and how to refuse them without losing the tool.",
+  "h1": "Cookie policy",
+  "heroText": "Sheet Music to MIDI uses a handful of cookies and no advertising trackers. This page lists them by what each one does and how long it lives, names the ones Waffo adds at checkout, and says how to refuse them without losing the tool.",
+  "ctas": [
+    {
+      "label": "Ask about a cookie",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-cookies-do-here",
-      "title": "What cookies do here",
-      "body": "Two jobs: keeping you signed in when you buy cloud score pages, and measuring which pages get read. The device reading needs no cookie and sets none.",
+      "id": "essential",
+      "title": "Cookies the site needs",
+      "body": "",
       "items": [
         {
-          "title": "Sign-in",
-          "body": "Set when you sign in at checkout, so a plan attaches to the right account and the page balance is right."
+          "title": "Keeping you signed in",
+          "body": "If you buy a plan, a session cookie remembers the account so the cloud reader can count your allowance. It lasts until you sign out or the session expires."
         },
         {
-          "title": "Measurement",
-          "body": "Records which pages are opened and where readers stop, so the copy and the tool can be improved. It holds no score and no payment detail."
-        },
-        {
-          "title": "Nothing for advertising",
-          "body": "No advertising cookie is set, and no score read on your device produces a cookie, because that score never leaves the browser."
+          "title": "Remembering a choice",
+          "body": "A small cookie remembers whether you dismissed the cookie notice, so it does not greet you on every visit."
         }
       ]
     },
     {
-      "id": "the-list",
-      "title": "The cookies",
-      "body": "One row is one cookie and the reason it exists.",
-      "table": {
-        "caption": "Cookies set by Sheet Music to MIDI",
-        "columns": [
-          "Cookie",
-          "Purpose",
-          "How long",
-          "Can be refused"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Session",
-              "Keeps you signed in during checkout and while you use cloud score pages",
-              "Until you sign out",
-              "No"
-            ]
-          },
-          {
-            "cells": [
-              "Page balance",
-              "Shows how many cloud score pages are left this month",
-              "To the end of the month",
-              "No"
-            ]
-          },
-          {
-            "cells": [
-              "Measurement",
-              "Counts a page view and how far the page was read",
-              "One year",
-              "Yes"
-            ]
-          },
-          {
-            "cells": [
-              "Choice",
-              "Remembers that you refused the measurement cookie",
-              "One year",
-              "Not needed"
-            ]
-          }
-        ],
-        "lastCheckedAt": "2026-12-10"
-      }
-    },
-    {
-      "id": "choosing",
-      "title": "Changing your choice",
-      "body": "The measurement cookie can be refused, and a refusal already given can be taken back. Clearing the browser's cookies clears all four.",
+      "id": "measurement",
+      "title": "Counting visits",
+      "body": "",
       "items": [
         {
-          "title": "What refusing costs",
-          "body": "Nothing in the tool. A score read on your device reads the same, and cloud score pages are bought and read as before."
+          "title": "Page views only",
+          "body": "The site counts which pages are opened and which buttons are pressed. The count is aggregated, it does not follow you to another site, and the score you are working on is never part of it."
         },
         {
-          "title": "Checkout",
-          "body": "The payment provider sets its own cookies while checkout is open, under its own policy and not this one."
+          "title": "Declining it",
+          "body": "You can refuse the counting cookie at the notice and the site works in full without it. No result is held back because measurement is off."
         }
       ]
     },
     {
-      "id": "more",
-      "title": "Where the rest is explained",
-      "body": "What the site holds about scores and accounts, and for how long, is in the [privacy policy](/privacy/). Questions about cookies go through the [contact form](/contact/)."
+      "id": "checkout-cookies",
+      "title": "Cookies at checkout",
+      "body": "",
+      "items": [
+        {
+          "title": "Added by Waffo",
+          "body": "Waffo sets its own cookies when you open checkout, to keep a payment session straight and to prevent fraud. They end with the checkout, and [the pricing page](/pricing/) is where a plan is chosen."
+        },
+        {
+          "title": "Nothing else is shared",
+          "body": "No advertising network receives a cookie from this site. A page processed in your browser never reaches a server, so no cookie choice can change what happens to it."
+        }
+      ]
+    },
+    {
+      "id": "managing",
+      "title": "Turning cookies off",
+      "body": "",
+      "items": [
+        {
+          "title": "In your browser",
+          "body": "Every browser can block or delete cookies per site. Blocking the session cookie signs you out; blocking the rest changes nothing about the tool."
+        },
+        {
+          "title": "A cookie this page does not name",
+          "body": "Write through [the contact form](/contact/) with its name and we will answer what set it."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Do I need cookies to convert sheet music to MIDI?",
-      "answer": "Not for a reading on your device, which sets no cookie. Cookies are set when you sign in to buy cloud score pages, and to measure pages."
-    },
-    {
-      "question": "How long does each cookie last?",
-      "answer": "The session cookie ends when you sign out. The page balance cookie ends with the month, and the measurement and choice cookies last a year."
-    },
-    {
-      "question": "Can I change my mind after refusing the measurement cookie?",
-      "answer": "Yes. The cookie box remembers the refusal for a year and lets you take it back, without touching your plan or your page balance."
+      "question": "Does refusing cookies stop the tool?",
+      "answer": "No. A page read on your own device needs no cookie at all: [the converter](/) opens a sheet music PDF or an image and returns a MIDI file with nothing stored. Only a cloud page read depends on the session cookie that holds your account, and the [privacy policy](/privacy/) covers what that account involves."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy | Sheet Music to MIDI",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Sheet Music to MIDI"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/cookies/#webpage",
+        "url": "https://site.example/cookies/",
+        "name": "Cookie Policy | Sheet Music to MIDI",
+        "description": "The cookies Sheet Music to MIDI sets, what each one does, which ones checkout adds, and how to refuse them without losing the tool.",
+        "inLanguage": "en",
+        "about": {
+          "@id": "https://site.example/#organization"
+        },
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Sheet Music to MIDI",
+        "url": "https://site.example/"
+      }
+    ]
   }
 }

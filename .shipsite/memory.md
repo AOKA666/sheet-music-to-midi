@@ -21,4 +21,4 @@ _(none yet)_
 - 2026-12-10 · 工具首屏的播放键在播放态必须同时改文字、图标与 aria-label 为 Pause；手机页眉在 900px 以下要收成标记 + 词标 + 菜单抽屉，否则 390 宽必横向溢出（实测溢出 608px）。 — why: 本次首页首屏实测回报这两条：播放态 aria-label 仍是 Play、手机导航把页面撑出视口；已写入 design_system 的 play-control 与 navigationModel。 (from run_b4bff294-db0-design)
 
 ## Lessons
-_(none yet)_
+- 2026-12-11 · 首页首屏实测后的五条硬约束：全站不要 1px 分割线（页眉靠底色、Options 靠 #221C17 填充分开）；主按钮 hover 不许加深填充（深红加深会让边缘掉到 3:1 以下，改 2px 纸白边 + 上浮 1px）；字段边 #8C7A63、纸面上次按钮边 #7A6450；工具必须有画出来的 error 态（data-state="error"）；字号只留 13/15/17/21/clamp 五级。 — why: run_b4bff294-db0-design 的渲染 measured_broken 逐条报出：design-tell:hairline 两处细线、controls:contrast 主按钮 hover 2.6:1/字段边 1.5:1/Stop 边 1.5:1、motion:arrival 结果无入场、tool-states:error 缺错误态、type_read 九种字号；这些已写入 design_system.components 与正文修正一节，下一轮不要再犯。 (from run_ccd95be3-930-design)

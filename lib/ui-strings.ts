@@ -10,161 +10,26 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
+// A new language is then a data change: add its entry below and its pages
+// under /{code}/, and no component changes.
 //
 // The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // chrome
-  skipLink: "Skip to content",
-  navLabel: "Site",
-  openMenu: "Open menu",
-  closeMenu: "Close menu",
-  footerLabel: "Footer",
-  homeLabel: "Sheet Music to MIDI home",
-  faqTitle: "Questions players ask",
-  checkedLabel: "Checked",
-  backToTool: "Read another score",
-
-  // the tool, before a score
-  toolName: "Score to MIDI",
-  fileLabel: "Score file",
-  dropTitle: "Drop your score here",
-  dropHint: "A PDF or a photo of the page, read on your device — never uploaded.",
-  chooseFile: "Choose file",
-  chooseAnother: "Choose another file",
-  loadDemo: "Load a demo score",
-  demoCredit: "Example: an original exercise, released under CC0 1.0 (public domain).",
-  startIdle: "Add a score first",
-  startReady: "Read this score",
-  whatComesBack: "What comes back",
-  whatRoll: "A piano roll of every bar the reader found",
-  whatFlag: "The bars it is unsure of, marked in yellow",
-  whatFile: "A standard MIDI file you play here",
-
-  // the tool, while it reads
-  stageRender: "Rendering page {page} of {total}",
-  stageRead: "Reading the staves, page {page} of {total}",
-  stageBuild: "Writing the draft",
-  workingHint: "The reading runs in your browser, so a long score takes a while. Your file does not leave this device.",
-
-  // the tool, answered
-  summary: "{bars} bars · {tempo} BPM · {parts} parts",
-  summaryNoBars: "0 bars · {pages} pages read",
-  summaryNoBarsCut: "0 bars · read {read} of {total} pages",
-  limitPages: "Free reads {free} pages per score, so this {total}-page file was read up to page {read}.",
-  limitPlans: "Pages past the free 12 need the cloud reader: Pro reads up to 120 pages a month.",
-  limitSee: "See plans",
-  limitCardTitle: "Free reads {free} pages of this {total}-page score. Pro reads up to 120 cloud pages a month.",
-  limitFreeLabel: "Free",
-  limitPaidLabel: "Pro",
-  limitWorkaround: "The first 12 pages still read free: start with the pages that have the music.",
-  buyTier: "Get {plan} — {price}",
-  perYearShort: "a year",
-  noStaves: "No printed staff notation turned up on these {pages} pages. It reads as text and figures rather than a score — try a page of music instead.",
-  play: "Play",
-  pause: "Pause",
-  seek: "Playback position",
-  exportMidi: "Export MIDI",
-  exportEmptyHint: "Nothing was transcribed, so there is no MIDI file to export. A PDF with a text layer or a sharp photo of the printed page reads best — or open the demo score.",
-  tryAnother: "Try another score",
-  tempo: "Tempo",
-  bpm: "BPM",
-  flaggedBars: "{count} bars need a look",
-  flaggedNone: "Every bar came out sure on this read.",
-  rollCaption: "The draft: {bars} bars, numbered along the top, the bars the reader is unsure of in yellow.",
-  selected: "Bar {bar} · {pitch}",
-  semitoneUp: "Up a semitone",
-  semitoneDown: "Down a semitone",
-  deleteNote: "Delete this note",
-  clearSelection: "Close the note editor",
-  sourceAlt: "The page you loaded, shown small beside the draft",
-  audioBlocked: "Your browser blocked the audio. Press Play once more.",
-  pagesRead: "{count} pages read",
-  totalTime: "{time} long",
-
-  // errors, each next to the control that caused it
-  errTooSmall: "This image is too small to read. Use a photo at least 1200 pixels wide.",
-  errUnsupported: "That is not a file this reader opens. Use a PDF, PNG, JPG or WebP.",
-  errDecode: "The file did not open. It may be damaged or password-protected.",
-  errEmpty: "The file came back empty. Try another copy.",
-  retry: "Try again",
-
-  // contact form
-  contactEmail: "Your email",
-  contactEmailHint: "So a reply can reach you.",
-  contactMessage: "Your message",
-  contactMessageHint: "The score page, what came out wrong, and the browser you used.",
-  contactSend: "Send message",
-  contactSending: "Sending…",
-  contactStored: "Thank you — your message is stored and will be read.",
-  contactFailed: "The message did not reach the site. Try again in a moment.",
-
-  // pricing
-  plansReady: "Prices and limits",
-  checkoutUnavailable: "Checkout is not open yet — write to us and we will tell you when it is.",
-  perMonth: "a month",
-  perYear: "a year",
-  oneTime: "one time",
-  choosePlan: "Choose {plan}",
-  processing: "Opening checkout…",
-
-  // page furniture
-  closingAction: "Read another score",
-  pricingLead: "Reading on your own device is free. Cloud score pages are the one thing you buy.",
-  billingMonthly: "Monthly",
-  billingAnnual: "Annual",
-  billingToggle: "Billing period",
-  saveYearly: "save {percent}%",
-  billedYearly: "billed {price} a year",
-  billedMonthly: "billed {price} a month",
-  perPlanColumn: "Plan",
-  legalIndex: "On this page",
-  legalPrint: "A copy you can keep",
-  readFree: "Read a score free",
-  recommended: "Picked most",
-  freeOnDevice: "free on your device",
-  perMonthShort: "a month",
-  buyPlan: "Choose {plan}",
-  billingMonthlyNote: "Monthly plans renew each month until you cancel.",
-  billingAnnualNote: "A yearly plan is billed once for the year.",
-  plansSoon: "Not on sale yet",
-  plansSoonNote:
-    "Checkout is not open yet. Reading a score on your own device is free, with no account and no card.",
-  plansRefund:
-    "Cancel any time: a plan runs to the end of the period you paid for, and cancelling stops the next charge. Within 14 days of a charge you can ask for a refund on the cloud score pages you did not use; the [refund policy](/refund/) gives the steps and the terms.",
-  resultsWeekOne: "{count} score read on this site in the last 7 days",
-  resultsWeekMany: "{count} scores read on this site in the last 7 days",
-  resultsWeekNone:
-    "No completed reading in the last 7 days yet. This count is added up from the site's own records, and nothing on it is made up.",
-  resultsWeekLoading: "Counting the readings of the last 7 days…",
-  managePlan: "Manage or cancel your plan",
-  perMonthNote: "Renews each month until you cancel.",
-  perFree: "Free, with no account and no card.",
-  perOnce: "once",
-  perOnceNote: "No renewal. Ends 48 hours after purchase.",
-  perYearBilled: "billed for the year",
-  savePct: "save {pct}%",
-  contactAsideTitle: "What makes a message useful",
-  contactAsideLead:
-    "One person reads this inbox. A message that names the score and the step that went wrong gets an answer the same or next working day.",
-  contactAsideOne:
-    "The file: what kind of score it is (PDF, a photo, a scan) and how many pages.",
-  contactAsideTwo:
-    "The step: what you pressed, what came back and what you expected instead. A screenshot helps.",
-  contactAsideThree:
-    "The browser and the device, because the reading runs on your own machine.",
-  formTitle: "Send a message",
-  formNote: "The message is stored on this site's own database and read by the person who runs it. Your score files are never part of it.",
+  // toolStart: "Start",
+  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
 /** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word. A key left out shows the
- * primary text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {};
+ * for that market, not translated word for word: its examples, units and
+ * genres are the ones its visitors know. A key left out shows the primary
+ * text, which QA reports on that locale's pages. */
+const translations: Record<string, Partial<UiStrings>> = {
+};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
@@ -173,7 +38,7 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.errTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }
