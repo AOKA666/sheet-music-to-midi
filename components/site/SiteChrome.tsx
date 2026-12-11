@@ -38,7 +38,7 @@ export function SiteHeader({ currentPath }: { currentPath?: string }) {
   const brand: ReactNode = (
     <a className="ss-brand" href="/" aria-label={t.homeLabel}>
       {siteConfig.brandLogo ? (
-        <img className="ss-brand-mark" src={siteConfig.brandLogo} alt="" width={34} height={34} />
+        <img className="ss-brand-mark brand-logo" src={siteConfig.brandLogo} alt="" width={34} height={34} />
       ) : null}
       <span className="ss-brand-word">{siteConfig.brandName}</span>
     </a>

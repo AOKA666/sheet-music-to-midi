@@ -1,31 +1,16 @@
 {
   "title": "Pricing | Sheet Music to MIDI",
-  "description": "Plans that read scanned scores with a stronger cloud model: Pro, Studio and the 3-Day Pass, with the monthly cloud page allowance and yearly options.",
+  "description": "The device reading in the converter is free and open to everyone. Cloud page reads are sold as Pro, Studio and the 3-Day Pass once the plans open for sale.",
   "h1": "Pricing for cloud page reads",
-  "heroText": "Sheet Music to MIDI is for people whose pages do not read cleanly the first time. The plans here buy cloud page reads: one page of a score put through a stronger reading on the site's server. The device reading on the home page stays open to everyone and is a different path from a cloud page read, which is never free.",
+  "heroText": "Reading a score on your own device is free and stays free. The plans listed here buy cloud page reads: one page of a score put through a stronger reading on the site's server. They are not on sale yet, so nothing on this page can be bought today.",
   "ctas": [
     {
-      "label": "Buy Pro",
-      "href": "/pricing/#plans",
+      "label": "Read a score free",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "Buy Pro yearly",
-      "href": "/pricing/#plans",
-      "primary": false
-    },
-    {
-      "label": "Buy Studio",
-      "href": "/pricing/#plans",
-      "primary": false
-    },
-    {
-      "label": "Buy Studio yearly",
-      "href": "/pricing/#plans",
-      "primary": false
-    },
-    {
-      "label": "Buy the 3-Day Pass",
+      "label": "See the plans",
       "href": "/pricing/#plans",
       "primary": false
     }
@@ -34,7 +19,7 @@
     {
       "id": "plans",
       "title": "Choose a plan",
-      "body": "A plan sells cloud page reads for one period; each card above states what its period buys. A yearly plan bills once for 12 months.",
+      "body": "A plan sells cloud page reads for one period; each card states what its period buys and what it costs. A yearly plan bills once for 12 months. Sales have not opened yet, so each card reads Not on sale yet and none of them can be bought.",
       "items": [
         {
           "title": "Pro",
@@ -53,7 +38,7 @@
     {
       "id": "compare",
       "title": "Compare the plans",
-      "body": "",
+      "body": "Prices below are the prices a plan will cost when sales open. A yearly plan carries the same allowance each month as its monthly twin and bills once for 12 months.",
       "table": {
         "caption": "What differs between the plans",
         "columns": [
@@ -122,50 +107,16 @@
         },
         {
           "title": "Keep the better reading",
-          "body": "Both readings of that page sit side by side in the review step, and you download the cleaner one as a MIDI file."
-        }
-      ]
-    },
-    {
-      "id": "upgrade-moments",
-      "title": "When the next plan up is worth it",
-      "body": "",
-      "items": [
-        {
-          "title": "A bigger stack of pages",
-          "body": "A full arrangement, or a handwritten score with flagged measures, uses reads faster than a single song. A long job runs through Pro's 120 cloud page reads quickly; Studio's cloud allowance of 400 a month is the step that keeps a whole arrangement going."
-        },
-        {
-          "title": "A term of teaching",
-          "body": "A teacher reading a set of pages every week will spend their 120 cloud page reads before the month is out. A choir director checking a whole volume is the Studio buyer, with 400 cloud pages a month."
-        },
-        {
-          "title": "One week only",
-          "body": "When a job has an end date, the pass finishes with it and nothing renews."
-        }
-      ]
-    },
-    {
-      "id": "billing-terms",
-      "title": "Billing, cancelling and refunds",
-      "body": "Checkout runs through Waffo, the site's payment provider, and charges in US dollars. A plan renews at the end of its period unless you cancel before it.",
-      "items": [
-        {
-          "title": "Cancel in your account",
-          "body": "You keep the reads left in the paid period and the plan stops renewing after it."
-        },
-        {
-          "title": "Refunds",
-          "body": "The [refund policy](/refund/) says which charges are repayable."
-        },
-        {
-          "title": "Questions about a charge",
-          "body": "The [contact form](/contact/) reaches the owner with the charge date and plan at hand."
+          "body": "The cloud reading arrives beside the one your device made, so you can check the two against the page before you download the cleaner one as a MIDI file."
         }
       ]
     }
   ],
   "faq": [
+    {
+      "question": "Do I need an account to read a score?",
+      "answer": "No. The device reading in [the converter](/) runs in your browser with no sign-in, and the file you choose never leaves your device. An account is only needed for a cloud page read, once the paid plans open for sale."
+    },
     {
       "question": "How do I cancel a monthly or yearly plan?",
       "answer": "Cancel in the account you bought with, any time before the renewal date. The plan keeps working to the end of the period you paid for and no further charge follows. A yearly plan also runs to its end, with its monthly cloud page reads delivered each month until then."
@@ -189,26 +140,58 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "Product",
+    "name": "Cloud page reads - Sheet Music to MIDI",
+    "description": "Cloud page reads for Sheet Music to MIDI: one page of a score put through the site's stronger server-side reading. Sales have not opened yet, so these offers are not purchasable today.",
+    "brand": {
+      "@type": "Brand",
+      "name": "Sheet Music to MIDI"
+    },
+    "offers": [
       {
-        "@type": "WebPage",
-        "@id": "https://site.example/pricing/#webpage",
-        "url": "https://site.example/pricing/",
-        "name": "Pricing | Sheet Music to MIDI",
-        "description": "Plans that read scanned scores with a stronger cloud model: Pro, Studio and the 3-Day Pass, with the monthly cloud page allowance and yearly options.",
-        "inLanguage": "en",
-        "about": {
-          "@id": "https://site.example/#organization"
-        },
-        "isPartOf": {
-          "@id": "https://site.example/#website"
-        }
+        "@type": "Offer",
+        "name": "Pro - monthly",
+        "price": "7.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/PreOrder",
+        "url": "/pricing/#plans",
+        "description": "120 cloud page reads each month."
       },
       {
-        "@type": "Organization",
-        "@id": "https://site.example/#organization",
-        "name": "Sheet Music to MIDI",
-        "url": "https://site.example/"
+        "@type": "Offer",
+        "name": "Pro - yearly",
+        "price": "79.90",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/PreOrder",
+        "url": "/pricing/#compare",
+        "description": "120 cloud page reads each month, billed once for 12 months."
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio - monthly",
+        "price": "19.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/PreOrder",
+        "url": "/pricing/#plans",
+        "description": "400 cloud page reads each month."
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio - yearly",
+        "price": "199.90",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/PreOrder",
+        "url": "/pricing/#compare",
+        "description": "400 cloud page reads each month, billed once for 12 months."
+      },
+      {
+        "@type": "Offer",
+        "name": "3-Day Pass",
+        "price": "2.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/PreOrder",
+        "url": "/pricing/#plans",
+        "description": "40 cloud page reads over 3 days, once."
       }
     ]
   }

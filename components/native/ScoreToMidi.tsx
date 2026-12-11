@@ -483,7 +483,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                 ) : null}
               </div>
 
-              {pageCut && notes.length > 0 ? (
+              {pageCut ? (
                 <div className="ss-limit" data-limit>
                   <p className="ss-limit-line">
                     {formatMessage(t.limitPages, { free: FREE_PAGE_LIMIT, total: pageCut.total, read: pageCut.read })}
@@ -502,6 +502,9 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                   <div className="ss-empty-actions">
                     <button type="button" className="ss-demo" onClick={() => void runDemo()}>
                       {t.loadDemo}
+                    </button>
+                    <button type="button" className="ss-export" data-export onClick={onExport}>
+                      {t.exportEmptyMidi}
                     </button>
                   </div>
                 </div>
