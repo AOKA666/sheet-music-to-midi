@@ -1,14 +1,41 @@
+// Pricing: the three plans as cards with the price that is in the approved
+// copy, the comparison table, then how a read is done, when an upgrade helps,
+// billing terms and the FAQ. Sales are paused, so no card carries a checkout
+// control: each one states its status instead.
+
+import { Section } from "../Layout";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
+import { PageShell } from "./PageShell";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { InlineText } from "./InlineText";
-import { PageSections } from "./PageSections";
-import { PlanCards } from "./PlanCards";
-import { ResultsCount } from "./ResultsCount";
+import { label } from "../../lib/labels";
+import { ContentSections, CopyTable, FaqList, PageHead, type CSection, type Item } from "./parts";
+import { RichText } from "../../lib/rich-text";
 
-// Pricing: the plans are the object of the page and sit under the headline, the
-// detail the copy carries follows in its own order, and the FAQ closes it.
+type PricingContent = {
+  h1?: string;
+  heroText?: string;
+  sections?: CSection[];
+  faq?: { question: string; answer: string }[];
+  ctas?: { label?: string; href?: string }[];
+};
+
+const PRICE = /\$\s?\d+(?:\.\d{1,2})?/;
+
+function planPrice(body?: string) {
+  if (!body) return null;
+  const found = body.match(new RegExp(PRICE.source, "g"));
+  if (!found?.length) return null;
+  const headline = found[0].replace(/\s+/g, "");
+  const rest = found.slice(1);
+  const period = /one[- ]off|\bonce\b|single/i.test(body)
+    ? "one-off"
+    : /year|annual/i.test(body)
+      ? "a year"
+      : "a month";
+  return { headline, rest, period };
+}
+
 export function PricingPage({
   content,
   config,
@@ -18,61 +45,76 @@ export function PricingPage({
   config: SiteConfig;
   route: Route;
 }) {
-  const t = uiStringsFor(config.language);
-  const h1 = (content as PageContent & { h1?: string }).h1 ?? content.title;
+  const c = content as unknown as PricingContent;
+  const language = (config as unknown as { language?: string }).language ?? "en";
+  const t = uiStringsFor(language);
+  const sections = c.sections ?? [];
+  const plansSection = sections.find((section) => section.id === "plans" || section.items?.length);
+  const faq = c.faq ?? [];
 
   return (
-    <>
-      <a className="ss-skip" href="#main">
-        {t.skipLink}
-      </a>
-      <SiteHeader config={config} route={route} />
-      <main id="main">
-        <section className="ss-doc-band">
-          <div className="ss-wrap">
-            <h1 className="ss-doc-title">{h1}</h1>
-            {content.heroText ? (
-              <p className="ss-doc-lead">
-                <InlineText text={content.heroText} />
-              </p>
-            ) : null}
-          </div>
-        </section>
+    <PageShell path={route.path}>
+      <PageHead
+        title={c.h1 ?? label(t, "pricingTitle", "Pricing")}
+        lead={c.heroText}
+        aside={
+          <p className="ss-small-note">
+            {label(
+              t,
+              "pricingStatus",
+              "Paid plans are not on sale yet. The converter on the home page works without an account and without a plan.",
+            )}
+          </p>
+        }
+      />
 
-        <div className="ss-wrap ss-pricing">
-          <PlanCards t={t} />
-          <ResultsCount t={t} />
+      {plansSection?.items?.length ? (
+        <div className="ss-plans" id="plans">
+          {plansSection.items.map((plan: Item, index) => {
+            const price = planPrice(plan.body);
+            return (
+              <article key={plan.title ?? index} className={index === 0 ? "ss-plan ss-plan--lead" : "ss-plan"}>
+                <h2 className="ss-plan-name">{plan.title}</h2>
+                {price ? (
+                  <p className="ss-plan-price">
+                    {price.headline}
+                    <span className="ss-plan-period">{price.period === "a month" || price.period === "a year" ? `/ ${price.period === "a month" ? "month" : "year"}` : "one-off"}</span>
+                  </p>
+                ) : null}
+                {price?.rest.length ? (
+                  <p className="ss-plan-note">
+                    {price.rest.map((amount) => (
+                      <span key={amount}>{amount} </span>
+                    ))}
+                  </p>
+                ) : null}
+                <p className="ss-plan-body">
+                  <RichText text={plan.body ?? ""} />
+                </p>
+                <p className="ss-plan-status">
+                  <span>{label(t, "notOnSale", "Not on sale yet")}</span>
+                </p>
+              </article>
+            );
+          })}
         </div>
+      ) : null}
 
-        <PageSections sections={content.sections} checkedLabel={t.checkedLabel} />
+      <ContentSections sections={sections} skip={[plansSection?.id ?? "plans"]} bandFrom={1} />
 
-        {content.faq?.length ? (
-          <section className="ss-section" id="faq">
-            <div className="ss-wrap">
-              <div className="ss-section-body">
-                <h2>{t.faqTitle}</h2>
-                <div className="ss-faq">
-                  {content.faq.map((item) => (
-                    <details key={item.question}>
-                      <summary>{item.question}</summary>
-                      <p>
-                        <InlineText text={item.answer} />
-                      </p>
-                    </details>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        ) : null}
+      {faq.length ? (
+        <Section id="questions" title={label(t, "faqTitle", "Questions about plans")} band>
+          <FaqList entries={faq} />
+        </Section>
+      ) : null}
 
-        <div className="ss-wrap ss-end-wrap">
-          <a className="ss-btn ss-btn--accent ss-end-action" href="/#score-tool">
-            {t.readFree}
+      <Section id="back-to-converter" className="ss-closing">
+        <div className="ss-closing-action">
+          <a className="ss-primary" href="/#converter">
+            {label(t, "ctaAgain", "Read a score now")}
           </a>
         </div>
-      </main>
-      <SiteFooter config={config} />
-    </>
+      </Section>
+    </PageShell>
   );
 }

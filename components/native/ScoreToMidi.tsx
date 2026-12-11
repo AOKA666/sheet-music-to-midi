@@ -37,6 +37,7 @@ function beatOf(note: ScoreNote, beatsPerBar: number): number {
 export function ScoreToMidi({ t }: { t: UiStrings }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [tempo, setTempo] = useState(96);
+  const [clef, setClef] = useState<"auto" | "treble" | "bass">("auto");
   const [draft, setDraft] = useState<Draft | null>(null);
   const [notes, setNotes] = useState<ScoreNote[]>([]);
   const [thumb, setThumb] = useState<string | null>(null);
@@ -185,7 +186,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       await new Promise((r) => setTimeout(r, 30));
       const typed = tempoInput.current ? Number(tempoInput.current.value) : tempo;
       const bpm = Number.isFinite(typed) ? Math.min(300, Math.max(20, Math.round(typed))) : tempo;
-      const raw = readDraft(source, bpm, (s) => setStage(s));
+      const raw = readDraft(source, bpm, (s) => setStage(s), clef === "auto" ? undefined : clef);
       // A page full of tables and rules can look like a couple of stray notes.
       // Read that as "no notation here" rather than publishing a wrong score.
       const pagesRead = Math.max(1, source.pages.length);
@@ -203,7 +204,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       positionRef.current = 0;
       setPhase("ready");
     },
-    [tempo],
+    [tempo, clef],
   );
 
   const runFile = useCallback(
@@ -251,13 +252,15 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       void runFile(file);
       return;
     }
-    // A demo score is already loaded: reading it is the visitor's start.
+    // A demo score is already loaded: a second press keeps the read it has
+    // instead of clearing a result the visitor is looking at.
     if (loadedSource) {
+      if (phase === "working" || draft) return;
       void readSource(loadedSource);
       return;
     }
     fileInput.current?.click();
-  }, [file, loadedSource, readSource, runFile]);
+  }, [draft, file, loadedSource, phase, readSource, runFile]);
 
   const onExport = useCallback(() => {
     if (!draft) return;
@@ -342,19 +345,14 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
               <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
             <p className="ss-drop-title">{t.dropTitle}</p>
-            <button type="button" className="ss-choose" onClick={() => fileInput.current?.click()}>
-              {file ? t.chooseAnother : t.chooseFile}
-            </button>
             <p className="ss-drop-hint">{t.dropHint}</p>
             <input
               id="ss-score-file"
               ref={fileInput}
               type="file"
               className="ss-file-input"
-              tabIndex={-1}
-              aria-hidden="true"
               accept="application/pdf,image/png,image/jpeg,image/webp,image/*,application/pdf"
-              data-tool-input="score-file"
+              data-tool-input="source"
               onChange={(e) => {
                 const picked = e.target.files?.[0];
                 if (!picked) return;
@@ -371,6 +369,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
             </figure>
           ) : null}
 
+          <div className="ss-settings">
           <div className="ss-field">
             <label htmlFor="ss-tempo">{t.tempo}</label>
             <div className="ss-tempo-field">
@@ -395,9 +394,26 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
             </div>
           </div>
 
+          <div className="ss-field">
+            <label htmlFor="ss-clef">{t.clef}</label>
+            <select
+              id="ss-clef"
+              className="ss-field-control ss-select"
+              value={clef}
+              data-tool-input="clef"
+              onChange={(e) => setClef(e.target.value as "auto" | "treble" | "bass")}
+            >
+              <option value="auto">{t.clefAuto}</option>
+              <option value="treble">{t.clefTreble}</option>
+              <option value="bass">{t.clefBass}</option>
+            </select>
+          </div>
+          </div>
+
           <button
             type="button"
             className="ss-primary ss-start"
+            data-tool-primary
             data-jtbd-action
             aria-disabled={file || loadedSource ? "false" : "true"}
             onClick={onStart}
@@ -533,6 +549,10 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                       {t.exportMidi}
                     </button>
                   </div>
+
+                  <p className="ss-flagged" data-transport-state>
+                    {playing ? t.transportPlaying : t.transportReady}
+                  </p>
 
                   {audioBlocked ? <p className="ss-error-line">{t.audioBlocked}</p> : null}
 
@@ -674,8 +694,11 @@ function Roll({ notes, bars, beatsPerBar, flagged, tempo, position, selected, on
       <figcaption className="ss-roll-caption">
         <span>{caption}</span>
         <span className="ss-roll-bars">
-          {Array.from({ length: Math.floor(bars / labelEvery) + 1 }).map((_, i) => (
-            <span key={`l${i}`}>{i * labelEvery + 1}</span>
+          {Array.from({ length: Math.ceil(bars / labelEvery) }).map((_, i, all) => (
+            <span key={`l${i}`}>
+              {i * labelEvery + 1}
+              {i < all.length - 1 ? " " : null}
+            </span>
           ))}
         </span>
       </figcaption>

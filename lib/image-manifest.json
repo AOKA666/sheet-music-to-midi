@@ -1,18 +1,1 @@
-{
-  "/images/score-on-the-stand.png": {
-    "width": 868,
-    "height": 1300,
-    "variants": [
-      {
-        "src": "/images/derived/score-on-the-stand.w480.avif",
-        "width": 480,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/score-on-the-stand.w480.webp",
-        "width": 480,
-        "format": "webp"
-      }
-    ]
-  }
-}
+{}

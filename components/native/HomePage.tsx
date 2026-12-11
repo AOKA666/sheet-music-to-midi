@@ -1,14 +1,32 @@
+// The home page: the first-screen comp (the headline, one sentence, then the
+// score reader as the subject), the approved sections in the owner's order, the
+// FAQ, and a closing that comes back to the tool.
+
+import { Section } from "../Layout";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { InlineText } from "./InlineText";
-import { PageSections } from "./PageSections";
+import { label } from "../../lib/labels";
 import { ScoreToMidi } from "./ScoreToMidi";
+import { PageShell } from "./PageShell";
+import { ContentSections, FaqList, type CSection } from "./parts";
 
-// The home page: the marker band carries the headline and the reader itself,
-// the way the approved first-screen comp draws it. Everything else on the page
-// answers the questions that come after a visitor has seen their own draft.
+type HomeContent = {
+  h1?: string;
+  heroText?: string;
+  ctas?: { label?: string; href?: string }[];
+  sections?: CSection[];
+  faq?: { question: string; answer: string }[];
+};
+
+/** The approved lead is several sentences long; the first one stays above the
+ *  tool (so the headline and the tool share the first screen), the rest of the
+ *  same paragraph continues directly under it. No word is changed or dropped. */
+function splitLead(text: string) {
+  const match = text.match(/^([^.]*\.)\s*([\s\S]*)$/);
+  return match ? { first: match[1], rest: match[2].trim() } : { first: text, rest: "" };
+}
+
 export function HomePage({
   content,
   config,
@@ -18,60 +36,47 @@ export function HomePage({
   config: SiteConfig;
   route: Route;
 }) {
-  const t = uiStringsFor(config.language);
-  const h1 = (content as PageContent & { h1?: string }).h1 ?? content.title;
-  const heroText = content.heroText ?? "";
-  const sentences = heroText.split(/(?<=\.)\s+/);
-  const lead = sentences[0] ?? heroText;
-  const support = sentences.slice(1).join(" ").trim();
+  const c = content as unknown as HomeContent;
+  const language = (config as unknown as { language?: string }).language ?? "en";
+  const t = uiStringsFor(language);
+  const sections = c.sections ?? [];
+  const faq = c.faq ?? [];
+  const cta = c.ctas?.[0];
+  const lead = splitLead(c.heroText ?? "");
 
   return (
-    <>
-      <a className="ss-skip" href="#main">
-        {t.skipLink}
-      </a>
-      <SiteHeader config={config} route={route} />
-      <main id="main">
-        <section className="ss-hero" id="score-tool">
-          <div className="ss-wrap">
-            <div className="ss-hero-copy">
-              <h1>{h1}</h1>
-              <p className="ss-hero-lead">{lead}</p>
-            </div>
-            <ScoreToMidi t={t} />
-            {support ? <p className="ss-hero-note">{support}</p> : null}
-          </div>
-        </section>
+    <PageShell path={route.path}>
+      <section className="ss-hero ss-lines" id="converter" aria-labelledby="converter-title">
+        <div className="ss-hero-head">
+          <h1 id="converter-title">{c.h1}</h1>
+          {lead.first ? <p className="ss-hero-lead">{lead.first}</p> : null}
+        </div>
+        <div className="ss-hero-tool">
+          <ScoreToMidi t={t} />
+        </div>
+        {lead.rest ? <p className="ss-hero-lead ss-hero-lead--after">{lead.rest}</p> : null}
+      </section>
 
-        <PageSections sections={content.sections} checkedLabel={t.checkedLabel} />
+      <ContentSections sections={sections} />
 
-        {content.faq?.length ? (
-          <section className="ss-section" id="faq">
-            <div className="ss-wrap">
-              <div className="ss-section-body">
-                <h2>{t.faqTitle}</h2>
-                <div className="ss-faq">
-                  {content.faq.map((item) => (
-                    <details key={item.question}>
-                      <summary>{item.question}</summary>
-                      <p>
-                        <InlineText text={item.answer} />
-                      </p>
-                    </details>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        ) : null}
+      {faq.length ? (
+        <Section
+          id="questions"
+          title={label(t, "faqTitle", "Questions about reading a score")}
+          band
+          className="ss-section--questions"
+        >
+          <FaqList entries={faq} />
+        </Section>
+      ) : null}
 
-        <div className="ss-wrap ss-end-wrap">
-          <a className="ss-btn ss-btn--accent ss-end-action" href="#score-tool">
-            {t.backToTool}
+      <Section id="convert-again" className="ss-closing">
+        <div className="ss-closing-action">
+          <a className="ss-primary" href="#converter">
+            {cta?.label ?? label(t, "ctaAgain", "Read another score")}
           </a>
         </div>
-      </main>
-      <SiteFooter config={config} />
-    </>
+      </Section>
+    </PageShell>
   );
 }

@@ -1,0 +1,237 @@
+// Shared renderers for the approved copy: a section's body, its points, its
+// steps and its table. Every page composes these inside the kit's Section, so a
+// fact reads the same way wherever the owner moves it.
+
+import type { ReactNode } from "react";
+import { Section } from "../Layout";
+import { RichText } from "../../lib/rich-text";
+
+export type Item = { title?: string; body?: string; label?: string; href?: string };
+export type Step = { title?: string; body?: string };
+export type CopyTable = {
+  caption?: string;
+  columns?: string[];
+  rows?: { cells: string[] }[];
+  lastCheckedAt?: string;
+};
+export type CSection = {
+  id: string;
+  title?: string;
+  body?: string;
+  items?: Item[];
+  steps?: Step[];
+  table?: CopyTable;
+};
+
+export function ItemGrid({ items, className }: { items: Item[]; className?: string }) {
+  return (
+    <ul className={className ? `ss-points ${className}` : "ss-points"}>
+      {items.map((item, i) => (
+        <li key={item.title ?? i} className="ss-point">
+          {item.title ? <h3 className="ss-point-title">{item.title}</h3> : null}
+          {item.body ? (
+            <p className="ss-point-body">
+              <RichText text={item.body} />
+            </p>
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function StepList({ steps }: { steps: Step[] }) {
+  return (
+    <ol className="ss-steps">
+      {steps.map((step, i) => (
+        <li key={step.title ?? i} className="ss-step">
+          <h3 className="ss-step-title">
+            <span className="ss-step-no" aria-hidden="true">
+              {i + 1}
+            </span>
+            {step.title}
+          </h3>
+          {step.body ? (
+            <p className="ss-step-body">
+              <RichText text={step.body} />
+            </p>
+          ) : null}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** The approved comparison table. A phone reads it as labelled rows. */
+export function CopyTable({ table }: { table: CopyTable }) {
+  const columns = table.columns ?? [];
+  const rows = table.rows ?? [];
+  if (!columns.length || !rows.length) return null;
+  return (
+    <figure className="ss-table-figure">
+      <div className="ss-table-scroll">
+        <table className="ss-table">
+          {table.caption ? <caption className="ss-table-caption">{table.caption}</caption> : null}
+          <thead>
+            <tr>
+              {columns.map((column) => (
+                <th key={column} scope="col">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, r) => (
+              <tr key={row.cells[0] ?? r}>
+                {row.cells.map((cell, c) =>
+                  c === 0 ? (
+                    <th key={c} scope="row" data-label={columns[c]}>
+                      {cell}
+                    </th>
+                  ) : (
+                    <td key={c} data-label={columns[c]}>
+                      {cell}
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {table.lastCheckedAt ? (
+        <figcaption className="ss-table-note">
+          Checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
+export function FaqList({ entries }: { entries: { question: string; answer: string }[] }) {
+  return (
+    <div className="ss-faq">
+      {entries.map((entry) => (
+        <details key={entry.question} className="ss-faq-item">
+          <summary className="ss-faq-q">{entry.question}</summary>
+          <p className="ss-faq-a">
+            <RichText text={entry.answer} />
+          </p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+/** The approved sections of a page, in the order the owner keeps them. */
+export function ContentSections({
+  sections,
+  skip,
+  bandFrom = 0,
+}: {
+  sections: CSection[];
+  skip?: string[];
+  bandFrom?: number;
+}) {
+  const shown = sections.filter((section) => !(skip ?? []).includes(section.id));
+  return (
+    <>
+      {shown.map((section, index) => (
+        <Section
+          key={section.id}
+          id={section.id}
+          title={section.title}
+          band={(bandFrom + index) % 2 === 1}
+          className={`ss-section--${section.id}`}
+        >
+          {section.body ? (
+            <p className="ss-lead">
+              <RichText text={section.body} />
+            </p>
+          ) : null}
+          {section.table ? <CopyTable table={section.table} /> : null}
+          {section.items?.length ? <ItemGrid items={section.items} /> : null}
+          {section.steps?.length ? <StepList steps={section.steps} /> : null}
+        </Section>
+      ))}
+    </>
+  );
+}
+
+/** A page head for the inner pages: the page's name once, then one lead. */
+export function PageHead({
+  title,
+  lead,
+  aside,
+  children,
+}: {
+  title: string;
+  lead?: string;
+  aside?: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="ss-page-head">
+      <div className="ss-page-head-inner">
+        <div className="ss-page-head-main">
+          <h1 className="ss-page-title">{title}</h1>
+          {lead ? (
+            <p className="ss-page-lead">
+              <RichText text={lead} />
+            </p>
+          ) : null}
+          {children}
+        </div>
+        {aside ? <div className="ss-page-head-aside">{aside}</div> : null}
+      </div>
+    </div>
+  );
+}
+
+/** Legal and reference pages: the sections with an index beside them. */
+export function LegalBody({ sections, indexLabel }: { sections: CSection[]; indexLabel: string }) {
+  return (
+    <div className="ss-legal">
+      <nav className="ss-legal-index" aria-label={indexLabel}>
+        <h2 className="ss-legal-index-title">{indexLabel}</h2>
+        <ol>
+          {sections.map((section) => (
+            <li key={section.id}>
+              <a href={`#${section.id}`}>{section.title}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <div className="ss-legal-body">
+        {sections.map((section) => (
+          <section key={section.id} id={section.id} className="ss-legal-section" aria-labelledby={`${section.id}-h`}>
+            <h2 id={`${section.id}-h`} className="ss-legal-title">
+              {section.title}
+            </h2>
+            {section.body ? (
+              <p className="ss-legal-text">
+                <RichText text={section.body} />
+              </p>
+            ) : null}
+            {section.items?.length ? (
+              <ul className="ss-legal-points">
+                {section.items.map((item, i) => (
+                  <li key={item.title ?? i}>
+                    {item.title ? <strong className="ss-legal-point-title">{item.title}</strong> : null}
+                    {item.body ? (
+                      <span className="ss-legal-point-body">
+                        <RichText text={item.body} />
+                      </span>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {section.table ? <CopyTable table={section.table} /> : null}
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}

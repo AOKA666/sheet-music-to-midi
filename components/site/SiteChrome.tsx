@@ -1,153 +1,104 @@
 "use client";
 
-// The site's shared header and footer: the brand, one row of links, the plan
-// link, and on a phone one drawer. Every page renders both.
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import type { Route, SiteConfig } from "../../lib/site-config";
+// The site's shared header and footer. The kit (components/Layout.tsx) draws the
+// row, the phone drawer and the footer columns; this file gives them this site's
+// brand, its links from lib/site-config.json and its own look (recipe-styles.ts).
 
-type Link = { label: string; href: string };
+import type { ReactNode } from "react";
+import { Footer, Header } from "../Layout";
+import { siteConfig } from "../../lib/site-config";
+import { uiStringsFor } from "../../lib/ui-strings";
 
-function normalise(path: string): string {
-  if (!path) return "/";
-  const withSlash = path.startsWith("/") ? path : `/${path}`;
-  return withSlash.length > 1 && withSlash.endsWith("/") ? withSlash.slice(0, -1) : withSlash;
-}
+const normalize = (path: string) => {
+  const trimmed = (path || "/").split("?")[0].split("#")[0].trim();
+  const withLead = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+  const noTrail = withLead.replace(/\/+$/, "");
+  return noTrail || "/";
+};
 
-
-
-export function BrandMark({ className = "ss-brand-mark" }: { className?: string }) {
+function navLink(label: string, href: string, currentPath: string | undefined) {
+  const active = currentPath ? normalize(href) === normalize(currentPath) : false;
   return (
-    <svg className={className} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-      <rect x="0.5" y="0.5" width="39" height="39" rx="9" fill="#F2B705" stroke="#16170F" strokeWidth="1" />
-      <g stroke="#16170F" strokeWidth="1.4" strokeLinecap="round">
-        <path d="M7 13h26M7 17.5h26M7 22h26M7 26.5h26" />
-      </g>
-      <g fill="#16170F">
-        <ellipse cx="15" cy="27" rx="4" ry="3.1" transform="rotate(-18 15 27)" />
-        <ellipse cx="27" cy="23.5" rx="4" ry="3.1" transform="rotate(-18 27 23.5)" />
-      </g>
-      <path d="M18.2 26.4V14.2l12.4-2.6v11.4" stroke="#16170F" strokeWidth="1.9" fill="none" strokeLinejoin="round" />
-    </svg>
+    <a
+      key={href}
+      href={href}
+      className="ss-nav-link"
+      aria-current={active ? "page" : undefined}
+    >
+      {label}
+    </a>
   );
 }
 
-export function SiteHeader({
-  config,
-  route,
-  currentPath,
-}: {
-  config: SiteConfig;
-  route?: Route;
-  /** The page's own path. A caller that already knows it passes it; it wins
-   * over the router's pathname, so a header rendered outside a route (a
-   * frozen copy, a static export) still marks the right link. */
-  currentPath?: string;
-}) {
-  const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-  const here = normalise(currentPath || pathname || route?.path || "/");
-  const logo = config.brandLogo;
-  const nav = (config.nav ?? []) as Link[];
-  const footerLinks = ((config.footerGroups ?? []) as { title: string; links: Link[] }[])
-    .flatMap((group) => group.links ?? [])
-    .filter((link, index, all) => all.findIndex((other) => other.href === link.href) === index);
-  const drawerLinks = [...nav, ...footerLinks.filter((link) => !nav.some((item) => item.href === link.href))];
-
-  return (
-    <header className="ss-header" data-site-header>
-      <div className="ss-wrap ss-header-inner">
-        <a className="ss-brand" href="/" aria-label={`${config.brandName} home`}>
-          {logo ? (
-            <img className="brand-logo" src={logo} alt="" width={38} height={38} />
-          ) : (
-            <BrandMark />
-          )}
-          <span className="ss-brand-name">{config.brandName}</span>
-        </a>
-        <nav className="ss-nav" aria-label="Main">
-          {nav.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              aria-current={normalise(link.href) === here ? "page" : undefined}
-            >
-              {link.label}
-            </a>
-          ))}
-          <a href="/contact/" aria-current={here === "/contact" ? "page" : undefined}>
-            Contact
-          </a>
-        </nav>
-        <div className="ss-header-end">
-          <a className="ss-btn" href="/pricing/">
-            Plans and pricing
-          </a>
-          <button
-            type="button"
-            className="ss-menu-btn"
-            aria-expanded={open}
-            aria-controls="site-menu"
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? "Close" : "Menu"}
-          </button>
-        </div>
-      </div>
-      {open ? (
-        <div className="ss-drawer" id="site-menu">
-          <ul>
-            {drawerLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  aria-current={normalise(link.href) === here ? "page" : undefined}
-                  onClick={() => setOpen(false)}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+/** The site's header: the brand mark, the nav links grouped close together, the
+ *  drawer on a phone. It carries the skip link every page needs. */
+export function SiteHeader({ currentPath }: { currentPath?: string }) {
+  const t = uiStringsFor(siteConfig.language);
+  const nav = siteConfig.nav ?? [];
+  const brand: ReactNode = (
+    <a className="ss-brand" href="/" aria-label={t.homeLabel}>
+      {siteConfig.brandLogo ? (
+        <img className="ss-brand-mark" src={siteConfig.brandLogo} alt="" width={34} height={34} />
       ) : null}
-    </header>
+      <span className="ss-brand-word">{siteConfig.brandName}</span>
+    </a>
+  );
+  return (
+    <div className="ss-top">
+      <a className="ss-skip" href="#content">
+        {t.skipLink}
+      </a>
+      <Header
+        brand={brand}
+        links={nav.map((link) => navLink(link.label, link.href, currentPath))}
+        menuLabel={t.openMenu}
+      />
+    </div>
   );
 }
 
-export function SiteFooter({ config }: { config: SiteConfig }) {
-  const groups = (config.footerGroups ?? []) as { title: string; links: Link[] }[];
+/** The site's footer: every page the site publishes, one column per group, then
+ *  the small print (the owner's note and the platform credit). */
+export function SiteFooter({ currentPath }: { currentPath?: string }) {
+  const groups = siteConfig.footerGroups ?? [];
+  const year = new Date().getFullYear();
   return (
-    <footer className="ss-footer" data-site-footer>
-      <div className="ss-wrap">
-        <div className="ss-footer-grid">
-          <div>
-            <div className="ss-footer-brand">
-              <BrandMark />
-              <span className="ss-brand-name">Sheet music to MIDI</span>
-            </div>
-            <p className="ss-footer-note">{config.footerNote}</p>
+    <div className="ss-bottom">
+      <Footer
+        smallprint={
+          <>
+            <span className="ss-small-copy">
+              © {year} {siteConfig.brandName}
+            </span>
+            {siteConfig.footerNote ? (
+              <span className="ss-small-note">{siteConfig.footerNote}</span>
+            ) : null}
+            <a className="ss-small-link" href="https://shipsite.ai" rel="noopener">
+              Built with Shipsite
+            </a>
+          </>
+        }
+      >
+        {groups.map((group) => (
+          <div className="ss-footer-col" key={group.title}>
+            <h2 className="ss-footer-title">{group.title}</h2>
+            <ul className="ss-footer-links">
+              {group.links.map((link) => (
+                <li key={link.href + link.label}>
+                  <a
+                    href={link.href}
+                    aria-current={
+                      currentPath && normalize(link.href) === normalize(currentPath) ? "page" : undefined
+                    }
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          {groups.map((group) => (
-            <div key={group.title}>
-              <h2>{group.title}</h2>
-              <ul>
-                {(group.links ?? []).map((link) => (
-                  <li key={link.href}>
-                    <a href={link.href}>{link.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <div className="ss-footer-small">
-          <span>
-            © {new Date().getFullYear()} {config.brandName}
-          </span>
-          <span>Your score is read on your own device.</span>
-        </div>
-      </div>
-    </footer>
+        ))}
+      </Footer>
+    </div>
   );
 }

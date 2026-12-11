@@ -1,13 +1,22 @@
+// Contact: the message form is the page's subject, beside what to write about
+// and what the converter cannot help with.
+
+import { Section } from "../Layout";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { label } from "../../lib/labels";
 import { ContactForm } from "./ContactForm";
-import { InlineText } from "./InlineText";
-import { PageSections } from "./PageSections";
+import { ItemGrid, PageHead, StepList, type CSection } from "./parts";
+import { PageShell } from "./PageShell";
+import { RichText } from "../../lib/rich-text";
 
-// Contact: the form is what the visitor came for, so it holds the first screen
-// beside the short list of what makes a message actionable.
+type ContactContent = {
+  h1?: string;
+  heroText?: string;
+  sections?: CSection[];
+};
+
 export function ContactPage({
   content,
   config,
@@ -17,51 +26,47 @@ export function ContactPage({
   config: SiteConfig;
   route: Route;
 }) {
-  const t = uiStringsFor(config.language);
-  const h1 = (content as PageContent & { h1?: string }).h1 ?? content.title;
+  const c = content as unknown as ContactContent;
+  const language = (config as unknown as { language?: string }).language ?? "en";
+  const t = uiStringsFor(language);
+  const sections = c.sections ?? [];
 
   return (
-    <>
-      <a className="ss-skip" href="#main">
-        {t.skipLink}
-      </a>
-      <SiteHeader config={config} route={route} />
-      <main id="main">
-        <section className="ss-doc-band">
-          <div className="ss-wrap">
-            <h1 className="ss-doc-title">{h1}</h1>
-            {content.heroText ? (
-              <p className="ss-doc-lead">
-                <InlineText text={content.heroText} />
-              </p>
-            ) : null}
-          </div>
-        </section>
+    <PageShell path={route.path}>
+      <PageHead title={c.h1 ?? label(t, "contactTitle", "Contact")} lead={c.heroText} />
 
-        <div className="ss-wrap ss-contact-wrap">
-          <div className="ss-contact-grid">
+      <div className="ss-contact-layout">
+        <div className="ss-contact-form-wrap" id="message-form">
+          <div className="ss-contact-card">
             <ContactForm t={t} />
-            <aside className="ss-aside">
-              <h2>{t.contactAsideTitle}</h2>
-              <p>{t.contactAsideLead}</p>
-              <ul>
-                <li>{t.contactAsideOne}</li>
-                <li>{t.contactAsideTwo}</li>
-                <li>{t.contactAsideThree}</li>
-              </ul>
-            </aside>
           </div>
         </div>
 
-        <PageSections sections={content.sections} checkedLabel={t.checkedLabel} />
+        <div className="ss-contact-aside">
+          {sections.map((section) => (
+            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-h`}>
+              <h2 className="ss-contact-aside-title" id={`${section.id}-h`}>
+                {section.title}
+              </h2>
+              {section.body ? (
+                <p className="ss-lead">
+                  <RichText text={section.body} />
+                </p>
+              ) : null}
+              {section.items?.length ? <ItemGrid items={section.items} /> : null}
+              {section.steps?.length ? <StepList steps={section.steps} /> : null}
+            </section>
+          ))}
+        </div>
+      </div>
 
-        <div className="ss-wrap ss-end-wrap">
-          <a className="ss-btn ss-btn--accent ss-end-action" href="/#score-tool">
-            {t.backToTool}
+      <Section id="back-to-converter" className="ss-closing">
+        <div className="ss-closing-action">
+          <a className="ss-secondary" href="/#converter">
+            {label(t, "ctaAgain", "Read a score now")}
           </a>
         </div>
-      </main>
-      <SiteFooter config={config} />
-    </>
+      </Section>
+    </PageShell>
   );
 }

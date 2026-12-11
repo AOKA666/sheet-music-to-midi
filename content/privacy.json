@@ -1,64 +1,138 @@
 {
   "title": "Privacy Policy | Sheet Music to MIDI",
-  "description": "How Sheet Music to MIDI handles your score: the device reading is processed in your browser and the file is never uploaded; only cloud score pages go to the server.",
-  "h1": "Privacy Policy",
-  "heroText": "This policy covers what Sheet Music to MIDI does with the score you bring, with the pages you buy, and with the few details an account and a checkout need.",
-  "ctas": [],
+  "description": "What Sheet Music to MIDI keeps and what it never sees: files read on your device stay there, cloud page reads upload one page, and you can ask for deletion.",
+  "h1": "Privacy policy",
+  "heroText": "Sheet Music to MIDI reads a score two ways, and they treat your file differently. This page sets out that difference, what else the site keeps, and how to get anything of yours deleted.",
+  "ctas": [
+    {
+      "label": "Read the terms of service",
+      "href": "/terms/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "your-score",
-      "title": "Your score",
-      "body": "Reading on your own device is processed in your browser, and that file never leaves it. A cloud score page is different: the page you send goes to the site's server.",
+      "id": "device-path",
+      "title": "Scores read on your device",
+      "body": "",
       "items": [
         {
-          "title": "On your device",
-          "body": "A printed staff notation page, a sheet music PDF or a photo of a handwritten score is read in your browser: processed in your browser means nothing from that reading is uploaded, stored or sent anywhere."
+          "title": "Nothing is uploaded",
+          "body": "A [sheet music PDF](/), PNG, JPG, WebP or TIFF opened in the free tool is decoded and read in your browser. The page images and the score they build stay in its memory, and closing the tab clears them."
+        },
+        {
+          "title": "No account, no count",
+          "body": "The device reading needs no sign-in and no usage meter. It never reaches a server, so there is nothing for the site to count or keep."
+        },
+        {
+          "title": "Where the work happens",
+          "body": "The reading and the MIDI file you download are both produced in your browser, which is why a long scanned score slows the tab rather than a queue."
         }
       ]
     },
     {
-      "id": "account-and-payment",
-      "title": "Account and payment",
-      "body": "An account exists only when you buy. It holds your sign-in and your page balance.",
+      "id": "cloud-path",
+      "title": "Cloud page reads",
+      "body": "",
       "items": [
         {
-          "title": "Sign-in",
-          "body": "Checkout asks you to sign in so the plan attaches to you. Reading on your own device asks for no account and leaves no record of which score you read."
+          "title": "What is sent",
+          "body": "A cloud page read uploads the page images you select for it and nothing else from the score. A stronger cloud model reads those pages on our server and returns its reading."
+        },
+        {
+          "title": "Why the difference exists",
+          "body": "Clean printed staff notation usually reads well on your device. A faded photocopy or a hand-scrawled tempo marking is where a second reader earns its place, and that reader is a server, so the page travels."
+        },
+        {
+          "title": "Who else sees it",
+          "body": "The model performing the cloud reading runs under a contract with our model provider, acting on our instructions as a processor. We do not sell your pages and do not use them to train a model of our own."
+        }
+      ]
+    },
+    {
+      "id": "what-we-keep",
+      "title": "What the site keeps",
+      "body": "",
+      "table": {
+        "caption": "Data Sheet Music to MIDI holds",
+        "columns": [
+          "Data",
+          "Why",
+          "Kept for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Your email address",
+              "To run your account and send receipts",
+              "While your account is open"
+            ]
+          },
+          {
+            "cells": [
+              "Plan, period and reads used",
+              "To deliver the allowance you paid for",
+              "As long as tax and accounting rules require"
+            ]
+          },
+          {
+            "cells": [
+              "Page images from a cloud read",
+              "To return the reading and to fix a failure you report",
+              "Up to 30 days, then deleted"
+            ]
+          },
+          {
+            "cells": [
+              "A message sent through the contact form",
+              "To answer you",
+              "12 months from the last reply"
+            ]
+          },
+          {
+            "cells": [
+              "Payment records",
+              "Held by Waffo, the payment provider, which controls your card details",
+              "Per Waffo's own retention, not ours"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "cookies-and-analytics",
+      "title": "Cookies and measurement",
+      "body": "The site sets a few cookies to keep you signed in and to count page views. What each one does sits on [the cookie policy](/cookies/).",
+      "items": [
+        {
+          "title": "No advertising cookies",
+          "body": "Nothing here profiles you across other sites, and the score you are working on is never part of what is counted."
         },
         {
           "title": "Payment",
-          "body": "Card details go to the payment provider during checkout, not to Sheet Music to MIDI. The site keeps the plan name, the period and the page count that follow from it."
-        },
-        {
-          "title": "Messages",
-          "body": "A message sent through the [contact form](/contact/) is kept so one person can answer it in the order it arrived."
+          "body": "Waffo sets its own cookies during checkout. They live only for the checkout and are described in the notice checkout links to."
         }
       ]
     },
     {
-      "id": "cookies-and-measurement",
-      "title": "Cookies and measurement",
-      "body": "The site sets a few cookies. The [cookie policy](/cookies/) lists each one, what it does and how long it lasts.",
+      "id": "your-choices",
+      "title": "Your choices and rights",
+      "body": "",
       "items": [
         {
-          "title": "Your choice",
-          "body": "The measuring cookie can be refused, and the free reading works the same without it."
+          "title": "Delete your account",
+          "body": "Ask through [the contact form](/contact/) and the account, its cloud readings and its stored page images are removed. Billing records that tax law requires us to keep stay as long as the law says."
         },
         {
-          "title": "No sale of data",
-          "body": "Sheet Music to MIDI does not sell your data. Payment and measurement providers run under their own policies."
+          "title": "A copy of what we hold",
+          "body": "Ask the same way and you get the account data we hold, in plain text, without a fee."
+        },
+        {
+          "title": "Write us first",
+          "body": "If a cloud reading came out wrong, the quickest answer is a message naming the page and the result you expected. That message is about the reading, not about you."
         }
       ]
-    },
-    {
-      "id": "your-rights",
-      "title": "Your rights",
-      "body": "Write through the [contact form](/contact/) to see, correct or delete what the site holds about you. The request is answered by the same one person who answers other questions, in the order it arrives."
-    },
-    {
-      "id": "changes",
-      "title": "Changes to this policy",
-      "body": "A change is dated on this page, and a change that widens what is held is described in one line before it takes effect."
     },
     {
       "id": "your-files",
@@ -68,29 +142,49 @@
   ],
   "faq": [
     {
-      "question": "Is my sheet music PDF uploaded when I read it on my device?",
-      "answer": "No. That reading is processed in your browser and the file stays on your device. Only a cloud score page you buy sends a page image to the server."
+      "question": "Does the site see the score I open?",
+      "answer": "Not when you convert on your device: the file is read in your browser and never uploaded. The site sees a page only when you spend a cloud page read on it, and then only the pages you select for that stronger reading."
     },
     {
-      "question": "Do you keep the pages I send to the cloud?",
-      "answer": "The page is processed to return your result, and the site does not keep it as part of a collection of your scores. Your account shows only how many pages you used."
+      "question": "How do I delete my account and its cloud readings?",
+      "answer": "Send one message through [the contact form](/contact/) saying you want the account deleted. We remove the account, its cloud readings and the stored page images; invoices are kept only for as long as accounting law requires."
     },
     {
-      "question": "Can I delete my account and its records?",
-      "answer": "Yes. Write through the contact form and name the account. The account and its records are deleted, apart from the payment figures the law requires be kept."
+      "question": "Do you use my scores to train a model?",
+      "answer": "No. Files read on your device never reach us. Pages sent for a cloud reading are read to return that reading to you and for nothing else, and they are deleted after the retention period stated on this page."
     },
     {
-      "question": "Does the site know which scores I read for nothing?",
-      "answer": "No. The device reading happens in your browser, so no score is sent, and the account has no record of it."
+      "question": "What does a payment involve?",
+      "answer": "Waffo takes the payment and handles your card details, which are never sent to or stored by this site. We receive only what running your plan needs: your email, the plan, its period and which cloud page reads were used."
+    },
+    {
+      "question": "Who runs Sheet Music to MIDI?",
+      "answer": "Sheet Music to MIDI is an independent site run by its owner. A question about your own data goes to that one person through the message form on [the contact page](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy | Sheet Music to MIDI",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Sheet Music to MIDI"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/privacy/#webpage",
+        "url": "https://site.example/privacy/",
+        "name": "Privacy Policy | Sheet Music to MIDI",
+        "description": "What Sheet Music to MIDI keeps and what it never sees: files read on your device stay there, cloud page reads upload one page, and you can ask for deletion.",
+        "inLanguage": "en",
+        "about": {
+          "@id": "https://site.example/#organization"
+        },
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Sheet Music to MIDI",
+        "url": "https://site.example/"
+      }
+    ]
   }
 }

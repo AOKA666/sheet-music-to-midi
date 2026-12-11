@@ -207,15 +207,45 @@ function detectClef(bin: Uint8Array, w: number, h: number, s: StaffGeom): "trebl
 
 function findBarlines(bin: Uint8Array, w: number, s: StaffGeom): number[] {
   const from = Math.floor(s.x0 + s.spacing * 4.5);
-  const to = Math.ceil(s.x1);
-  const need = (s.bottom - s.top) * 0.9;
+  const to = Math.min(w - 1, Math.ceil(s.x1));
+  const height = s.bottom - s.top;
+  // The five staff lines are dark in every column, so they cannot tell a
+  // barline from a note stem. The pixels between the lines can: a barline
+  // crosses the staff from its top line to its bottom one, while a stem is
+  // three spaces long and reaches one edge of the staff at most.
+  const lines = Array.from({ length: 5 }, (_, i) => s.top + (i * height) / 4);
+  const onStaffLine = (y: number) => lines.some((ly) => Math.abs(y - ly) <= 1.4);
+  // A barline touches the top line and the bottom line and leaves no gap on
+  // the way: a stem stops a space short of one edge, or is broken where a
+  // ledger line or a beam crosses it. Requiring both ends plus no gap of more
+  // than a pixel keeps the stems out, which a plain dark-pixel count lets in.
+  const touch = Math.max(1.5, s.spacing * 0.2);
+  const edge = Math.max(2, s.spacing * 0.45);
+  void edge;
+  const nearTop = s.top + touch;
+  const nearBottom = s.bottom - touch;
+  const need = height * 0.45;
+  const top = Math.floor(s.top - 1);
+  const bottom = Math.ceil(s.bottom + 1);
   const out: number[] = [];
   let start = -1;
   let end = -1;
-  for (let x = from; x <= to && x < w; x++) {
+  for (let x = from; x <= to; x++) {
     let c = 0;
-    for (let y = Math.floor(s.top - 1); y <= Math.ceil(s.bottom + 1); y++) c += bin[y * w + x];
-    if (c >= need) {
+    let firstDark = Number.POSITIVE_INFINITY;
+    let lastDark = Number.NEGATIVE_INFINITY;
+    let prevDark = Number.NEGATIVE_INFINITY;
+    let maxGap = 0;
+    for (let y = top; y <= bottom; y++) {
+      if (onStaffLine(y) || !bin[y * w + x]) continue;
+      c += 1;
+      if (y < firstDark) firstDark = y;
+      if (y > lastDark) lastDark = y;
+      if (prevDark > Number.NEGATIVE_INFINITY && y - prevDark > maxGap) maxGap = y - prevDark;
+      prevDark = y;
+    }
+    const runsStaff = firstDark <= nearTop && lastDark >= nearBottom;
+    if (c >= need && runsStaff) {
       if (start < 0) start = x;
       end = x;
     } else if (start >= 0) {
@@ -224,7 +254,15 @@ function findBarlines(bin: Uint8Array, w: number, s: StaffGeom): number[] {
     }
   }
   if (start >= 0) out.push((start + end) / 2);
-  return out;
+  // A barline broken by antialiasing (or a scan's speck) reads as two runs a
+  // couple of pixels apart; it is one line, and counting it twice invents a bar.
+  const merged: number[] = [];
+  for (const x of out) {
+    const last = merged.length - 1;
+    if (last >= 0 && x - merged[last] < 4) merged[last] = (merged[last] + x) / 2;
+    else merged.push(x);
+  }
+  return merged;
 }
 
 type Head = { x: number; y: number; open: boolean };
@@ -356,16 +394,19 @@ function diatonicMidi(baseLetter: number, baseOctave: number, steps: number): nu
 export type PageAnalysis = { notes: ScoreNote[]; staves: number; bars: number; staffBars: number[] };
 
 /** Read one page's staves into notes (beats, not seconds). */
-export function analyzePage(g: Gray, pageNo: number, barOffset: number): PageAnalysis {
+export function analyzePage(g: Gray, pageNo: number, barOffset: number, forcedClef?: "treble" | "bass"): PageAnalysis {
   const bin = binarize(g);
   const staffs = findStaffs(bin, g.w, g.h);
   const notes: ScoreNote[] = [];
   const staffBars: number[] = [];
   let bars = 0;
   staffs.forEach((staff, part) => {
-    const clef = detectClef(bin, g.w, g.h, staff);
+    const clef = forcedClef ?? detectClef(bin, g.w, g.h, staff);
     const ends = findBarlines(bin, g.w, staff);
-    const bounds = [staff.x0, ...ends.filter((x) => x > staff.x0 + staff.spacing * 2), staff.x1];
+    const cuts = ends.filter((x) => x > staff.x0 + staff.spacing * 2);
+    // The last barline closes the system; the staff's right edge is not a bar.
+    if (cuts.length > 0 && staff.x1 - cuts[cuts.length - 1] < staff.spacing * 2.5) cuts.pop();
+    const bounds = [staff.x0, ...cuts, staff.x1];
     const barCount = Math.max(1, bounds.length - 1);
     bars = Math.max(bars, barCount);
     staffBars.push(barCount);
@@ -454,9 +495,14 @@ function isPdf(file: File): boolean {
 
 async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: number): Promise<Source> {
   const pdfjs = await import("pdfjs-dist");
-  pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+  pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
   const data = new Uint8Array(await file.arrayBuffer());
-  const doc = await pdfjs.getDocument({ data }).promise;
+  const doc = await pdfjs.getDocument({
+    data,
+    cMapUrl: "/pdfjs/cmaps/",
+    cMapPacked: true,
+    standardFontDataUrl: "/pdfjs/standard_fonts/",
+  }).promise;
   const total = Math.min(doc.numPages, maxPages, MAX_PAGES);
   const pages: Gray[] = [];
   const thumbs: string[] = [];
@@ -526,14 +572,19 @@ export async function decodeSource(
 }
 
 /** Read a decoded source into the draft the visitor plays and edits. */
-export function readDraft(source: Source, tempo: number, onStage: (s: Stage) => void): Draft {
+export function readDraft(
+  source: Source,
+  tempo: number,
+  onStage: (s: Stage) => void,
+  forcedClef?: "treble" | "bass",
+): Draft {
   const notes: ScoreNote[] = [];
   const pages: PageReport[] = [];
   let barOffset = 0;
   let parts = 0;
   source.pages.forEach((gray, index) => {
     onStage({ label: "read", done: index, total: source.pages.length });
-    const result = analyzePage(gray, index + 1, barOffset);
+    const result = analyzePage(gray, index + 1, barOffset, forcedClef);
     notes.push(...result.notes);
     parts = Math.max(parts, result.staves);
     pages.push({
