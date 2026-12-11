@@ -844,7 +844,14 @@ h4 {
   color: var(--ink);
   border: 2px dashed var(--paper-edge);
   border-radius: 12px;
-  min-block-size: 11rem;
+  min-block-size: 8rem;
+  padding: var(--space-s) var(--space-m);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3xs);
+  text-align: center;
   transition: border-color 140ms ease, background 140ms ease;
 }
 
@@ -1374,6 +1381,36 @@ select.ss-field-control {
   min-block-size: 8rem;
 }
 
+/* The whole loop — pick the score, start, read the result, play it, take the
+   MIDI — fits one desktop screen (1440x900). The rhythm here is tighter than
+   the page's general spacing on purpose: the visitor reads these parts
+   together, not as separate blocks. */
+@media (min-width: 60rem) {
+  .ss-tool {
+    padding: var(--space-s-m);
+  }
+  .ss-tool .ss-tool-grid {
+    gap: var(--space-s);
+  }
+  .ss-tool .ss-drop {
+    min-block-size: 6.5rem;
+    padding: var(--space-s) var(--space-m);
+  }
+  .ss-tool .ss-drop-title {
+    font-size: var(--step-0);
+  }
+  .ss-tool .ss-roll {
+    max-block-size: 7.5rem;
+  }
+  .ss-tool .ss-output {
+    padding: var(--space-s);
+    gap: 0.3rem;
+  }
+  .ss-tool .ss-tool-part {
+    gap: var(--space-s);
+  }
+}
+
 .ss-settings {
   display: flex;
   flex-wrap: wrap;
@@ -1381,7 +1418,7 @@ select.ss-field-control {
 }
 
 .ss-settings .ss-field {
-  flex: 1 1 12rem;
+  flex: 1 1 9rem;
 }
 
 /* ---- the upload control (home tool) ----

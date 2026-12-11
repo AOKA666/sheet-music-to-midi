@@ -69,7 +69,7 @@ const primary = {
   transportPlaying: "Playing the draft",
   exportMidi: "Download MIDI",
   exportEmptyHint:
-    "Nothing was transcribed, so this MIDI file holds no notes. A PDF with a text layer or a sharp photo of the printed page reads best — or open the demo score.",
+    "There is nothing to download yet, because no notes were found. A PDF with a text layer or a sharp photo of the printed page reads best — or open the demo score to see what a finished reading gives you.",
   exportEmptyMidi: "Download the empty MIDI",
   tryAnother: "Try another score",
   tempo: "Tempo",

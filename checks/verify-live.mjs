@@ -186,15 +186,22 @@ function parseMidi(buf) {
 }
 
 // The platform's real fixtures, for this tool's assignments.
+// SHIPSITE_FIXTURES may be the manifest's JSON inline or the path to the
+// manifest file; both are read here.
 function loadFixtures() {
   const raw = process.env.SHIPSITE_FIXTURES;
   if (!raw) return [];
-  let manifest;
+  let manifest = null;
   try {
     manifest = JSON.parse(raw);
   } catch {
-    return [];
+    try {
+      manifest = JSON.parse(readFileSync(raw, "utf8"));
+    } catch {
+      return [];
+    }
   }
+  if (!manifest || typeof manifest !== "object") return [];
   const dir = manifest.dir ? path.resolve(manifest.dir) : "";
   const list = [];
   for (const a of manifest.assignments || []) {

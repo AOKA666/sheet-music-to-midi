@@ -2,14 +2,15 @@
 // (with the skip link it carries), the page's main landmark, and the footer.
 
 import type { ReactNode } from "react";
+import { siteConfig } from "../../lib/site-config";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 
 export function PageShell({ path, children }: { path: string; children: ReactNode }) {
   return (
     <>
-      <SiteHeader currentPath={path} />
+      <SiteHeader config={siteConfig} currentPath={path} />
       <main id="content">{children}</main>
-      <SiteFooter currentPath={path} />
+      <SiteFooter config={siteConfig} currentPath={path} />
     </>
   );
 }

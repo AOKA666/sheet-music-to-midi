@@ -247,6 +247,18 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
     }
   }, [fail, readSource, stopAll]);
 
+  // A clef change changes how every note on the page is read, so the score is
+  // read again straight away: the visitor sees the new reading without
+  // pressing Start again.
+  const onClef = useCallback(
+    (next: "auto" | "treble" | "bass") => {
+      setClef(next);
+      if (!loadedSource) return;
+      void readSource(loadedSource);
+    },
+    [loadedSource, readSource],
+  );
+
   const onStart = useCallback(() => {
     if (file) {
       void runFile(file);
@@ -401,7 +413,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
               className="ss-field-control ss-select"
               value={clef}
               data-tool-input="clef"
-              onChange={(e) => setClef(e.target.value as "auto" | "treble" | "bass")}
+              onChange={(e) => onClef(e.target.value as "auto" | "treble" | "bass")}
             >
               <option value="auto">{t.clefAuto}</option>
               <option value="treble">{t.clefTreble}</option>
@@ -502,9 +514,6 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                   <div className="ss-empty-actions">
                     <button type="button" className="ss-demo" onClick={() => void runDemo()}>
                       {t.loadDemo}
-                    </button>
-                    <button type="button" className="ss-export" data-export onClick={onExport}>
-                      {t.exportEmptyMidi}
                     </button>
                   </div>
                 </div>

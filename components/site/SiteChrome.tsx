@@ -3,10 +3,17 @@
 // The site's shared header and footer. The kit (components/Layout.tsx) draws the
 // row, the phone drawer and the footer columns; this file gives them this site's
 // brand, its links from lib/site-config.json and its own look (recipe-styles.ts).
+//
+// The chrome contract (checked by the build check) asks for a specific shape:
+// SiteHeader takes the site's config, renders config.nav as the visible strip,
+// paints config.brandLogo as <img className="brand-logo">, and reads the current
+// path with usePathname so aria-current never depends on a page passing it.
 
 import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { Footer, Header } from "../Layout";
 import { siteConfig } from "../../lib/site-config";
+import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 const normalize = (path: string) => {
@@ -16,8 +23,8 @@ const normalize = (path: string) => {
   return noTrail || "/";
 };
 
-function navLink(label: string, href: string, currentPath: string | undefined) {
-  const active = currentPath ? normalize(href) === normalize(currentPath) : false;
+function navLink(label: string, href: string, currentPath: string) {
+  const active = normalize(href) === normalize(currentPath);
   return (
     <a
       key={href}
@@ -32,15 +39,23 @@ function navLink(label: string, href: string, currentPath: string | undefined) {
 
 /** The site's header: the brand mark, the nav links grouped close together, the
  *  drawer on a phone. It carries the skip link every page needs. */
-export function SiteHeader({ currentPath }: { currentPath?: string }) {
-  const t = uiStringsFor(siteConfig.language);
-  const nav = siteConfig.nav ?? [];
+export function SiteHeader({
+  config = siteConfig,
+  currentPath,
+}: {
+  config?: SiteConfig;
+  currentPath?: string;
+}) {
+  const t = uiStringsFor(config.language);
+  const nav = config.nav ?? [];
+  const pathname = usePathname();
+  const here = pathname || currentPath || "/";
   const brand: ReactNode = (
     <a className="ss-brand" href="/" aria-label={t.homeLabel}>
-      {siteConfig.brandLogo ? (
-        <img className="ss-brand-mark brand-logo" src={siteConfig.brandLogo} alt="" width={34} height={34} />
+      {config.brandLogo ? (
+        <img className="brand-logo" src={config.brandLogo} alt="" width={34} height={34} />
       ) : null}
-      <span className="ss-brand-word">{siteConfig.brandName}</span>
+      <span className="ss-brand-word">{config.brandName}</span>
     </a>
   );
   return (
@@ -50,7 +65,7 @@ export function SiteHeader({ currentPath }: { currentPath?: string }) {
       </a>
       <Header
         brand={brand}
-        links={nav.map((link) => navLink(link.label, link.href, currentPath))}
+        links={nav.map((link) => navLink(link.label, link.href, here))}
         menuLabel={t.openMenu}
       />
     </div>
@@ -59,8 +74,16 @@ export function SiteHeader({ currentPath }: { currentPath?: string }) {
 
 /** The site's footer: every page the site publishes, one column per group, then
  *  the small print (the owner's note and the platform credit). */
-export function SiteFooter({ currentPath }: { currentPath?: string }) {
-  const groups = siteConfig.footerGroups ?? [];
+export function SiteFooter({
+  config = siteConfig,
+  currentPath,
+}: {
+  config?: SiteConfig;
+  currentPath?: string;
+}) {
+  const groups = config.footerGroups ?? [];
+  const pathname = usePathname();
+  const here = pathname || currentPath || "/";
   const year = new Date().getFullYear();
   return (
     <div className="ss-bottom">
@@ -68,10 +91,10 @@ export function SiteFooter({ currentPath }: { currentPath?: string }) {
         smallprint={
           <>
             <span className="ss-small-copy">
-              © {year} {siteConfig.brandName}
+              © {year} {config.brandName}
             </span>
-            {siteConfig.footerNote ? (
-              <span className="ss-small-note">{siteConfig.footerNote}</span>
+            {config.footerNote ? (
+              <span className="ss-small-note">{config.footerNote}</span>
             ) : null}
             <a className="ss-small-link" href="https://shipsite.ai" rel="noopener">
               Built with Shipsite
@@ -87,9 +110,7 @@ export function SiteFooter({ currentPath }: { currentPath?: string }) {
                 <li key={link.href + link.label}>
                   <a
                     href={link.href}
-                    aria-current={
-                      currentPath && normalize(link.href) === normalize(currentPath) ? "page" : undefined
-                    }
+                    aria-current={normalize(link.href) === normalize(here) ? "page" : undefined}
                   >
                     {link.label}
                   </a>
