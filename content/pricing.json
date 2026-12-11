@@ -1,198 +1,148 @@
 {
   "title": "Pricing | Sheet Music to MIDI",
-  "description": "The converter is free today. The plans under discussion, their prices and what each would add, with the free reader's real limit beside them.",
-  "h1": "Pricing for cloud page reads",
-  "heroText": "The browser converter is free and needs no account: it reads up to six pages of a printed score on your own device and hands back a MIDI file. The plans below are the ones under discussion, with their prices stated; none of them is on sale yet.",
+  "description": "No paid plan is on sale at Sheet Music to MIDI yet. See what a plan would add, what comparable services charge for the same job, and how billing will work.",
+  "h1": "Pricing for Sheet Music to MIDI",
+  "heroText": "No paid plan is on sale on this site right now, so there is no price to compare and no card is asked for. The converter runs in your own browser. This page says what a plan would add, and what other services charge for the same job.",
   "ctas": [
     {
-      "label": "Read a score free",
+      "label": "Convert a page now",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See the plans",
-      "href": "/pricing/#plans",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "plans",
-      "title": "Choose a plan",
-      "body": "A plan sells cloud page reads for one period; each card states what its period buys and what it costs. A yearly plan bills once for 12 months. Sales have not opened yet, so each card reads Not on sale yet and none of them can be bought.",
+      "id": "what-a-plan-would-add",
+      "title": "What a plan would add",
+      "body": "Three entitlements are the ones the site has been asked for, and they are what a paid plan is intended to carry.",
       "items": [
         {
-          "title": "Pro",
-          "body": "For a steady handful of scores a month: 120 cloud page reads each month. A new customer's first month costs $2.99, then $7.99 a month."
+          "title": "Longer documents in one go",
+          "body": "A single sheet music pdf of many pages read in one pass, rather than page by page. A dense part is usually several pages of one movement."
         },
         {
-          "title": "3-Day Pass",
-          "body": "One project with an end date, such as an audition, a wedding set or a single handwritten score: 40 cloud page reads over 3 days, $2.99 once."
+          "title": "A batch of pages",
+          "body": "Several pages or several files converted together, which is what a band doing a whole set needs."
         },
         {
-          "title": "Studio",
-          "body": "A binder of band parts or a whole arrangement read in one sitting: 400 cloud page reads each month, $19.99 a month."
+          "title": "A paid allowance that does not run out mid-job",
+          "body": "A purchased allowance of conversions, so a long document is not stopped partway through by a daily limit."
         }
       ]
     },
     {
-      "id": "compare",
-      "title": "Compare the plans",
-      "body": "Prices below are the prices a plan will cost when sales open. A yearly plan carries the same allowance each month as its monthly twin and bills once for 12 months.",
+      "id": "what-others-charge",
+      "title": "What comparable services charge",
+      "body": "Three services sell this same job. Their published prices, read on 13 December 2026, are set out below so you can see the market a plan would sit in.",
+      "items": [
+        {
+          "title": "How the prices differ in kind",
+          "body": "PureMIDI sells credits that never expire, TuttiKit sells a subscription with page bundles on top, and Klangio sells a subscription with a single-transcription option. A plan here would have to answer the same job, not copy one of these."
+        },
+        {
+          "title": "Why this is on the page",
+          "body": "A plan here has to earn its place against prices a buyer has already seen. Naming the going rates is a better answer than a number with nothing behind it."
+        }
+      ],
       "table": {
-        "caption": "What differs between the plans",
+        "caption": "Published prices for the same job, read 13 December 2026",
         "columns": [
-          "Plan",
-          "Price",
-          "Period",
-          "Cloud page reads in the period"
+          "Service",
+          "What they sell",
+          "Published price",
+          "Source"
         ],
         "rows": [
           {
             "cells": [
-              "Pro",
-              "$7.99 a month",
-              "1 month",
-              "120 a month"
-            ]
+              "PureMIDI",
+              "Credit packs, one-time, no subscription",
+              "$4.99 for 30 credits, $9.99 for 100 credits, $19.99 for 300 credits",
+              "https://puremidi.com/pricing"
+            ],
+            "status": "working",
+            "recordKey": "puremidi-packs-2026-12-13",
+            "evidenceRefs": [
+              "ev_113",
+              "ev_121"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://puremidi.com/pricing"
           },
           {
             "cells": [
-              "Pro (yearly)",
-              "$79.90 a year",
-              "12 months, billed once",
-              "120 each month"
-            ]
+              "TuttiKit",
+              "Monthly and yearly subscription, plus page bundles",
+              "€5.99 per month, €39.99 per year, €4.99 for 30 pages",
+              "https://tuttikit.com/en/pricing"
+            ],
+            "status": "working",
+            "recordKey": "tuttikit-plans-2026-12-13",
+            "evidenceRefs": [
+              "ev_072"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://tuttikit.com/en/pricing"
           },
           {
             "cells": [
-              "Studio",
-              "$19.99 a month",
-              "1 month",
-              "400 a month"
-            ]
-          },
-          {
-            "cells": [
-              "Studio (yearly)",
-              "$199.90 a year",
-              "12 months, billed once",
-              "400 each month"
-            ]
-          },
-          {
-            "cells": [
-              "3-Day Pass",
-              "$2.99 once",
-              "3 days",
-              "40 over 3 days"
-            ]
+              "Klangio Scan2Notes",
+              "Monthly and yearly subscription, plus single jobs",
+              "$19.99 per month or $99.99 per year, or $4.99 for one transcription",
+              "https://klang.io/pricing/"
+            ],
+            "status": "working",
+            "recordKey": "klangio-plans-2026-12-13",
+            "evidenceRefs": [
+              "ev_119"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://klang.io/pricing/"
           }
         ],
-        "lastCheckedAt": "2026-12-10"
+        "lastCheckedAt": "2026-12-13"
       }
     },
     {
-      "id": "how-reads-work",
-      "title": "What a cloud page read would be",
-      "body": "The plans under discussion sell one thing: a second, server-side reading of the pages your device struggled with. Sales have not opened, so nothing on the site uploads a page today.",
+      "id": "billing-and-payment",
+      "title": "Billing and payment",
+      "body": "How a purchase will work when a plan goes on sale.",
       "items": [
         {
-          "title": "Pick the pages that fought back",
-          "body": "Most pages of printed staff notation read cleanly on your own device in [the converter](/). A cloud page read would be for a page whose tempo marking or key signature came out wrong."
+          "title": "Sign in before you pay",
+          "body": "The converter and this page are open to everyone. A purchase starts with a sign-in so the plan has an address to sit on."
         },
         {
-          "title": "Send that page for a second reading",
-          "body": "A cloud page read would upload the page image you select for it, and nothing else from the score. The [privacy policy](/privacy/) sets out what would be sent and what the site would keep."
+          "title": "Waffo handles the payment",
+          "body": "Card details go to the payment provider and never to this site. The receipt reference is what we keep."
         },
         {
-          "title": "Keep the better reading",
-          "body": "The second reading would arrive beside the one your device made, so you could check the two against the page before you download the cleaner one as a MIDI file."
+          "title": "Cancel any time",
+          "body": "A cancelled plan stays active until the end of the period already paid. What happens to money already spent is set out in the [refund policy](/refund/)."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Do I need an account to read a score?",
-      "answer": "No. The device reading in [the converter](/) runs in your browser with no sign-in, and the file you choose never leaves your device. An account is only needed for a cloud page read, once the paid plans open for sale."
+      "question": "When will a paid plan be on sale?",
+      "answer": "No date has been set. The site sells nothing at the moment, so no price is published here and no card is asked for. When a plan goes on sale it will be listed on this page with its price, its limits and its billing period, and the [converter](/) will keep working as it does now."
     },
     {
-          "question": "How do I cancel a monthly or yearly plan?",
-          "answer": "When sales open, a monthly or yearly plan would be cancelled in the account you bought with, any time before the renewal date. The plan would keep working to the end of the period you paid for and no further charge would follow. A yearly plan would also run to its end, with its monthly cloud page reads delivered each month until then."
-        },
-        {
-          "question": "What happens to reads I have not used?",
-          "answer": "Under the terms the plans are drawn up with, reads left when you cancel stay usable until the paid period ends; they would not roll into the next month. A 3-Day Pass holds its 40 reads for the 3 days it lasts, and they would end with the pass."
-        },
-    {
-      "question": "Do yearly plans give more reads?",
-      "answer": "No. A yearly plan carries the same monthly cloud page allowance as its monthly twin and bills once for 12 months. The saving is in the price: 17% below paying monthly."
+      "question": "How would a plan be billed?",
+      "answer": "The market for this job is mostly monthly and yearly subscriptions, with credit packs sold as one-time purchases. A plan here would name its own price, billing period and limits before anyone is charged, and sign-in would be required first. Payment would run through Waffo, not this site."
     },
     {
-      "question": "Why is there no free cloud page read?",
-      "answer": "A cloud page read would be served on our server and costs money to run, so it is sold rather than sampled. The device reading in [the converter](/) stays open to everyone, with no sign-in."
+      "question": "Can I cancel a plan once it is on sale?",
+      "answer": "Yes. Cancelling would leave the plan active until the end of the period already paid, and you would not be charged again. A conversion already bought would be settled under the [refund policy](/refund/)."
     },
     {
-      "question": "Which payment methods are accepted?",
-      "answer": "Waffo handles the payment and shows the methods it supports for your country at checkout. Card details are entered there and never reach this site."
+      "question": "Does the converter stay usable without paying?",
+      "answer": "Yes. The converter reads a photo or a sheet music pdf in your own browser and hands back a .mid file, and that does not change when a plan appears. A plan would raise the limits, not close the tool."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Cloud page reads - Sheet Music to MIDI",
-    "description": "Cloud page reads for Sheet Music to MIDI: one page of a score put through the site's stronger server-side reading. Sales have not opened yet, so these offers are not purchasable today.",
-    "brand": {
-      "@type": "Brand",
-      "name": "Sheet Music to MIDI"
-    },
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "Pro - monthly",
-        "price": "7.99",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/PreOrder",
-        "url": "/pricing/#plans",
-        "description": "120 cloud page reads each month."
-      },
-      {
-        "@type": "Offer",
-        "name": "Pro - yearly",
-        "price": "79.90",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/PreOrder",
-        "url": "/pricing/#compare",
-        "description": "120 cloud page reads each month, billed once for 12 months."
-      },
-      {
-        "@type": "Offer",
-        "name": "Studio - monthly",
-        "price": "19.99",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/PreOrder",
-        "url": "/pricing/#plans",
-        "description": "400 cloud page reads each month."
-      },
-      {
-        "@type": "Offer",
-        "name": "Studio - yearly",
-        "price": "199.90",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/PreOrder",
-        "url": "/pricing/#compare",
-        "description": "400 cloud page reads each month, billed once for 12 months."
-      },
-      {
-        "@type": "Offer",
-        "name": "3-Day Pass",
-        "price": "2.99",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/PreOrder",
-        "url": "/pricing/#plans",
-        "description": "40 cloud page reads over 3 days, once."
-      }
-    ]
+    "@type": "WebPage"
   }
 }

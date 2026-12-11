@@ -1,192 +1,160 @@
 {
-  "title": "Terms of Service | Sheet Music to MIDI",
-  "description": "The agreement for using Sheet Music to MIDI: what the browser converter may be used for, what happens to the file you open, and what is not promised.",
-  "h1": "Terms of service",
-  "heroText": "These terms are the agreement between you and Sheet Music to MIDI when you use the converter. Read them beside [the privacy policy](/privacy/), which explains what happens to a score you open.",
+  "title": "Terms | Sheet Music to MIDI",
+  "description": "The rules for using Sheet Music to MIDI: what you may do with a converted score, what is not allowed, what the converter produces, and what happens if these terms are broken.",
+  "h1": "Terms of use for Sheet Music to MIDI",
+  "heroText": "These terms cover the converter on this site: what you may do with a score you read, what the resulting .mid file is, and what happens if the rules below are broken.",
   "ctas": [
     {
-      "label": "Read the refund policy",
-      "href": "/refund/",
-      "primary": true
+      "label": "Contact Sheet Music to MIDI",
+      "href": "/contact/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "the-service",
-      "title": "What the service is",
-      "body": "",
+      "id": "what-you-can-do",
+      "title": "What you can do",
+      "body": "The site exists so a musician can get a playable file out of a page of printed staff notation, and the use is a personal and educational one.",
       "items": [
         {
-          "title": "A reading, not an authority",
-          "body": "The tool returns a reading of printed staff notation from your file and a MIDI file built from that reading. Music recognition is uncertain work, so treat the result as a draft to check by ear."
+          "title": "Convert your own material",
+          "body": "Photograph or export a sheet music pdf you own, or one you have permission to use, then download the .mid file for practice, rehearsal, teaching or arrangement."
         },
         {
-          "title": "What it opens",
-          "body": "A [sheet music PDF](/), PNG, JPG, WebP or TIFF, read in your own browser. A PDF of up to six pages is read; the reading stops there, because six pages is the whole of the free reader today."
+          "title": "Edit and pass the result on",
+          "body": "The .mid file is yours to open in a notation or DAW program, change, and share inside your own class, ensemble or private teaching."
         },
         {
-          "title": "Changes to the service",
-          "body": "Features, formats and limits may change as the converter is developed. The converter is free while it stays in the browser, and a paid plan, when it is offered, is described on [the pricing page](/pricing/) before it is charged."
-        }
-      ]
-    },
-    {
-      "id": "your-content",
-      "title": "Your files and your rights",
-      "body": "",
-      "items": [
-        {
-          "title": "You keep your rights",
-          "body": "A score you open stays yours. It is read in your browser, it is not uploaded, and nothing about it is stored on a server here."
-        },
-        {
-          "title": "What you may open",
-          "body": "Only material you own or have permission to process. Your own compositions, public-domain editions, and scores a school, choir or publisher lets you copy are all fine."
+          "title": "Check the result against the original",
+          "body": "Keep the original page beside the reconstruction. Every page should be compared side by side before the file is played or printed."
         }
       ]
     },
     {
       "id": "what-you-may-not-do",
       "title": "What you may not do",
-      "body": "",
+      "body": "The converter is a reading tool, not a publishing service or a way around a score's rights.",
       "items": [
         {
-          "title": "No unlawful copying",
-          "body": "Do not open a score you have no right to copy, and do not turn a scan of a copyrighted edition into a file you distribute or resell."
+          "title": "Do not upload material you have no rights to",
+          "body": "A full copyrighted edition, an arrangement or a clean scan of a published score may not be uploaded unless your licence permits it. This includes commercial use of a publisher's edition."
         },
         {
-          "title": "No attack on the service",
-          "body": "No bulk-converting a catalogue through the tool, no probing or breaking the site, and no using the converter in a way that takes resources other visitors need."
+          "title": "Do not resell or redistribute the service",
+          "body": "You may not offer access to the converter as a service, resell converted files as your own product, or include the site in a bundle you sell."
         },
         {
-          "title": "No misuse of the result",
-          "body": "Do not present a reading as an authentic edition of a work, and do not use the service to strip a rights notice from a piece of music."
+          "title": "Do not break the site or overload it",
+          "body": "Automated bulk scraping, attempts to defeat a limit, or interference with the service for other users are not allowed. So is impersonating the site or its owner."
+        },
+        {
+          "title": "Do not claim the output is an authorised edition",
+          "body": "A reconstructed .mid file is not a certified or authoritative copy of a score and may not be presented as one."
         }
       ]
     },
     {
-      "id": "plans-and-payment",
-      "title": "Plans and payment",
-      "body": "",
+      "id": "what-the-converter-produces",
+      "title": "What the converter produces",
+      "body": "The output is a reconstruction, and it is worth knowing where a reading can go wrong.",
       "items": [
         {
-          "title": "Free today",
-          "body": "The converter on the home page is free, needs no account, and takes no payment. There is no checkout on this site at the moment."
+          "title": "A draft to check, not a final engraving",
+          "body": "The .mid file reconstructs notes, bars, tempo and voices from the page. It is a working copy for playback and editing, and it is not a typeset score."
         },
         {
-          "title": "Plans that are not on sale yet",
-          "body": "[The pricing page](/pricing/) lists the plans under discussion and what they would cost. None of them is on sale yet, and none of them can be bought."
+          "title": "Printed notation is the supported input",
+          "body": "Printed staff notation is what the tool reads. Handwritten scores are outside that range, and a page of handwriting can come back with notes missing or misplaced."
         },
         {
-          "title": "When a plan is offered",
-          "body": "A plan's price, period, allowance and renewal are stated on the pricing page before you pay, and the checkout says the same. A payment runs through the payment provider named on that page, and a receipt comes from them."
+          "title": "Some markings are read imperfectly",
+          "body": "A tempo marking and a key signature can be misread on a dense or blurred page, and so can the beams and rests that carry the rhythm. When the tempo looks wrong, set it by hand before you rely on the playback."
+        },
+        {
+          "title": "Compare the pages side by side",
+          "body": "The preview puts the reconstruction next to the original page. Work through each page in that view; that check is what makes a converted file usable."
         }
       ]
     },
     {
-      "id": "cancelling",
-      "title": "Ending the agreement",
-      "body": "",
+      "id": "accounts-and-plans",
+      "title": "Accounts and plans",
+      "body": "Using the converter needs no account. Paying, when a plan is on sale, does.",
       "items": [
         {
-          "title": "You can stop at any time",
-          "body": "Close the tab. Nothing on this site keeps you signed in, because there is nothing to sign in to, and no file you read follows you anywhere."
+          "title": "Signing in is required to pay",
+          "body": "Browsing and the pricing page are open to everyone, and the converter runs on the first screen without an account. A purchase begins with a sign-in so the plan can be attached to an address."
         },
         {
-          "title": "We can limit the service",
-          "body": "Where the converter is abused, or the site is used in a way that breaks these terms, we may limit or suspend access, after a warning where the breach allows one."
+          "title": "The paid plan is not on sale yet",
+          "body": "No plan is currently for sale on this site, so there is nothing to buy and no card is asked for. What a plan would add is written up on the pricing page."
         },
         {
-          "title": "What follows a breach",
-          "body": "On a breach handled this way we may end access, and any plan bought under it is cancelled. Money already paid for a period not used is repaid where these terms or your local consumer law requires it."
+          "title": "Cancelling keeps the paid period",
+          "body": "When a plan is on sale, cancelling leaves the plan active until the end of the period already paid, and the [refund policy](/refund/) sets out what happens to money already spent."
         }
       ]
     },
     {
-      "id": "money-back",
-      "title": "Money back",
-      "body": "",
+      "id": "if-you-break-these-terms",
+      "title": "If you break these terms",
+      "body": "Breaching these terms has consequences, and they are set out here in advance.",
       "items": [
         {
-          "title": "Nothing to repay today",
-          "body": "The converter is free, so there is nothing charged to repay. [The refund policy](/refund/) says what happens once a plan is on sale."
+          "title": "A warning first",
+          "body": "For a first breach that is not deliberate, we write to you, name the breach and give a chance to put it right."
         },
         {
-          "title": "A fault on our side",
-          "body": "An error, an empty result or a page returned as something it plainly is not earns the read back on your allowance."
+          "title": "Limits on the service",
+          "body": "Where a breach is serious or repeated, we may limit what an account can do, such as holding the converter or pausing a plan, without refunding the part already used."
         },
         {
-          "title": "Your statutory right",
-          "body": "Where your country's consumer law gives a cancellation right on a digital service, we honour it under the rules that apply to a service already started."
+          "title": "Suspending or closing an account",
+          "body": "We may suspend an account while we look into a breach, and we may close it if the breach is confirmed or continues. Anything stored under that account goes with it."
+        },
+        {
+          "title": "Cancelling a subscription without refund",
+          "body": "A subscription may be cancelled without refund where a breach has been confirmed. Where a breach is not confirmed, the paid period is honoured and the [refund policy](/refund/) applies."
         }
       ]
     },
     {
-      "id": "limits-and-law",
-      "title": "Liability and the law",
-      "body": "",
+      "id": "liability-and-warranty",
+      "title": "Liability and warranty",
+      "body": "The service comes as it is, and the law of your own country still applies to it.",
       "items": [
         {
-          "title": "No warranty of accuracy",
-          "body": "We do not promise a correct reading of every page. A wrong key signature or tempo marking is a known outcome of recognition and is what the review step is for."
+          "title": "No warranty on the reading",
+          "body": "The converter is provided without any warranty that a reconstructed file is accurate, complete or free of errors. Check every page against the original before you rely on it."
         },
         {
-          "title": "Limit of liability",
-          "body": "Where the law allows, our liability for a claim connected to the service is capped at what you paid us in the three months before it."
+          "title": "Limits on what we are responsible for",
+          "body": "We are not responsible for a lost rehearsal, a wrong tempo at a performance, or any indirect loss that follows from using a reconstructed file. Nothing here limits rights that cannot be limited by law."
         },
         {
-          "title": "Governing law",
-          "body": "These terms are read under the law named in the payment provider's merchant terms, and consumer rights in your own country still apply where local law gives them."
-        },
-        {
-          "title": "Independence",
-          "body": "Sheet Music to MIDI is independent of every score publisher, notation software maker and music brand its pages mention, and is endorsed by none of them."
+          "title": "Your rights over your own material",
+          "body": "You keep every right you had in the score you uploaded. We claim no ownership of your music, your photographs or the files you make from them."
         }
       ]
     },
     {
-      "id": "the-owner",
-      "title": "Who runs this site",
-      "body": "Sheet Music to MIDI is an independent site run by its owner, and [the contact form](/contact/) is the way to reach it. These terms bind that same operator."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Can I use a converted file in a paid performance?",
-      "answer": "The MIDI file is yours to use, but the right to perform a piece belongs to its composer or publisher. For a work whose copyright has run out that question does not arise; for anything else, clear it with the rights holder first."
-    },
-    {
-      "question": "May I open a score I scanned from a library book?",
-      "answer": "Only if that edition is in the public domain or you have permission to copy it. A modern edition of an old piece carries its own copyright, so the work being old is not enough on its own."
-    },
-    {
-      "question": "Does using the free converter give me rights to the music?",
-      "answer": "No. The converter reads your pages, it does not sell the music. Nothing in these terms gives you a licence to publish, sell or distribute a copyrighted piece because you converted it here."
+      "id": "changes-and-contact",
+      "title": "Changes and contact",
+      "body": "These terms can change, and there is one place to send anything about them.",
+      "items": [
+        {
+          "title": "When changes take effect",
+          "body": "A revised version is dated on this page. The date shown is 13 December 2026, and the version that applied when you converted a file is the one that governs that file."
+        },
+        {
+          "title": "Where to send a question",
+          "body": "The [contact page](/contact/) form reaches the owner of the site. Use it for questions about these terms, about a deletion request or about a breach you think was a mistake."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/terms/#webpage",
-        "url": "https://site.example/terms/",
-        "name": "Terms of Service | Sheet Music to MIDI",
-        "description": "The agreement for using Sheet Music to MIDI: what you may upload, the cloud page reads you buy, how to cancel, and what happens if these rules are broken.",
-        "inLanguage": "en",
-        "about": {
-          "@id": "https://site.example/#organization"
-        },
-        "isPartOf": {
-          "@id": "https://site.example/#website"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#organization",
-        "name": "Sheet Music to MIDI",
-        "url": "https://site.example/"
-      }
-    ]
+    "@type": "WebPage"
   }
 }

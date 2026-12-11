@@ -2,16 +2,11 @@
   "available": [
     "/images/score-on-the-stand.png",
     "/images/vision-manifest.json",
-    "/images/entities/pro.svg",
-    "/images/entities/pro-yearly.svg",
-    "/images/entities/studio.svg",
-    "/images/entities/studio-yearly.svg",
-    "/images/entities/3-day-pass.svg",
-    "/images/entities/your-email-address.svg",
-    "/images/entities/plan-period-and-reads-used.svg",
-    "/images/entities/page-images-from-a-cloud-read.svg",
-    "/images/entities/a-message-sent-through-the-contact-form.svg",
-    "/images/entities/payment-records.svg"
+    "/images/entities/puremidi-packs-2026-12-13.svg",
+    "/images/entities/tuttikit-plans-2026-12-13.svg",
+    "/images/entities/klangio-plans-2026-12-13.svg"
   ],
-  "missing": []
+  "missing": [
+    "/brand/logo.svg"
+  ]
 }

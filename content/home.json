@@ -1,176 +1,133 @@
 {
-  "title": "Sheet Music to MIDI: Turn a Printed Score Into a Playable File",
-  "description": "Turn printed sheet music to MIDI in your browser. A score of up to six pages is read on your own device, saves as a standard MIDI file, and marks the bars to check.",
-  "h1": "Convert Sheet Music to MIDI in Your Browser",
-  "heroText": "Drop a printed score as a PDF or a photo and get a playable draft in the same screen, with the original page beside the notes read from it. A score of up to six pages is read on your own device and the file never leaves it. What you download is a standard MIDI file, openable in any DAW or piano app, and the review view marks the flagged measures worth checking first.",
+  "title": "Sheet Music to MIDI — Convert Sheet Music to MIDI in Your Browser",
+  "description": "Turn a PDF or phone photo of printed sheet music into a downloadable MIDI file. Optical music recognition runs in your browser, so the score never leaves your device.",
+  "h1": "Sheet music to MIDI, right in your browser",
+  "heroText": "Drop in a PDF or a phone photo of printed sheet music, and Sheet Music to MIDI reads the notes, bars, time signature, tempo and voices on the page, then hands you a standard .mid file to play or edit. Recognition runs inside your own browser, so the page you are converting never gets uploaded to a server.",
   "ctas": [
     {
       "label": "Convert my score",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See the paid plans",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "what-you-get",
-      "title": "What comes out of one printed page",
-      "body": "Reading happens on your own device: the notes, the time grid and the file you download exist before any account does, and nothing is kept once the tab closes.",
+      "title": "What you get from your score",
+      "body": "Give the tool one page or a whole PDF. It reconstructs the written notation rather than guessing at the sound, then lets you check the result against the original before you keep it.",
       "items": [
-        "A Standard MIDI file named score-draft.mid — one track for the tempo and one per part, 480 ticks to the quarter note — that any DAW, notation app or phone player opens.",
-        "The time grid the print implies: every bar sits its notes on the beat you set in the tempo field, from 20 to 300 BPM.",
-        "The clef the reader picked out of the print, treble or bass, which you can pin by hand before a single note is read.",
-        "A piano roll from the first bar to the last bar read, with Play, a seek slider and a tempo readout, so you hear the reading before you export it.",
-        "Each bar whose notes the reader was unsure of is tinted in the roll, and its notes are listed with an up, a down and a delete beside them."
-      ]
-    },
-    {
-      "id": "how-a-score-gets-read",
-      "title": "How a printed score is read",
-      "body": "There is no transcription behind the reading: the page is measured, not interpreted, and the marks it cannot measure are left for you to fix.",
-      "steps": [
-        "Load the print — a PDF or a photograph of the page. The reader looks for a system on the first page, and stops at the sixth page on the free path.",
-        "It measures the staves, the barlines and the noteheads: five lines to a staff, the tallest columns as barlines, the filled ovals as notes and their stems as the beat.",
-        "Every notehead is placed on the nearest beat inside its bar, in the clef where the page's pitches sit most plausibly, and a bar where that guess was close is flagged.",
-        "The roll draws what it read, you correct the flagged notes on the roll itself, and Download MIDI writes the file. A page with nothing it recognises ends with a line saying so instead of a silent failure."
-      ]
+        {
+          "title": "Reads the written page",
+          "body": "Optical music recognition picks up notes, rests, clefs, accidentals, ties and slurs, and rebuilds the barlines, the time signature, the key signature and the tempo marking into an editable draft."
+        },
+        {
+          "title": "Keeps the voices apart",
+          "body": "Two-hand piano parts and multi-staff ensemble scores come back as separate voices in the draft, so you can mute, solo or re-balance them later."
+        },
+        {
+          "title": "Shows the original beside the result",
+          "body": "The page you uploaded stays on screen next to the reconstruction, so you can read the two together and spot the places the machine got wrong."
+        },
+        {
+          "title": "Marks the measures to check",
+          "body": "Measures the reader is unsure about are flagged in the preview rather than quietly accepted, so a wrong note is visible before it reaches your music software."
+        },
+        {
+          "title": "Hands you the files",
+          "body": "Download midi file as a standard .mid that opens in any sequencer or notation program, and use the musicxml export when you want the fuller score with notation detail intact."
+        }
+      ],
+      "image": {
+        "src": "/images/score-on-the-stand.png",
+        "alt": "A person sorting printed sheet music pages beside a piano",
+        "credit": "Галина Ласаева via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/woman-shuffling-pages-of-sheet-music-at-a-piano-18940652/"
+      }
     },
     {
       "id": "limits",
-      "title": "Where the reading stops",
-      "body": "",
+      "title": "Where the conversion stops",
+      "body": "Optical music recognition is a reading of a photograph, not a truth about the music. Some pages read cleanly; others need a human eye before they are usable.",
       "items": [
-        "Up to six pages are read per score on the free device path; a longer print is cut at the sixth page and the summary says how many pages were read of how many found.",
-        "The reader takes printed notation: five-line staves, filled noteheads, barlines and accidentals. Handwriting, chord symbols, lyrics, guitar TAB and percussion clefs are not read.",
-        "Repeat signs are not unrolled and a key change is not followed; each bar is read once, left to right, in the clef it was given.",
-        "A page narrower than about 320 pixels cannot be measured, and the tool says so rather than inventing notes."
+        {
+          "title": "Handwriting is out of scope",
+          "body": "The reader works on printed staff notation. Handwritten notes are not recognised, which is the same boundary the long-standing open-source scanner [Audiveris handbook](https://audiveris.github.io/audiveris/_pages/handbook/) draws."
+        },
+        {
+          "title": "The original page layout is not kept",
+          "body": "You get a concert-pitch score, not a replica of the printed page: staff positions, column breaks and guitar tab placement are left out of the reconstruction, as the [open-source reader behind this tool](https://raw.githubusercontent.com/Luckolite/Sheet-Music-Recognition/main/README.md) documents."
+        },
+        {
+          "title": "A MIDI file carries notes only",
+          "body": "The .mid format itself stores raw note events and drops text, chord names and articulation markings. That is a property of the format, not a fault of the export; for the fuller notation detail use the musicxml export instead, as [Soundslice's export guide](https://www.soundslice.com/help/en/creating/slice-manager/161/exporting/) explains."
+        },
+        {
+          "title": "Dense pages take longer",
+          "body": "Crowded staves, many accidentals and overlapping chords slow the reader down, and the work happens on your own processor. A heavier model on a slower device means a longer wait, which is the trade-off of keeping the page on your own machine."
+        },
+        {
+          "title": "Phone photos are workable, not ideal",
+          "body": "A flat, evenly lit page reads better than a curled page shot at an angle in shadow. Crop to the staves, keep the lines straight, and avoid shadows across the paper."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask before converting",
+      "body": "Short answers about how the conversion behaves in practice."
+    },
+    {
+      "id": "start-now",
+      "title": "Try it on your own page",
+      "body": "Bring a PDF or a photo of printed music and get a playable file in a couple of minutes.",
+      "steps": [
+        {
+          "title": "Open the converter",
+          "body": "Load the page and choose a PDF or an image file from your device."
+        },
+        {
+          "title": "Let it read the page",
+          "body": "The recognition runs in the browser and builds a draft of the notes, bars, tempo and voices."
+        },
+        {
+          "title": "Compare, then download",
+          "body": "Check the draft against the original, then take the .mid or the musicxml export into your music software."
+        }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Can the reader take a full piece, or only a line?",
-      "answer": "A clear printed page works: the reader finds the staves, the barlines and the noteheads and puts every note on a beat. On the free path it reads the first six pages of a score. It does not unroll repeat signs, follow a key change, or read handwriting; a faint scan and a page under about 320 pixels wide are where it stops."
-    },
-    {
-      "question": "Where does the tempo come from?",
-      "answer": "From you. The tempo field is the grid every note is placed on — 96 BPM until you change it, and anything from 20 to 300 BPM. The reader does not detect tempo from the page, so set the field to the number printed above the staves and the bars line up with the printed beats."
-    },
-    {
-      "question": "Do I need an account to read a score?",
-      "answer": "No. Loading the page, playing the roll and downloading the MIDI file need no sign-in, no counter and no payment. The file stays in the tab and is gone when you close it."
-    },
-    {
-      "question": "What files does it take?",
-      "answer": "A PDF of printed notation, or a photograph of the page as PNG, JPG or WebP. One score at a time; the free path reads up to six pages of it."
-    },
-    {
-      "question": "What do the tinted bars mean?",
-      "answer": "The reader placed a note in that bar with low confidence — a crowded chord, a faint notehead or a barline it nearly missed. The bar is tinted in the roll and the notes are listed with their bar and beat; click a note to move it a semitone up or down, or to delete it, then download."
-    },
-    {
-      "question": "Can I see it work before choosing my own page?",
-      "answer": "The example page under the tool loads a short printed score with the roll, the flags and the download, so the whole path is visible before you pick a file. Choose your own score at any time to replace it."
+      "question": "How long does one page take?",
+      "answer": "It depends on the page and on your device. A clear, evenly lit page of moderate density is the fastest; a crowded page or a slow phone takes longer, because the reading happens on your own hardware."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://site.example/#website",
-        "name": "Sheet Music to MIDI",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://site.example/#app",
-        "name": "Sheet Music to MIDI",
-        "url": "https://site.example/",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern browser",
-        "description": "Converts a printed sheet-music PDF or photo into a playable draft and a downloadable standard MIDI file, with the reading done in the visitor's own browser.",
-        "featureList": [
-          "Printed sheet-music PDF, PNG, JPG or WebP input",
-          "On-device reading of scores up to six pages",
-          "Playback with the original page beside the draft",
-          "Flagged measures to review",
-          "Standard MIDI file download with one track per part"
-        ],
-        "offers": {
-          "@type": "Offer",
-          "price": 0,
-          "priceCurrency": "USD",
-          "description": "Scores up to six pages convert on the visitor's own device without an account."
-        },
-        "publisher": {
-          "@id": "https://site.example/#org"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#org",
-        "name": "Sheet Music to MIDI",
-        "url": "https://site.example/"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://site.example/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can the reader take a full piece, or only a line?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A clear printed page works: the reader finds the staves, the barlines and the noteheads and puts every note on a beat. On the free path it reads the first six pages of a score. It does not unroll repeat signs, follow a key change, or read handwriting; a faint scan and a page under about 320 pixels wide are where it stops."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where does the tempo come from?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "From you. The tempo field is the grid every note is placed on — 96 BPM until you change it, and anything from 20 to 300 BPM. The reader does not detect tempo from the page, so set the field to the number printed above the staves and the bars line up with the printed beats."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need an account to read a score?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Loading the page, playing the roll and downloading the MIDI file need no sign-in, no counter and no payment. The file stays in the tab and is gone when you close it."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What files does it take?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A PDF of printed notation, or a photograph of the page as PNG, JPG or WebP. One score at a time; the free path reads up to six pages of it."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What do the tinted bars mean?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The reader placed a note in that bar with low confidence — a crowded chord, a faint notehead or a barline it nearly missed. The bar is tinted in the roll and the notes are listed with their bar and beat; click a note to move it a semitone up or down, or to delete it, then download."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I see it work before choosing my own page?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The example page under the tool loads a short printed score with the roll, the flags and the download, so the whole path is visible before you pick a file. Choose your own score at any time to replace it."
-            }
-          }
-        ]
-      }
+    "@type": "SoftwareApplication",
+    "name": "Sheet Music to MIDI",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any modern desktop or mobile browser",
+    "url": "https://sheetmusictomidi.online/",
+    "description": "Browser-based converter that reads printed sheet music from a PDF or photo and exports a MIDI file and MusicXML.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Reads PDF and image files of printed sheet music",
+      "Reconstructs notes, bars, time signature, key signature, tempo and voices",
+      "Side-by-side preview against the original page",
+      "Flags measures that need a manual check",
+      "Exports a .mid file and MusicXML"
     ]
+  },
+  "hero": {
+    "src": "/images/score-on-the-stand.png",
+    "alt": "Hands sorting printed pages of sheet music on a piano stand",
+    "caption": "A printed score is the only input this tool needs.",
+    "credit": "Галина Ласаева via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/woman-shuffling-pages-of-sheet-music-at-a-piano-18940652/"
   }
 }

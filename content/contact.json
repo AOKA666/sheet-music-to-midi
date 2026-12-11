@@ -1,11 +1,11 @@
 {
-  "title": "Contact Sheet Music to MIDI",
-  "description": "Write to Sheet Music to MIDI through the form about a draft that looks wrong, a feature you want, a plan or a deletion request, and see what to include.",
+  "title": "Contact | Sheet Music to MIDI",
+  "description": "Reach the person behind Sheet Music to MIDI. Report a wrong result, request a missing feature, ask about a paid plan, or send a privacy or deletion request.",
   "h1": "Contact Sheet Music to MIDI",
-  "heroText": "Sheet Music to MIDI is an independent site run by its owner, and the message form on this page is the way to reach it. Write through the form and your message lands with the person who answers it. Include the details below for your kind of message and it can be acted on rather than replied to with a question.",
+  "heroText": "Write to the owner of Sheet Music to MIDI through the form on this page. Tell us what you sent to the converter and what you got back, and the message goes to the one person who can answer it.",
   "ctas": [
     {
-      "label": "Open the message form",
+      "label": "Send a message",
       "href": "/contact/",
       "primary": true
     }
@@ -14,65 +14,55 @@
     {
       "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "Most messages fall into one of four kinds, and each one needs a detail or two before anyone can act on it. The [tool page](/) says what the reader does with a score and where it stops; if your question is about a result, read it first and write only if it stays open.",
+      "body": "Three kinds of message reach this inbox, and each one needs different details so it can be acted on. The [converter](/) is where the reading happens; the questions about it come here.",
       "items": [
         {
-          "title": "A draft that reads wrong",
-          "body": "Give the page and bar number, the file or photo you used, and what you expected to hear there. Without the input nobody can reproduce the reading."
+          "title": "A result that looks wrong",
+          "body": "Quote the page or bar that was misread, say what the score actually says, and mention whether the page was a photo or a sheet music pdf. Tempo marking and key signature errors are the ones worth naming."
         },
         {
-          "title": "A feature you want",
-          "body": "Say what you do with the MIDI and where the tool stops you: a score type, a format, a part you need split out."
+          "title": "A feature that is missing",
+          "body": "Say the job you were trying to finish, not the feature name. Whether it was a longer document, a batch of pages or a second voice, the use case explains what to build."
         },
         {
-          "title": "A plan, a charge or a receipt",
-          "body": "Name the email you bought with, the date, and the amount. Never send card numbers through the form. What the plans carry is on the [pricing page](/pricing/), and the money terms sit in the [refund policy](/refund/)."
-        },
-        {
-          "title": "Your data",
-          "body": "Ask for a copy or a deletion, and name the email the request covers so the right record is found. The [privacy policy](/privacy/) says what is kept and for how long."
+          "title": "A plan, a payment or a privacy request",
+          "body": "A question about a paid plan or a billing receipt: include the date, the amount and the reference you received. A privacy or deletion request: name the account and the data you want removed."
         }
       ]
     },
     {
-      "id": "what-it-cannot-help-with",
-      "title": "What it cannot help with",
-      "body": "A few requests have no answer here, so it helps to know before you write.",
+      "id": "how-to-reach-us",
+      "title": "How to reach us",
+      "body": "The form on this page is the way in. It carries your message to the owner of the site, who reads the messages in the order they arrive and answers the ones that need a reply.",
       "items": [
         {
-          "title": "A promise by a deadline",
-          "body": "No reply time is promised, so do not book a rehearsal or a session around hearing back."
+          "title": "Sheet Music to MIDI is an independent site run by its owner.",
+          "body": "The same person reads the tool's output reports and the support mail, so a note about a misread bar can go straight into the fix list. The [privacy policy](/privacy/) sets out what we hold about you, and the [pricing page](/pricing/) says what a plan would add."
         },
         {
-          "title": "Permission for an edition",
-          "body": "Whether you may convert a published score is yours to settle with its publisher. The site takes no part in that."
+          "title": "No account is needed to write",
+          "body": "You do not have to sign in to use the form. If you already have an account, the address on it is the one we reply to."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "Two requests fall outside what this site does, so it is better to say so before you write.",
+      "items": [
+        {
+          "title": "We do not transcribe by hand",
+          "body": "There is no service that reads a score page by page for you. The converter works on printed staff notation in your own browser, and a specialist still has to check the result against the original."
         },
         {
-          "title": "Handwritten music",
-          "body": "Cursive manuscript is outside what the reader handles today, and sending sample pages will not change the reading. The [terms of service](/terms/) set out the rest."
+          "title": "We cannot help with music you have no rights to",
+          "body": "Reading a score you are allowed to use is fine. Working on a full copyrighted edition or an arrangement you are not licensed for is not something we can take on."
         }
       ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "ContactPage",
-        "@id": "https://site.example/contact/#page",
-        "name": "Contact Sheet Music to MIDI",
-        "url": "https://site.example/contact/",
-        "description": "How to reach Sheet Music to MIDI through the message form, what to include, and what the site cannot help with.",
-        "mainEntity": {
-          "@id": "https://site.example/#org"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#org",
-        "name": "Sheet Music to MIDI",
-        "url": "https://site.example/"
-      }
-    ]
+    "@type": "ContactPage"
   }
 }

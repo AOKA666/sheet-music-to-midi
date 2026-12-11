@@ -15,7 +15,7 @@ _(none yet)_
 - 2026-12-10 · 本工作区没有画图通道：任何 ai-image-generated 的 section / hero 图都不会有图。图片只从免费图库、官方媒体或站长上传来，带记号的东西（产品输出、卷帘、表格、图标）一律用代码画。 — why: 设计输入里的 Asset generation capability 明确写着 Image drawing NOT available，按生成图规划会留下空图框。 (from run_b4bff294-db0-design)
 
 ## Product decisions
-_(none yet)_
+- 2026-12-11 · 本站的识别在访客自己的浏览器里跑，文件不上传；因此工具必须声明为 tool_specs（client 执行），而不是 capability_bindings 的 vision-analyze（那是上传到服务器的多模态通道，与隐私承诺冲突）。 — why: 站长规则 P33 与策略简报的「不上传」承诺；而 tool-specs 规范明确说：验收要求某个 operation family 时，一条覆盖该访客任务的 tool_specs 即可替代 family 绑定（read_design_input tool-specs 第 30 行）。 (from run_741b68a9-ae0-design)
 
 ## Open issues
 - 2026-12-10 · 工具首屏的播放键在播放态必须同时改文字、图标与 aria-label 为 Pause；手机页眉在 900px 以下要收成标记 + 词标 + 菜单抽屉，否则 390 宽必横向溢出（实测溢出 608px）。 — why: 本次首页首屏实测回报这两条：播放态 aria-label 仍是 Play、手机导航把页面撑出视口；已写入 design_system 的 play-control 与 navigationModel。 (from run_b4bff294-db0-design)

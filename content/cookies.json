@@ -1,106 +1,95 @@
 {
-  "title": "Cookie Policy | Sheet Music to MIDI",
-  "description": "What Sheet Music to MIDI stores in your browser today: no account cookie, no checkout cookie and no advertising trackers, only aggregate visit counting you can refuse.",
-  "h1": "Cookie policy",
-  "heroText": "Sheet Music to MIDI sets no advertising trackers and has no account or checkout to sign in to. The converter on this site reads a score entirely in your browser. This page says what is stored, for how long, and how to refuse it without losing the tool.",
+  "title": "Cookies | Sheet Music to MIDI",
+  "description": "Which cookies Sheet Music to MIDI sets, why each one is needed, how to withdraw the analytics agreement, and how to clear them in your browser.",
+  "h1": "Cookies on Sheet Music to MIDI",
+  "heroText": "This notice lists every cookie this site sets and what each one is for. Nothing here is used to follow you across other websites.",
   "ctas": [
     {
-      "label": "Ask about a cookie",
-      "href": "/contact/",
-      "primary": true
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "essential",
-      "title": "Cookies the site needs",
-      "body": "",
+      "id": "what-we-set",
+      "title": "What we set",
+      "body": "Four kinds, and the first two are the ones the site cannot work without.",
       "items": [
         {
-          "title": "None, for the converter",
-          "body": "The converter has no account and no sign-in, so it sets no cookie to remember who you are. Open a score, read it and download the MIDI file with your browser's cookie storage empty."
+          "title": "Session cookie",
+          "body": "Keeps you signed in while you convert a page and while you are at the payment step. It ends when the browser session ends."
         },
         {
-          "title": "A score stays on your device",
-          "body": "The pages of the score you choose are read by code running in your own browser. They are never sent to a server, so no cookie can carry them anywhere and no cookie choice can change what happens to them."
+          "title": "Checkout cookie",
+          "body": "Carries a purchase through to the payment provider and back with the receipt reference. Without it, a plan cannot be attached to an address."
+        },
+        {
+          "title": "Consent record",
+          "body": "Stores the choice you made about analytics, so the notice does not ask you again on every page."
+        },
+        {
+          "title": "Analytics identifier",
+          "body": "A single identifier that lets usage measurements be counted as one session rather than as many. It holds no page content and no score."
         }
       ]
     },
     {
-      "id": "measurement",
-      "title": "Counting visits",
-      "body": "",
+      "id": "analytics-consent",
+      "title": "Analytics consent",
+      "body": "Measurement runs only with your agreement, and the agreement can be withdrawn.",
       "items": [
         {
-          "title": "Page views only",
-          "body": "The site counts which pages are opened and which buttons are pressed. The count is aggregated, it does not follow you to another site, and the score you are working on is never part of it."
+          "title": "What the measurements are",
+          "body": "Which pages are read, which tools are used and where a visitor stops reading. The purpose is to see which page needs work, and no file you convert is part of it."
         },
         {
-          "title": "Declining it",
-          "body": "You can refuse the counting cookie in your browser and the site works in full without it. No result is held back because measurement is off, and no conversion is queued or shortened by it."
+          "title": "Withdrawing the agreement",
+          "body": "The notice appears again when you clear the consent record, and you can refuse or accept there. Refusing leaves the converter and every page fully usable."
+        },
+        {
+          "title": "Where the data goes",
+          "body": "Analytics runs through a service that processes the measurements on our behalf. The [privacy policy](/privacy/) sets out which providers are involved."
         }
       ]
     },
     {
-      "id": "checkout-cookies",
-      "title": "Cookies at checkout",
-      "body": "",
-      "items": [
-        {
-          "title": "There is no checkout yet",
-          "body": "Paid plans are not on sale yet, so no payment page opens and no payment provider sets a cookie on this site. When plans go on sale, this page will name the cookies that step adds and how long they last."
-        },
-        {
-          "title": "Nothing else is shared",
-          "body": "No advertising network receives a cookie from this site, and the site shares nothing with a social network. The only measurement is the aggregate visit count described above."
-        }
-      ]
-    },
-    {
-      "id": "managing",
-      "title": "Turning cookies off",
-      "body": "",
+      "id": "manage-cookies",
+      "title": "Manage cookies",
+      "body": "Two ways to change your mind, and both are under your control.",
       "items": [
         {
           "title": "In your browser",
-          "body": "Every browser can block or delete cookies per site. Blocking them changes nothing about the converter: the score is read on your device whether cookies are allowed or not."
+          "body": "Every major browser has a setting for cookies and site data. Blocking them for this site removes the sign-in and checkout cookies, so a purchase cannot be completed without allowing them."
         },
         {
-          "title": "A cookie this page does not name",
-          "body": "Write through [the contact form](/contact/) with its name and we will answer what set it."
+          "title": "Clearing them",
+          "body": "Clearing site data for this domain removes the session, checkout, consent and analytics cookies at once. You will be asked to agree to analytics again on the next page."
         }
       ]
-    }
-  ],
-  "faq": [
+    },
     {
-      "question": "Does refusing cookies stop the tool?",
-      "answer": "No. A page read on your own device needs no cookie at all: [the converter](/) opens a sheet music PDF or an image and returns a MIDI file with nothing stored. Only the aggregate visit count is affected, and [the privacy policy](/privacy/) says what the site keeps."
+      "id": "cookies-and-privacy",
+      "title": "Cookies and privacy",
+      "body": "How this notice fits with the wider policy.",
+      "items": [
+        {
+          "title": "The privacy policy has the details",
+          "body": "What is collected, what stays on your device and how long each kind of data is kept are set out in the [privacy policy](/privacy/), which also explains that a score file is processed in your browser and never sent to us."
+        },
+        {
+          "title": "No advertising cookies",
+          "body": "This site sets no advertising or cross-site tracking cookies, and it does not sell or share browsing data with advertising networks."
+        },
+        {
+          "title": "When this notice changes",
+          "body": "A change is dated on this page. The date shown is 13 December 2026, and the earlier version can be asked for through the [contact page](/contact/)."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/cookies/#webpage",
-        "url": "https://site.example/cookies/",
-        "name": "Cookie Policy | Sheet Music to MIDI",
-        "description": "What Sheet Music to MIDI stores in your browser today: no account cookie, no checkout cookie and no advertising trackers, only aggregate visit counting you can refuse.",
-        "inLanguage": "en",
-        "about": {
-          "@id": "https://site.example/#organization"
-        },
-        "isPartOf": {
-          "@id": "https://site.example/#website"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://site.example/#organization",
-        "name": "Sheet Music to MIDI",
-        "url": "https://site.example/"
-      }
-    ]
+    "@type": "WebPage"
   }
 }

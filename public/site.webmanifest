@@ -1,16 +1,10 @@
 {
   "name": "Sheet Music to MIDI",
   "short_name": "Sheet Music to MIDI",
-  "description": "Convert printed sheet music PDFs and photos into playable, reviewable MIDI in your browser. Check uncertain measures and download the corrected file.",
+  "description": "Convert printed sheet music to MIDI in your browser: photos and PDFs are read on your own device, then preview the result and download a standard .mid file.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#191512",
-  "theme_color": "#191512",
-  "icons": [
-    {
-      "src": "/favicon.svg",
-      "type": "image/svg+xml",
-      "sizes": "any"
-    }
-  ]
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": []
 }
