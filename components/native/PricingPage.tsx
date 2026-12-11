@@ -1,7 +1,7 @@
-// Pricing: the three plans as cards with the price that is in the approved
-// copy, the comparison table, then how a read is done, when an upgrade helps,
-// billing terms and the FAQ. Sales are paused, so no card carries a checkout
-// control: each one states its status instead.
+// Pricing: the page states plainly that the converter is free and that paid
+// plans are not on sale yet, then the approved sections in the owner's order,
+// then the FAQ, and a closing that comes back to the tool. No card carries a
+// checkout control: sales are paused, so each plan states its status instead.
 
 import { Section } from "../Layout";
 import type { PageContent } from "../../lib/content";
@@ -9,7 +9,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import { PageShell } from "./PageShell";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { label } from "../../lib/labels";
-import { ContentSections, CopyTable, FaqList, PageHead, type CSection, type Item } from "./parts";
+import { ContentSections, FaqList, PageHead, type CSection } from "./parts";
 import { RichText } from "../../lib/rich-text";
 
 type PricingContent = {
@@ -20,6 +20,8 @@ type PricingContent = {
   ctas?: { label?: string; href?: string }[];
 };
 
+/** The one price each plan states, with its period. Nothing is invented: the
+ *  amount and the period are read out of the approved copy. */
 const PRICE = /\$\s?\d+(?:\.\d{1,2})?/;
 
 function planPrice(body?: string) {
@@ -49,8 +51,15 @@ export function PricingPage({
   const language = (config as unknown as { language?: string }).language ?? "en";
   const t = uiStringsFor(language);
   const sections = c.sections ?? [];
-  const plansSection = sections.find((section) => section.id === "plans" || section.items?.length);
   const faq = c.faq ?? [];
+
+  // The plan list is the section whose items each name a plan. It keeps its own
+  // id and its own title: the cards are composed inside that section, not
+  // instead of it.
+  const plansSection = sections.find(
+    (section) => section.id === "plans" || section.items?.some((item) => !!planPrice(item.body)),
+  );
+  const planItems = plansSection?.items ?? [];
 
   return (
     <PageShell path={route.path}>
@@ -68,39 +77,56 @@ export function PricingPage({
         }
       />
 
-      {plansSection?.items?.length ? (
-        <div className="ss-plans" id="plans">
-          {plansSection.items.map((plan: Item, index) => {
-            const price = planPrice(plan.body);
-            return (
-              <article key={plan.title ?? index} className={index === 0 ? "ss-plan ss-plan--lead" : "ss-plan"}>
-                <h2 className="ss-plan-name">{plan.title}</h2>
-                {price ? (
-                  <p className="ss-plan-price">
-                    {price.headline}
-                    <span className="ss-plan-period">{price.period === "a month" || price.period === "a year" ? `/ ${price.period === "a month" ? "month" : "year"}` : "one-off"}</span>
-                  </p>
-                ) : null}
-                {price?.rest.length ? (
-                  <p className="ss-plan-note">
-                    {price.rest.map((amount) => (
-                      <span key={amount}>{amount} </span>
-                    ))}
-                  </p>
-                ) : null}
-                <p className="ss-plan-body">
-                  <RichText text={plan.body ?? ""} />
-                </p>
-                <p className="ss-plan-status">
-                  <span>{label(t, "notOnSale", "Not on sale yet")}</span>
-                </p>
-              </article>
-            );
-          })}
-        </div>
+      {plansSection ? (
+        <Section id={plansSection.id} title={plansSection.title}>
+          {planItems.length ? (
+            <div className="ss-plans">
+              {planItems.map((plan, index) => {
+                const price = planPrice(plan.body);
+                return (
+                  <article
+                    key={plan.title ?? index}
+                    className={index === 0 ? "ss-plan ss-plan--lead" : "ss-plan"}
+                  >
+                    <h3 className="ss-plan-name">{plan.title}</h3>
+                    {price ? (
+                      <p className="ss-plan-price">
+                        {price.headline}
+                        <span className="ss-plan-period">
+                          {price.period === "one-off"
+                            ? " one-off"
+                            : `/ ${price.period === "a month" ? "month" : "year"}`}
+                        </span>
+                      </p>
+                    ) : null}
+                    {price?.rest.length ? (
+                      <p className="ss-plan-note">
+                        {price.rest.map((amount) => (
+                          <span key={amount}>{amount} </span>
+                        ))}
+                      </p>
+                    ) : null}
+                    <p className="ss-plan-body">
+                      <RichText text={plan.body ?? ""} />
+                    </p>
+                    <p className="ss-plan-status">
+                      <span>{label(t, "notOnSale", "Not on sale yet")}</span>
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          ) : plansSection.body ? (
+            <RichText text={plansSection.body} />
+          ) : null}
+        </Section>
       ) : null}
 
-      <ContentSections sections={sections} skip={[plansSection?.id ?? "plans"]} bandFrom={1} />
+      <ContentSections
+        sections={sections}
+        skip={plansSection ? [plansSection.id] : []}
+        bandFrom={1}
+      />
 
       {faq.length ? (
         <Section id="questions" title={label(t, "faqTitle", "Questions about plans")} band>

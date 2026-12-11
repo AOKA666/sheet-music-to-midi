@@ -184,6 +184,34 @@
     "verdict": "not_applicable",
     "publicExposure": true,
     "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy | Sheet Music to MIDI",
+    "description": "What happens to a payment if you ask for a refund, how to ask for one, and why there is nothing to refund while no plan is on sale.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "05af6d4659e69054b084b6025afc56342865cf3287f8bf7ba8ed2891620b42db",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:3b3341bb7caa52b03e6754487c4e59fadc14a9b49a8fb1d23819cdc96f0087b0",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
   }
 ],
   "nav": [
@@ -1149,6 +1177,10 @@
       {
         "label": "Cookies",
         "href": "/cookies/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund/"
       }
     ]
   }

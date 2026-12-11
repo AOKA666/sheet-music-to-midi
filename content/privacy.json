@@ -117,6 +117,11 @@
           "body": "A change to this policy is dated at the top of the page. The date shown is 13 December 2026, and earlier versions can be asked for through the contact page."
         }
       ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
