@@ -565,10 +565,9 @@ async function decodeImage(file: File): Promise<Source> {
   } catch {
     throw new ReadError("unsupported", "bitmap");
   }
-  if (bitmap.width < MIN_READABLE_WIDTH || bitmap.height < MIN_READABLE_WIDTH / 3) {
-    bitmap.close();
-    throw new ReadError("too-small", `${bitmap.width}x${bitmap.height}`);
-  }
+  // A small picture is still a picture the visitor handed over. It decodes, so
+  // the read runs and finishes: it simply finds less on it. Only a file that
+  // cannot be decoded at all is an error, and that is caught above.
   const scale = Math.min(1, 2000 / bitmap.width);
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(bitmap.width * scale));

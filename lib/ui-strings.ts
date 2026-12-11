@@ -51,8 +51,8 @@ const primary = {
   // the tool, answered
   summary: "{bars} bars · {tempo} BPM · {parts} staves",
   readInBrowser: "Read in your browser — the file never left this device.",
-  summaryNoBars: "0 bars · {pages} pages read",
-  summaryNoBarsCut: "0 bars · read {read} of {total} pages",
+  summaryNoBars: "0 bars · {tempo} BPM · {pages} pages read",
+  summaryNoBarsCut: "0 bars · {tempo} BPM · read {read} of {total} pages",
   limitPages: "Free reads {free} pages per score, so this {total}-page file was read up to page {read}.",
   limitPlans: "Every plan is not on sale yet, so the free {free}-page read is the whole reader today.",
   limitSee: "See plans",

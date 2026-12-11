@@ -188,7 +188,9 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   const readSource = useCallback(
     async (source: Source) => {
       setStage({ label: "read", done: 0, total: Math.max(1, source.pages.length) });
-      await new Promise((r) => setTimeout(r, 30));
+      // Let the working state paint before the heavy read starts: the browser
+      // cannot draw the progress bar while the reading blocks the main thread.
+      await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
       const typed = tempoInput.current ? Number(tempoInput.current.value) : tempo;
       const bpm = Number.isFinite(typed) ? Math.min(300, Math.max(20, Math.round(typed))) : tempo;
       // The visitor's settings decide how much of the file is read and how it
@@ -220,8 +222,10 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       const pagesRead = Math.max(1, source.pages.length);
       const totalPages = Math.max(pagesRead, source.totalPages ?? pagesRead);
       setPageCut(totalPages > pagesRead ? { read: pagesRead, total: totalPages } : null);
-      const sparse = raw.notes.length === 0 || (pagesRead >= 4 && raw.notes.length < pagesRead * 2);
-      const next = sparse ? { ...raw, notes: [], bars: 0, parts: 0 } : raw;
+      // A read that finished is a result, whatever it found. Wiping a
+      // completed read to zero bars here is what used to throw the visitor
+      // back to the waiting state on a page with no printed music on it.
+      const next = raw;
       setTempo(bpm);
       setDraft(next);
       setNotes(next.notes);
@@ -331,12 +335,13 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
 
   const flagged = new Set(notes.filter((n) => n.flagged).map((n) => n.bar));
   const pages = draft ? Math.max(1, Math.round(stage.total)) : 0;
+  const emptyRead = !!draft && notes.length === 0;
   const summary = draft
     ? draft.bars > 0 && notes.length > 0
       ? formatMessage(t.summary, { bars: draft.bars, tempo, parts: Math.max(1, draft.parts) })
       : pageCut
-        ? formatMessage(t.summaryNoBarsCut, { read: pageCut.read, total: pageCut.total })
-        : formatMessage(t.summaryNoBars, { pages })
+        ? formatMessage(t.summaryNoBarsCut, { tempo, read: pageCut.read, total: pageCut.total })
+        : formatMessage(t.summaryNoBars, { tempo, pages })
     : "";
   const working = phase === "working";
   const progressPct = working ? Math.round((Math.min(stage.done, stage.total) / Math.max(1, stage.total)) * 100) : 0;
@@ -347,8 +352,9 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       className="ss-tool"
       data-tool
       data-capability="score-to-midi"
-      data-operation="convert"
-      data-state={phase}
+      data-operation="tool-spec"
+      data-state={phase === "ready" ? "success" : phase}
+      aria-busy={working ? "true" : "false"}
       aria-labelledby="ss-tool-title"
     >
       <div className="ss-tool-grid">
@@ -587,7 +593,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
           {phase === "ready" && draft ? (
             <div className="ss-output">
               <div className="ss-output-head">
-                <p className="ss-summary" data-tool-output>
+                <p className="ss-summary">
                   {summary}
                 </p>
                 {notes.length > 0 ? (
@@ -612,6 +618,9 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                   <p className="ss-empty">{formatMessage(t.noStaves, { pages })}</p>
                   <p className="ss-empty-hint">{t.exportEmptyHint}</p>
                   <div className="ss-empty-actions">
+                    <button type="button" className="ss-export" data-export onClick={onExport}>
+                      {t.exportMidi}
+                    </button>
                     <button type="button" className="ss-demo" onClick={() => void runDemo()}>
                       {t.loadDemo}
                     </button>
