@@ -80,6 +80,28 @@ h4 {
   background: var(--bar);
 }
 
+/* ── The page's one line grid ───────────────────────────────────────────────
+   The kit draws its lines (content 80ch, feature 1200px, full) on a block that
+   owns the full width. `main` is that block here, so the header, every section,
+   the tool and the footer all start on the same left edge by construction. */
+main {
+  display: grid;
+  grid-template-columns: var(--ss-lines);
+}
+
+main > * {
+  grid-column: full;
+  min-inline-size: 0;
+}
+
+/* The tool is the page's subject: it takes the feature width, not the prose
+   measure, so the reader sees the whole instrument and not a column of it. */
+main > .ss-hero > .ss-hero-tool,
+main > .ss-section > .ss-tool,
+main > .ss-section > .ss-container {
+  grid-column: feature;
+}
+
 .ss-header-row {
   min-block-size: 68px;
   gap: var(--space-s);
@@ -821,6 +843,20 @@ h4 {
   min-inline-size: 0;
 }
 
+/* The page preview is the visitor's own first page: it is shown at the
+   column's width, never wider than its frame, and never taller than a
+   screenful, so the result stays where the eye already is. */
+.ss-source img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 18rem;
+  object-fit: contain;
+  object-position: top left;
+  background: var(--paper-2);
+  border-radius: var(--radius-s);
+}
+
 .ss-inputs {
   display: flex;
   flex-direction: column;
@@ -1408,6 +1444,40 @@ select.ss-field-control {
   }
   .ss-tool .ss-tool-part {
     gap: var(--space-s);
+  }
+}
+
+/* The home page's converter is the same tool the `.ss-tool` rules compact, but
+   it lives in the hero slot, so it needs the same desktop rhythm there: the
+   whole loop — pick the score, set the tempo, start, read the result — must
+   land inside one 1440x900 screen. The kit's drop zone is tall by default
+   (12-18rem); here it is trimmed to the chooser and its two lines. */
+@media (min-width: 60rem) {
+  .ss-hero-tool .ss-tool {
+    padding: var(--space-s-m);
+  }
+
+  /* Two columns on a desktop: the chooser and the action on the left, the
+     result landing beside them, so the whole loop — pick, start, read, play,
+     download — sits inside one 1440x900 screen instead of running off the
+     bottom of it. */
+  .ss-hero-tool .ss-tool-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: start;
+    gap: var(--space-s);
+  }
+
+  .ss-hero-tool .ss-drop {
+    min-block-size: 6.5rem;
+    padding: var(--space-s) var(--space-m);
+  }
+
+  .ss-hero-tool .ss-drop-title {
+    font-size: var(--step-0);
+  }
+
+  .ss-hero-tool .ss-roll {
+    max-block-size: 7.5rem;
   }
 }
 

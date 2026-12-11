@@ -1,8 +1,8 @@
 {
   "title": "Terms of Service | Sheet Music to MIDI",
-  "description": "The agreement for using Sheet Music to MIDI: what you may upload, the cloud page reads you buy, how to cancel, and what happens if these rules are broken.",
+  "description": "The agreement for using Sheet Music to MIDI: what the browser converter may be used for, what happens to the file you open, and what is not promised.",
   "h1": "Terms of service",
-  "heroText": "These terms are the agreement between you and Sheet Music to MIDI when you use the tool or buy a plan. Read them beside [the privacy policy](/privacy/), which explains what happens to a score on your own device and on the server.",
+  "heroText": "These terms are the agreement between you and Sheet Music to MIDI when you use the converter. Read them beside [the privacy policy](/privacy/), which explains what happens to a score you open.",
   "ctas": [
     {
       "label": "Read the refund policy",
@@ -22,11 +22,11 @@
         },
         {
           "title": "What it opens",
-          "body": "A [sheet music PDF](/), PNG, JPG, WebP or TIFF. One page of a score is one cloud page read; a PDF with many pages spends one read for each page you send to the stronger model."
+          "body": "A [sheet music PDF](/), PNG, JPG, WebP or TIFF, read in your own browser. A PDF of up to six pages is read; the reading stops there, because six pages is the whole of the free reader today."
         },
         {
           "title": "Changes to the service",
-          "body": "Features, formats and plan limits may change. A change that shrinks what you already paid for comes with a fair alternative or a refund for the unused part."
+          "body": "Features, formats and limits may change as the converter is developed. The converter is free while it stays in the browser, and a paid plan, when it is offered, is described on [the pricing page](/pricing/) before it is charged."
         }
       ]
     },
@@ -37,10 +37,10 @@
       "items": [
         {
           "title": "You keep your rights",
-          "body": "A score you open stays yours. You give us only the limited permission to read it and return the result, and to keep a cloud page for the retention period in [the privacy policy](/privacy/)."
+          "body": "A score you open stays yours. It is read in your browser, it is not uploaded, and nothing about it is stored on a server here."
         },
         {
-          "title": "What you may upload",
+          "title": "What you may open",
           "body": "Only material you own or have permission to process. Your own compositions, public-domain editions, and scores a school, choir or publisher lets you copy are all fine."
         }
       ]
@@ -56,7 +56,7 @@
         },
         {
           "title": "No attack on the service",
-          "body": "No bulk-converting a catalogue through the tool, no sharing a paid account, no reaching another customer's pages or bypassing the allowance, and no probing or breaking the server."
+          "body": "No bulk-converting a catalogue through the tool, no probing or breaking the site, and no using the converter in a way that takes resources other visitors need."
         },
         {
           "title": "No misuse of the result",
@@ -66,43 +66,39 @@
     },
     {
       "id": "plans-and-payment",
-      "title": "Plans, payment and renewal",
+      "title": "Plans and payment",
       "body": "",
       "items": [
         {
-          "title": "Who sells it",
-          "body": "Waffo processes every payment on this site and is the merchant you see at checkout. Prices are in US dollars."
+          "title": "Free today",
+          "body": "The converter on the home page is free, needs no account, and takes no payment. There is no checkout on this site at the moment."
         },
         {
-          "title": "Renewal",
-          "body": "Pro and Studio renew at the end of each period at the price of the plan you chose; the yearly plans renew once a year. The 3-Day Pass is a one-time payment and does not renew."
+          "title": "Plans that are not on sale yet",
+          "body": "[The pricing page](/pricing/) lists the plans under discussion and what they would cost. None of them is on sale yet, and none of them can be bought."
         },
         {
-          "title": "Introductory offers",
-          "body": "A new customer's first month of Pro costs $2.99 and renewals charge the plan's normal price. One introductory price per customer, not combined with another offer."
-        },
-        {
-          "title": "The allowance",
-          "body": "A plan includes a set number of cloud page reads for its period. Reads do not roll over to the next period, and a 3-Day Pass allowance lasts the 3 days of the pass."
+          "title": "When a plan is offered",
+          "body": "A plan's price, period, allowance and renewal are stated on the pricing page before you pay, and the checkout says the same. A payment runs through the payment provider named on that page, and a receipt comes from them."
         }
       ]
     },
     {
       "id": "cancelling",
-      "title": "Cancelling and ending the agreement",
+      "title": "Ending the agreement",
       "body": "",
       "items": [
         {
-          "title": "You can cancel any time",
-          "body": "Cancel in your account before the next renewal and no further charge is made. What you paid for already stays, including the reads left in the period, until the period ends."
+          "title": "You can stop at any time",
+          "body": "Close the tab. Nothing on this site keeps you signed in, because there is nothing to sign in to, and no file you read follows you anywhere."
         },
         {
-          "title": "We can end it too",
-          "body": "We may limit or suspend the service for an account that breaks these terms, after a warning where the breach allows one, and act at once on a serious breach. An account we terminate loses its reads."
+          "title": "We can limit the service",
+          "body": "Where the converter is abused, or the site is used in a way that breaks these terms, we may limit or suspend access, after a warning where the breach allows one."
         },
         {
           "title": "What follows a breach",
-          "body": "On a breach handled this way we can cancel the subscription and keep the used part of the period. Reads not yet spent are credited back only where these terms or your local consumer law requires it."
+          "body": "On a breach handled this way we may end access, and any plan bought under it is cancelled. Money already paid for a period not used is repaid where these terms or your local consumer law requires it."
         }
       ]
     },
@@ -112,8 +108,8 @@
       "body": "",
       "items": [
         {
-          "title": "Spent reads",
-          "body": "A cloud page read that returned a reading is spent, even if you never download the file. [The refund policy](/refund/) sets out what that leaves repayable."
+          "title": "Nothing to repay today",
+          "body": "The converter is free, so there is nothing charged to repay. [The refund policy](/refund/) says what happens once a plan is on sale."
         },
         {
           "title": "A fault on our side",
@@ -140,7 +136,7 @@
         },
         {
           "title": "Governing law",
-          "body": "These terms are read under the law named in Waffo's merchant terms, and consumer rights in your own country still apply where local law gives them."
+          "body": "These terms are read under the law named in the payment provider's merchant terms, and consumer rights in your own country still apply where local law gives them."
         },
         {
           "title": "Independence",
@@ -164,8 +160,8 @@
       "answer": "Only if that edition is in the public domain or you have permission to copy it. A modern edition of an old piece carries its own copyright, so the work being old is not enough on its own."
     },
     {
-      "question": "Does buying a plan give me rights to the music?",
-      "answer": "No. A plan sells readings of your pages, not the music. Nothing in these terms gives you a licence to publish, sell or distribute a copyrighted piece because you converted it here."
+      "question": "Does using the free converter give me rights to the music?",
+      "answer": "No. The converter reads your pages, it does not sell the music. Nothing in these terms gives you a licence to publish, sell or distribute a copyrighted piece because you converted it here."
     }
   ],
   "schema": {

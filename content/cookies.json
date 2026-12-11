@@ -1,8 +1,8 @@
 {
   "title": "Cookie Policy | Sheet Music to MIDI",
-  "description": "The cookies Sheet Music to MIDI sets, what each one does, which ones checkout adds, and how to refuse them without losing the tool.",
+  "description": "What Sheet Music to MIDI stores in your browser today: no account cookie, no checkout cookie and no advertising trackers, only aggregate visit counting you can refuse.",
   "h1": "Cookie policy",
-  "heroText": "Sheet Music to MIDI uses a handful of cookies and no advertising trackers. This page lists them by what each one does and how long it lives, names the ones Waffo adds at checkout, and says how to refuse them without losing the tool.",
+  "heroText": "Sheet Music to MIDI sets no advertising trackers and has no account or checkout to sign in to. The converter on this site reads a score entirely in your browser. This page says what is stored, for how long, and how to refuse it without losing the tool.",
   "ctas": [
     {
       "label": "Ask about a cookie",
@@ -17,12 +17,12 @@
       "body": "",
       "items": [
         {
-          "title": "Keeping you signed in",
-          "body": "If you buy a plan, a session cookie remembers the account so the cloud reader can count your allowance. It lasts until you sign out or the session expires."
+          "title": "None, for the converter",
+          "body": "The converter has no account and no sign-in, so it sets no cookie to remember who you are. Open a score, read it and download the MIDI file with your browser's cookie storage empty."
         },
         {
-          "title": "Remembering a choice",
-          "body": "A small cookie remembers whether you dismissed the cookie notice, so it does not greet you on every visit."
+          "title": "A score stays on your device",
+          "body": "The pages of the score you choose are read by code running in your own browser. They are never sent to a server, so no cookie can carry them anywhere and no cookie choice can change what happens to them."
         }
       ]
     },
@@ -37,7 +37,7 @@
         },
         {
           "title": "Declining it",
-          "body": "You can refuse the counting cookie at the notice and the site works in full without it. No result is held back because measurement is off."
+          "body": "You can refuse the counting cookie in your browser and the site works in full without it. No result is held back because measurement is off, and no conversion is queued or shortened by it."
         }
       ]
     },
@@ -47,12 +47,12 @@
       "body": "",
       "items": [
         {
-          "title": "Added by Waffo",
-          "body": "Waffo sets its own cookies when you open checkout, to keep a payment session straight and to prevent fraud. They end with the checkout, and [the pricing page](/pricing/) is where a plan is chosen."
+          "title": "There is no checkout yet",
+          "body": "Paid plans are not on sale yet, so no payment page opens and no payment provider sets a cookie on this site. When plans go on sale, this page will name the cookies that step adds and how long they last."
         },
         {
           "title": "Nothing else is shared",
-          "body": "No advertising network receives a cookie from this site. A page processed in your browser never reaches a server, so no cookie choice can change what happens to it."
+          "body": "No advertising network receives a cookie from this site, and the site shares nothing with a social network. The only measurement is the aggregate visit count described above."
         }
       ]
     },
@@ -63,7 +63,7 @@
       "items": [
         {
           "title": "In your browser",
-          "body": "Every browser can block or delete cookies per site. Blocking the session cookie signs you out; blocking the rest changes nothing about the tool."
+          "body": "Every browser can block or delete cookies per site. Blocking them changes nothing about the converter: the score is read on your device whether cookies are allowed or not."
         },
         {
           "title": "A cookie this page does not name",
@@ -75,7 +75,7 @@
   "faq": [
     {
       "question": "Does refusing cookies stop the tool?",
-      "answer": "No. A page read on your own device needs no cookie at all: [the converter](/) opens a sheet music PDF or an image and returns a MIDI file with nothing stored. Only a cloud page read depends on the session cookie that holds your account, and the [privacy policy](/privacy/) covers what that account involves."
+      "answer": "No. A page read on your own device needs no cookie at all: [the converter](/) opens a sheet music PDF or an image and returns a MIDI file with nothing stored. Only the aggregate visit count is affected, and [the privacy policy](/privacy/) says what the site keeps."
     }
   ],
   "schema": {
@@ -86,7 +86,7 @@
         "@id": "https://site.example/cookies/#webpage",
         "url": "https://site.example/cookies/",
         "name": "Cookie Policy | Sheet Music to MIDI",
-        "description": "The cookies Sheet Music to MIDI sets, what each one does, which ones checkout adds, and how to refuse them without losing the tool.",
+        "description": "What Sheet Music to MIDI stores in your browser today: no account cookie, no checkout cookie and no advertising trackers, only aggregate visit counting you can refuse.",
         "inLanguage": "en",
         "about": {
           "@id": "https://site.example/#organization"

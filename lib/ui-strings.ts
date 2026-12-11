@@ -53,12 +53,12 @@ const primary = {
   summaryNoBars: "0 bars · {pages} pages read",
   summaryNoBarsCut: "0 bars · read {read} of {total} pages",
   limitPages: "Free reads {free} pages per score, so this {total}-page file was read up to page {read}.",
-  limitPlans: "Pages past the free 6 need the cloud reader: Pro reads up to 120 pages a month.",
+  limitPlans: "Every plan is not on sale yet, so the free {free}-page read is the whole reader today.",
   limitSee: "See plans",
-  limitCardTitle: "Free reads {free} pages of this {total}-page score. Pro reads up to 120 cloud pages a month.",
+  limitCardTitle: "Free reads {free} pages of this {total}-page score. Longer scores are not on sale yet.",
   limitFreeLabel: "Free",
   limitPaidLabel: "Pro",
-  limitWorkaround: "The first 6 pages still read free: start with the pages that have the music.",
+  limitWorkaround: "The first {free} pages still read free: start with the pages that have the music.",
   buyTier: "Get {plan} — {price}",
   perYearShort: "a year",
   noStaves: "No printed staff notation turned up on these {pages} pages. It reads as text and figures rather than a score — try a page of music instead.",
@@ -119,7 +119,7 @@ const primary = {
 
   // page furniture
   closingAction: "Read another score",
-  pricingLead: "Reading on your own device is free. Cloud score pages are the one thing you buy.",
+  pricingLead: "Reading on your own device is free, with no account and no card. Paid plans are listed below, and they are not on sale yet.",
   billingMonthly: "Monthly",
   billingAnnual: "Annual",
   billingToggle: "Billing period",
@@ -140,7 +140,7 @@ const primary = {
   plansSoonNote:
     "Checkout is not open yet. Reading a score on your own device is free, with no account and no card.",
   plansRefund:
-    "Cancel any time: a plan runs to the end of the period you paid for, and cancelling stops the next charge. Within 14 days of a charge you can ask for a refund on the cloud score pages you did not use; the [refund policy](/refund/) gives the steps and the terms.",
+    "Once plans open: cancel any time, a plan runs to the end of the period you paid for, and cancelling stops the next charge. Within 14 days of a charge you can ask for a refund on the pages you did not use; the [refund policy](/refund/) gives the steps and the terms.",
   resultsWeekOne: "{count} score read on this site in the last 7 days",
   resultsWeekMany: "{count} scores read on this site in the last 7 days",
   resultsWeekNone:

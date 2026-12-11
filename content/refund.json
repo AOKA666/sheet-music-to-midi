@@ -1,8 +1,8 @@
 {
   "title": "Refund Policy | Sheet Music to MIDI",
-  "description": "When Sheet Music to MIDI refunds a plan, what is not refundable, how the first-month price and the 3-Day Pass are treated, and how long a refund takes.",
+  "description": "When Sheet Music to MIDI refunds a plan, what is not refundable, and how to ask for one.",
   "h1": "Refund policy",
-  "heroText": "Sheet Music to MIDI converts a printed sheet-music PDF or image entirely in your browser into a playable, reviewable score and a downloadable MIDI file. This page says which charges are repayable and how to ask.",
+  "heroText": "Sheet Music to MIDI converts a printed sheet-music PDF or image entirely in your browser into a playable, reviewable score and a downloadable MIDI file. The converter is free today, so there is nothing charged to refund yet; this page says what the rules will be.",
   "ctas": [
     {
       "label": "Ask for a refund",
@@ -14,15 +14,15 @@
     {
       "id": "what-is-refundable",
       "title": "What we refund",
-      "body": "",
+      "body": "Nothing is charged today, because the converter in [the converter](/) is free and needs no account. These are the rules that will apply once the plans open for sale.",
       "items": [
         {
           "title": "A conversion that failed",
-          "body": "If the converter returned an error, an empty result or a score that plainly is not the page you sent, write in and the conversion goes back on your allowance."
+          "body": "If a conversion returned an error, an empty result or a score that plainly is not the page you sent, write in and the conversion goes back on your allowance."
         },
         {
           "title": "A charge you did not mean",
-          "body": "A renewal you meant to cancel before its date, and a duplicate payment, are refunded once the Waffo record shows them."
+          "body": "A renewal you meant to cancel before its date, and a duplicate payment, are refunded once the payment provider's record shows them."
         },
         {
           "title": "Your statutory right",
@@ -45,22 +45,22 @@
         },
         {
           "title": "Unused days of a pass",
-          "body": "The 3-Day Pass charges once and ends after 3 days. Conversions left inside those 3 days are not repayable."
+          "body": "When the 3-Day Pass opens for sale it charges once and ends after 3 days, and conversions left inside those 3 days would not be repayable."
         }
       ]
     },
     {
       "id": "intro-and-yearly",
       "title": "Intro price and yearly plans",
-      "body": "",
+      "body": "Sales have not opened, so these prices are the ones the plans are drawn up with, not charges you can make today.",
       "items": [
         {
           "title": "The first month",
-          "body": "A new customer pays $2.99 for the first month once. The charge after it is $7.99, and refunding the intro month does not by itself end the plan."
+          "body": "Once plans open, a new customer would pay $2.99 for the first month once. The charge after it would be $7.99, and refunding the intro month would not by itself end the plan."
         },
         {
           "title": "A yearly plan, part used",
-          "body": "A refund after the first month of a yearly plan is worked out as a monthly plan for the months used, and the remaining months are repaid."
+          "body": "Once plans open, a refund after the first month of a yearly plan would be worked out as a monthly plan for the months used, and the remaining months repaid."
         },
         {
           "title": "Where to ask",
@@ -75,11 +75,11 @@
       "items": [
         {
           "title": "One message",
-          "body": "Send it through [the contact form](/contact/) with the email on the account, the plan name and the date Waffo charged you."
+          "body": "Send it through [the contact form](/contact/) with the email on the account, the plan name and the date you were charged."
         },
         {
           "title": "What happens next",
-          "body": "We answer within a few days. An agreed refund goes back through Waffo to the method you paid with."
+          "body": "We answer within a few days. An agreed refund goes back through the payment provider to the method you paid with."
         },
         {
           "title": "Cancelling is separate",
@@ -91,11 +91,11 @@
   "faq": [
     {
       "question": "How long does a refund take to arrive?",
-      "answer": "Once we agree it, the refund is issued through Waffo and lands back on the original payment method. Your bank or card issuer usually takes a few more business days to show it, and that part is out of our hands."
+      "answer": "Once we agree it, the refund is issued through the payment provider and lands back on the original payment method. Your bank or card issuer usually takes a few more business days to show it, and that part is out of our hands."
     },
     {
-      "question": "Can I get a refund and keep my account?",
-      "answer": "Yes. A refund and a cancelled renewal do not close the account. The browser converter at [the converter](/) stays open to you after the refund, and you can buy a plan again when you need to convert another score."
+      "question": "Can I get a refund and keep using the converter?",
+      "answer": "Yes. A refund and a cancelled renewal do not close anything, because the converter at [the converter](/) needs no account at all: open a score, read it and download the MIDI file."
     }
   ],
   "schema": {
@@ -106,7 +106,7 @@
         "@id": "https://site.example/refund/#webpage",
         "url": "https://site.example/refund/",
         "name": "Refund Policy | Sheet Music to MIDI",
-        "description": "When Sheet Music to MIDI refunds a plan, what is not refundable, how the first-month price and the 3-Day Pass are treated, and how long a refund takes.",
+        "description": "When Sheet Music to MIDI refunds a plan, what is not refundable, how the first-month price and the 3-Day Pass would be treated once sales open, and how long a refund takes.",
         "inLanguage": "en",
         "about": {
           "@id": "https://site.example/#organization"

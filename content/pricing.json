@@ -1,8 +1,8 @@
 {
   "title": "Pricing | Sheet Music to MIDI",
-  "description": "The device reading in the converter is free and open to everyone. Cloud page reads are sold as Pro, Studio and the 3-Day Pass once the plans open for sale.",
+  "description": "The converter is free today. The plans under discussion, their prices and what each would add, with the free reader's real limit beside them.",
   "h1": "Pricing for cloud page reads",
-  "heroText": "Reading a score on your own device is free and stays free. The plans listed here buy cloud page reads: one page of a score put through a stronger reading on the site's server. They are not on sale yet, so nothing on this page can be bought today.",
+  "heroText": "The browser converter is free and needs no account: it reads up to six pages of a printed score on your own device and hands back a MIDI file. The plans below are the ones under discussion, with their prices stated; none of them is on sale yet.",
   "ctas": [
     {
       "label": "Read a score free",
@@ -94,20 +94,20 @@
     },
     {
       "id": "how-reads-work",
-      "title": "Where a cloud page read goes",
-      "body": "",
+      "title": "What a cloud page read would be",
+      "body": "The plans under discussion sell one thing: a second, server-side reading of the pages your device struggled with. Sales have not opened, so nothing on the site uploads a page today.",
       "items": [
         {
           "title": "Pick the pages that fought back",
-          "body": "Most pages of printed staff notation read cleanly on your own device in [the converter](/). The cloud pass is for a page whose tempo marking or key signature came out wrong."
+          "body": "Most pages of printed staff notation read cleanly on your own device in [the converter](/). A cloud page read would be for a page whose tempo marking or key signature came out wrong."
         },
         {
-          "title": "Send that page to the server",
-          "body": "A cloud page read uploads the page image to the site's server for the second reading, and the [privacy policy](/privacy/) says what happens to it after."
+          "title": "Send that page for a second reading",
+          "body": "A cloud page read would upload the page image you select for it, and nothing else from the score. The [privacy policy](/privacy/) sets out what would be sent and what the site would keep."
         },
         {
           "title": "Keep the better reading",
-          "body": "The cloud reading arrives beside the one your device made, so you can check the two against the page before you download the cleaner one as a MIDI file."
+          "body": "The second reading would arrive beside the one your device made, so you could check the two against the page before you download the cleaner one as a MIDI file."
         }
       ]
     }
@@ -118,20 +118,20 @@
       "answer": "No. The device reading in [the converter](/) runs in your browser with no sign-in, and the file you choose never leaves your device. An account is only needed for a cloud page read, once the paid plans open for sale."
     },
     {
-      "question": "How do I cancel a monthly or yearly plan?",
-      "answer": "Cancel in the account you bought with, any time before the renewal date. The plan keeps working to the end of the period you paid for and no further charge follows. A yearly plan also runs to its end, with its monthly cloud page reads delivered each month until then."
-    },
-    {
-      "question": "What happens to reads I have not used?",
-      "answer": "Reads left when you cancel stay usable until the paid period ends; they do not roll into the next month. A 3-Day Pass holds its 40 reads for the 3 days it lasts, and they end with the pass."
-    },
+          "question": "How do I cancel a monthly or yearly plan?",
+          "answer": "When sales open, a monthly or yearly plan would be cancelled in the account you bought with, any time before the renewal date. The plan would keep working to the end of the period you paid for and no further charge would follow. A yearly plan would also run to its end, with its monthly cloud page reads delivered each month until then."
+        },
+        {
+          "question": "What happens to reads I have not used?",
+          "answer": "Under the terms the plans are drawn up with, reads left when you cancel stay usable until the paid period ends; they would not roll into the next month. A 3-Day Pass holds its 40 reads for the 3 days it lasts, and they would end with the pass."
+        },
     {
       "question": "Do yearly plans give more reads?",
       "answer": "No. A yearly plan carries the same monthly cloud page allowance as its monthly twin and bills once for 12 months. The saving is in the price: 17% below paying monthly."
     },
     {
       "question": "Why is there no free cloud page read?",
-      "answer": "Every cloud page read is served on our server and costs money to run, so it is sold rather than sampled. The device reading in [the converter](/) stays open to everyone, with no sign-in."
+      "answer": "A cloud page read would be served on our server and costs money to run, so it is sold rather than sampled. The device reading in [the converter](/) stays open to everyone, with no sign-in."
     },
     {
       "question": "Which payment methods are accepted?",
