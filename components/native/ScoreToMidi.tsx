@@ -15,7 +15,7 @@ import {
   type Stage,
 } from "../../lib/omr/engine";
 import { midiBlob } from "../../lib/omr/midi";
-import { FREE_PAGE_LIMIT } from "../../lib/pricing";
+import { MAX_FREE_PAGES } from "../../lib/pricing";
 
 type Phase = "idle" | "working" | "ready" | "error";
 
@@ -205,7 +205,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
           ? sigBeats * (4 / sigUnit)
           : 4;
       const settings = {
-        pages: Math.min(FREE_PAGE_LIMIT, Math.max(1, Math.round(pageCount))),
+        pages: Math.min(MAX_FREE_PAGES, Math.max(1, Math.round(pageCount))),
         beatsPerBar: beatsPerBarSetting,
         voices: Math.max(1, Math.round(voiceCount)),
         bars: Math.max(1, Math.round(barCount)),
@@ -251,7 +251,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       setFileName(picked.name);
       setStage({ label: "render", done: 0, total: 1 });
       try {
-        const source = await decodeSource(picked, (s) => setStage(s), FREE_PAGE_LIMIT);
+        const source = await decodeSource(picked, (s) => setStage(s), MAX_FREE_PAGES);
         setLoadedSource(source);
         await readSource(source);
       } catch (err) {
@@ -464,14 +464,14 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                     type="number"
                     inputMode="numeric"
                     min={1}
-                    max={FREE_PAGE_LIMIT}
+                    max={MAX_FREE_PAGES}
                     step={1}
                     value={pageCount}
                     className="ss-field-control"
                     data-tool-input="page-count"
                     onChange={(e) => {
                       const next = Number(e.target.value);
-                      setPageCount(Number.isFinite(next) ? Math.min(FREE_PAGE_LIMIT, Math.max(1, Math.round(next))) : 1);
+                      setPageCount(Number.isFinite(next) ? Math.min(MAX_FREE_PAGES, Math.max(1, Math.round(next))) : 1);
                     }}
                   />
                   <p className="ss-field-hint">{t.pagesHint}</p>
@@ -604,12 +604,8 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
               {pageCut ? (
                 <div className="ss-limit" data-limit>
                   <p className="ss-limit-line">
-                    {formatMessage(t.limitPages, { free: FREE_PAGE_LIMIT, total: pageCut.total, read: pageCut.read })}
+                    {formatMessage(t.limitPages, { total: pageCut.total, read: pageCut.read })}
                   </p>
-                  <p className="ss-limit-line">{t.limitPlans}</p>
-                  <a className="ss-limit-link" href="/pricing/">
-                    {t.limitSee}
-                  </a>
                 </div>
               ) : null}
 
