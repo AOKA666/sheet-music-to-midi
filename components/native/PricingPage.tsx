@@ -14,7 +14,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import { PageShell } from "./PageShell";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { label } from "../../lib/labels";
-import { FaqList, PageHead, type CSection } from "./parts";
+import { CopyTable, FaqList, PageHead, type CSection } from "./parts";
 import { RichText } from "../../lib/rich-text";
 import { ResultsCount } from "./ResultsCount";
 
@@ -81,6 +81,7 @@ export function PricingPage({
           lead={section.body}
           className="ss-section--cards"
         >
+          {section.table ? <CopyTable table={section.table} /> : null}
           {section.items?.length ? (
             <Cards>
               {section.items.map((item, index) => (

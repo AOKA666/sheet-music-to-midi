@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing | Sheet Music to MIDI",
-      "description": "Sheet Music to MIDI reads printed staff notation in your own browser: no account, no checkout, no page limit. What the converter does and what it costs.",
+      "description": "No paid plan is on sale at Sheet Music to MIDI yet. See what a plan would add, what comparable services charge for the same job, and how billing will work.",
       "index": false,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -104,7 +104,7 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Privacy | Sheet Music to MIDI",
+      "title": "Privacy Policy | Sheet Music to MIDI",
       "description": "What Sheet Music to MIDI collects, what stays on your device, how long each kind of data is kept, and how to ask for access, correction or deletion.",
       "index": true,
       "canonical": "/privacy/",
