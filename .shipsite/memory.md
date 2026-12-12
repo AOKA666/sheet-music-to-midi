@@ -11,6 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
+- 2026-12-12 · orq_r136ihey1r is met by having no paid control at all: this site's frozen contract (.shipsite/plan/pricing.md) is ad_supported with tiers: [] and forbids site-owned prices, so never add "Get Pro — $2.99 first month, the — why: The owner's instruction to lead every paid control with an entry price presupposes paid controls; this site has none by contract (mon-impl-1, mon-impl-6, mon-accept-1), and the $2.99/$7.99 figures live only in retired git history (commit 6b6dcce) and as compet (from run_77e4a23f-c8a)
 - 2026-12-10 · Site launches free first: no sign-in and no checkout control anywhere (paid tiers on /pricing show price + "Not on sale yet"); SiteHeader must accept optional currentPath. — why: build check's free_first_entry_points and site_chrome_contract fail otherwise; the free tool needs no account and the plan keeps the pricing page as "Coming soon". (from run_7ff5053d-ad6)
 - 2026-12-10 · 本工作区没有画图通道：任何 ai-image-generated 的 section / hero 图都不会有图。图片只从免费图库、官方媒体或站长上传来，带记号的东西（产品输出、卷帘、表格、图标）一律用代码画。 — why: 设计输入里的 Asset generation capability 明确写着 Image drawing NOT available，按生成图规划会留下空图框。 (from run_b4bff294-db0-design)
 
