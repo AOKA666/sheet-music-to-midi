@@ -1049,7 +1049,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1192,5 +1191,12 @@
       ]
     }
   ],
-  "footerNote": "An independent site run by its owner. Recognition and MIDI encoding run in your own browser; your score is never uploaded. Prices quoted for other services on the pricing page were read from their own pages and are dated there."
+  "footerNote": "An independent site run by its owner. Recognition and MIDI encoding run in your own browser; your score is never uploaded. Prices quoted for other services on the pricing page were read from their own pages and are dated there.",
+  "analyticsTags": {
+    "ga4": "G-Q33QNTHVFT",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "sheetmusictomidi.online"
+    }
+  }
 }
