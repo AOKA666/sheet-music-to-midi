@@ -366,11 +366,9 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
             {fileName ? <p className="ss-file-name">{fileName}</p> : null}
           </div>
 
-          <label className="ss-field-label" htmlFor="ss-score-file">
-            {t.fileLabel}
-          </label>
-          <div
-            className={`ss-drop${over ? " is-over" : ""}`}
+          <label
+            className={`ss-drop ss-field-label${over ? " is-over" : ""}`}
+            htmlFor="ss-score-file"
             onDragOver={(e) => {
               e.preventDefault();
               setOver(true);
@@ -386,15 +384,14 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
               }
             }}
           >
+            <span className="ss-upload-caption">{t.fileLabel}</span>
             <svg className="ss-drop-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M12 16V4M12 4 7 9M12 4l5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
             <p className="ss-drop-title">{t.dropTitle}</p>
             <p className="ss-drop-hint">{t.dropHint}</p>
-            <label className="ss-choose" htmlFor="ss-score-file">
-              {t.chooseFile}
-            </label>
+            <span className="ss-choose">{t.chooseFile}</span>
             <input
               id="ss-score-file"
               ref={fileInput}
@@ -409,7 +406,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                 void runFile(picked);
               }}
             />
-          </div>
+          </label>
 
           <details className="ss-options" open={optionsOpen} onToggle={(e) => setOptionsOpen((e.currentTarget as HTMLDetailsElement).open)}>
             <summary className="ss-options-summary">

@@ -431,7 +431,6 @@ main > .ss-section > .ss-container {
   border-collapse: collapse;
   background: var(--surface);
   border-radius: 12px;
-  overflow: hidden;
   font-size: var(--step--1);
 }
 
@@ -449,6 +448,10 @@ main > .ss-section > .ss-container {
   text-align: start;
   padding: 0.75rem 0.9rem;
   vertical-align: top;
+  /* A cell may shrink below the width of the words in it, so a long address
+     wraps inside the cell instead of being cut off by the table edge. */
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .ss-table thead th {
@@ -471,6 +474,13 @@ main > .ss-section > .ss-container {
   margin-block-start: var(--space-2xs);
   font-size: var(--step--1);
   color: var(--text-muted);
+}
+
+/* A source the page names is a link, and the address may be longer than the
+   cell it sits in: it breaks inside the cell so nothing runs off the table. */
+.ss-table-source {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 @media (max-width: 40rem) {
