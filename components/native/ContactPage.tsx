@@ -34,7 +34,11 @@ export function ContactPage({
 
   return (
     <PageShell path={route.path}>
-      <PageHead title={c.h1 ?? label(t, "contactTitle", "Contact")} lead={c.heroText} />
+      <PageHead
+        title={c.h1 ?? label(t, "contactTitle", "Contact")}
+        lead={c.heroText}
+        lastModified={route.lastModified}
+      />
 
       <div className="ss-contact-layout">
         <div className="ss-contact-form-wrap" id="message-form">

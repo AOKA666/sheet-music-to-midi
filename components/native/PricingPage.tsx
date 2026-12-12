@@ -59,6 +59,7 @@ export function PricingPage({
       <PageHead
         title={c.h1 ?? label(t, "pricingTitle", "Pricing")}
         lead={c.heroText}
+        lastModified={route.lastModified}
         aside={
           <div className="ss-plans-aside">
             {/* The site's own count of the last seven days' completed readings:
