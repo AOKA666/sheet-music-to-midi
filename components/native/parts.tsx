@@ -176,15 +176,34 @@ export function ContentSections({
 }
 
 /** A page head for the inner pages: the page's name once, then one lead. */
+/** The date a page's own copy last changed, shown so a reader can tell how
+ *  fresh the words under it are. Rendered only when the route records one. */
+export function LastUpdated({ date }: { date?: string }) {
+  if (!date) return null;
+  const shown = new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  return (
+    <p className="ss-last-updated">
+      Last updated: <time dateTime={date}>{shown}</time>
+    </p>
+  );
+}
+
 export function PageHead({
   title,
   lead,
   aside,
+  lastModified,
   children,
 }: {
   title: string;
   lead?: string;
   aside?: ReactNode;
+  lastModified?: string;
   children?: ReactNode;
 }) {
   return (
@@ -197,6 +216,7 @@ export function PageHead({
               <RichText text={lead} />
             </p>
           ) : null}
+          <LastUpdated date={lastModified} />
           {children}
         </div>
         {aside ? <div className="ss-page-head-aside">{aside}</div> : null}

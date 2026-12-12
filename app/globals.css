@@ -332,6 +332,12 @@ main > .ss-section > .ss-container {
   max-inline-size: 58ch;
 }
 
+.ss-last-updated {
+  margin: var(--space-s) 0 0;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
 /* ── Sections ───────────────────────────────────────────────────────────── */
 .ss-section {
   padding-block: var(--space-xl);
