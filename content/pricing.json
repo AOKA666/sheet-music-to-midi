@@ -1,8 +1,12 @@
 {
   "title": "Pricing | Sheet Music to MIDI",
-  "description": "Sheet Music to MIDI reads printed staff notation in your own browser: no account, no checkout, no plan limit on pages. What the converter does and what it costs.",
+  "description": "No paid plan is on sale at Sheet Music to MIDI yet. See what a plan would add, what comparable services charge for the same job, and how billing will work.",
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  },
   "h1": "Pricing for Sheet Music to MIDI",
-  "heroText": "There is no paid plan on this site and no checkout step, so there is no price to compare here. What the converter does is the whole answer: recognition runs in your own browser, no account stands in front of it, and no page limit stops a long document.",
+  "heroText": "No paid plan is on sale on this site right now, so there is no price to compare and no card is asked for. The converter runs in your own browser. This page says what a plan would add, and what other services charge for the same job.",
   "ctas": [
     {
       "label": "Convert a page now",
@@ -14,90 +18,132 @@
   "sections": [
     {
       "id": "what-a-plan-would-add",
-      "title": "What you get, and what it asks for",
-      "body": "Four things the converter does, and the four things it never asks you for.",
+      "title": "What a plan would add",
+      "body": "Three entitlements are the ones the site has been asked for, and they are what a paid plan is intended to carry.",
       "items": [
         {
-          "title": "Recognition on your own device",
-          "body": "Your photo or sheet music pdf is read in your browser. The file itself is not uploaded, and no account is involved at any point."
+          "title": "Longer documents in one go",
+          "body": "A single sheet music pdf of many pages read in one pass, rather than page by page. A dense part is usually several pages of one movement."
         },
         {
-          "title": "Every page of a document",
-          "body": "Pages are read one at a time and a long document is not cut short: the converter sets no page limit and no export cap."
+          "title": "A batch of pages",
+          "body": "Several pages or several files converted together, which is what a band doing a whole set needs."
         },
         {
-          "title": "The .mid file, with nothing in front of it",
-          "body": "Playback and the .mid download sit behind no quota, no code and no card. What you convert is what you keep."
-        },
-        {
-          "title": "One page, one job",
-          "body": "Each page you choose is converted on its own, and the results are listed side by side so you can pick the one you need."
+          "title": "A paid allowance that does not run out mid-job",
+          "body": "A purchased allowance of conversions, so a long document is not stopped partway through by a daily limit."
         }
       ]
     },
     {
       "id": "what-others-charge",
-      "title": "How other services sell the same job",
-      "body": "Three services sell this job in a different shape. What each of them sells is set out below without their rates, because the difference between them is in the shape of the deal, not in the reading.",
+      "title": "What comparable services charge",
+      "body": "Three services sell this same job. Their published prices, read on 13 December 2026, are set out below so you can see the market a plan would sit in.",
+      "table": {
+        "caption": "Published prices for the same job, read 13 December 2026",
+        "columns": [
+          "Service",
+          "What they sell",
+          "Published price",
+          "Source"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "PureMIDI",
+              "Credit packs, one-time, no subscription",
+              "$4.99 for 30 credits, $9.99 for 100 credits, $19.99 for 300 credits",
+              "https://puremidi.com/pricing"
+            ],
+            "status": "working",
+            "recordKey": "puremidi-packs-2026-12-13",
+            "evidenceRefs": [
+              "ev_113",
+              "ev_121"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://puremidi.com/pricing"
+          },
+          {
+            "cells": [
+              "TuttiKit",
+              "Monthly and yearly subscription, plus page bundles",
+              "€5.99 per month, €39.99 per year, €4.99 for 30 pages",
+              "https://tuttikit.com/en/pricing"
+            ],
+            "status": "working",
+            "recordKey": "tuttikit-plans-2026-12-13",
+            "evidenceRefs": [
+              "ev_072"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://tuttikit.com/en/pricing"
+          },
+          {
+            "cells": [
+              "Klangio Scan2Notes",
+              "Monthly and yearly subscription, plus single jobs",
+              "$19.99 per month or $99.99 per year, or $4.99 for one transcription",
+              "https://klang.io/pricing/"
+            ],
+            "status": "working",
+            "recordKey": "klangio-plans-2026-12-13",
+            "evidenceRefs": [
+              "ev_119"
+            ],
+            "observedAt": "2026-12-13",
+            "sourceUrl": "https://klang.io/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-13"
+      },
       "items": [
         {
-          "title": "PureMIDI sells credit packs",
-          "body": "Credits are bought up front and spent page by page, so the cost of a long document is not known before you begin it."
-        },
-        {
-          "title": "TuttiKit sells a subscription with page bundles",
-          "body": "A recurring plan, with extra page packs sold on top of it."
-        },
-        {
-          "title": "Klangio sells a subscription and single jobs",
-          "body": "A recurring plan, with one-off transcription sold separately from it."
+          "title": "How the prices differ in kind",
+          "body": "PureMIDI sells credits that never expire, TuttiKit sells a subscription with page bundles on top, and Klangio sells a subscription with a single-transcription option. A plan here would have to answer the same job, not copy one of these."
         },
         {
           "title": "Why this is on the page",
-          "body": "People arrive here from those services' pricing pages. Naming how each of them sells the job answers more than a number this site does not charge."
+          "body": "A plan here has to earn its place against prices a buyer has already seen. Naming the going rates is a better answer than a number with nothing behind it."
         }
       ]
     },
     {
       "id": "billing-and-payment",
       "title": "Billing and payment",
-      "body": "What happens at each step, and where no money changes hands.",
+      "body": "How a purchase will work when a plan goes on sale.",
       "items": [
         {
-          "title": "No sign-in stands in the way",
-          "body": "The converter and this page are open to everyone. No account is needed to recognise a page, hear it back, or download the .mid file."
+          "title": "Sign in before you pay",
+          "body": "The converter and this page are open to everyone. A purchase starts with a sign-in so the plan has an address to sit on."
         },
         {
-          "title": "No checkout on this site",
-          "body": "There is no payment step anywhere on the site, so nothing you do here ends at a card form."
+          "title": "Waffo handles the payment",
+          "body": "Card details go to the payment provider and never to this site. The receipt reference is what we keep."
         },
         {
-          "title": "Nothing to renew, nothing to cancel",
-          "body": "There is no subscription here, so there is no renewal date to remember and nothing to cancel. The [refund policy](/refund/) sets out what that means for anyone who has paid a service elsewhere."
+          "title": "Cancel any time",
+          "body": "A cancelled plan stays active until the end of the period already paid. What happens to money already spent is set out in the [refund policy](/refund/)."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Do I need an account to convert a page?",
-      "answer": "No. Recognition, playback and the .mid download are open to everyone, and nothing on the site asks you to sign in."
+      "question": "When will a paid plan be on sale?",
+      "answer": "No date has been set. The site sells nothing at the moment, so no price is published here and no card is asked for. When a plan goes on sale it will be listed on this page with its price, its limits and its billing period, and the [converter](/) will keep working as it does now."
     },
     {
-      "question": "Is there a page limit?",
-      "answer": "No. The converter sets no page limit and no export cap, so a long document is read to the end instead of being stopped partway through."
+      "question": "How would a plan be billed?",
+      "answer": "The market for this job is mostly monthly and yearly subscriptions, with credit packs sold as one-time purchases. A plan here would name its own price, billing period and limits before anyone is charged, and sign-in would be required first. Payment would run through Waffo, not this site."
     },
     {
-      "question": "Does my file go to a server?",
-      "answer": "No. Your photo or sheet music pdf is read in your own browser and is not uploaded anywhere."
+      "question": "Can I cancel a plan once it is on sale?",
+      "answer": "Yes. Cancelling would leave the plan active until the end of the period already paid, and you would not be charged again. A conversion already bought would be settled under the [refund policy](/refund/)."
     },
     {
-      "question": "What does the converter cost?",
-      "answer": "There is no paid plan on this site and no checkout, so no card is asked for and no payment is taken for a conversion, a replay or a download."
+      "question": "Does the converter stay usable without paying?",
+      "answer": "Yes. The converter reads a photo or a sheet music pdf in your own browser and hands back a .mid file, and that does not change when a plan appears. A plan would raise the limits, not close the tool."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage"
-  }
+  ]
 }
