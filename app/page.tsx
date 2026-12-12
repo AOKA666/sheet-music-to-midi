@@ -14,6 +14,11 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: isPreviewDeployment()
       ? { index: false, follow: false }
       : { index: homeRoute.index, follow: true },
+    verification: {
+      other: {
+        "msvalidate.01": "C0F09CADDD36F311ACEB8BDB356EF9DE",
+      },
+    },
   };
 }
 
