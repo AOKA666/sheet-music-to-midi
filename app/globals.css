@@ -1060,7 +1060,7 @@ main > .ss-section > .ss-container {
 .ss-drop {
   background: var(--paper);
   color: var(--ink);
-  border: 2px solid var(--paper-edge);
+  border: 2px solid var(--ink-quiet);
   border-radius: 12px;
   min-block-size: 11rem;
   padding: var(--space-s) var(--space-m);
@@ -1115,7 +1115,7 @@ main > .ss-section > .ss-container {
   border-radius: var(--radius-control);
   background: var(--paper);
   color: var(--ink);
-  border: 2px solid var(--paper-line);
+  border: 2px solid var(--ink-quiet);
   font-weight: 600;
   cursor: pointer;
   transition: border-color 140ms ease, background 140ms ease;
@@ -1243,8 +1243,11 @@ select.ss-field-control {
   cursor: not-allowed;
 }
 
+/* The primary action is a button, not a banner: it takes the width its own
+   label needs instead of stretching across the whole input column. */
 .ss-start {
-  inline-size: 100%;
+  inline-size: fit-content;
+  max-inline-size: 100%;
   margin-block-start: var(--space-2xs);
 }
 
@@ -1595,6 +1598,40 @@ select.ss-field-control {
   align-items: center;
 }
 
+/* The legal pages' closing action sits under a two-column body (an index
+   beside the text). Its second link belongs in the text column, so the row
+   repeats that page's own grid: the first link takes the index column and
+   the second starts where the body starts. */
+.ss-legal + .ss-closing .ss-closing-action,
+.ss-legal ~ .ss-closing .ss-closing-action {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.ss-legal + .ss-closing .ss-closing-action > *:first-child {
+  grid-column: 1;
+}
+
+.ss-legal + .ss-closing .ss-closing-action > *:last-child {
+  grid-column: 2;
+  justify-self: start;
+}
+
+@media (max-width: 900px) {
+  .ss-legal + .ss-closing .ss-closing-action,
+  .ss-legal ~ .ss-closing .ss-closing-action {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-m);
+  }
+
+  .ss-legal + .ss-closing .ss-closing-action > *:last-child,
+  .ss-legal ~ .ss-closing .ss-closing-action > *:last-child {
+    grid-column: 1;
+  }
+}
+
 .ss-closing-action .ss-primary {
   text-decoration: none;
 }
@@ -1734,14 +1771,39 @@ select.ss-field-control {
   margin-block-start: var(--space-m);
 }
 
+/* The settings row: one field per cell, each with its label on its own line
+   above the control. The label keeps its own width, so a two-word label such
+   as "Time signature" is never broken across lines. */
 .ss-settings {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: var(--space-s);
 }
 
 .ss-settings .ss-field {
-  flex: 1 1 9rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-3xs);
+  min-inline-size: 0;
+}
+
+.ss-settings .ss-field > label {
+  grid-column: 1;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--text);
+  overflow-wrap: normal;
+}
+
+.ss-settings .ss-field > .ss-field-control,
+.ss-settings .ss-field > .ss-tempo-field {
+  grid-column: 1;
+  inline-size: 100%;
+}
+
+.ss-settings .ss-field > .ss-field-hint {
+  grid-column: 1;
 }
 
 /* ---- the upload control (home tool) ----
