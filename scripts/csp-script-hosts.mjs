@@ -17,6 +17,27 @@
 //
 // This module never special-cases a project, keyword, or vertical.
 
+import { readFileSync } from "node:fs";
+
+// The Plausible script the OWNER's settings point at (site-config.json's
+// analyticsTags.plausible.src). It is read from the config rather than written
+// here, so a later host change in the owner's settings needs no code and the
+// sanctioned list and the CSP allowlist can never drift apart.
+function configuredPlausiblePrefix() {
+  try {
+    const config = JSON.parse(
+      readFileSync(new URL("../lib/site-config.json", import.meta.url), "utf8"),
+    );
+    const src = config?.analyticsTags?.plausible?.src;
+    return typeof src === "string" && src ? src : null;
+  } catch {
+    // A missing or unreadable config simply contributes no prefix.
+    return null;
+  }
+}
+
+const configuredPlausible = configuredPlausiblePrefix();
+
 // The exact script URL prefixes the QA self-containment gate sanctions.
 // Order matters for the regex alternation: www.shipsite.ai before shipsite.ai
 // keeps the historical first-match behavior.
@@ -30,6 +51,10 @@ export const SANCTIONED_SCRIPT_URL_PREFIXES = Object.freeze([
   "https://www.clarity.ms/tag/",
   "https://plausible.io/js/script.js",
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+  // The owner's own Plausible (a self-hosted one is a normal setup): the
+  // prefix comes from the config, so the site's real measurement is
+  // sanctioned rather than read as an unsanctioned external origin.
+  ...(configuredPlausible ? [configuredPlausible] : []),
 ]);
 
 // Host-level widening for the CSP script-src allowlist only. The QA gate
