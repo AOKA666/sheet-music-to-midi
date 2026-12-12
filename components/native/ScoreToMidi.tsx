@@ -611,7 +611,13 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                   <p className="ss-empty">{formatMessage(t.noStaves, { pages })}</p>
                   <p className="ss-empty-hint">{t.exportEmptyHint}</p>
                   <div className="ss-empty-actions">
-                    <button type="button" className="ss-export" data-export onClick={onExport}>
+                    <button
+                      type="button"
+                      className="ss-export"
+                      data-export
+                      data-shipsite-export="midi"
+                      onClick={onExport}
+                    >
                       {t.exportMidi}
                     </button>
                     <button type="button" className="ss-demo" onClick={() => void runDemo()}>
@@ -659,7 +665,13 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                         {mmss(position)} / {mmss(total)}
                       </output>
                     </div>
-                    <button type="button" className="ss-export" data-export onClick={onExport}>
+                    <button
+                      type="button"
+                      className="ss-export"
+                      data-export
+                      data-shipsite-export="midi"
+                      onClick={onExport}
+                    >
                       {t.exportMidi}
                     </button>
                   </div>

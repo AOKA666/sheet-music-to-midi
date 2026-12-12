@@ -14,11 +14,12 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: isPreviewDeployment()
       ? { index: false, follow: false }
       : { index: homeRoute.index, follow: true },
-    verification: {
-      other: {
-        "msvalidate.01": "C0F09CADDD36F311ACEB8BDB356EF9DE",
-      },
-    },
+    // Bing's verification tag, the owner's own edit (2026-12-12): the value
+    // comes from the one config field the rest of the site reads, so the tag
+    // and the site's own copy of the code cannot drift apart.
+    // The Bing verification tag lives in PageRenderer's <head> (one tag,
+    // home only, value from siteConfig.bingSiteVerification). Emitting it
+    // here as well rendered two msvalidate.01 tags in the same head.
   };
 }
 

@@ -3,7 +3,7 @@
 // fact reads the same way wherever the owner moves it.
 
 import type { ReactNode } from "react";
-import { Section } from "../Layout";
+import { Section, pointColumns } from "../Layout";
 import { RichText } from "../../lib/rich-text";
 
 export type Item = { title?: string; body?: string; label?: string; href?: string };
@@ -23,20 +23,27 @@ export type CSection = {
   table?: CopyTable;
 };
 
+/**
+ * A set of points in the columns their own width allows (the kit's rule: two
+ * for two or four points, three for three or more), so a long list reads as
+ * rows of short entries instead of one tall column.
+ */
 export function ItemGrid({ items, className }: { items: Item[]; className?: string }) {
   return (
-    <ul className={className ? `ss-points ${className}` : "ss-points"}>
-      {items.map((item, i) => (
-        <li key={item.title ?? i} className="ss-point">
-          {item.title ? <h3 className="ss-point-title">{item.title}</h3> : null}
-          {item.body ? (
-            <p className="ss-point-body">
-              <RichText text={item.body} />
-            </p>
-          ) : null}
-        </li>
-      ))}
-    </ul>
+    <div className="ss-set">
+      <ul className={className ? `ss-points ${className}` : "ss-points"} data-columns={String(pointColumns(items.length))}>
+        {items.map((item, i) => (
+          <li key={item.title ?? i} className="ss-point">
+            {item.title ? <h3 className="ss-point-title">{item.title}</h3> : null}
+            {item.body ? (
+              <p className="ss-point-body">
+                <RichText text={item.body} />
+              </p>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -176,15 +183,34 @@ export function ContentSections({
 }
 
 /** A page head for the inner pages: the page's name once, then one lead. */
+/** The date a page's own copy last changed, shown so a reader can tell how
+ *  fresh the words under it are. Rendered only when the route records one. */
+export function LastUpdated({ date }: { date?: string }) {
+  if (!date) return null;
+  const shown = new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  return (
+    <p className="ss-last-updated">
+      Last updated: <time dateTime={date}>{shown}</time>
+    </p>
+  );
+}
+
 export function PageHead({
   title,
   lead,
   aside,
+  lastModified,
   children,
 }: {
   title: string;
   lead?: string;
   aside?: ReactNode;
+  lastModified?: string;
   children?: ReactNode;
 }) {
   return (
@@ -197,6 +223,7 @@ export function PageHead({
               <RichText text={lead} />
             </p>
           ) : null}
+          <LastUpdated date={lastModified} />
           {children}
         </div>
         {aside ? <div className="ss-page-head-aside">{aside}</div> : null}

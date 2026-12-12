@@ -132,7 +132,7 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Terms | Sheet Music to MIDI",
+      "title": "Terms of Service | Sheet Music to MIDI",
       "description": "The rules for using Sheet Music to MIDI: what you may do with a converted score, what is not allowed, what the converter produces, and what happens if these terms are broken.",
       "index": true,
       "canonical": "/terms/",
@@ -1187,11 +1187,16 @@
         {
           "label": "Cookies",
           "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
         }
       ]
     }
   ],
   "footerNote": "An independent site run by its owner. Recognition and MIDI encoding run in your own browser; your score is never uploaded. Prices quoted for other services on the pricing page were read from their own pages and are dated there.",
+  "bingSiteVerification": "C0F09CADDD36F311ACEB8BDB356EF9DE",
   "analyticsTags": {
     "ga4": "G-Q33QNTHVFT",
     "plausible": {

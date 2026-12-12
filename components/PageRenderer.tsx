@@ -386,7 +386,9 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {isHome && typeof config.googleSiteVerification === "string" && /^[A-Za-z0-9_-]{8,200}$/.test(config.googleSiteVerification)
           ? <meta name="google-site-verification" content={config.googleSiteVerification} />
           : null}
-        {isHome ? <meta name="msvalidate.01" content="C0F09CADDD36F311ACEB8BDB356EF9DE" /> : null}
+        {isHome && typeof config.bingSiteVerification === "string" && /^[A-Za-z0-9_-]{8,200}$/.test(config.bingSiteVerification)
+          ? <meta name="msvalidate.01" content={config.bingSiteVerification} />
+          : null}
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />

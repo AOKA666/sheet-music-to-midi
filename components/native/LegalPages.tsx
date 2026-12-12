@@ -37,7 +37,11 @@ export function LegalPage({
 
   return (
     <PageShell path={route.path}>
-      <PageHead title={c.h1 ?? label(t, "legalTitle", "Policy")} lead={c.heroText} />
+      <PageHead
+        title={c.h1 ?? label(t, "legalTitle", "Policy")}
+        lead={c.heroText}
+        lastModified={route.lastModified}
+      />
       <LegalBody sections={sections} indexLabel={label(t, "onThisPage", "On this page")} />
       {faq.length ? (
         <Section id="questions" title={label(t, "faqTitle", "Questions")} band>
