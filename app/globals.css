@@ -840,22 +840,24 @@ main > .ss-section > .ss-container {
 }
 
 /* ── Contact ────────────────────────────────────────────────────────────── */
+/* The form is the short part and the reading is the long one, so the form
+   leads above it in one column: side by side, the short column left a wide
+   empty gap beside it. */
 .ss-contact-layout {
   inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
   margin-inline: auto;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: stretch;
   gap: var(--space-l);
 }
 
 .ss-contact-form-wrap {
-  flex: 1 1 30rem;
   min-inline-size: 0;
+  inline-size: min(100%, 34rem);
 }
 
 .ss-contact-aside {
-  flex: 1 1 22rem;
   min-inline-size: 0;
   display: flex;
   flex-direction: column;
