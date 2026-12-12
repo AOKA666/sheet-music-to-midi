@@ -1,0 +1,5 @@
+# The runner's scratch files: local check scripts, served output, screenshots.
+.cache/
+node_modules/
+dist/
+*.tsbuildinfo

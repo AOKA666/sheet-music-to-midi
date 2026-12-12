@@ -201,6 +201,21 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** The owner's measurement, loaded on the live site only. Every id comes
+   *  from here, never from a component: a later change in the owner's
+   *  settings needs no code. */
+  analyticsTags?: {
+    /** Google Analytics 4 measurement id (gtag.js). */
+    ga4?: string;
+    /** Microsoft Clarity project id. */
+    clarity?: string;
+    /** Google Tag Manager container id (GTM-XXXX). */
+    gtm?: string;
+    /** Cloudflare Web Analytics beacon token. */
+    cloudflare?: string;
+    /** Plausible: the script address to load and the domain to report for. */
+    plausible?: { src?: string; domain?: string };
+  };
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
