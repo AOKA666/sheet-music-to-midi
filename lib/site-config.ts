@@ -201,6 +201,9 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** Bing Webmaster Tools HTML-meta content (msvalidate.01). The home page
+   *  emits it; absent when the site has none. */
+  bingSiteVerification?: string | null;
   /** The owner's measurement, loaded on the live site only. Every id comes
    *  from here, never from a component: a later change in the owner's
    *  settings needs no code. */
