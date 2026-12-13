@@ -36,13 +36,8 @@ function beatOf(note: ScoreNote, beatsPerBar: number): number {
 
 export function ScoreToMidi({ t }: { t: UiStrings }) {
   const [phase, setPhase] = useState<Phase>("idle");
-  const [tempo, setTempo] = useState(96);
-  const [clef, setClef] = useState<"auto" | "treble" | "bass">("auto");
-  const [pageCount, setPageCount] = useState(1);
-  const [timeSignature, setTimeSignature] = useState("3/4");
-  const [voiceCount, setVoiceCount] = useState(2);
-  const [barCount, setBarCount] = useState(8);
-  const [optionsOpen, setOptionsOpen] = useState(false);
+  const [tempo, setTempo] = useState(120);
+  const [clef, setClef] = useState<"treble" | "bass">("treble");
   const [draft, setDraft] = useState<Draft | null>(null);
   const [notes, setNotes] = useState<ScoreNote[]>([]);
   const [thumb, setThumb] = useState<string | null>(null);
@@ -193,30 +188,10 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
       const typed = tempoInput.current ? Number(tempoInput.current.value) : tempo;
       const bpm = Number.isFinite(typed) ? Math.min(300, Math.max(20, Math.round(typed))) : tempo;
-      // The visitor's settings decide how much of the file is read and how it
-      // is read: the page limit stops the reader, the bar limit truncates the
-      // score, the time signature sets the beat grid and the voice count says
-      // how many staves of the score to read.
-      const sigParts = timeSignature.split("/");
-      const sigBeats = Number(sigParts[0]);
-      const sigUnit = Number(sigParts[1]);
-      const beatsPerBarSetting =
-        Number.isFinite(sigBeats) && Number.isFinite(sigUnit) && sigBeats > 0 && sigUnit > 0
-          ? sigBeats * (4 / sigUnit)
-          : 4;
-      const settings = {
-        pages: Math.min(MAX_FREE_PAGES, Math.max(1, Math.round(pageCount))),
-        beatsPerBar: beatsPerBarSetting,
-        voices: Math.max(1, Math.round(voiceCount)),
-        bars: Math.max(1, Math.round(barCount)),
-      };
-      const raw = readDraft(
-        source,
-        bpm,
-        (s) => setStage(s),
-        clef === "auto" ? undefined : clef,
-        settings,
-      );
+      // The whole file is read the way the reader itself decides: pages up to
+      // the tool's cap, the reader's own beat grid and voice count. The only
+      // settings a visitor gives are the staff clef and the tempo.
+      const raw = readDraft(source, bpm, (s) => setStage(s), clef);
       // A page full of tables and rules can look like a couple of stray notes.
       // Read that as "no notation here" rather than publishing a wrong score.
       const pagesRead = Math.max(1, source.pages.length);
@@ -226,6 +201,14 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       // completed read to zero bars here is what used to throw the visitor
       // back to the waiting state on a page with no printed music on it.
       const next = raw;
+      // A page without a single read note has no notation on it: that is a
+      // failed read, not an empty draft worth listening to.
+      if (next.notes.length === 0) {
+        setError(t.errEmpty);
+        setPhase("error");
+        stopAll();
+        return;
+      }
       setTempo(bpm);
       setDraft(next);
       setNotes(next.notes);
@@ -236,7 +219,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       positionRef.current = 0;
       setPhase("ready");
     },
-    [tempo, clef, pageCount, timeSignature, voiceCount, barCount],
+    [stopAll, t, tempo, clef],
   );
 
   const runFile = useCallback(
@@ -279,11 +262,29 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
     }
   }, [fail, readSource, stopAll]);
 
+  // Clearing removes the score and its draft; the panel returns to its empty state.
+  const clearScore = useCallback(() => {
+    stopAll();
+    setFile(null);
+    setFileName(null);
+    setDraft(null);
+    setNotes([]);
+    setThumb(null);
+    setPageCut(null);
+    setError(null);
+    setPhase("idle");
+    setLoadedSource(null);
+    setPosition(0);
+    setSelected(null);
+    if (fileInput.current) fileInput.current.value = "";
+  }, [stopAll]);
+
+
   // A clef change changes how every note on the page is read, so the score is
   // read again straight away: the visitor sees the new reading without
   // pressing Start again.
   const onClef = useCallback(
-    (next: "auto" | "treble" | "bass") => {
+    (next: "treble" | "bass") => {
       setClef(next);
       if (!loadedSource) return;
       void readSource(loadedSource);
@@ -338,7 +339,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   const emptyRead = !!draft && notes.length === 0;
   const summary = draft
     ? draft.bars > 0 && notes.length > 0
-      ? formatMessage(t.summary, { bars: draft.bars, tempo, parts: Math.max(1, draft.parts) })
+      ? formatMessage(t.summary, { bars: draft.bars, notes: notes.length, tempo, parts: Math.max(1, draft.parts) })
       : pageCut
         ? formatMessage(t.summaryNoBarsCut, { tempo, read: pageCut.read, total: pageCut.total })
         : formatMessage(t.summaryNoBars, { tempo, pages })
@@ -363,7 +364,6 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
             <h2 id="ss-tool-title" className="ss-tool-title">
               {t.toolName}
             </h2>
-            {fileName ? <p className="ss-file-name">{fileName}</p> : null}
           </div>
 
           <label
@@ -398,7 +398,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
               type="file"
               className="ss-file-input"
               accept="application/pdf,image/png,image/jpeg,image/webp,image/*,application/pdf"
-              data-tool-input="score-file"
+              data-tool-input="source"
               onChange={(e) => {
                 const picked = e.target.files?.[0];
                 if (!picked) return;
@@ -408,133 +408,59 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
             />
           </label>
 
-          <details className="ss-options" open={optionsOpen} onToggle={(e) => setOptionsOpen((e.currentTarget as HTMLDetailsElement).open)}>
-            <summary className="ss-options-summary">
-              <span className="ss-options-label">{optionsOpen ? t.fewerOptions : t.moreOptions}</span>
-              <span className="ss-options-hint">{t.optionsSummary}</span>
-            </summary>
-            <div className="ss-options-body">
-              <div className="ss-settings">
-                <div className="ss-field">
-                  <label htmlFor="ss-tempo">{t.tempo}</label>
-                  <div className="ss-tempo-field">
-                    <input
-                      id="ss-tempo"
-                      ref={tempoInput}
-                      type="number"
-                      inputMode="numeric"
-                      min={20}
-                      max={300}
-                      step={1}
-                      value={tempo}
-                      className="ss-field-control"
-                      data-tool-input="tempo-bpm"
-                      onChange={(e) => {
-                        const next = Number(e.target.value);
-                        setTempo(Number.isFinite(next) ? Math.min(300, Math.max(20, Math.round(next))) : 96);
-                        if (playing) pause();
-                      }}
-                    />
-                    <span className="ss-field-unit">{t.bpm}</span>
-                  </div>
-                </div>
+          {fileName ? (
+            <div className="ss-filecard">
+              <span className="ss-filecard-name">{fileName}</span>
+              <button
+                type="button"
+                className="ss-filecard-clear"
+                data-tool-input="clear"
+                onClick={clearScore}
+              >
+                {t.fileClear}
+              </button>
+            </div>
+          ) : null}
 
-                <div className="ss-field">
-                  <label htmlFor="ss-clef">{t.clef}</label>
-                  <select
-                    id="ss-clef"
-                    className="ss-field-control ss-select"
-                    value={clef}
-                    data-tool-input="clef-choice"
-                    onChange={(e) => onClef(e.target.value as "auto" | "treble" | "bass")}
-                  >
-                    <option value="auto">{t.clefAuto}</option>
-                    <option value="treble">{t.clefTreble}</option>
-                    <option value="bass">{t.clefBass}</option>
-                  </select>
-                </div>
-
-                <div className="ss-field">
-                  <label htmlFor="ss-pages">{t.pageCount}</label>
-                  <input
-                    id="ss-pages"
-                    type="number"
-                    inputMode="numeric"
-                    min={1}
-                    max={MAX_FREE_PAGES}
-                    step={1}
-                    value={pageCount}
-                    className="ss-field-control"
-                    data-tool-input="page-count"
-                    onChange={(e) => {
-                      const next = Number(e.target.value);
-                      setPageCount(Number.isFinite(next) ? Math.min(MAX_FREE_PAGES, Math.max(1, Math.round(next))) : 1);
-                    }}
-                  />
-                  <p className="ss-field-hint">{t.pagesHint}</p>
-                </div>
-
-                <div className="ss-field">
-                  <label htmlFor="ss-sig">{t.timeSignature}</label>
-                  <select
-                    id="ss-sig"
-                    className="ss-field-control ss-select"
-                    value={timeSignature}
-                    data-tool-input="time-signature"
-                    onChange={(e) => setTimeSignature(e.target.value)}
-                  >
-                    <option value="2/4">2/4</option>
-                    <option value="3/4">3/4</option>
-                    <option value="4/4">4/4</option>
-                    <option value="6/8">6/8</option>
-                    <option value="3/8">3/8</option>
-                    <option value="2/2">2/2</option>
-                  </select>
-                  <p className="ss-field-hint">{t.sigHint}</p>
-                </div>
-
-                <div className="ss-field">
-                  <label htmlFor="ss-voices">{t.voiceCount}</label>
-                  <input
-                    id="ss-voices"
-                    type="number"
-                    inputMode="numeric"
-                    min={1}
-                    max={4}
-                    step={1}
-                    value={voiceCount}
-                    className="ss-field-control"
-                    data-tool-input="voice-count"
-                    onChange={(e) => {
-                      const next = Number(e.target.value);
-                      setVoiceCount(Number.isFinite(next) ? Math.min(4, Math.max(1, Math.round(next))) : 2);
-                    }}
-                  />
-                  <p className="ss-field-hint">{t.voicesHint}</p>
-                </div>
-
-                <div className="ss-field">
-                  <label htmlFor="ss-bars">{t.barCount}</label>
-                  <input
-                    id="ss-bars"
-                    type="number"
-                    inputMode="numeric"
-                    min={1}
-                    max={256}
-                    step={1}
-                    value={barCount}
-                    className="ss-field-control"
-                    data-tool-input="bar-count"
-                    onChange={(e) => {
-                      const next = Number(e.target.value);
-                      setBarCount(Number.isFinite(next) ? Math.min(256, Math.max(1, Math.round(next))) : 8);
-                    }}
-                  />
-                  <p className="ss-field-hint">{t.barsHint}</p>
-                </div>
+          <div className="ss-fields">
+            <div className="ss-field">
+              <label htmlFor="ss-tempo">{t.tempo}</label>
+              <div className="ss-tempo-field">
+                <input
+                  id="ss-tempo"
+                  ref={tempoInput}
+                  type="number"
+                  inputMode="numeric"
+                  min={20}
+                  max={300}
+                  step={1}
+                  value={tempo}
+                  className="ss-field-control"
+                  data-tool-input="tempo"
+                  onChange={(e) => {
+                    const next = Number(e.target.value);
+                    setTempo(Number.isFinite(next) ? Math.min(300, Math.max(20, Math.round(next))) : 120);
+                    if (playing) pause();
+                  }}
+                />
+                <span className="ss-field-unit">{t.bpm}</span>
               </div>
             </div>
-          </details>
+
+            <div className="ss-field">
+              <label htmlFor="ss-clef">{t.clef}</label>
+              <select
+                id="ss-clef"
+                className="ss-field-control ss-select"
+                value={clef}
+                data-tool-input="staff"
+                onChange={(e) => onClef(e.target.value as "treble" | "bass")}
+              >
+                <option value="treble">{t.clefTreble}</option>
+                <option value="bass">{t.clefBass}</option>
+              </select>
+            </div>
+          </div>
 
           <button
             type="button"
@@ -544,7 +470,13 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
             aria-disabled={file || loadedSource ? "false" : "true"}
             onClick={onStart}
           >
-            {file || loadedSource ? t.startReady : t.startIdle}
+            {working
+              ? formatMessage(t.startWorking, { page: Math.min(stage.done + 1, stage.total) })
+              : draft
+                ? t.startDone
+                : file || loadedSource
+                  ? t.startReady
+                  : t.startIdle}
           </button>
           <button type="button" className="ss-demo" data-shipsite-example onClick={() => void runDemo()}>
             {t.loadDemo}
@@ -579,7 +511,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
           ) : null}
 
           {phase === "error" && error ? (
-            <div className="ss-error" role="alert">
+            <div className="ss-error" role="alert" data-tool-output data-state="error">
               <p>{error}</p>
               <button type="button" className="ss-demo" onClick={() => (file ? void runFile(file) : void runDemo())}>
                 {t.retry}
@@ -588,12 +520,12 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
           ) : null}
 
           {phase === "ready" && draft ? (
-            <div className="ss-output">
+            <div className="ss-output" data-tool-output data-state="success">
               <div className="ss-output-head">
                 <p className="ss-summary">
                   {summary}
                 </p>
-                {notes.length > 0 ? (
+                {notes.length > 0 && flagged.size > 0 ? (
                   <p className="ss-flagged">{formatMessage(t.flaggedBars, { count: flagged.size })}</p>
                 ) : null}
               </div>
@@ -606,32 +538,11 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                 </div>
               ) : null}
 
-              {notes.length === 0 ? (
-                <div className="ss-empty-state">
-                  <p className="ss-empty">{formatMessage(t.noStaves, { pages })}</p>
-                  <p className="ss-empty-hint">{t.exportEmptyHint}</p>
-                  <div className="ss-empty-actions">
-                    <button
-                      type="button"
-                      className="ss-export"
-                      data-export
-                      data-shipsite-export="midi"
-                      onClick={onExport}
-                    >
-                      {t.exportMidi}
-                    </button>
-                    <button type="button" className="ss-demo" onClick={() => void runDemo()}>
-                      {t.loadDemo}
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <>
                   <div className="ss-transport">
                     <button
                       type="button"
                       className={`ss-play${playing ? " is-playing" : ""}`}
-                      data-play
+                      data-play-toggle
                       aria-label={playing ? t.pause : t.play}
                       onClick={() => {
                         if (playing) {
@@ -728,9 +639,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                   <button type="button" className="ss-demo ss-again" onClick={() => fileInput.current?.click()}>
                     {t.tryAnother}
                   </button>
-                </>
-              )}
-            </div>
+              </div>
           ) : null}
         </div>
       </div>
@@ -765,8 +674,17 @@ function Roll({ notes, bars, beatsPerBar, flagged, tempo, position, selected, on
   const posBeats = (position * tempo) / 60;
   const labelEvery = totalBeats / beatsPerBar > 16 ? 8 : 4;
 
+  const barLabelLeft = (bar: number) => 1 + ((bar * beatsPerBar) / totalBeats) * 98;
+
   return (
     <figure className="ss-roll">
+      <div className="ss-roll-bars" aria-hidden="true">
+        {Array.from({ length: Math.ceil(bars / labelEvery) }).map((_, i) => (
+          <span key={`l${i}`} style={{ insetInlineStart: `${barLabelLeft(i * labelEvery)}%` }}>
+            {i * labelEvery + 1}
+          </span>
+        ))}
+      </div>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={caption} preserveAspectRatio="none">
         {Array.from({ length: bars }).map((_, bar) =>
           flagged.has(bar) ? (
@@ -825,17 +743,7 @@ function Roll({ notes, bars, beatsPerBar, flagged, tempo, position, selected, on
           vectorEffect="non-scaling-stroke"
         />
       </svg>
-      <figcaption className="ss-roll-caption">
-        <span>{caption}</span>
-        <span className="ss-roll-bars">
-          {Array.from({ length: Math.ceil(bars / labelEvery) }).map((_, i, all) => (
-            <span key={`l${i}`}>
-              {i * labelEvery + 1}
-              {i < all.length - 1 ? " " : null}
-            </span>
-          ))}
-        </span>
-      </figcaption>
+      <figcaption className="ss-roll-caption">{caption}</figcaption>
     </figure>
   );
 }

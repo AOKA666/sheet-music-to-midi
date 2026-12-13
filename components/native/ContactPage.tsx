@@ -1,6 +1,8 @@
-// Contact: the message form is the page's subject. It opens the page, states
-// what to include in three short lines, and the sections beside it name the
-// reply route and the two things the owner cannot do.
+// Contact: the message form is the page's action surface. On a desktop it
+// sits beside the reading (what to send, named by the approved sections); on
+// a phone it leads, because most visitors arrive straight from a failed
+// conversion. The reading column carries all four sections, so the two
+// columns finish together and neither is left half empty.
 
 import { Section } from "../Layout";
 import type { PageContent } from "../../lib/content";
@@ -8,7 +10,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { label } from "../../lib/labels";
 import { ContactForm } from "./ContactForm";
-import { ItemGrid, PageHead, StepList, type CSection } from "./parts";
+import { PageHead, type CSection } from "./parts";
 import { PageShell } from "./PageShell";
 import { RichText } from "../../lib/rich-text";
 
@@ -17,6 +19,32 @@ type ContactContent = {
   heroText?: string;
   sections?: CSection[];
 };
+
+const PLACED = ["conversion", "corrections", "reply", "privacy-requests"];
+
+function SectionBlock({
+  section,
+  lead = false,
+  className,
+}: {
+  section?: CSection;
+  lead?: boolean;
+  className?: string;
+}) {
+  if (!section) return null;
+  return (
+    <section id={section.id} aria-labelledby={`${section.id}-h`} className={className}>
+      <h2 className="ss-contact-h2" id={`${section.id}-h`}>
+        {section.title}
+      </h2>
+      {section.body ? (
+        <p className={lead ? "ss-contact-text ss-contact-text--lead" : "ss-contact-text"}>
+          <RichText text={section.body} />
+        </p>
+      ) : null}
+    </section>
+  );
+}
 
 export function ContactPage({
   content,
@@ -31,6 +59,8 @@ export function ContactPage({
   const language = (config as unknown as { language?: string }).language ?? "en";
   const t = uiStringsFor(language);
   const sections = c.sections ?? [];
+  const byId = new Map(sections.map((section) => [section.id, section]));
+  const rest = sections.filter((section) => !PLACED.includes(section.id));
 
   return (
     <PageShell path={route.path}>
@@ -41,27 +71,22 @@ export function ContactPage({
       />
 
       <div className="ss-contact-layout">
-        <div className="ss-contact-form-wrap" id="message-form">
+        <div className="ss-contact-prose">
+          {byId.has("conversion") ? <SectionBlock section={byId.get("conversion")} lead /> : null}
+          {byId.has("corrections") ? <SectionBlock section={byId.get("corrections")} /> : null}
+          {byId.has("reply") ? <SectionBlock section={byId.get("reply")} /> : null}
+          {rest.map((section) => (
+            <SectionBlock key={section.id} section={section} />
+          ))}
+          {byId.has("privacy-requests") ? (
+            <SectionBlock section={byId.get("privacy-requests")} />
+          ) : null}
+        </div>
+
+        <div className="ss-contact-form-col" id="message-form">
           <div className="ss-contact-card">
             <ContactForm t={t} />
           </div>
-        </div>
-
-        <div className="ss-contact-aside">
-          {sections.map((section) => (
-            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-h`}>
-              <h2 className="ss-contact-aside-title" id={`${section.id}-h`}>
-                {section.title}
-              </h2>
-              {section.body ? (
-                <p className="ss-lead">
-                  <RichText text={section.body} />
-                </p>
-              ) : null}
-              {section.items?.length ? <ItemGrid items={section.items} /> : null}
-              {section.steps?.length ? <StepList steps={section.steps} /> : null}
-            </section>
-          ))}
         </div>
       </div>
 

@@ -271,6 +271,7 @@ export function LegalBody({ sections, indexLabel }: { sections: CSection[]; inde
                 ))}
               </ul>
             ) : null}
+            {section.steps?.length ? <StepList steps={section.steps} /> : null}
             {section.table ? <CopyTable table={section.table} /> : null}
           </section>
         ))}

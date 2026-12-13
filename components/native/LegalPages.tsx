@@ -1,5 +1,6 @@
-// A legal page's shell: its head, the sections with their index, the FAQ when
-// the copy carries one, and the page's own closing action.
+// A legal page's shell: its head, the sections with their index (and the
+// steps a section may carry), the FAQ when the copy carries one, and one
+// quiet link back to the converter under the document.
 
 import { Section } from "../Layout";
 import type { PageContent } from "../../lib/content";
@@ -48,20 +49,22 @@ export function LegalPage({
           <FaqList entries={faq} />
         </Section>
       ) : null}
-      <Section id="next-step" className="ss-closing">
-        <div className="ss-closing-action">
-          {cta?.href ? (
-            <a className="ss-secondary" href={cta.href}>
-              {cta.label}
-            </a>
-          ) : null}
-          {toolLink ? (
-            <a className="ss-primary" href="/#converter">
-              {label(t, "ctaAgain", "Read a score now")}
-            </a>
-          ) : null}
-        </div>
-      </Section>
+      {cta?.href || toolLink ? (
+        <Section id="next-step" className="ss-closing">
+          <div className="ss-closing-action">
+            {cta?.href ? (
+              <a className="ss-secondary" href={cta.href}>
+                {cta.label}
+              </a>
+            ) : null}
+            {toolLink ? (
+              <a className="ss-secondary" href="/#converter">
+                {label(t, "ctaAgain", "Read a score now")}
+              </a>
+            ) : null}
+          </div>
+        </Section>
+      ) : null}
     </PageShell>
   );
 }

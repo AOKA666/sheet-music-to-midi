@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spectral:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Public+Sans:wght@400;500;600;700&display=swap");
 
 /* The site's own stylesheet: every look the kit leaves to the site. The palette,
    type and surfaces come from the design recipe; this file applies them to the
@@ -6,56 +6,56 @@
 
 :root {
   /* The recipe's palette, spelled out here so this stylesheet never has to
-     guess at a token it did not define. Graphite ground, paper surfaces, the
-     correction red as the one accent. */
-  --background: #191512;
-  --accent: #ce2f4a;
-  --accent-bright: #e24057;
-  --accent-deep: #a92239;
-  --on-accent: #fbf6ee;
-  --paper: #f2ebdd;
-  --paper-soft: #f8f2e6;
-  --paper-edge: #e4dac6;
-  --paper-2: #ece2ce;
-  --paper-ink: #241d16;
-  --paper-muted: #6b5844;
-  --ink: #241d16;
-  --ink-quiet: #6b5844;
-  --paper-line: #c9bea8;
-  --surface: #26201a;
-  --surface-alt: #332a22;
-  --band: #221c17;
-  --bar: #120f0d;
-  --bar-raised: #1c1712;
-  --line: #8c7a63;
-  --line-strong: #8c7a63;
-  --text: #f4eee3;
-  --text-muted: #c6baa9;
-  --ink: #241d16;
-  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Spectral", Georgia, serif;
-  --font-text: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-heading: "Spectral", Georgia, serif;
-  --type-heading: "Spectral", Georgia, serif;
+     guess at a token it did not define. Grey-green desk ground, near-white
+     sheets, ink text, the correction red as the one accent. */
+  --background: #E3E4E0;
+  --accent: #B3261E;
+  --accent-bright: #B3261E;
+  --accent-deep: #8F1D17;
+  --on-accent: #F7F6F3;
+  --paper: #FDFCFB;
+  --paper-soft: #F1EFEA;
+  --paper-edge: #DCDAD2;
+  --paper-2: #ECEAE4;
+  --paper-ink: #1B1916;
+  --paper-muted: #55514A;
+  --ink: #1B1916;
+  --ink-quiet: #55514A;
+  --paper-line: #C9C8C2;
+  --surface: #F7F6F3;
+  --surface-alt: #ECEAE4;
+  --band: #E9E8E2;
+  --bar: #E9E8E2;
+  --bar-raised: #FDFCFB;
+  --line: #C9C8C2;
+  --line-strong: #8A877E;
+  --text: #1B1916;
+  --text-muted: #55514A;
+  --ink: #1B1916;
+  --font-body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Bodoni Moda", "Times New Roman", serif;
+  --font-text: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Bodoni Moda", "Times New Roman", serif;
+  --type-heading: "Bodoni Moda", "Times New Roman", serif;
   --radius-control: 10px;
-  --radius: 10px;
-  --radius-s: 6px;
+  --radius: 16px;
+  --radius-s: 8px;
   --radius-panel: 16px;
-  --float-shadow: 0 18px 48px rgb(0 0 0 / 0.42);
+  --float-shadow: 0 14px 40px rgb(27 25 22 / 0.16);
 }
 
 /* One type scale, five steps, used the same way on every page. */
 :root {
   --step--1: 13px;
-  --step-0: 15px;
-  --step-1: 17px;
-  --step-2: 21px;
+  --step-0: 16px;
+  --step-1: 18px;
+  --step-2: 22px;
   --step-3: clamp(30px, 4.2vw, 52px);
 }
 
 html {
   background: var(--background);
-  color-scheme: dark;
+  color-scheme: light;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -87,7 +87,7 @@ h4 {
 }
 
 :where(a, button, summary, input, select, textarea):focus-visible {
-  outline: 2px solid var(--paper);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -199,7 +199,7 @@ main > .ss-section > .ss-container {
 .ss-header-menu > summary {
   min-block-size: 44px;
   padding-inline: 0.75rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-control);
   color: var(--text);
   font-weight: 500;
@@ -418,7 +418,7 @@ main > .ss-section > .ss-container {
 .ss-step-no {
   font-family: var(--font-display);
   font-size: var(--step-1);
-  color: #9c1b2f;
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -675,6 +675,38 @@ main > .ss-section > .ss-container {
   font-weight: 600;
 }
 
+/* ── Service availability ───────────────────────────────────────────────── */
+/* The pricing route's notice: hero, then the sections as one prose flow in
+   the reading measure — no plan cards, no index, no checkout control. */
+.ss-avail {
+  inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding-block-end: var(--space-l);
+}
+
+.ss-avail-section {
+  min-inline-size: 0;
+  max-inline-size: 62ch;
+}
+
+.ss-avail-h2 {
+  font-size: var(--step-1);
+  margin: 0 0 var(--space-2xs);
+}
+
+.ss-avail-text {
+  margin: 0;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.ss-avail-text--lead {
+  color: var(--text);
+}
+
 /* ── Pricing ────────────────────────────────────────────────────────────── */
 .ss-plans {
   display: grid;
@@ -840,28 +872,58 @@ main > .ss-section > .ss-container {
 }
 
 /* ── Contact ────────────────────────────────────────────────────────────── */
-/* The form is the short part and the reading is the long one, so the form
-   leads above it in one column: side by side, the short column left a wide
-   empty gap beside it. */
+/* The form is the page's action surface: beside the reading on a desktop (the
+   reading wider, seven of twelve columns), ahead of it on a phone, where most
+   visitors arrive straight from a failed conversion. The reading column
+   carries the page's four sections, so the two columns finish together. */
 .ss-contact-layout {
   inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
   margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--space-l);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-l) var(--space-xl);
+  align-items: start;
+  padding-block-end: var(--space-l);
 }
 
-.ss-contact-form-wrap {
-  min-inline-size: 0;
-  inline-size: min(100%, 34rem);
-}
-
-.ss-contact-aside {
+.ss-contact-prose {
   min-inline-size: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-m);
+}
+
+.ss-contact-form-col {
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+@media (max-width: 56rem) {
+  .ss-contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-m);
+  }
+  .ss-contact-form-col {
+    order: -1;
+  }
+}
+
+.ss-contact-h2 {
+  font-size: var(--step-1);
+  margin: 0 0 var(--space-2xs);
+}
+
+.ss-contact-text {
+  margin: 0;
+  color: var(--text-muted);
+  max-inline-size: 62ch;
+  text-wrap: pretty;
+}
+
+.ss-contact-text--lead {
+  color: var(--text);
 }
 
 .ss-contact-card {
@@ -925,11 +987,11 @@ main > .ss-section > .ss-container {
 }
 
 .ss-contact-status[data-tone="ok"] {
-  color: #b7e0c2;
+  color: var(--text);
 }
 
 .ss-contact-status[data-tone="error"] {
-  color: #ffb3bf;
+  color: var(--accent-deep);
 }
 
 .ss-contact-form .ss-primary {
@@ -1034,8 +1096,8 @@ main > .ss-section > .ss-container {
   inline-size: 9px;
   block-size: 9px;
   margin-inline-start: auto;
-  border-right: 2px solid var(--paper-muted);
-  border-block-end: 2px solid var(--paper-muted);
+  border-right: 2px solid var(--paper-2);
+  border-block-end: 2px solid var(--paper-2);
   transform: translateY(-2px) rotate(45deg);
   transition: transform 140ms ease;
 }
@@ -1063,7 +1125,7 @@ main > .ss-section > .ss-container {
 
 .ss-options-hint {
   font-size: var(--step--1);
-  color: var(--paper-muted);
+  color: var(--paper-2);
 }
 
 .ss-options-body {
@@ -1231,33 +1293,33 @@ select.ss-field-control {
   border-radius: var(--radius-control);
   font-family: var(--font-body);
   font-weight: 600;
-  min-block-size: 48px;
+  min-block-size: 52px;
   padding-inline: var(--space-m);
   transition: border-color 140ms ease, transform 120ms ease, background 140ms ease;
 }
 
 .ss-primary:hover {
-  background: var(--accent);
-  border-color: var(--paper);
+  background: var(--accent-deep);
+  border-color: transparent;
   transform: translateY(-1px);
 }
 
 .ss-primary:active {
-  background: var(--accent-deep);
+  background: #7A1712;
   transform: translateY(1px);
 }
 
 .ss-primary:focus-visible {
-  outline: 2px solid var(--paper);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 .ss-primary[aria-disabled="true"],
 .ss-primary:disabled {
-  background: #7a2a38;
-  color: #e4d6cd;
+  background: var(--accent);
+  color: var(--on-accent);
   border-color: transparent;
-  opacity: 1;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
@@ -1276,21 +1338,21 @@ select.ss-field-control {
 .ss-secondary {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-block-size: 44px;
-  padding-inline: var(--space-m);
-  border: 2px solid var(--line);
-  border-radius: var(--radius-control);
+  min-block-size: 24px;
+  padding: 0.35rem 0;
+  border: 0;
   background: transparent;
   color: var(--text);
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .ss-secondary:hover {
-  border-color: var(--text);
-  background: var(--surface-alt);
+  color: var(--accent-deep);
+  text-decoration-color: var(--accent);
 }
 
 /* The result side */
@@ -1351,8 +1413,22 @@ select.ss-field-control {
   overflow: auto;
 }
 
+/* The bar numbers sit above the roll, one per labelled bar, their left edge on
+   the bar line they name — the scale the caption speaks of. Purely visual:
+   each note's own label already names its bar. */
 .ss-roll-bars {
   position: relative;
+  block-size: 1.15em;
+  flex: none;
+  font-size: var(--step--1);
+  line-height: 1.15;
+  color: var(--ink-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.ss-roll-bars span {
+  position: absolute;
+  inset-block-start: 0;
 }
 
 /* The piano roll is drawn in the site's own ink on paper: bar lines in the
@@ -1429,7 +1505,7 @@ select.ss-field-control {
   min-block-size: 44px;
   min-inline-size: 44px;
   padding-inline: 0.9rem;
-  border: 2px solid var(--line);
+  border: 2px solid var(--line-strong);
   border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text);
@@ -1447,16 +1523,35 @@ select.ss-field-control {
 }
 
 .ss-seek {
-  flex: 1 1 8rem;
-  min-inline-size: 8rem;
+  flex: 1 1 14rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "label label"
+    "input time";
+  align-items: center;
+  column-gap: 0.6rem;
+  row-gap: 0.2rem;
   accent-color: var(--accent);
   min-block-size: 24px;
 }
 
+.ss-seek > label {
+  grid-area: label;
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.ss-seek > input[type="range"] {
+  grid-area: input;
+}
+
 .ss-time {
+  grid-area: time;
   font-variant-numeric: tabular-nums;
   font-size: var(--step--1);
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .ss-bar {
@@ -1537,7 +1632,7 @@ select.ss-field-control {
   align-items: flex-start;
   padding: var(--space-s-m);
   border-radius: 12px;
-  background: var(--surface);
+  background: var(--paper);
 }
 
 .ss-empty-hint {
@@ -1560,13 +1655,13 @@ select.ss-field-control {
   padding: var(--space-s-m);
   border: 2px solid var(--accent);
   border-radius: 12px;
-  background: #3a1e22;
+  background: #F9EAE8;
 }
 
 .ss-error-line {
   margin: 0;
   font-weight: 600;
-  color: #ffe3e7;
+  color: var(--accent-deep);
 }
 
 .ss-limit {
@@ -1633,6 +1728,13 @@ select.ss-field-control {
 }
 
 .ss-legal + .ss-closing .ss-closing-action > *:last-child {
+  grid-column: 2;
+  justify-self: start;
+}
+
+/* A closing with a single link sits in the body column, not the narrow
+   index column. */
+.ss-legal ~ .ss-closing .ss-closing-action > *:only-child {
   grid-column: 2;
   justify-self: start;
 }
@@ -1842,8 +1944,11 @@ select.ss-field-control {
    same red the site uses for a mark a human must fix. */
 .ss-reading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  gap: var(--space-m);
+  /* One column: the result lands in a half-width column beside the chooser,
+     so the pair reads top to bottom — the page the visitor brought, then the
+     roll the reader drew from it. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-s);
   align-items: start;
 }
 
@@ -1888,4 +1993,41 @@ select.ss-field-control {
   .ss-reading {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* The chosen file: name plus its clear control, a slim strip under the dropzone. */
+.ss-filecard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--on-accent);
+  border: 1px solid rgba(27, 25, 22, 0.14);
+  border-radius: 8px;
+}
+.ss-filecard-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  color: var(--paper-ink);
+}
+.ss-filecard-clear {
+  flex: none;
+  border: 0;
+  background: none;
+  padding: 0.375rem 0;
+  font: inherit;
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  color: var(--paper-ink);
+  cursor: pointer;
+}
+.ss-filecard-clear:hover { color: var(--accent); }
+.ss-filecard-clear:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

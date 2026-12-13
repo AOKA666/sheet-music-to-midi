@@ -9,7 +9,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { label } from "../../lib/labels";
 import { ScoreToMidi } from "./ScoreToMidi";
 import { PageShell } from "./PageShell";
-import { ContentSections, FaqList, LastUpdated, type CSection } from "./parts";
+import { ContentSections, FaqList, type CSection } from "./parts";
 
 type HomeContent = {
   h1?: string;
@@ -46,7 +46,7 @@ export function HomePage({
 
   return (
     <PageShell path={route.path}>
-      <section className="ss-hero ss-lines" id="converter" aria-labelledby="converter-title">
+      <section className="ss-hero ss-lines" aria-labelledby="converter-title">
         <div className="ss-hero-head">
           <h1 id="converter-title">{c.h1}</h1>
         </div>
@@ -58,7 +58,6 @@ export function HomePage({
             {lead.first ? `${lead.first} ${lead.rest}` : lead.rest}
           </p>
         ) : null}
-        <LastUpdated date={route.lastModified} />
       </section>
 
       <ContentSections sections={sections} />
