@@ -523,6 +523,7 @@ main > .ss-section > .ss-container {
 
 /* ── FAQ ────────────────────────────────────────────────────────────────── */
 .ss-faq {
+  border-block-start: none;
   display: flex;
   flex-direction: column;
   gap: var(--space-2xs);
@@ -530,6 +531,7 @@ main > .ss-section > .ss-container {
 }
 
 .ss-faq-item {
+  border-block-end: none;
   background: var(--surface);
   border-radius: 12px;
   padding: 0 var(--space-s);

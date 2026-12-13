@@ -75,7 +75,7 @@ export function StepList({ steps }: { steps: Step[] }) {
  */
 function CellText({ text }: { text: string }) {
   const url = /^(?:https?:\/\/|www\.)[^\s]+$/i.test(text.trim()) ? text.trim() : null;
-  if (!url) return <>{text}</>;
+  if (!url) return <RichText text={text} />;
   const href = url.startsWith("www.") ? `https://${url}` : url;
   const shown = url.replace(/^https?:\/\//i, "").replace(/\/$/, "");
   return (
@@ -132,11 +132,11 @@ export function CopyTable({ table }: { table: CopyTable }) {
   );
 }
 
-export function FaqList({ entries }: { entries: { question: string; answer: string }[] }) {
+export function FaqList({ entries }: { entries: { id?: string; question: string; answer: string }[] }) {
   return (
     <div className="ss-faq">
       {entries.map((entry) => (
-        <details key={entry.question} className="ss-faq-item">
+        <details id={entry.id} key={entry.question} className="ss-faq-item">
           <summary className="ss-faq-q">{entry.question}</summary>
           <p className="ss-faq-a">
             <RichText text={entry.answer} />

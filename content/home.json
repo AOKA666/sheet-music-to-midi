@@ -12,66 +12,20 @@
   ],
   "sections": [
     {
-      "id": "prepare",
-      "title": "Prepare your score",
-      "body": "Use a page where you can make out the smallest marks at a glance. A sharp image helps separate symbols that sit close together.",
-      "steps": [
-        {
-          "title": "Frame the whole page",
-          "body": "For a phone photo, flatten the paper and hold the camera square to it. Leave room around the edges so the clef and the last barline aren't cut off."
-        },
-        {
-          "title": "Check for glare",
-          "body": "Look for reflections across the black noteheads and shadows in the fold. Move the light or turn the paper before taking another picture."
-        },
-        {
-          "title": "Inspect the PDF",
-          "body": "Zoom into your sheet music PDF before converting it. If the stems and beams blur together when enlarged, start with a clearer copy rather than enlarging the same scan."
-        }
-      ]
-    },
-    {
       "id": "what-you-get",
       "title": "What the draft contains",
-      "body": "Optical music recognition reads the printed symbols and reconstructs the notes, bars, tempo and voices it finds on each page.",
-      "items": [
-        {
-          "title": "Playback events",
-          "body": "A MIDI file tells compatible software which notes to play and when. It is not a recording of a musician; the sound depends on the instrument you assign when you open it."
-        },
-        {
-          "title": "A file for your session",
-          "body": "Download MIDI file output as a standard .mid file for your sequencer. Once imported, you can adjust individual events in the sequencer’s note editor."
-        },
-        {
-          "title": "A different job from engraving",
-          "body": "MusicXML export is not included. If you need a score you can lay out for printing, keep the original notation rather than treating playback data as the page itself."
-        }
-      ]
-    },
-    {
-      "id": "review",
-      "title": "Check the draft",
-      "body": "Preview the draft side by side with the original. Start with a short phrase you can count or sing without looking away from the page.",
-      "steps": [
-        {
-          "title": "Find the downbeat",
-          "body": "Check the time signature against the notes and rests you hear. A missing rest in a pickup can make the entrance sound early even if all the pitches are right."
-        },
-        {
-          "title": "Listen for both parts",
-          "body": "On a piano score, compare the bass entrance with the right-hand tune. If a lower note sounds later than the chord it belongs to, check that beat against both staves."
-        },
-        {
-          "title": "Mark trouble spots",
-          "body": "Keep a list of flagged measures by page and bar number. Then listen across a tempo marking or a key change: the first note after a change can expose a mistake that a steady passage hides."
-        }
-      ]
+      "body": "Optical music recognition runs in your browser to read the notes, bars, tempo and voices on each printed page. The draft contains MIDI playback events that tell your software which notes to play and when. It isn’t a recording of a musician, so the sound depends on the instrument you assign. Download a standard .mid file and open it in your sequencer’s note editor to adjust individual events. MusicXML export is not included. Keep the original notation if you need to lay out the score for printing."
     },
     {
       "id": "limits",
       "title": "Where to be careful",
       "body": "Treat recognition as a first pass, especially in dense passages. For background on reading scanned notation, see this [open-source recognition reference](https://github.com/Luckolite/Sheet-Music-Recognition) (read December 10, 2026).",
+      "table": {
+        "columns": [
+          "What to watch for",
+          "What to check"
+        ]
+      },
       "items": [
         {
           "title": "Similar marks",
@@ -92,6 +46,54 @@
       ]
     },
     {
+      "id": "prepare",
+      "items": [
+        {
+          "title": "How can I get a clear photo of my score?",
+          "body": "Flatten the page and hold your phone square to it. Leave space around the clef and last barline. Move the light or turn the paper if you see reflections on the noteheads or shadows in the fold. Check that you can tell small, closely spaced marks apart."
+        },
+        {
+          "title": "Is my PDF sharp enough?",
+          "body": "Zoom into your sheet music PDF before converting it. If the stems and beams blur together when enlarged, start with a clearer copy rather than enlarging the same scan."
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "items": [
+        {
+          "title": "Why does the first note sound early?",
+          "body": "Preview the draft beside the original and count or sing a short phrase. Check the time signature against the notes and rests you hear. A missing rest in a pickup can make the entrance sound early even if all the pitches are right."
+        },
+        {
+          "title": "How do I check that both piano parts line up?",
+          "body": "On a piano score, compare the bass entrance with the right-hand tune. If a lower note sounds later than the chord it belongs to, check that beat against both staves."
+        },
+        {
+          "title": "Which bars should I review first?",
+          "body": "Keep a list of flagged measures by page and bar number. Then listen across a tempo marking or a key change: the first note after a change can expose a mistake that a steady passage hides."
+        }
+      ]
+    },
+    {
+      "id": "how-to",
+      "title": "How to convert sheet music to MIDI",
+      "steps": [
+        {
+          "title": "Choose your score",
+          "body": "Drop a PDF or a photo of printed music into the converter."
+        },
+        {
+          "title": "Read and listen",
+          "body": "Select “Read the score” and play the draft. Compare the flagged bars with the page."
+        },
+        {
+          "title": "Save the MIDI file",
+          "body": "Download the .mid file and open it in your sequencer."
+        }
+      ]
+    },
+    {
       "id": "return",
       "title": "Convert a score",
       "body": "Have the page ready? Return to the converter."
@@ -99,12 +101,34 @@
   ],
   "faq": [
     {
+      "id": "prepare",
+      "question": "How can I get a clear photo of my score?",
+      "answer": "Flatten the page and hold your phone square to it. Leave space around the clef and last barline. Move the light or turn the paper if you see reflections on the noteheads or shadows in the fold. Check that you can tell small, closely spaced marks apart."
+    },
+    {
+      "question": "Is my PDF sharp enough?",
+      "answer": "Zoom into your sheet music PDF before converting it. If the stems and beams blur together when enlarged, start with a clearer copy rather than enlarging the same scan."
+    },
+    {
+      "id": "review",
+      "question": "Why does the first note sound early?",
+      "answer": "Preview the draft beside the original and count or sing a short phrase. Check the time signature against the notes and rests you hear. A missing rest in a pickup can make the entrance sound early even if all the pitches are right."
+    },
+    {
+      "question": "How do I check that both piano parts line up?",
+      "answer": "On a piano score, compare the bass entrance with the right-hand tune. If a lower note sounds later than the chord it belongs to, check that beat against both staves."
+    },
+    {
+      "question": "Which bars should I review first?",
+      "answer": "Keep a list of flagged measures by page and bar number. Then listen across a tempo marking or a key change: the first note after a change can expose a mistake that a steady passage hides."
+    },
+    {
       "question": "Do I need an account?",
       "answer": "No. You can use the converter without signing in. See [service availability](/pricing/) for access details."
     },
     {
       "question": "What happens to the score after conversion?",
-      "answer": "The tool keeps it only for the request unless you save it yourself. See the [privacy policy](/privacy/) for details."
+      "answer": "Your score stays in your browser. The converter never uploads it to a server. Save the draft yourself if you want to keep it. See the [privacy policy](/privacy/) for details."
     },
     {
       "question": "Can I replace a backing track with the result?",
@@ -129,6 +153,46 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "How can I get a clear photo of my score?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Flatten the page and hold your phone square to it. Leave space around the clef and last barline. Move the light or turn the paper if you see reflections on the noteheads or shadows in the fold. Check that you can tell small, closely spaced marks apart."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my PDF sharp enough?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Zoom into your sheet music PDF before converting it. If the stems and beams blur together when enlarged, start with a clearer copy rather than enlarging the same scan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the first note sound early?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Preview the draft beside the original and count or sing a short phrase. Check the time signature against the notes and rests you hear. A missing rest in a pickup can make the entrance sound early even if all the pitches are right."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I check that both piano parts line up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On a piano score, compare the bass entrance with the right-hand tune. If a lower note sounds later than the chord it belongs to, check that beat against both staves."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which bars should I review first?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep a list of flagged measures by page and bar number. Then listen across a tempo marking or a key change: the first note after a change can expose a mistake that a steady passage hides."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Do I need an account?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -140,7 +204,7 @@
             "name": "What happens to the score after conversion?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The tool keeps it only for the request unless you save it yourself. See the privacy policy for details."
+              "text": "Your score stays in your browser. The converter never uploads it to a server. Save the draft yourself if you want to keep it. See the privacy policy for details."
             }
           },
           {
@@ -162,5 +226,6 @@
         ]
       }
     ]
-  }
+  },
+  "lastUpdated": "2026-12-13"
 }

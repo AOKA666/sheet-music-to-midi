@@ -9,9 +9,10 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { label } from "../../lib/labels";
 import { ScoreToMidi } from "./ScoreToMidi";
 import { PageShell } from "./PageShell";
-import { ContentSections, FaqList, StepList, type CSection } from "./parts";
+import { ContentSections, FaqList, type CSection } from "./parts";
 
 type HomeContent = {
+  lastUpdated?: string;
   h1?: string;
   heroText?: string;
   ctas?: { label?: string; href?: string }[];
@@ -40,9 +41,19 @@ export function HomePage({
   const language = (config as unknown as { language?: string }).language ?? "en";
   const t = uiStringsFor(language);
   const sections = c.sections ?? [];
-  const guides = sections.filter(section => section.steps?.length);
+  const usage = sections.filter(section => section.steps?.length);
   const closing = sections.find(section => section.id === "return");
-  const faq = c.faq ?? [];
+  const guides = sections.filter(section => ["prepare", "review"].includes(section.id));
+  const guideQuestions = guides.flatMap(section => section.items ?? []);
+  const faq = (c.faq ?? []).map(entry => {
+    const guide = guideQuestions.find(item => item.title === entry.question);
+    return guide?.body ? { ...entry, answer: guide.body } : entry;
+  });
+  const overview = sections.filter(section => !usage.includes(section) && !guides.includes(section) && section !== closing)
+    .map(section => section.table && section.items ? {
+      ...section, items: undefined,
+      table: { ...section.table, rows: section.items.map(item => ({ cells: [item.title ?? "", item.body ?? ""] })) },
+    } : section);
   const cta = c.ctas?.[0];
   const lead = splitLead(c.heroText ?? "");
 
@@ -62,29 +73,23 @@ export function HomePage({
         ) : null}
       </section>
 
-      <ContentSections sections={sections.filter(section => !guides.includes(section) && section !== closing)} />
+      <ContentSections sections={overview} />
 
-      {faq.length || guides.length ? (
+      {faq.length ? (
         <Section
           id="questions"
           title={label(t, "faqTitle", "Questions about reading a score")}
           band
           className="ss-section--questions"
         >
-          {guides.map(guide => (
-            <details key={guide.id} id={guide.id} className="ss-faq-item">
-              <summary>{guide.title}</summary>
-              <div className="ss-faq-answer">
-                <p>{guide.body}</p>
-                <StepList steps={guide.steps ?? []} />
-              </div>
-            </details>
-          ))}
           <FaqList entries={faq} />
         </Section>
       ) : null}
 
+      <ContentSections sections={usage} />
+
       <Section id="convert-again" className="ss-closing">
+        {c.lastUpdated && <small>Last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time></small>}
         {closing && <p id={closing.id}>{closing.body}</p>}
         <div className="ss-closing-action">
           <a className="ss-primary" href="#converter">
