@@ -216,9 +216,15 @@
     }
   ],
   "nav": [
-      { "label": "Converter", "href": "/#converter" },
-      { "label": "Contact", "href": "/contact/" }
-    ],
+    {
+      "label": "Converter",
+      "href": "/#converter"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
@@ -875,7 +881,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -960,5 +965,14 @@
       ]
     }
   ],
-  "footerNote": "Sheet Music to MIDI is an independent site run by its owner. Recognition results are drafts — check them against the original before relying on them."
+  "footerNote": "Sheet Music to MIDI is an independent site run by its owner. Recognition results are drafts — check them against the original before relying on them.",
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-Q33QNTHVFT",
+    "cloudflare": "425401482b3e496c90a1eecdecdaed11",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "sheetmusictomidi.online"
+    }
+  }
 }
