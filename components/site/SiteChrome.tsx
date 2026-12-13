@@ -60,7 +60,7 @@ export function SiteHeader({
   );
   return (
     <div className="ss-top">
-      <a className="ss-skip" href="#content">
+      <a className="ss-skip skip-link" href="#content">
         {t.skipLink}
       </a>
       <Header
