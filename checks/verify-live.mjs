@@ -46,6 +46,11 @@ function watch(page, label) {
   });
   page.on("requestfailed", (r) => {
     if (!r.url().startsWith(BASE)) return;
+    // The analytics kit posts an event on pagehide; when this harness closes a
+    // page mid-beacon the request is aborted with no response at all — that is
+    // the harness, not the endpoint (a real fault arrives as a >=400 response
+    // below, which stays recorded). Keep every other failure.
+    if (r.url().includes("/api/_site/events") && !r.response()) return;
     out.failedRequests.push(label + " failed " + r.url().slice(0, 140));
   });
   page.on("response", (r) => {
@@ -308,7 +313,7 @@ try {
   record("file picker is a control", (await fileInput.count()) > 0, (await fileInput.count()) ? "input[type=file] present" : "missing file input");
 
   const tempoField = page.locator('[data-tool-input="tempo"]').first();
-  const clefField = page.locator('[data-tool-input="clef"]').first();
+  const clefField = page.locator('[data-tool-input="staff"]').first(); // the Clef select (treble/bass)
   record("settings present", (await tempoField.count()) > 0 && (await clefField.count()) > 0, `tempo ${await tempoField.count()}, clef ${await clefField.count()}`);
 
   const example = page.locator("[data-shipsite-example]").first();
@@ -344,13 +349,13 @@ try {
     await primary.click();
     const r = await waitResult(page, before, 180000);
     record("clef setting re-reads the score", r.finished && barsOf(r.text) !== null, `${chosen} of ${options.length}: ${r.text.slice(0, 100)}`);
-    await clefField.selectOption("auto");
+    await clefField.selectOption("treble");
   }
 
   // ---- 4. play / pause / play / pause, and a seek while it runs ----
-  const play = page.locator("[data-play]").first();
+  const play = page.locator("[data-play-toggle]").first();
   const hasPlay = (await play.count()) > 0;
-  record("play control rendered", hasPlay, hasPlay ? "present" : "missing [data-play]");
+  record("play control rendered", hasPlay, hasPlay ? "present" : "missing [data-play-toggle]");
   if (hasPlay && demoBars === 12) {
     const labelOf = async (loc) => `${clean(await loc.textContent().catch(() => ""))}|${(await loc.getAttribute("aria-label").catch(() => "")) || ""}`;
     const seekValue = () =>
@@ -405,9 +410,9 @@ try {
   const exportBtn = page.locator("[data-export], a[download]").first();
   if ((await exportBtn.count()) > 0) {
     try {
-      await page.locator("[data-play]").first().click().catch(() => {});
+      await page.locator("[data-play-toggle]").first().click().catch(() => {});
       await page.waitForTimeout(200);
-      await page.locator("[data-play]").first().click().catch(() => {});
+      await page.locator("[data-play-toggle]").first().click().catch(() => {});
       const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 30000 }), exportBtn.click()]);
       const buf = readFileSync(await dl.path());
       const midi = parseMidi(buf);
@@ -455,7 +460,7 @@ try {
         input: box(pick(['[data-tool-input="source"]'])),
         primary: box(pick(["[data-tool-primary]"])),
         output: box(pick(["[data-tool-output]"])),
-        play: box(pick(["[data-play]"])),
+        play: box(pick(["[data-play-toggle]"])),
         download: box(pick(["[data-export]", "a[download]"])),
         view: window.innerHeight,
         tool: box(tool),
@@ -541,7 +546,7 @@ try {
       pdone = r.finished;
     }
     record("phone: the demo score still reads", pdone && barsOf(ptext) === 12, ptext.slice(0, 140) || "no result");
-    const pPlay = p.locator("[data-play]").first();
+    const pPlay = p.locator("[data-play-toggle]").first();
     if ((await pPlay.count()) && barsOf(ptext) === 12) {
       const lab1 = clean(await pPlay.textContent().catch(() => ""));
       await pPlay.click();
