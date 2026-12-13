@@ -257,7 +257,20 @@ export function LegalBody({ sections, indexLabel }: { sections: CSection[]; inde
                 <RichText text={section.body} />
               </p>
             ) : null}
-            {section.items?.length ? (
+            {section.id === "nothing-is-on-sale-today" && section.items?.length ? (
+              <div className="ss-scroll">
+                <table className="ss-table" aria-labelledby={`${section.id}-h`}>
+                  <tbody>
+                    {section.items.map((item) => (
+                      <tr key={item.title}>
+                        <th scope="row">{item.title}</th>
+                        <td><RichText text={item.body ?? ""} /></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : section.items?.length ? (
               <ul className="ss-legal-points">
                 {section.items.map((item, i) => (
                   <li key={item.title ?? i}>

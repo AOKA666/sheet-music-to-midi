@@ -181,11 +181,11 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   );
 
   const readSource = useCallback(
-    async (source: Source) => {
+    async (source: Source, immediate = false) => {
       setStage({ label: "read", done: 0, total: Math.max(1, source.pages.length) });
       // Let the working state paint before the heavy read starts: the browser
       // cannot draw the progress bar while the reading blocks the main thread.
-      await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+      if (!immediate) await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
       const typed = tempoInput.current ? Number(tempoInput.current.value) : tempo;
       const bpm = Number.isFinite(typed) ? Math.min(300, Math.max(20, Math.round(typed))) : tempo;
       // The whole file is read the way the reader itself decides: pages up to
@@ -261,6 +261,21 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       fail(err);
     }
   }, [fail, readSource, stopAll]);
+
+  // Compute the initial example before yielding so a picked file always wins.
+  const initialized = useRef(false);
+  useEffect(() => {
+    if (initialized.current) return;
+    initialized.current = true;
+    if (fileInput.current?.files?.length || phase !== "idle") return;
+    try {
+      const source = demoSource();
+      setLoadedSource(source);
+      void readSource(source, true).catch(fail);
+    } catch (err) {
+      fail(err);
+    }
+  }, [fail, phase, readSource]);
 
   // Clearing removes the score and its draft; the panel returns to its empty state.
   const clearScore = useCallback(() => {
