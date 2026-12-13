@@ -1,133 +1,166 @@
 {
-  "title": "Sheet Music to MIDI — Convert Sheet Music to MIDI in Your Browser",
-  "description": "Turn a PDF or phone photo of printed sheet music into a downloadable MIDI file. Optical music recognition runs in your browser, so the score never leaves your device.",
-  "h1": "Sheet music to MIDI, right in your browser",
-  "heroText": "Drop in a PDF or a phone photo of printed sheet music, and Sheet Music to MIDI reads the notes, bars, time signature, tempo and voices on the page, then hands you a standard .mid file to play or edit. Recognition runs inside your own browser, so the page you are converting never gets uploaded to a server.",
+  "title": "Sheet Music to MIDI | Convert a Score Photo or PDF",
+  "description": "Use Sheet Music to MIDI to read a photo or PDF of printed music, listen to the draft beside the score, and save a .mid file.",
+  "h1": "Sheet Music to MIDI",
+  "heroText": "Sheet Music to MIDI turns a photo or PDF of printed music into a draft you can hear. It is processed in your browser without sending the score to a server.",
   "ctas": [
     {
-      "label": "Convert my score",
-      "href": "/",
+      "label": "Convert a score",
+      "href": "/#tool",
       "primary": true
     }
   ],
   "sections": [
     {
+      "id": "prepare",
+      "title": "Prepare your score",
+      "body": "Use a page where you can make out the smallest marks at a glance. A sharp image helps separate symbols that sit close together.",
+      "steps": [
+        {
+          "title": "Frame the whole page",
+          "body": "For a phone photo, flatten the paper and hold the camera square to it. Leave room around the edges so the clef and the last barline aren't cut off."
+        },
+        {
+          "title": "Check for glare",
+          "body": "Look for reflections across the black noteheads and shadows in the fold. Move the light or turn the paper before taking another picture."
+        },
+        {
+          "title": "Inspect the PDF",
+          "body": "Zoom into your sheet music PDF before converting it. If the stems and beams blur together when enlarged, start with a clearer copy rather than enlarging the same scan."
+        }
+      ]
+    },
+    {
       "id": "what-you-get",
-      "title": "What you get from your score",
-      "body": "Give the tool one page or a whole PDF. It reconstructs the written notation rather than guessing at the sound, then lets you check the result against the original before you keep it.",
+      "title": "What the draft contains",
+      "body": "Optical music recognition reads the printed symbols and reconstructs the notes, bars, tempo and voices it finds on each page.",
       "items": [
         {
-          "title": "Reads the written page",
-          "body": "Optical music recognition picks up notes, rests, clefs, accidentals, ties and slurs, and rebuilds the barlines, the time signature, the key signature and the tempo marking into an editable draft."
+          "title": "Playback events",
+          "body": "A MIDI file tells compatible software which notes to play and when. It is not a recording of a musician; the sound depends on the instrument you assign when you open it."
         },
         {
-          "title": "Keeps the voices apart",
-          "body": "Two-hand piano parts and multi-staff ensemble scores come back as separate voices in the draft, so you can mute, solo or re-balance them later."
+          "title": "A file for your session",
+          "body": "Download MIDI file output as a standard .mid file for your sequencer. Once imported, you can adjust individual events in the sequencer’s note editor."
         },
         {
-          "title": "Shows the original beside the result",
-          "body": "The page you uploaded stays on screen next to the reconstruction, so you can read the two together and spot the places the machine got wrong."
-        },
-        {
-          "title": "Marks the measures to check",
-          "body": "Measures the reader is unsure about are flagged in the preview rather than quietly accepted, so a wrong note is visible before it reaches your music software."
-        },
-        {
-          "title": "Hands you the files",
-          "body": "Download midi file as a standard .mid that opens in any sequencer or notation program, and use the musicxml export when you want the fuller score with notation detail intact."
+          "title": "A different job from engraving",
+          "body": "MusicXML export is not included. If you need a score you can lay out for printing, keep the original notation rather than treating playback data as the page itself."
         }
-      ],
-      "image": {
-        "src": "/images/score-on-the-stand.png",
-        "alt": "A person sorting printed sheet music pages beside a piano",
-        "credit": "Галина Ласаева via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/woman-shuffling-pages-of-sheet-music-at-a-piano-18940652/"
-      }
+      ]
+    },
+    {
+      "id": "review",
+      "title": "Check the draft",
+      "body": "Preview the draft side by side with the original. Start with a short phrase you can count or sing without looking away from the page.",
+      "steps": [
+        {
+          "title": "Find the downbeat",
+          "body": "Check the time signature against the notes and rests you hear. A missing rest in a pickup can make the entrance sound early even if all the pitches are right."
+        },
+        {
+          "title": "Listen for both parts",
+          "body": "On a piano score, compare the bass entrance with the right-hand tune. If a lower note sounds later than the chord it belongs to, check that beat against both staves."
+        },
+        {
+          "title": "Mark trouble spots",
+          "body": "Keep a list of flagged measures by page and bar number. Then listen across a tempo marking or a key change: the first note after a change can expose a mistake that a steady passage hides."
+        }
+      ]
     },
     {
       "id": "limits",
-      "title": "Where the conversion stops",
-      "body": "Optical music recognition is a reading of a photograph, not a truth about the music. Some pages read cleanly; others need a human eye before they are usable.",
+      "title": "Where to be careful",
+      "body": "Treat recognition as a first pass, especially in dense passages. For background on reading scanned notation, see this [open-source recognition reference](https://github.com/Luckolite/Sheet-Music-Recognition) (read December 10, 2026).",
       "items": [
         {
-          "title": "Handwriting is out of scope",
-          "body": "The reader works on printed staff notation. Handwritten notes are not recognised, which is the same boundary the long-standing open-source scanner [Audiveris handbook](https://audiveris.github.io/audiveris/_pages/handbook/) draws."
+          "title": "Similar marks",
+          "body": "A dot beside a note may be easy to miss on a grainy scan. Losing that dot changes the length of the note, not just how the draft looks."
         },
         {
-          "title": "The original page layout is not kept",
-          "body": "You get a concert-pitch score, not a replica of the printed page: staff positions, column breaks and guitar tab placement are left out of the reconstruction, as the [open-source reader behind this tool](https://raw.githubusercontent.com/Luckolite/Sheet-Music-Recognition/main/README.md) documents."
+          "title": "Overlapping voices",
+          "body": "In a bar with stems pointing both ways, listen for a sustained note under the moving line. The melody can sound right while a held note ends too early."
         },
         {
-          "title": "A MIDI file carries notes only",
-          "body": "The .mid format itself stores raw note events and drops text, chord names and articulation markings. That is a property of the format, not a fault of the export; for the fuller notation detail use the musicxml export instead, as [Soundslice's export guide](https://www.soundslice.com/help/en/creating/slice-manager/161/exporting/) explains."
+          "title": "Outside the input scope",
+          "body": "The tool is for printed staff notation rather than handwritten scores or recordings. If you only have a performance, you'll need a workflow that starts from sound instead of notation."
         },
         {
-          "title": "Dense pages take longer",
-          "body": "Crowded staves, many accidentals and overlapping chords slow the reader down, and the work happens on your own processor. A heavier model on a slower device means a longer wait, which is the trade-off of keeping the page on your own machine."
-        },
-        {
-          "title": "Phone photos are workable, not ideal",
-          "body": "A flat, evenly lit page reads better than a curled page shot at an angle in shadow. Crop to the staves, keep the lines straight, and avoid shadows across the paper."
+          "title": "A reproducible issue",
+          "body": "If a draft fails at the same spot each time, [report the conversion issue](/contact/) with the page and bar number so the owner knows where to look."
         }
       ]
     },
     {
-      "id": "faq",
-      "title": "Questions people ask before converting",
-      "body": "Short answers about how the conversion behaves in practice."
-    },
-    {
-      "id": "start-now",
-      "title": "Try it on your own page",
-      "body": "Bring a PDF or a photo of printed music and get a playable file in a couple of minutes.",
-      "steps": [
-        {
-          "title": "Open the converter",
-          "body": "Load the page and choose a PDF or an image file from your device."
-        },
-        {
-          "title": "Let it read the page",
-          "body": "The recognition runs in the browser and builds a draft of the notes, bars, tempo and voices."
-        },
-        {
-          "title": "Compare, then download",
-          "body": "Check the draft against the original, then take the .mid or the musicxml export into your music software."
-        }
-      ]
+      "id": "return",
+      "title": "Convert a score",
+      "body": "Have the page ready? Return to the converter."
     }
   ],
   "faq": [
     {
-      "question": "How long does one page take?",
-      "answer": "It depends on the page and on your device. A clear, evenly lit page of moderate density is the fastest; a crowded page or a slow phone takes longer, because the reading happens on your own hardware."
+      "question": "Do I need an account?",
+      "answer": "No. You can use the converter without signing in. See [service availability](/pricing/) for access details."
+    },
+    {
+      "question": "What happens to the score after conversion?",
+      "answer": "The tool keeps it only for the request unless you save it yourself. See the [privacy policy](/privacy/) for details."
+    },
+    {
+      "question": "Can I replace a backing track with the result?",
+      "answer": "You can use the notes to drive an instrument in your music software. If you're replacing a backing track, listen with the other parts before relying on the result for rehearsal."
+    },
+    {
+      "question": "Who runs this site?",
+      "answer": "Sheet Music to MIDI is an independent site run by its owner."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Sheet Music to MIDI",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Any modern desktop or mobile browser",
-    "url": "https://sheetmusictomidi.online/",
-    "description": "Browser-based converter that reads printed sheet music from a PDF or photo and exports a MIDI file and MusicXML.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "featureList": [
-      "Reads PDF and image files of printed sheet music",
-      "Reconstructs notes, bars, time signature, key signature, tempo and voices",
-      "Side-by-side preview against the original page",
-      "Flags measures that need a manual check",
-      "Exports a .mid file and MusicXML"
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Sheet Music to MIDI",
+        "url": "https://sheetmusictomidi.online/",
+        "applicationCategory": "MultimediaApplication"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You can use the converter without signing in. See service availability for access details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to the score after conversion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool keeps it only for the request unless you save it yourself. See the privacy policy for details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I replace a backing track with the result?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can use the notes to drive an instrument in your music software. If you're replacing a backing track, listen with the other parts before relying on the result for rehearsal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who runs this site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sheet Music to MIDI is an independent site run by its owner."
+            }
+          }
+        ]
+      }
     ]
-  },
-  "hero": {
-    "src": "/images/score-on-the-stand.png",
-    "alt": "Hands sorting printed pages of sheet music on a piano stand",
-    "caption": "A printed score is the only input this tool needs.",
-    "credit": "Галина Ласаева via Pexels",
-    "sourceUrl": "https://www.pexels.com/photo/woman-shuffling-pages-of-sheet-music-at-a-piano-18940652/"
   }
 }

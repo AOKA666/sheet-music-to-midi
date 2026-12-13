@@ -1,68 +1,39 @@
 {
-  "title": "Contact | Sheet Music to MIDI",
-  "description": "Reach the person behind Sheet Music to MIDI. Report a wrong result, request a missing feature, ask about a paid plan, or send a privacy or deletion request.",
+  "title": "Sheet Music to MIDI | Contact",
+  "description": "Contact Sheet Music to MIDI about a conversion error, a correction, or a privacy request. Find out what to include in your message.",
   "h1": "Contact Sheet Music to MIDI",
-  "heroText": "Write to the owner of Sheet Music to MIDI through the form on this page. Tell us what you sent to the converter and what you got back, and the message goes to the one person who can answer it.",
-  "ctas": [
-    {
-      "label": "Send a message",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "heroText": "Use the form to reach the owner. Sheet Music to MIDI is an independent site run by its owner.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-to-write-about",
-      "title": "What to write about",
-      "body": "Three kinds of message reach this inbox, and each one needs different details so it can be acted on. The [converter](/) is where the reading happens; the questions about it come here.",
-      "items": [
-        {
-          "title": "A result that looks wrong",
-          "body": "Quote the page or bar that was misread, say what the score actually says, and mention whether the page was a photo or a sheet music pdf. Tempo marking and key signature errors are the ones worth naming."
-        },
-        {
-          "title": "A feature that is missing",
-          "body": "Say the job you were trying to finish, not the feature name. Whether it was a longer document, a batch of pages or a second voice, the use case explains what to build."
-        },
-        {
-          "title": "A privacy or a deletion request",
-          "body": "Name the data you want removed and where you found it on the site. The converter keeps your file on your own device, so most deletion requests are about the anonymous job summary this site stores."
-        }
-      ]
+      "id": "conversion",
+      "title": "Conversion problems",
+      "body": "Name the browser and device, say whether you used a photo or PDF, and give the page and bar number. Describe what you expected and what you heard instead. Please don't send the score."
     },
     {
-      "id": "how-to-reach-us",
-      "title": "How to reach us",
-      "body": "The form on this page is the way in. It carries your message to the owner of the site, who reads the messages in the order they arrive and answers the ones that need a reply.",
-      "items": [
-        {
-          "title": "Sheet Music to MIDI is an independent site run by its owner.",
-          "body": "The same person reads the tool's output reports and the support mail, so a note about a misread bar can go straight into the fix list. The [privacy policy](/privacy/) sets out what we hold about you, and the [pricing page](/pricing/) says what a plan would add."
-        },
-        {
-          "title": "No account is needed to write",
-          "body": "There is no sign-in on this site and no paid plan on sale, so the form takes your name and your email address and nothing else. The reply goes to the address you type into the form."
-        }
-      ]
+      "id": "corrections",
+      "title": "Page corrections",
+      "body": "Give the page address, quote the line in question, and describe the correction. Include a reference if it helps explain the change."
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "Two requests fall outside what this site does, so it is better to say so before you write.",
-      "items": [
-        {
-          "title": "We do not transcribe by hand",
-          "body": "There is no service that reads a score page by page for you. The converter works on printed staff notation in your own browser, and a specialist still has to check the result against the original."
-        },
-        {
-          "title": "We cannot help with music you have no rights to",
-          "body": "Reading a score you are allowed to use is fine. Working on a full copyrighted edition or an arrangement you are not licensed for is not something we can take on."
-        }
-      ]
+      "id": "privacy-requests",
+      "title": "Privacy requests",
+      "body": "Describe the information and what you want done with it. See the [privacy policy](/privacy/) before sharing any personal details."
+    },
+    {
+      "id": "reply",
+      "title": "What to expect",
+      "body": "The owner reviews messages sent through the form; there is no fixed response time. For a question about a charge, see [billing inquiries](/refund/). The site cannot repair a score or obtain permission to use it for you."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage"
+    "@type": "Article",
+    "headline": "Contact Sheet Music to MIDI",
+    "url": "https://sheetmusictomidi.online/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sheet Music to MIDI"
+    }
   }
 }

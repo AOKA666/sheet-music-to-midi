@@ -1,160 +1,45 @@
 {
-  "title": "Terms of Service | Sheet Music to MIDI",
-  "description": "The rules for using Sheet Music to MIDI: what you may do with a converted score, what is not allowed, what the converter produces, and what happens if these terms are broken.",
-  "h1": "Terms of Service for Sheet Music to MIDI",
-  "heroText": "These terms cover the converter on this site: what you may do with a score you read, what the resulting .mid file is, and what happens if the rules below are broken.",
-  "ctas": [
-    {
-      "label": "Contact Sheet Music to MIDI",
-      "href": "/contact/",
-      "primary": false
-    }
-  ],
+  "title": "Sheet Music to MIDI | Terms of Service",
+  "description": "Read the Sheet Music to MIDI terms of service for score rights, acceptable use, draft results and service restrictions.",
+  "h1": "Terms of Service",
+  "heroText": "These terms apply when you use the converter or contact form. Sheet Music to MIDI is an independent site run by its owner and is not affiliated with the brands it names.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-you-can-do",
-      "title": "What you can do",
-      "body": "The site exists so a musician can get a playable file out of a page of printed staff notation, and the use is a personal and educational one.",
-      "items": [
-        {
-          "title": "Convert your own material",
-          "body": "Photograph or export a sheet music pdf you own, or one you have permission to use, then download the .mid file for practice, rehearsal, teaching or arrangement."
-        },
-        {
-          "title": "Edit and pass the result on",
-          "body": "The .mid file is yours to open in a notation or DAW program, change, and share inside your own class, ensemble or private teaching."
-        },
-        {
-          "title": "Check the result against the original",
-          "body": "Keep the original page beside the reconstruction. Every page should be compared side by side before the file is played or printed."
-        }
-      ]
+      "id": "permitted-use",
+      "title": "Permission and use",
+      "body": "Use only scores you are legally allowed to process, and check your rights before sharing a converted result. Do not send unlawful or malicious content, impersonate a rights holder, or interfere with the site or contact form."
     },
     {
-      "id": "what-you-may-not-do",
-      "title": "What you may not do",
-      "body": "The converter is a reading tool, not a publishing service or a way around a score's rights.",
-      "items": [
-        {
-          "title": "Do not upload material you have no rights to",
-          "body": "A full copyrighted edition, an arrangement or a clean scan of a published score may not be uploaded unless your licence permits it. This includes commercial use of a publisher's edition."
-        },
-        {
-          "title": "Do not resell or redistribute the service",
-          "body": "You may not offer access to the converter as a service, resell converted files as your own product, or include the site in a bundle you sell."
-        },
-        {
-          "title": "Do not break the site or overload it",
-          "body": "Automated bulk scraping, attempts to defeat a limit, or interference with the service for other users are not allowed. So is impersonating the site or its owner."
-        },
-        {
-          "title": "Do not claim the output is an authorised edition",
-          "body": "A reconstructed .mid file is not a certified or authoritative copy of a score and may not be presented as one."
-        }
-      ]
-    },
-    {
-      "id": "what-the-converter-produces",
-      "title": "What the converter produces",
-      "body": "The output is a reconstruction, and it is worth knowing where a reading can go wrong.",
-      "items": [
-        {
-          "title": "A draft to check, not a final engraving",
-          "body": "The .mid file reconstructs notes, bars, tempo and voices from the page. It is a working copy for playback and editing, and it is not a typeset score."
-        },
-        {
-          "title": "Printed notation is the supported input",
-          "body": "Printed staff notation is what the tool reads. Handwritten scores are outside that range, and a page of handwriting can come back with notes missing or misplaced."
-        },
-        {
-          "title": "Some markings are read imperfectly",
-          "body": "A tempo marking and a key signature can be misread on a dense or blurred page, and so can the beams and rests that carry the rhythm. When the tempo looks wrong, set it by hand before you rely on the playback."
-        },
-        {
-          "title": "Compare the pages side by side",
-          "body": "The preview puts the reconstruction next to the original page. Work through each page in that view; that check is what makes a converted file usable."
-        }
-      ]
-    },
-    {
-      "id": "accounts-and-plans",
-      "title": "Accounts and plans",
-      "body": "Using the converter needs no account. Paying, when a plan is on sale, does.",
-      "items": [
-        {
-          "title": "Signing in is required to pay",
-          "body": "Browsing and the pricing page are open to everyone, and the converter runs on the first screen without an account. A purchase begins with a sign-in so the plan can be attached to an address."
-        },
-        {
-          "title": "The paid plan is not on sale yet",
-          "body": "No plan is currently for sale on this site, so there is nothing to buy and no card is asked for. What a plan would add is written up on the pricing page."
-        },
-        {
-          "title": "Cancelling keeps the paid period",
-          "body": "When a plan is on sale, cancelling leaves the plan active until the end of the period already paid, and the [refund policy](/refund/) sets out what happens to money already spent."
-        }
-      ]
-    },
-    {
-      "id": "if-you-break-these-terms",
+      "id": "restrictions",
       "title": "If you break these terms",
-      "body": "Breaching these terms has consequences, and they are set out here in advance.",
+      "body": "The owner may restrict or suspend access, remove abusive messages, or terminate access for serious or repeated violations, subject to applicable law. The site has no accounts or subscriptions to freeze or cancel."
+    },
+    {
+      "id": "results",
+      "title": "Results and liability",
+      "body": "Recognition results are drafts and are provided as is. The site does not warrant accuracy, availability or fitness for a particular purpose.",
       "items": [
         {
-          "title": "A warning first",
-          "body": "For a first breach that is not deliberate, we write to you, name the breach and give a chance to put it right."
-        },
-        {
-          "title": "Limits on the service",
-          "body": "Where a breach is serious or repeated, we may limit what an account can do, such as holding the converter or pausing a plan, without refunding the part already used."
-        },
-        {
-          "title": "Suspending or closing an account",
-          "body": "We may suspend an account while we look into a breach, and we may close it if the breach is confirmed or continues. Anything stored under that account goes with it."
-        },
-        {
-          "title": "Cancelling a subscription without refund",
-          "body": "A subscription may be cancelled without refund where a breach has been confirmed. Where a breach is not confirmed, the paid period is honoured and the [refund policy](/refund/) applies."
+          "title": "Check before relying on a draft",
+          "body": "To the extent permitted by law, the owner is not liable for losses arising from errors, interrupted access or reliance on a draft. Nothing in these terms removes rights that the law makes mandatory."
         }
       ]
     },
     {
-      "id": "liability-and-warranty",
-      "title": "Liability and warranty",
-      "body": "The service comes as it is, and the law of your own country still applies to it.",
-      "items": [
-        {
-          "title": "No warranty on the reading",
-          "body": "The converter is provided without any warranty that a reconstructed file is accurate, complete or free of errors. Check every page against the original before you rely on it."
-        },
-        {
-          "title": "Limits on what we are responsible for",
-          "body": "We are not responsible for a lost rehearsal, a wrong tempo at a performance, or any indirect loss that follows from using a reconstructed file. Nothing here limits rights that cannot be limited by law."
-        },
-        {
-          "title": "Your rights over your own material",
-          "body": "You keep every right you had in the score you uploaded. We claim no ownership of your music, your photographs or the files you make from them."
-        }
-      ]
-    },
-    {
-      "id": "changes-and-contact",
-      "title": "Changes and contact",
-      "body": "These terms can change, and there is one place to send anything about them.",
-      "items": [
-        {
-          "title": "When changes take effect",
-          "body": "A revised version is dated on this page. The date shown is 13 December 2026, and the version that applied when you converted a file is the one that governs that file."
-        },
-        {
-          "title": "Where to send a question",
-          "body": "The [contact page](/contact/) form reaches the owner of the site. Use it for questions about these terms, about a deletion request or about a breach you think was a mistake."
-        }
-      ]
+      "id": "questions",
+      "title": "Questions about these terms",
+      "body": "Use the [contact form](/contact/) to raise a concern. The [privacy policy](/privacy/) describes how the site handles your information."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "url": "https://sheetmusictomidi.online/terms/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sheet Music to MIDI"
+    }
   }
 }

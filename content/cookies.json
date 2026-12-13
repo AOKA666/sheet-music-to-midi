@@ -1,91 +1,50 @@
 {
-  "title": "Cookies | Sheet Music to MIDI",
-  "description": "Which cookies Sheet Music to MIDI sets, why each one is needed, how to withdraw the analytics agreement, and how to clear them in your browser.",
-  "h1": "Cookies on Sheet Music to MIDI",
-  "heroText": "This notice lists every cookie this site sets and what each one is for. Nothing here is used to follow you across other websites.",
-  "ctas": [
-    {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
-      "primary": false
-    }
-  ],
+  "title": "Cookie Notice | Sheet Music to MIDI",
+  "description": "Understand how browser storage differs from score processing and how to clear site data for Sheet Music to MIDI.",
+  "h1": "Cookie Notice",
+  "heroText": "Cookies are small pieces of data a website can ask your browser to keep. Sheet Music to MIDI is an independent site run by its owner.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What we set",
-      "body": "One kind, and it is the smallest one that lets the site count a visit instead of counting a person.",
+      "id": "score-processing",
+      "title": "Scores and browser storage",
+      "body": "When you open a sheet music PDF with printed staff notation in [Sheet Music to MIDI](/), the score is processed in your browser. See the [Privacy Policy](/privacy/) for how the site handles personal information.",
       "items": [
         {
-          "title": "No cookies at all",
-          "body": "Sheet Music to MIDI sets no cookies. There is no session cookie, no checkout cookie and no advertising cookie, because there is no account to sign in to and no payment to carry through. The converter runs in your own browser and needs nothing kept about you."
+          "title": "What the preview shows",
+          "body": "The original and draft appear side by side so you can check musical details such as a tempo marking or key signature. Those details belong to the score, not to cookie settings."
         },
         {
-          "title": "One session identifier, kept in your browser",
-          "body": "Page views are counted with a short random identifier held in your browser's session storage for the visit. It carries no page content, no filename and no score, and it is discarded when you close the tab."
-        },
-        {
-          "title": "No advertising cookies",
-          "body": "This site sets no advertising or cross-site tracking cookies, and it does not sell or share browsing data with advertising networks."
-        }
-      ]
-    },
-    {
-      "id": "analytics-consent",
-      "title": "Analytics consent",
-      "body": "Measurement runs only with your agreement, and the agreement can be withdrawn.",
-      "items": [
-        {
-          "title": "What the measurements are",
-          "body": "Which pages are read, which tools are used and where a visitor stops reading. The purpose is to see which page needs work, and no file you convert is part of it."
-        },
-        {
-          "title": "Withdrawing the agreement",
-          "body": "The notice appears again when you clear the consent record, and you can refuse or accept there. Refusing leaves the converter and every page fully usable."
-        },
-        {
-          "title": "Where the data goes",
-          "body": "Analytics runs through a service that processes the measurements on our behalf. The [privacy policy](/privacy/) sets out which providers are involved."
+          "title": "What storage settings cannot change",
+          "body": "Changing cookie permissions does not extend recognition to handwritten scores."
         }
       ]
     },
     {
       "id": "manage-cookies",
-      "title": "Manage cookies",
-      "body": "Two ways to change your mind, and both are under your control.",
-      "items": [
+      "title": "Manage site data",
+      "body": "Use your browser’s privacy settings to review or remove cookies and other site data for this domain.",
+      "steps": [
         {
-          "title": "In your browser",
-          "body": "Every major browser has a setting for site data. Blocking it for this site stops the session identifier from being kept, so visits are counted one by one rather than as a visit."
+          "title": "Find the site entry",
+          "body": "Search for sheetmusictomidi.online in your browser’s site-data settings. Select the matching entry rather than clearing data for every site."
         },
         {
-          "title": "Clearing them",
-          "body": "Clearing site data for this domain removes the session identifier and the consent record at once. You will be asked to agree to analytics again on the next page."
+          "title": "Check downloaded files separately",
+          "body": "Clearing site data does not delete files already saved to your device. Use your downloads folder to remove any exported files you no longer want."
         }
       ]
     },
     {
-      "id": "cookies-and-privacy",
-      "title": "Cookies and privacy",
-      "body": "How this notice fits with the wider policy.",
-      "items": [
-        {
-          "title": "The privacy policy has the details",
-          "body": "What is collected, what stays on your device and how long each kind of data is kept are set out in the [privacy policy](/privacy/), which also explains that a score file is processed in your browser and never sent to us."
-        },
-        {
-          "title": "Your score never leaves your device",
-          "body": "The page you convert is read in the browser tab you opened it in. It is not uploaded, and it is not attached to any measurement we take."
-        },
-        {
-          "title": "When this notice changes",
-          "body": "A change is dated on this page. The date shown is 13 December 2026, and the earlier version can be asked for through the [contact page](/contact/)."
-        }
-      ]
+      "id": "questions",
+      "title": "Ask about a cookie",
+      "body": "Use the [contact form](/contact/) and include the cookie name and the browser where you saw it. Leave out the cookie value and do not attach your score."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "Cookie Notice",
+    "url": "https://sheetmusictomidi.online/cookies/"
   }
 }

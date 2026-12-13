@@ -1,12 +1,7 @@
 {
   "available": [
     "/images/score-on-the-stand.png",
-    "/images/vision-manifest.json",
-    "/images/entities/puremidi-packs-2026-12-13.svg",
-    "/images/entities/tuttikit-plans-2026-12-13.svg",
-    "/images/entities/klangio-plans-2026-12-13.svg"
+    "/images/vision-manifest.json"
   ],
-  "missing": [
-    "/brand/logo.svg"
-  ]
+  "missing": []
 }

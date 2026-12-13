@@ -1,0 +1,25 @@
+{
+  "title": "Sheet Music to MIDI | Service Availability",
+  "description": "Check service availability for Sheet Music to MIDI, including access requirements and what to do if you see a charge.",
+  "h1": "Service Availability",
+  "heroText": "Sheet Music to MIDI is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "access",
+      "title": "Using the converter",
+      "body": "Open the [score converter](/) to start. You don't need an account to use it or save the result."
+    },
+    {
+      "id": "billing",
+      "title": "Billing questions",
+      "body": "The site does not sell plans or take payments. If you see an unexpected charge, read the [billing inquiry guidance](/refund/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Service Availability",
+    "url": "https://sheetmusictomidi.online/pricing/"
+  }
+}
