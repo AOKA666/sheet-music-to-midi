@@ -257,7 +257,7 @@ export function LegalBody({ sections, indexLabel }: { sections: CSection[]; inde
                 <RichText text={section.body} />
               </p>
             ) : null}
-            {section.id === "nothing-is-on-sale-today" && section.items?.length ? (
+            {(section.id === "nothing-is-on-sale-today" || section.id === "when-a-plan-is-on-sale") && section.items?.length ? (
               <div className="ss-scroll">
                 <table className="ss-table" aria-labelledby={`${section.id}-h`}>
                   <tbody>
