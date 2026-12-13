@@ -58,7 +58,10 @@ async function storeContact(env, row) {
 }
 
 // The contract's table: shipsite_events, read by Shipsite and QA (owner-accounts.md).
-async function storeEvent(env, event) {
+// A transient D1 write failure must not silently drop a reported event (QA's
+// re-check of ver_ef182454 lost task_complete/export rows this way), so one
+// short retry happens before the failure is logged and answered x-stored: 0.
+async function storeEvent(env, event, attempt = 0) {
   if (!env.DB) return false;
   try {
     await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
@@ -76,6 +79,10 @@ async function storeEvent(env, event) {
     }
     return true;
   } catch (error) {
+    if (attempt < 1) {
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      return storeEvent(env, event, attempt + 1);
+    }
     console.warn(`event-store-failed: ${error?.message ?? error}`);
     return false;
   }

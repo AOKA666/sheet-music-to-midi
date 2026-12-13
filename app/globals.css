@@ -1268,6 +1268,22 @@ main > .ss-section > .ss-container {
   font: inherit;
 }
 
+/* The recipe kit styles input[type=…] with a 1.55:1 edge and its element
+   selector out-ranks .ss-field-control, so a field's border needs a stronger
+   selector here: every field control keeps the 3:1 non-text contrast WCAG
+   1.4.11 needs (QA's route-1 field-edge check measured the number field). */
+input[type="text"].ss-field-control,
+input[type="number"].ss-field-control,
+input[type="email"].ss-field-control,
+input[type="search"].ss-field-control,
+input[type="tel"].ss-field-control,
+input[type="url"].ss-field-control,
+input[type="password"].ss-field-control,
+select.ss-field-control,
+textarea.ss-field-control {
+  border-color: var(--line-strong);
+}
+
 select.ss-field-control {
   appearance: none;
   background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
