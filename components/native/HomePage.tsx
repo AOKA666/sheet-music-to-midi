@@ -9,7 +9,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { label } from "../../lib/labels";
 import { ScoreToMidi } from "./ScoreToMidi";
 import { PageShell } from "./PageShell";
-import { ContentSections, FaqList, type CSection } from "./parts";
+import { ContentSections, FaqList, StepList, type CSection } from "./parts";
 
 type HomeContent = {
   h1?: string;
@@ -40,6 +40,8 @@ export function HomePage({
   const language = (config as unknown as { language?: string }).language ?? "en";
   const t = uiStringsFor(language);
   const sections = c.sections ?? [];
+  const guides = sections.filter(section => section.steps?.length);
+  const closing = sections.find(section => section.id === "return");
   const faq = c.faq ?? [];
   const cta = c.ctas?.[0];
   const lead = splitLead(c.heroText ?? "");
@@ -60,23 +62,33 @@ export function HomePage({
         ) : null}
       </section>
 
-      <ContentSections sections={sections} />
+      <ContentSections sections={sections.filter(section => !guides.includes(section) && section !== closing)} />
 
-      {faq.length ? (
+      {faq.length || guides.length ? (
         <Section
           id="questions"
           title={label(t, "faqTitle", "Questions about reading a score")}
           band
           className="ss-section--questions"
         >
+          {guides.map(guide => (
+            <details key={guide.id} id={guide.id} className="ss-faq-item">
+              <summary>{guide.title}</summary>
+              <div className="ss-faq-answer">
+                <p>{guide.body}</p>
+                <StepList steps={guide.steps ?? []} />
+              </div>
+            </details>
+          ))}
           <FaqList entries={faq} />
         </Section>
       ) : null}
 
       <Section id="convert-again" className="ss-closing">
+        {closing && <p id={closing.id}>{closing.body}</p>}
         <div className="ss-closing-action">
           <a className="ss-primary" href="#converter">
-            {cta?.label ?? label(t, "ctaAgain", "Read another score")}
+            {cta?.label ?? closing?.title ?? label(t, "ctaAgain", "Read another score")}
           </a>
         </div>
       </Section>
