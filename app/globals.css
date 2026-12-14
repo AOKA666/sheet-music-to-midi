@@ -643,6 +643,11 @@ main > .ss-section > .ss-container {
   max-inline-size: 68ch;
 }
 
+.ss-anchor {
+  display: block;
+  scroll-margin-block-start: var(--space-xl);
+}
+
 .ss-legal-section {
   scroll-margin-block-start: var(--space-xl);
 }
@@ -1865,6 +1870,15 @@ select.ss-field-control {
    land inside one 1440x900 screen. The kit's drop zone is tall by default
    (12-18rem); here it is trimmed to the chooser and its two lines. */
 @media (min-width: 60rem) {
+  /* Measured at 1440x900: the header (68px) plus the single H1 line above the
+     loop put the loop's top edge at ~214px, so the kit's default offset
+     (11rem) let the loop run ~40px past the fold and pushed "Try another
+     score" below the first screen. frame.css sizes the loop with this
+     variable: min-block-size: calc(100svh - var(--ss-first-screen-top)). */
+  :root {
+    --ss-first-screen-top: 13.5rem;
+  }
+
   .ss-hero-tool .ss-tool {
     padding: var(--space-s-m);
   }
@@ -1896,7 +1910,22 @@ select.ss-field-control {
   }
 
   .ss-hero-tool .ss-roll {
-    max-block-size: 7.5rem;
+    max-block-size: 6.5rem;
+  }
+
+  /* Measured at 1440x900 after a run: the result column kept its full-height
+     source preview and roll, so the grid ended at 958px, the tool at 986px,
+     and "Try another score" sat 40px below the first screen. Cap the preview
+     and the roll at heights that still read as previews (the roll keeps its
+     overflow scroll, the score keeps its aspect behind object-fit) and
+     tighten the result column's rhythm so the loop closes above the fold. */
+  .ss-hero-tool .ss-reading {
+    gap: var(--space-2xs);
+  }
+
+  .ss-hero-tool .ss-source--result img {
+    max-block-size: 9.5rem;
+    object-fit: contain;
   }
 }
 
