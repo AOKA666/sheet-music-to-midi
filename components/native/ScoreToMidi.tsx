@@ -687,6 +687,17 @@ function Roll({ notes, bars, beatsPerBar, flagged, tempo, position, selected, on
   const xOf = (beat: number) => pad + (beat / totalBeats) * (W - pad * 2);
   const yOf = (midi: number) => 8 + (high - midi - 1) * rowH;
   const posBeats = (position * tempo) / 60;
+  const noteLabels = notes.map((note: ScoreNote) => {
+    const beatInBar = beatOf(note, beatsPerBar) - note.bar * beatsPerBar + 1;
+    const beat = Number.isInteger(beatInBar) ? String(beatInBar) : beatInBar.toFixed(1);
+    return `${formatPitch(note.midi)} bar ${note.bar + 1} beat ${beat}`;
+  });
+  const seen = new Map<string, number>();
+  const noteNames = noteLabels.map((name: string) => {
+    const n = seen.get(name) ?? 0;
+    seen.set(name, n + 1);
+    return n === 0 ? name : `${name} (${ORDINALS[Math.min(n, 3)]})`;
+  });
   const labelEvery = totalBeats / beatsPerBar > 16 ? 8 : 4;
 
   const barLabelLeft = (bar: number) => 1 + ((bar * beatsPerBar) / totalBeats) * 98;
@@ -738,7 +749,7 @@ function Roll({ notes, bars, beatsPerBar, flagged, tempo, position, selected, on
               className={`ss-note${selected === i ? " is-selected" : ""}`}
               role="button"
               tabIndex={0}
-              aria-label={`${formatPitch(note.midi)} bar ${note.bar + 1}`}
+              aria-label={noteNames[i]}
               onClick={() => onSelect(i)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -767,3 +778,7 @@ function formatPitch(midi: number): string {
   const name = pitchName(midi);
   return name.replace("#", "♯") || FLAT[0];
 }
+
+// Ordinals appended when two notes share the same bar and beat (a chord or a
+// unison), so every rect keeps its own accessible name.
+const ORDINALS = ["2nd", "3rd", "4th", "5th"];

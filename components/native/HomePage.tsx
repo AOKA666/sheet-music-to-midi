@@ -75,6 +75,8 @@ export function HomePage({
 
       <ContentSections sections={overview} />
 
+      <ContentSections sections={guides} />
+
       {faq.length ? (
         <Section
           id="questions"

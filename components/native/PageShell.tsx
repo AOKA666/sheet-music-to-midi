@@ -11,7 +11,7 @@ export function PageShell({ path, children }: { path: string; children: ReactNod
     <>
       <AnalyticsTags />
       <SiteHeader config={siteConfig} currentPath={path} />
-      <main id="content">{children}</main>
+      <main id="main">{children}</main>
       <SiteFooter config={siteConfig} currentPath={path} />
     </>
   );
