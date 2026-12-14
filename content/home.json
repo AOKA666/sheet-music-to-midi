@@ -46,31 +46,168 @@
       ]
     },
     {
-      "id": "prepare",
+      "id": "why-first-pass",
+      "title": "Why the first read gets notes wrong",
+      "body": "The reader decides every pitch from pixels, so its mistakes cluster where the print is ambiguous. Those mistakes are why the first pass is a draft to check, not a finished file — you hear all of it here before you download anything, instead of discovering a wrong note only once the file is unlocked.",
+      "table": {
+        "columns": [
+          "Where reading is hardest",
+          "The mistake it tends to make"
+        ]
+      },
       "items": [
         {
-          "title": "How can I get a clear photo of my score?",
-          "body": "Flatten the page and hold your phone square to it. Leave space around the clef and last barline. Move the light or turn the paper if you see reflections on the noteheads or shadows in the fold. Check that you can tell small, closely spaced marks apart."
+          "title": "Beams crossing a barline",
+          "body": "A note can be pulled into the wrong bar, so the accompaniment shifts a beat."
         },
         {
-          "title": "Is my PDF sharp enough?",
+          "title": "Slur curves over a staff",
+          "body": "A slur or dynamic curve can be read as a ledger line, adding one stray high note."
+        },
+        {
+          "title": "Ledger lines far from the staff",
+          "body": "Very deep or very high notes come out a line off — a whole step from the truth."
+        },
+        {
+          "title": "Two staves printed close together",
+          "body": "A note is filed to the wrong staff and sounds in the wrong voice."
+        }
+      ]
+    },
+    {
+      "id": "voice-check",
+      "title": "Listen to each voice apart: melody and bass",
+      "body": "Multi-voice scores are where a reading goes quietly wrong, long after the tool that made it has moved on. Here the player can solo one staff of the draft: pick Melody or Bass, and only that voice sounds while the roll keeps both staves in view — so each hand is checked, not just the mix of both.",
+      "steps": [
+        {
+          "title": "Solo the melody",
+          "body": "Set “Listen to” in the player to Melody. Hold the printed page beside it and trace the right-hand line bar by bar."
+        },
+        {
+          "title": "Swap to the bass",
+          "body": "Switch to Bass. With the melody silent, a wrong octave or a note that stops short is unmistakable."
+        },
+        {
+          "title": "Mark what you heard",
+          "body": "Click a suspect note in the roll to select it — the editor names its bar, beat and pitch, ready to fix on the spot."
+        }
+      ]
+    },
+    {
+      "id": "error-places",
+      "title": "The three places wrong notes show up most",
+      "body": "If time is short, check these spots first. Each is a place where the printed page says one thing and the pixels say another.",
+      "table": {
+        "columns": [
+          "Where in the score",
+          "What goes wrong there"
+        ]
+      },
+      "items": [
+        {
+          "title": "Pickup bars and ties over a barline",
+          "body": "A tie the reader missed turns one long note into two struck twice, and the count from the first downbeat goes wrong."
+        },
+        {
+          "title": "Dense chords",
+          "body": "In a cluster of stems and noteheads a step apart, one note can be dropped or counted twice."
+        },
+        {
+          "title": "The bar after a clef or key change",
+          "body": "The line following a mid-piece clef change can be read in the old clef, shifting every pitch on it."
+        }
+      ]
+    },
+    {
+      "id": "fix-in-sequencer",
+      "title": "Found a wrong note? Change the MIDI event before you export",
+      "body": "A draft is editable. Every note in the roll is a MIDI event you can move or delete right in the player, so the file you download is the one you already checked.",
+      "steps": [
+        {
+          "title": "Select the note",
+          "body": "Click the wrong note in the roll. The editor opens under it with the bar, beat and pitch."
+        },
+        {
+          "title": "Move or delete it",
+          "body": "“Up a semitone” and “Down a semitone” move the event a half step; Delete removes a note the reader invented."
+        },
+        {
+          "title": "Replay from that bar",
+          "body": "Drag the playback position back a bar or two and press Play — the fix should now sit in context."
+        },
+        {
+          "title": "Or edit after the download",
+          "body": "The .mid keeps one track per staff. In your sequencer's event list, the bar and beat you flagged here is where the same event sits."
+        }
+      ]
+    },
+    {
+      "id": "export-checklist",
+      "title": "The last check before you export",
+      "body": "Thirty seconds here saves an evening of re-recording a take that was played over a wrong note.",
+      "table": {
+        "columns": [
+          "Check",
+          "Pass looks like"
+        ]
+      },
+      "items": [
+        {
+          "title": "Tempo",
+          "body": "The BPM field matches the printed marking, not the reader's guess."
+        },
+        {
+          "title": "Flagged bars",
+          "body": "Every bar the reader marked in crimson has been heard against the page."
+        },
+        {
+          "title": "Both staves",
+          "body": "Melody and bass have each been auditioned alone, then once together."
+        },
+        {
+          "title": "Edits replayed",
+          "body": "Notes you moved or deleted sound right in context, not just in isolation."
+        },
+        {
+          "title": "The file opens",
+          "body": "The .mid downloaded and played in your sequencer — the draft lives in this page only, nowhere else."
+        }
+      ]
+    },
+    {
+      "id": "prepare",
+      "title": "Prepare your score",
+      "body": "Use a page where you can make out the smallest marks at a glance. A sharp image helps separate symbols that sit close together.",
+      "steps": [
+        {
+          "title": "Frame the whole page",
+          "body": "For a phone photo, flatten the paper and hold the camera square to it. Leave room around the edges so the clef and the last barline aren't cut off."
+        },
+        {
+          "title": "Check for glare",
+          "body": "Look for reflections across the black noteheads and shadows in the fold. Move the light or turn the paper before taking another picture."
+        },
+        {
+          "title": "Inspect the PDF",
           "body": "Zoom into your sheet music PDF before converting it. If the stems and beams blur together when enlarged, start with a clearer copy rather than enlarging the same scan."
         }
       ]
     },
     {
       "id": "review",
-      "items": [
+      "title": "Check the draft",
+      "body": "Preview the draft side by side with the original. Start with a short phrase you can count or sing without looking away from the page.",
+      "steps": [
         {
-          "title": "Why does the first note sound early?",
-          "body": "Preview the draft beside the original and count or sing a short phrase. Check the time signature against the notes and rests you hear. A missing rest in a pickup can make the entrance sound early even if all the pitches are right."
+          "title": "Find the downbeat",
+          "body": "Check the time signature against the notes and rests you hear. A missing rest in a pickup can make the entrance sound early even if all the pitches are right."
         },
         {
-          "title": "How do I check that both piano parts line up?",
+          "title": "Listen for both parts",
           "body": "On a piano score, compare the bass entrance with the right-hand tune. If a lower note sounds later than the chord it belongs to, check that beat against both staves."
         },
         {
-          "title": "Which bars should I review first?",
+          "title": "Mark trouble spots",
           "body": "Keep a list of flagged measures by page and bar number. Then listen across a tempo marking or a key change: the first note after a change can expose a mistake that a steady passage hides."
         }
       ]

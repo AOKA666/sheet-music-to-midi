@@ -108,10 +108,10 @@ h4 {
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-110%);
-  transition: transform 120ms ease;
 }
 
-.ss-skip:focus-visible {
+.ss-skip:focus-visible,
+.ss-skip:focus {
   transform: translateY(0);
 }
 
@@ -2049,4 +2049,39 @@ select.ss-field-control {
 .ss-filecard-clear:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* ── Page figure (a planned image the page shows) ───────────────────────── */
+.ss-page-figure {
+  margin: var(--space-s) auto;
+  max-inline-size: min(420px, 100%);
+}
+
+.ss-page-figure img {
+  inline-size: 100%;
+  height: auto;
+  border-radius: var(--radius-control);
+}
+
+.ss-page-figure figcaption {
+  margin-block-start: 0.5rem;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  text-align: center;
+}
+
+/* ── Voice solo (listen to one staff of the draft) ──────────────────────── */
+.ss-voice-solo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+.ss-voice-solo > span {
+  font-weight: 600;
+}
+
+.ss-voice-solo select {
+  inline-size: auto;
 }

@@ -295,6 +295,23 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   }, [stopAll]);
 
 
+  // 分声部试听: soloing one staff changes playback only; the export keeps every note.
+  const [audition, setAudition] = useState<"both" | "melody" | "bass">("both");
+  const auditionList = useCallback(
+    (list: ScoreNote[], which: "both" | "melody" | "bass") =>
+      which === "both" || !draft || draft.parts < 2
+        ? list
+        : list.filter((note) => (which === "melody" ? note.part === 0 : note.part !== 0)),
+    [draft],
+  );
+  const onAudition = useCallback(
+    (next: "both" | "melody" | "bass") => {
+      setAudition(next);
+      if (playing) void play(positionRef.current, tempo, auditionList(notes, next));
+    },
+    [auditionList, notes, play, playing, tempo],
+  );
+
   // A clef change changes how every note on the page is read, so the score is
   // read again straight away: the visitor sees the new reading without
   // pressing Start again.
@@ -563,7 +580,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                         if (playing) {
                           pause();
                         } else {
-                          void play(positionRef.current >= total - 0.1 ? 0 : positionRef.current, tempo, notes);
+                          void play(positionRef.current >= total - 0.1 ? 0 : positionRef.current, tempo, auditionList(notes, audition));
                         }
                       }}
                     >
@@ -584,13 +601,27 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                           const next = Number(e.target.value);
                           positionRef.current = next;
                           setPosition(next);
-                          if (playing) void play(next, tempo, notes);
+                          if (playing) void play(next, tempo, auditionList(notes, audition));
                         }}
                       />
                       <output className="ss-time" htmlFor="ss-seek-input">
                         {mmss(position)} / {mmss(total)}
                       </output>
                     </div>
+                    <label className="ss-voice-solo" htmlFor="ss-audition">
+                      <span>{t.audition}</span>
+                      <select
+                        id="ss-audition"
+                        className="ss-field-control ss-select"
+                        value={audition}
+                        data-tool-input="audition"
+                        onChange={(e) => onAudition(e.target.value as "both" | "melody" | "bass")}
+                      >
+                        <option value="both">{t.auditionBoth}</option>
+                        <option value="melody">{t.auditionMelody}</option>
+                        <option value="bass">{t.auditionBass}</option>
+                      </select>
+                    </label>
                     <button
                       type="button"
                       className="ss-export"
