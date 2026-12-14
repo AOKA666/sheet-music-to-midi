@@ -348,7 +348,9 @@ main > .ss-section > .ss-container {
   background: var(--band);
 }
 
-.ss-section > .ss-container > .ss-lead {
+/* Every lead paragraph inside a section reads at the site's lead measure,
+   wherever in the section it sits (head or flow). */
+.ss-section .ss-lead {
   max-inline-size: 62ch;
   color: var(--text-muted);
 }
@@ -521,6 +523,85 @@ main > .ss-section > .ss-container {
   }
 }
 
+/* ── Step sections: one composition each ─────────────────────────────────
+   The home page's step sections used to share one equal-card grid; each now
+   reads in its own composition, and every step body keeps a readable
+   measure (45–75 characters a line). */
+.ss-section--voice-check .ss-steps {
+  grid-template-columns: 1fr;
+  max-inline-size: 62ch;
+  gap: var(--space-m);
+}
+.ss-section--voice-check .ss-step {
+  background: none;
+  border-radius: 0;
+  padding: 0 0 0 var(--space-s-m);
+  border-inline-start: 3px solid var(--accent, var(--accent-bright));
+}
+.ss-section--prepare .ss-steps {
+  grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
+  gap: var(--space-m) var(--space-l);
+}
+.ss-section--prepare .ss-step {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--line);
+  padding-block-start: var(--space-s);
+}
+/* One column of roomy cards: two 24rem cards squeeze each body line to
+   ~37 characters, below the readable measure. */
+.ss-section--fix-in-sequencer .ss-steps {
+  grid-template-columns: 1fr;
+  max-inline-size: 72ch;
+}
+.ss-section--fix-in-sequencer .ss-step-body {
+  max-inline-size: 58ch;
+}
+.ss-section--review .ss-steps {
+  grid-template-columns: 1fr;
+  max-inline-size: 72ch;
+  gap: 0;
+}
+.ss-section--review .ss-step {
+  background: none;
+  border-radius: 0;
+  padding: var(--space-m) 0;
+}
+.ss-section--review .ss-step + .ss-step {
+  border-block-start: 1px solid var(--line);
+}
+.ss-section--review .ss-step-no {
+  font-size: var(--step-2);
+}
+.ss-section--prepare .ss-step-body {
+  max-inline-size: 58ch;
+}
+.ss-section--how-to .ss-steps {
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+  gap: var(--space-m);
+}
+.ss-section--how-to .ss-step-body {
+  max-inline-size: 58ch;
+}
+.ss-section--how-to .ss-step {
+  background: none;
+  border-radius: 0;
+  padding: var(--space-s) 0 0;
+  border-block-start: 3px solid var(--accent, var(--accent-bright));
+}
+/* Questions: an open accordion on hairlines instead of stacked cards. */
+.ss-section--questions .ss-faq {
+  max-inline-size: 72ch;
+  gap: 0;
+}
+.ss-section--questions .ss-faq-item {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+  border-block-end: 1px solid var(--line);
+}
+
 /* ── FAQ ────────────────────────────────────────────────────────────────── */
 .ss-faq {
   border-block-start: none;
@@ -681,6 +762,12 @@ main > .ss-section > .ss-container {
 .ss-legal-point-title {
   color: var(--text);
   font-weight: 600;
+}
+
+/* Legal pages are narrow documents: their numbered steps read as one
+   column, so every body line keeps the 45–75 character measure. */
+.ss-legal .ss-steps {
+  grid-template-columns: 1fr;
 }
 
 /* ── Service availability ───────────────────────────────────────────────── */
@@ -1188,7 +1275,7 @@ main > .ss-section > .ss-container {
 .ss-drop-hint {
   font-size: var(--step--1);
   color: var(--ink-quiet);
-  max-inline-size: 34ch;
+  max-inline-size: min(46ch, 100%);
 }
 
 /* The picker button inside the paper drop surface: an outlined button, so it

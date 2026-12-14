@@ -240,7 +240,7 @@
     },
     {
       "question": "Is my PDF sharp enough?",
-      "answer": "Zoom into your sheet music PDF before converting it. If the stems and beams blur together when enlarged, start with a clearer copy rather than enlarging the same scan."
+      "answer": "Open your PDF at a high zoom level before you convert it. If stems and beams blur together when you enlarge, work from a clearer copy rather than stretching the same scan."
     },
     {
       "id": "review",
@@ -297,7 +297,7 @@
             "name": "Is my PDF sharp enough?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Zoom into your sheet music PDF before converting it. If the stems and beams blur together when enlarged, start with a clearer copy rather than enlarging the same scan."
+              "text": "Open your PDF at a high zoom level before you convert it. If stems and beams blur together when you enlarge, work from a clearer copy rather than stretching the same scan."
             }
           },
           {
