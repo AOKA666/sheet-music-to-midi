@@ -16,6 +16,9 @@ export type CopyTable = {
 };
 export type CSection = {
   id: string;
+  /** Extra in-page anchors this section answers (e.g. a frozen section id the
+   *  live page carries inside a wider section of approved copy). */
+  anchorIds?: string[];
   title?: string;
   body?: string;
   items?: Item[];
@@ -168,6 +171,11 @@ export function ContentSections({
           band={(bandFrom + index) % 2 === 1}
           className={`ss-section--${section.id}`}
         >
+          {(section.anchorIds ?? []).map((anchorId) => (
+            // Anchors the site's own links target when the section that carries
+            // the content goes by a different id (e.g. #limits inside what-you-get).
+            <span key={anchorId} id={anchorId} className="ss-anchor" />
+          ))}
           {section.body ? (
             <p className="ss-lead">
               <RichText text={section.body} />
