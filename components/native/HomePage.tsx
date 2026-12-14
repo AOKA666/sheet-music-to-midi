@@ -41,15 +41,10 @@ export function HomePage({
   const language = (config as unknown as { language?: string }).language ?? "en";
   const t = uiStringsFor(language);
   const sections = c.sections ?? [];
-  const usage = sections.filter(section => section.steps?.length);
+  const usage = sections.filter(section => section.id === "how-to");
   const closing = sections.find(section => section.id === "return");
-  const guides = sections.filter(section => ["prepare", "review"].includes(section.id));
-  const guideQuestions = guides.flatMap(section => section.items ?? []);
-  const faq = (c.faq ?? []).map(entry => {
-    const guide = guideQuestions.find(item => item.title === entry.question);
-    return guide?.body ? { ...entry, answer: guide.body } : entry;
-  });
-  const overview = sections.filter(section => !usage.includes(section) && !guides.includes(section) && section !== closing)
+  const faq = c.faq ?? [];
+  const overview = sections.filter(section => !usage.includes(section) && section !== closing)
     .map(section => section.table && section.items ? {
       ...section, items: undefined,
       table: { ...section.table, rows: section.items.map(item => ({ cells: [item.title ?? "", item.body ?? ""] })) },
@@ -75,7 +70,12 @@ export function HomePage({
 
       <ContentSections sections={overview} />
 
-      <ContentSections sections={guides} />
+      <figure className="ss-page-figure">
+        <img src="/images/score-on-the-stand.png" alt="Sheet music open on a stand beside a tablet running the draft player" width={868} height={1300} loading="lazy" />
+        <figcaption>Check the draft the way you rehearse: with the printed page open in front of you.</figcaption>
+      </figure>
+
+      <ContentSections sections={usage} />
 
       {faq.length ? (
         <Section
@@ -87,8 +87,6 @@ export function HomePage({
           <FaqList entries={faq} />
         </Section>
       ) : null}
-
-      <ContentSections sections={usage} />
 
       <Section id="convert-again" className="ss-closing">
         {c.lastUpdated && <small>Last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time></small>}
