@@ -13,13 +13,8 @@
   "sections": [
     {
       "id": "what-you-get",
-      "title": "What the draft contains",
-      "body": "Optical music recognition runs in your browser to read the notes, bars, tempo and voices on each printed page. The draft contains MIDI playback events that tell your software which notes to play and when. It isn’t a recording of a musician, so the sound depends on the instrument you assign. Download a standard .mid file and open it in your sequencer’s note editor to adjust individual events. MusicXML export is not included. Keep the original notation if you need to lay out the score for printing."
-    },
-    {
-      "id": "limits",
-      "title": "Where to be careful",
-      "body": "Treat recognition as a first pass, especially in dense passages. For background on reading scanned notation, see this [open-source recognition reference](https://github.com/Luckolite/Sheet-Music-Recognition) (read December 10, 2026).",
+      "title": "What the draft contains — and where to be careful",
+      "body": "Optical music recognition runs in your browser to read the notes, bars, tempo and voices on each printed page. The draft contains MIDI playback events that tell your software which notes to play and when. It isn’t a recording of a musician, so the sound depends on the instrument you assign. Download a standard .mid file and open it in your sequencer’s note editor to adjust individual events. MusicXML export is not included. Keep the original notation if you need to lay out the score for printing. Treat recognition as a first pass, especially in dense passages. For background on reading scanned notation, see this [open-source recognition reference](https://github.com/Luckolite/Sheet-Music-Recognition) (read December 10, 2026).",
       "table": {
         "columns": [
           "What to watch for",
