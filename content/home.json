@@ -42,6 +42,25 @@
       ]
     },
     {
+      "id": "how-it-works",
+      "title": "How the conversion runs",
+      "body": "Three steps, all inside your browser tab.",
+      "steps": [
+        {
+          "title": "Give it a page",
+          "body": "Drop a PDF or a photo of printed sheet music into the tool. Nothing leaves your device at this point or at any later one."
+        },
+        {
+          "title": "It reads the page",
+          "body": "The tool runs optical music recognition: it finds the staves, notes, bar lines and tempo marks, and rebuilds them as playable notes you can preview."
+        },
+        {
+          "title": "Check and download",
+          "body": "Play the draft beside the original, fix your ear on the flagged measures, then download the MIDI file and open it in your own software."
+        }
+      ]
+    },
+    {
       "id": "why-first-pass",
       "title": "Why the first read gets notes wrong",
       "body": "The reader decides every pitch from pixels, so its mistakes cluster where the print is ambiguous. Those mistakes are why the first pass is a draft to check, not a finished file — you hear all of it here before you download anything, instead of discovering a wrong note only once the file is unlocked.",
