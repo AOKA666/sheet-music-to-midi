@@ -17,7 +17,7 @@ const BASE = (process.env.SHIPSITE_URL || "http://localhost:4173").replace(/\/+$
 const NAME = process.env.SHIPSITE_BROWSER === "webkit" ? "webkit" : "chromium";
 const engine = NAME === "webkit" ? webkit : chromium;
 
-const ROUTES = ["/", "/pricing/", "/contact/", "/privacy/", "/terms/", "/cookies/", "/refund/"];
+const ROUTES = ["/", "/pricing/", "/contact/", "/privacy/", "/terms/", "/cookies/", "/refund/", "/sheet-music-maker/", "/pdf-to-midi-converter/"];
 
 const out = {
   controls: [],
@@ -290,6 +290,32 @@ try {
   }
 
   // ---- 2. every page answers, has one h1, and fits the width ----
+  await page.goto(BASE + '/sheet-music-maker/');
+  await page.waitForSelector('.mel-staff svg');
+  await page.fill('.mel-row input', 'A rain shower');
+  const edits=page.locator('.mel-edit');
+  await edits.locator('select').first().selectOption('0.5');
+  await edits.locator('select').last().selectOption('5');
+  for(const idx of [0,1,2,3,4,5,6]) await page.locator('.mel-keys button').nth(idx).click();
+  await edits.locator('button').first().click();
+  await edits.locator('button').last().click();
+  await edits.locator('button').first().click();
+  await page.waitForSelector('.abcjs-rest');
+  record('Engraved a measure', await page.locator('.abcjs-note').count() === 7, 'seven eighth notes and a rest');
+  const actions=page.locator('.mel-actions');
+  await actions.locator('input').press('ArrowLeft');
+  await actions.locator('button').first().click();
+  await page.waitForSelector('.mel-actions [aria-pressed=true]');
+  await actions.locator('button').first().click();
+  record('Melody preview paused',await actions.locator('button').first().innerText()==='Play',await actions.innerText());
+  await page.evaluate(()=>{window.print=()=>window.printRequested=true});
+  await actions.locator('button').nth(1).click();
+  record('Print score',await page.evaluate(()=>window.printRequested),await page.locator('.print-name').textContent());
+  const [song]=await Promise.all([page.waitForEvent('download'),actions.locator('button').last().click()]);
+  const data=readFileSync(await song.path());
+  const correct=data.toString('ascii',0,4)==='MThd' && [72,74,76,77,79,81,83].every(n=>data.includes(Buffer.from([144,n])));
+  record('C5 to B5 MIDI',correct,song.suggestedFilename());
+  out.downloads.push({name:'Melody',ok:correct,type:data.toString('ascii',0,4),bytes:data.length});
   for (const route of ROUTES) {
     const resp = await page.goto(BASE + route, { waitUntil: "domcontentloaded", timeout: 45000 });
     const status = resp ? resp.status() : 0;

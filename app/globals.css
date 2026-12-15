@@ -2199,3 +2199,48 @@ select.ss-field-control {
 .ss-voice-solo select {
   inline-size: auto;
 }
+
+/* The writer sheet is also the print surface. */
+#maker .ss-hero-tool{width:min(100% - 2 * var(--ss-gutter), 60rem);margin-inline:auto}
+.melody{padding:clamp(12px,2vw,32px);background:var(--surface,#fff);color:var(--ink);display:grid;gap:16px;grid-template-columns:minmax(0,1fr);border-radius:var(--radius-panel);font-size:16px;text-align:left}
+.mel-row,.mel-keys{display:flex;gap:12px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+.mel-row:first-child{align-items:center}
+.mel-row output{font-variant-numeric:tabular-nums;color:var(--text-muted)}
+.melody label,.mel-edit button,.mel-actions button{flex:1 1 auto}
+.melody :is(button,input,select){font:inherit;min-width:0;min-height:46px;color:var(--ink);background-color:white;border:2px solid #76736b;border-radius:var(--radius-control);padding:4px 12px;cursor:pointer}
+.melody input:not([type=range]){width:min(50%,26rem);cursor:text}
+.melody input::placeholder{color:var(--text-muted)}
+.melody select{appearance:none;display:block;width:100%;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231b1916' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+.melody input[type=range]{display:block;width:100%;padding:0;accent-color:var(--accent)}
+.melody .mel-keys{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(4px,1vw,12px)}
+.mel-keys button,.mel-actions button:last-child{background-color:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.mel-keys button{min-height:68px;padding-inline:0;font-size:clamp(16px,2vw,22px)}
+.melody :is(input,select):hover{border-color:var(--accent);outline:1px solid var(--accent)}
+.melody button:enabled:hover,.melody button[aria-pressed=true]{color:white;background:var(--accent-deep);border-color:var(--accent-deep)}
+.melody button:enabled:active{background-color:var(--ink);color:white;transform:translateY(2px)}
+.melody :is(button,input,select):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.melody :disabled{opacity:.5;cursor:not-allowed}
+.mel-staff{background:white;min-height:125px;max-height:196px;overflow:auto;display:grid;align-content:safe center;grid-template-columns:minmax(0,1fr)}
+.mel-staff .sounding,.mel-staff .sounding *{fill:var(--accent)}
+.melody p{margin:0;text-align:center;max-width:none;font-size:16px}
+.mel-actions{animation:score-enter .18s ease-out}
+@keyframes score-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.mel-actions{animation:none}}
+.print-name{display:none}
+@media(max-width:660px){
+ .melody,.mel-row{gap:9px;font-size:15px}
+ .melody button,.melody input:not([type=range]),.melody select{padding-inline:4px}
+ .melody select{padding-right:23px}
+ .melody input:not([type=range]){flex:1;width:6rem}
+ .mel-actions label{flex-basis:100%}
+ .mel-keys button{min-height:54px}
+ .mel-staff{max-height:142px}
+ .melody input[type=range]{min-height:30px}
+ .mel-edit label{flex:1 1 30%}
+}
+@media print{
+ body:has(#maker) :is(header,footer,.ss-hero-head,.mel-row,.mel-keys,.melody p,main > :not(#maker),.ss-skip){display:none!important}
+ #maker,#maker .ss-hero-tool,#maker .melody,#maker .mel-staff{display:block;width:100%;min-height:0;max-height:none;padding:0;overflow:visible;background:white}
+ .mel-staff>div{break-inside:avoid}
+ .print-name{display:block;text-align:center;overflow-wrap:anywhere}
+}

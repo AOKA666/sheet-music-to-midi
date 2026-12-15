@@ -13,259 +13,154 @@
   "sections": [
     {
       "id": "what-you-get",
-      "anchorIds": ["limits"],
-      "title": "What the draft contains — and where to be careful",
-      "body": "Optical music recognition runs in your browser to read the notes, bars, tempo and voices on each printed page. The draft contains MIDI playback events that tell your software which notes to play and when. It isn’t a recording of a musician, so the sound depends on the instrument you assign. Download a standard .mid file and open it in your sequencer’s note editor to adjust individual events. MusicXML export is not included. Keep the original notation if you need to lay out the score for printing. Treat recognition as a first pass, especially in dense passages. For background on reading scanned notation, see this [open-source recognition reference](https://github.com/Luckolite/Sheet-Music-Recognition) (read December 10, 2026).",
-      "table": {
-        "columns": [
-          "What to watch for",
-          "What to check"
-        ]
-      },
+      "title": "What you get from one page of music",
+      "body": "The tool does one job from start to finish, and every step happens on your machine. Drop in a page of printed music, hear a draft of it, keep the file if it sounds right.",
       "items": [
         {
-          "title": "Similar marks",
-          "body": "A dot beside a note may be easy to miss on a grainy scan. Losing that dot changes the length of the note, not just how the draft looks."
+          "title": "A draft beside the original",
+          "body": "After the read, the draft appears next to the page you loaded, bar numbers along the top, so you can play it back and hear each bar against the printed notes."
         },
         {
-          "title": "Overlapping voices",
-          "body": "In a bar with stems pointing both ways, listen for a sustained note under the moving line. The melody can sound right while a held note ends too early."
+          "title": "Flagged measures",
+          "body": "Bars the reader was unsure about are marked in crimson and counted in one line, so you know exactly which bars to check by ear before you use the file."
         },
         {
-          "title": "Outside the input scope",
-          "body": "The tool is for printed staff notation rather than handwritten scores or recordings. If you only have a performance, you'll need a workflow that starts from sound instead of notation."
+          "title": "A MIDI file to keep",
+          "body": "Download a standard .mid file, one track per staff, with no watermark. It opens in any DAW, notation editor or MIDI player. This tool does not export MusicXML."
         },
         {
-          "title": "A reproducible issue",
-          "body": "If a draft fails at the same spot each time, [report the conversion issue](/contact/) with the page and bar number so the owner knows where to look."
+          "title": "Works from a phone photo",
+          "body": "A clear photo of a printed page reads the same way a PDF does. Hold the phone parallel to the page, keep the whole staff in frame, and shoot in even light."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the same job costs elsewhere, as of 10 Dec 2026",
+        "columns": [
+          "Tool",
+          "What you pay for a scanned score"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Sheet Music to MIDI",
+              "Free. No account, no upload to a server, no limit on pages."
+            ],
+            "status": "working",
+            "recordKey": "sm2m-free",
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://sheetmusictomidi.online/pricing/"
+          },
+          {
+            "cells": [
+              "PureMIDI",
+              "Credit packs from $4.99; one PDF up to 4 pages costs 4 credits, extra pages 1 credit each. Free tier: first-page preview only."
+            ],
+            "status": "working",
+            "recordKey": "puremidi-pricing",
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://puremidi.com/pricing"
+          },
+          {
+            "cells": [
+              "Klangio",
+              "Transcription Studio Pro at $19.99/month or $99.99/year, or $4.99 per song; free trial scans only the first 12 bars."
+            ],
+            "status": "working",
+            "recordKey": "klangio-pricing",
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://klang.io/pricing"
+          },
+          {
+            "cells": [
+              "Songscription",
+              "Free tier caps transcription at 30 seconds per song and one page per day; longer audio and MIDI or MusicXML export sit behind paid plans."
+            ],
+            "status": "working",
+            "recordKey": "songscription-pricing",
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://songscription.ai/"
+          },
+          {
+            "cells": [
+              "TuttiKit",
+              "Free PDF-to-MusicXML covers 3 pages per file, 3 files a day; Premium at €5.99/month lifts it to 30 pages."
+            ],
+            "status": "working",
+            "recordKey": "tuttikit-pricing",
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://tuttikit.com/en/pdf-to-midi"
+          }
+        ],
+        "lastCheckedAt": "2026-12-10"
+      }
     },
     {
-      "id": "why-first-pass",
-      "title": "Why the first read gets notes wrong",
-      "body": "The reader decides every pitch from pixels, so its mistakes cluster where the print is ambiguous. Those mistakes are why the first pass is a draft to check, not a finished file — you hear all of it here before you download anything, instead of discovering a wrong note only once the file is unlocked.",
-      "table": {
-        "columns": [
-          "Where reading is hardest",
-          "The mistake it tends to make"
-        ]
-      },
+      "id": "limits",
+      "title": "Honest limits",
+      "body": "Knowing where the reading struggles saves you a bad export. For pages that only exist as PDFs, see the dedicated [PDF to MIDI](/pdf-to-midi-converter/) page.",
       "items": [
         {
-          "title": "Beams crossing a barline",
-          "body": "A note can be pulled into the wrong bar, so the accompaniment shifts a beat."
+          "title": "Printed scores only",
+          "body": "The reader is built for printed staff notation. Handwritten manuscripts and handwritten marks on a print read badly or not at all."
         },
         {
-          "title": "Slur curves over a staff",
-          "body": "A slur or dynamic curve can be read as a ledger line, adding one stray high note."
+          "title": "Not transcription from audio",
+          "body": "It reads pages of notation. To turn a recording into notes you need a different tool entirely."
         },
         {
-          "title": "Ledger lines far from the staff",
-          "body": "Very deep or very high notes come out a line off — a whole step from the truth."
+          "title": "Dense passages need your ear",
+          "body": "Close staves, dense chords, beams over barlines, ledger lines and ties in pickup bars are where wrong notes show up — and exactly the bars the reader flags for you."
         },
         {
-          "title": "Two staves printed close together",
-          "body": "A note is filed to the wrong staff and sounds in the wrong voice."
+          "title": "A first pass, not a verdict",
+          "body": "Treat the draft as a strong first pass. Click any suspect note in the roll to nudge its pitch or length before you download."
         }
       ]
     },
     {
-      "id": "voice-check",
-      "title": "Listen to each voice apart: melody and bass",
-      "body": "Multi-voice scores are where a reading goes quietly wrong, long after the tool that made it has moved on. Here the player can solo one staff of the draft: pick Melody or Bass, and only that voice sounds while the roll keeps both staves in view — so each hand is checked, not just the mix of both.",
+      "id": "how-it-works",
+      "title": "How the conversion runs",
+      "body": "Three steps, all inside your browser tab.",
       "steps": [
         {
-          "title": "Solo the melody",
-          "body": "Set “Listen to” in the player to Melody. Hold the printed page beside it and trace the right-hand line bar by bar."
+          "title": "Give it a page",
+          "body": "Drop a PDF or a photo of printed sheet music into the tool, or open the built-in demo page first. Nothing is uploaded at any point."
         },
         {
-          "title": "Swap to the bass",
-          "body": "Switch to Bass. With the melody silent, a wrong octave or a note that stops short is unmistakable."
+          "title": "It reads the page",
+          "body": "Optical music recognition runs page by page — you see which page it is on and which stage it has reached — and the draft appears as playable notes."
         },
         {
-          "title": "Mark what you heard",
-          "body": "Click a suspect note in the roll to select it — the editor names its bar, beat and pitch, ready to fix on the spot."
+          "title": "Check, then download",
+          "body": "Play the draft, listen to each staff on its own, fix the flagged bars by ear, then download the .mid and open it in your own software."
         }
       ]
-    },
-    {
-      "id": "error-places",
-      "title": "The three places wrong notes show up most",
-      "body": "If time is short, check these spots first. Each is a place where the printed page says one thing and the pixels say another.",
-      "table": {
-        "columns": [
-          "Where in the score",
-          "What goes wrong there"
-        ]
-      },
-      "items": [
-        {
-          "title": "Pickup bars and ties over a barline",
-          "body": "A tie the reader missed turns one long note into two struck twice, and the count from the first downbeat goes wrong."
-        },
-        {
-          "title": "Dense chords",
-          "body": "In a cluster of stems and noteheads a step apart, one note can be dropped or counted twice."
-        },
-        {
-          "title": "The bar after a clef or key change",
-          "body": "The line following a mid-piece clef change can be read in the old clef, shifting every pitch on it."
-        }
-      ]
-    },
-    {
-      "id": "fix-in-sequencer",
-      "title": "Found a wrong note? Change the MIDI event before you export",
-      "body": "A draft is editable. Every note in the roll is a MIDI event you can move or delete right in the player, so the file you download is the one you already checked.",
-      "steps": [
-        {
-          "title": "Select the note",
-          "body": "Click the wrong note in the roll. The editor opens under it with the bar, beat and pitch."
-        },
-        {
-          "title": "Move or delete it",
-          "body": "“Up a semitone” and “Down a semitone” move the event a half step; Delete removes a note the reader invented."
-        },
-        {
-          "title": "Replay from that bar",
-          "body": "Drag the playback position back a bar or two and press Play — the fix should now sit in context."
-        },
-        {
-          "title": "Or edit after the download",
-          "body": "The .mid keeps one track per staff. In your sequencer's event list, the bar and beat you flagged here is where the same event sits."
-        }
-      ]
-    },
-    {
-      "id": "export-checklist",
-      "title": "The last check before you export",
-      "body": "Thirty seconds here saves an evening of re-recording a take that was played over a wrong note.",
-      "table": {
-        "columns": [
-          "Check",
-          "Pass looks like"
-        ]
-      },
-      "items": [
-        {
-          "title": "Tempo",
-          "body": "The BPM field matches the printed marking, not the reader's guess."
-        },
-        {
-          "title": "Flagged bars",
-          "body": "Every bar the reader marked in crimson has been heard against the page."
-        },
-        {
-          "title": "Both staves",
-          "body": "Melody and bass have each been auditioned alone, then once together."
-        },
-        {
-          "title": "Edits replayed",
-          "body": "Notes you moved or deleted sound right in context, not just in isolation."
-        },
-        {
-          "title": "The file opens",
-          "body": "The .mid downloaded and played in your sequencer — the draft lives in this page only, nowhere else."
-        }
-      ]
-    },
-    {
-      "id": "prepare",
-      "title": "Prepare your score",
-      "body": "Use a page where you can make out the smallest marks at a glance. A sharp image helps separate symbols that sit close together.",
-      "steps": [
-        {
-          "title": "Frame the whole page",
-          "body": "For a phone photo, flatten the paper and hold the camera square to it. Leave room around the edges so the clef and the last barline aren't cut off."
-        },
-        {
-          "title": "Check for glare",
-          "body": "Look for reflections across the black noteheads and shadows in the fold. Move the light or turn the paper before taking another picture."
-        },
-        {
-          "title": "Inspect the PDF",
-          "body": "Zoom into your sheet music PDF before converting it. If the stems and beams blur together when enlarged, start with a clearer copy rather than enlarging the same scan."
-        }
-      ]
-    },
-    {
-      "id": "review",
-      "title": "Check the draft",
-      "body": "Preview the draft side by side with the original. Start with a short phrase you can count or sing without looking away from the page.",
-      "steps": [
-        {
-          "title": "Find the downbeat",
-          "body": "Check the time signature against the notes and rests you hear. A missing rest in a pickup can make the entrance sound early even if all the pitches are right."
-        },
-        {
-          "title": "Listen for both parts",
-          "body": "On a piano score, compare the bass entrance with the right-hand tune. If a lower note sounds later than the chord it belongs to, check that beat against both staves."
-        },
-        {
-          "title": "Mark trouble spots",
-          "body": "Keep a list of flagged measures by page and bar number. Then listen across a tempo marking or a key change: the first note after a change can expose a mistake that a steady passage hides."
-        }
-      ]
-    },
-    {
-      "id": "how-to",
-      "title": "How to convert sheet music to MIDI",
-      "steps": [
-        {
-          "title": "Choose your score",
-          "body": "Drop a PDF or a photo of printed music into the converter."
-        },
-        {
-          "title": "Read and listen",
-          "body": "Select “Read the score” and play the draft. Compare the flagged bars with the page."
-        },
-        {
-          "title": "Save the MIDI file",
-          "body": "Download the .mid file and open it in your sequencer."
-        }
-      ]
-    },
-    {
-      "id": "return",
-      "title": "Convert a score",
-      "body": "Have the page ready? Return to the converter."
     }
   ],
   "faq": [
     {
-      "id": "prepare",
-      "question": "How can I get a clear photo of my score?",
-      "answer": "Flatten the page and hold your phone square to it. Leave space around the clef and last barline. Move the light or turn the paper if you see reflections on the noteheads or shadows in the fold. Check that you can tell small, closely spaced marks apart."
+      "question": "What is optical music recognition?",
+      "answer": "Software that reads a picture of printed notation and works out which notes, rests, bar lines, time signature, tempo and voices the page contains. This site runs it in your browser, on your own device."
     },
     {
-      "question": "Is my PDF sharp enough?",
-      "answer": "Open your PDF at a high zoom level before you convert it. If stems and beams blur together when you enlarge, work from a clearer copy rather than stretching the same scan."
+      "question": "Do I need an account or a subscription?",
+      "answer": "No. The tool is free with no sign-up and no daily cap. If that ever changes, it is stated on the [pricing page](/pricing/)."
     },
     {
-      "id": "review",
-      "question": "Why does the first note sound early?",
-      "answer": "Preview the draft beside the original and count or sing a short phrase. Check the time signature against the notes and rests you hear. A missing rest in a pickup can make the entrance sound early even if all the pitches are right."
+      "question": "Does the tool export MusicXML?",
+      "answer": "Not yet — the download is a standard MIDI .mid file. To print or edit notation, open the .mid in a notation editor and export MusicXML there."
     },
     {
-      "question": "How do I check that both piano parts line up?",
-      "answer": "On a piano score, compare the bass entrance with the right-hand tune. If a lower note sounds later than the chord it belongs to, check that beat against both staves."
+      "question": "Is my score saved anywhere?",
+      "answer": "No. The reading runs in your browser and the file never leaves your device. The site keeps only an anonymous summary of each job — page sizes and settings, never the file or its contents."
     },
     {
-      "question": "Which bars should I review first?",
-      "answer": "Keep a list of flagged measures by page and bar number. Then listen across a tempo marking or a key change: the first note after a change can expose a mistake that a steady passage hides."
+      "question": "What kind of photos work best?",
+      "answer": "Sharp focus, even light, the page held parallel to the camera and the whole staff inside the frame. If the staves are small, photograph one system at a time. A PDF from a scanner or notation program reads best of all."
     },
     {
-      "question": "Do I need an account?",
-      "answer": "No. You can use the converter without signing in. See [service availability](/pricing/) for access details."
-    },
-    {
-      "question": "What happens to the score after conversion?",
-      "answer": "Your score stays in your browser. The converter never uploads it to a server. Save the draft yourself if you want to keep it. See the [privacy policy](/privacy/) for details."
-    },
-    {
-      "question": "Can I replace a backing track with the result?",
-      "answer": "You can use the notes to drive an instrument in your music software. If you're replacing a backing track, listen with the other parts before relying on the result for rehearsal."
+      "question": "How accurate is the result?",
+      "answer": "Clean printed pages read well; blur, skew, dense chords and handwriting read worse. The draft tells you where to look: the bars the reader was unsure about are marked in crimson, and every bar is numbered so you can compare against the original."
     },
     {
       "question": "Who runs this site?",

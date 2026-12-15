@@ -224,6 +224,16 @@
       "navLabel": "PDF to MIDI",
       "lastModified": "2026-12-15",
       "canonical": "/pdf-to-midi-converter/"
+    },
+    {
+      "path": "/sheet-music-maker/",
+      "key": "sheet-music-maker",
+      "pageType": "tool",
+      "title": "Sheet Music Maker – Write, Play and Print a Melody",
+      "description": "Write a melody on a treble staff, hear the notes, print the sheet music or download MIDI. Free, in your browser, with no account.",
+      "index": true,
+      "navLabel": "Sheet Music Maker",
+      "canonical": "/sheet-music-maker/"
     }
   ],
   "nav": [
@@ -234,6 +244,10 @@
     {
       "label": "PDF to MIDI",
       "href": "/pdf-to-midi-converter/"
+    },
+    {
+      "label": "Sheet Music Maker",
+      "href": "/sheet-music-maker/"
     },
     {
       "label": "Contact",
@@ -1095,6 +1109,10 @@
         {
           "label": "Service Availability",
           "href": "/pricing/"
+        },
+        {
+          "label": "Sheet Music Maker",
+          "href": "/sheet-music-maker/"
         }
       ]
     },

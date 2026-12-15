@@ -17,111 +17,111 @@
   ],
   "sections": [
     {
-      "id": "what-the-converter-reads",
-      "title": "What the converter reads",
       "body": "The tool reconstructs the musical content of each page of your PDF rather than copying a picture of it.",
+      "id": "what-the-converter-reads",
       "items": [
         {
-          "title": "Notes and voices",
-          "body": "Pitch and rhythm for each staff, with separate voices kept apart so a piano score's two hands do not collapse into one line."
+          "body": "Pitch and rhythm for each staff, with separate voices kept apart, so a piano score's two hands stay separate tracks and can be played back one at a time.",
+          "title": "Notes and voices"
         },
         {
-          "title": "Bars and meter",
-          "body": "Barlines and the time signature are read from the page, so the draft keeps the piece's measure structure."
+          "body": "Barlines, the time signature and the rests are read together, so the draft keeps the piece's measure structure — a right note in the wrong bar still plays wrong.",
+          "title": "Bars and meter"
         },
         {
-          "title": "Tempo and key",
-          "body": "The tempo marking sets the playback speed of the draft, and the key signature fixes the sharps and flats each note carries."
+          "body": "The tempo marking sets the draft's playback speed and shows up in the result's BPM line, and the key signature fixes which notes carry sharps or flats. The reader also reports whether it read the staff in treble or bass clef.",
+          "title": "Tempo and key"
         },
         {
-          "title": "Layout, ignored",
-          "body": "Page size, fonts and engraving style are dropped. You get the music, not a scan of the page."
+          "body": "Page size, fonts and engraving style are dropped. You get the music, not a scan of the page.",
+          "title": "Layout, ignored"
         }
-      ]
+      ],
+      "title": "What the converter reads"
     },
     {
-      "id": "how-to-convert",
-      "title": "How to convert a PDF",
       "body": "Three steps from file to download.",
+      "id": "how-to-convert",
       "steps": [
         {
-          "title": "Open your PDF",
-          "body": "Pick a sheet music PDF from your device. Scanned and digitally typeset scores both work; nothing is uploaded."
+          "body": "Pick a sheet music PDF from your device — scanned and digitally typeset scores both work, and nothing is uploaded. The converter reads it page by page, showing which page it is on and which stage it has reached, so a long score never looks stuck.",
+          "title": "Open your PDF"
         },
         {
-          "title": "Check the draft",
-          "body": "The draft appears beside the original page. Compare them bar by bar and flag any measure that needs attention."
+          "body": "The draft appears beside the original page, bar numbers along the top. Bars the reader is unsure of are marked in crimson; play each staff alone to hear the hands separately, and click a wrong note to nudge its pitch or length right in the roll.",
+          "title": "Check the draft"
         },
         {
-          "title": "Download the .mid",
-          "body": "Save a standard MIDI file that opens in any DAW, notation editor or MIDI player."
+          "body": "Save a standard MIDI file — one track per staff — that opens in any DAW, notation editor or MIDI player.",
+          "title": "Download the .mid"
         }
-      ]
+      ],
+      "title": "How to convert a PDF"
     },
     {
-      "id": "what-converts-well",
-      "title": "What converts well and what does not",
       "body": "Honest limits, so you know what to expect before you start.",
+      "id": "what-converts-well",
       "items": [
         {
-          "title": "Clean printed scores",
-          "body": "Digitally typeset PDFs with clear staff lines convert most accurately. This is the case the tool is built for."
+          "body": "Digitally typeset PDFs with clear staff lines convert most accurately. This is the case the tool is built for.",
+          "title": "Clean printed scores"
         },
         {
-          "title": "Scans of printed music",
-          "body": "A phone photo or scan of printed staff notation also works, though blur, skew and shadow lower accuracy."
+          "body": "A phone photo or scan of printed staff notation also works, though blur, skew and shadow lower accuracy.",
+          "title": "Scans of printed music"
         },
         {
-          "title": "Handwritten scores",
-          "body": "Handwritten scores read far less reliably. Expect wrong or missing notes; treat the draft as a starting point to correct by ear."
+          "body": "Handwritten scores read far less reliably. Expect wrong or missing notes; treat the draft as a starting point to correct by ear.",
+          "title": "Handwritten scores"
         },
         {
-          "title": "Dense pages",
-          "body": "Very small staves, many systems per page or heavy annotations can confuse the reading of individual measures."
+          "body": "Very small staves, many systems per page or heavy annotations can confuse the reading of individual measures — these are the bars the reader flags for you rather than guessing quietly.",
+          "title": "Dense pages"
         }
-      ]
+      ],
+      "title": "What converts well and what does not"
     },
     {
+      "body": "The converter is free to use and runs entirely on your device. There is no sign-up, no upload and no watermark on the result — the site records only an anonymous summary of each job, never your file. If a paid plan ever adds features beyond this free tool, the current offers are on the [pricing page](/pricing/). If you want a second opinion on accuracy limits or a question about your score, [write to us](/contact/) and include the score you were converting. Curious what the tool does beyond PDFs? See the [sheet music to MIDI](/) guide on the home page.",
       "id": "free-and-private",
-      "title": "Free, and private by design",
-      "body": "The converter is free to use and runs entirely on your device. There is no sign-up, no upload and no watermark on the result. If a paid plan ever adds features beyond this free tool, the current offers are on the [pricing page](/pricing/). If you want a second opinion on accuracy limits or a question about your score, [write to us](/contact/) and include the score you were converting. Curious what the tool does beyond PDFs? See the [sheet music to MIDI](/) guide on the home page."
+      "title": "Free, and private by design"
     },
     {
+      "body": "Your file is ready when you are, and nothing leaves your device. [Convert a PDF to MIDI now](/pdf-to-midi-converter/), or open the built-in demo page first if you want to see a finished read before using your own score.",
       "id": "try-it",
-      "title": "Convert a PDF to MIDI now",
-      "body": "Your file is ready when you are, and nothing leaves your device. [Convert a PDF to MIDI now](/pdf-to-midi-converter/).",
       "steps": [
         {
-          "title": "Convert a PDF to MIDI now",
-          "body": "Open your score and get your .mid file."
+          "body": "Open your score and get your .mid file.",
+          "title": "Convert a PDF to MIDI now"
         }
-      ]
+      ],
+      "title": "Convert a PDF to MIDI now"
     }
   ],
   "faq": [
     {
-      "question": "Is the PDF to MIDI converter free?",
-      "answer": "Yes. The converter on this page is free, with no sign-up and no watermark. You can convert a score and download the .mid file without an account."
+      "answer": "Yes. The converter on this page is free, with no sign-up and no watermark. You can convert a score and download the .mid file without an account.",
+      "question": "Is the PDF to MIDI converter free?"
     },
     {
-      "question": "Does my sheet music PDF get uploaded anywhere?",
-      "answer": "No. The file is processed in your browser on your own device. The PDF and the resulting MIDI file never reach our servers."
+      "answer": "No. The file is processed in your browser on your own device, and the site keeps only an anonymous summary of each job — never your PDF or its contents.",
+      "question": "Does my sheet music PDF get uploaded anywhere?"
     },
     {
-      "question": "Can I edit the MIDI file afterwards?",
-      "answer": "Yes. The download is a standard .mid file, so it opens in any DAW or notation editor where you can fix wrong notes, adjust tempo or change instruments."
+      "answer": "Yes. The download is a standard .mid file that opens in any DAW or notation editor, so you can fix wrong notes, adjust tempo or change instruments there. You can also correct a note before you download: click it in the draft and nudge its pitch or length.",
+      "question": "Can I edit the MIDI file afterwards?"
     },
     {
-      "question": "How many pages can one PDF have?",
-      "answer": "Each page of the PDF is read in turn and the music is combined into one MIDI draft. Very long scores take longer to process, since the reading runs on your device."
+      "answer": "Every page of the PDF is read in turn and combined into one MIDI draft, and the tool tells you which page it is reading and how many are left. Long scores simply take longer, because the reading runs on your device. There is no page limit to unlock — the reader stops only at the last page the browser can render.",
+      "question": "How many pages can one PDF have?"
     },
     {
-      "question": "Why does the draft differ from my score?",
-      "answer": "The draft is a machine reading of the page, not an exact copy. Compare it side by side with the original, and correct flagged measures in your editor before you rely on the file."
+      "answer": "The draft is a machine reading of the page, not an exact copy. Bars the reader was unsure about are marked in crimson beside the original page, so you can compare them bar by bar and correct them by ear — or click a note to adjust its pitch and length before you save.",
+      "question": "Why does the draft differ from my score?"
     },
     {
-      "question": "Does it also work from MIDI back to notation?",
-      "answer": "No. This site converts printed notation into MIDI. It does not do the reverse direction."
+      "answer": "No. This site converts printed notation into MIDI. It does not do the reverse direction.",
+      "question": "Does it also work from MIDI back to notation?"
     }
   ],
   "schema": {
