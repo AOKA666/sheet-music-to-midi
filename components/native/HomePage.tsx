@@ -96,6 +96,10 @@ export function HomePage({
             {cta?.label ?? closing?.title ?? label(t, "ctaAgain", "Read another score")}
           </a>
         </div>
+        <p>
+          Starting from a sheet music PDF instead? The{" "}
+          <a href="/pdf-to-midi-converter/">PDF to MIDI converter</a> is this same tool focused on PDF scores.
+        </p>
       </Section>
     </PageShell>
   );
