@@ -493,30 +493,32 @@ main > .ss-section > .ss-container {
 }
 
 @media (max-width: 40rem) {
-  .ss-table,
-  .ss-table thead,
-  .ss-table tbody,
-  .ss-table tr,
-  .ss-table th,
-  .ss-table td {
+  /* A table in the kit's .ss-scroll box keeps its real layout and scrolls;
+     only a bare table falls back to stacked labelled rows. */
+  .ss-table:not(.ss-scroll > table),
+  .ss-table:not(.ss-scroll > table) thead,
+  .ss-table:not(.ss-scroll > table) tbody,
+  .ss-table:not(.ss-scroll > table) tr,
+  .ss-table:not(.ss-scroll > table) th,
+  .ss-table:not(.ss-scroll > table) td {
     display: block;
     inline-size: 100%;
   }
-  .ss-table thead {
+  .ss-table:not(.ss-scroll > table) thead {
     display: none;
   }
-  .ss-table tbody tr + tr {
+  .ss-table:not(.ss-scroll > table) tbody tr + tr {
     border-block-start: 1px solid var(--line);
   }
-  .ss-table td,
-  .ss-table tbody th {
+  .ss-table:not(.ss-scroll > table) td,
+  .ss-table:not(.ss-scroll > table) tbody th {
     display: grid;
     grid-template-columns: 8.5rem minmax(0, 1fr);
     gap: 0.5rem;
     padding: 0.4rem 0.9rem;
   }
-  .ss-table td::before,
-  .ss-table tbody th::before {
+  .ss-table:not(.ss-scroll > table) td::before,
+  .ss-table:not(.ss-scroll > table) tbody th::before {
     content: attr(data-label);
     font-weight: 600;
     color: var(--text-muted);

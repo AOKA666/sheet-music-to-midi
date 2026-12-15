@@ -95,7 +95,9 @@ export function CopyTable({ table }: { table: CopyTable }) {
   if (!columns.length || !rows.length) return null;
   return (
     <figure className="ss-table-figure">
-      <div className="ss-table-scroll">
+      {/* The kit's own scroll box (frame.css): it keeps the table's real
+          layout on a phone and scrolls it, instead of the block fallback. */}
+      <div className="ss-scroll">
         <table className="ss-table">
           {table.caption ? <caption className="ss-table-caption">{table.caption}</caption> : null}
           <thead>

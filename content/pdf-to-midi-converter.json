@@ -39,6 +39,75 @@
       ]
     },
     {
+      "id": "who-uses-it",
+      "title": "Who uses it: four jobs the converted MIDI does",
+      "body": "The .mid you download is a standard MIDI file, so it opens in the same programs musicians already use for playback, arranging and engraving.",
+      "items": [
+        {
+          "title": "Play along",
+          "body": "Load the MIDI into your instrument's accompaniment or a backing-track app and play your part against it. A draft you can hear beats silence when you are learning a piece."
+        },
+        {
+          "title": "Arrange and remix",
+          "body": "Import the MIDI into your DAW as a starting point: the notes, rhythm and part layout come across as editable tracks instead of an empty project, so arranging starts from material rather than from scratch."
+        },
+        {
+          "title": "Teach",
+          "body": "Project a PDF and play a generated MIDI at a slower tempo, or solo one hand or part in the playback so a student hears a single line clearly before adding the rest."
+        },
+        {
+          "title": "Archive paper scores",
+          "body": "Convert printed or scanned paper scores you own into MIDI files and keep them alongside the originals, so a piece that exists only on paper stays playable and searchable on disk."
+        }
+      ]
+    },
+    {
+      "id": "where-mid-opens",
+      "title": "Where the MIDI file opens",
+      "body": "A .mid file does not contain audio — it contains note and timing data that a program on your computer plays back, [as the MIDI Association specifies it](https://www.midi.org/). That means the file you download here is not tied to this site: any music software that reads MIDI can open it.",
+      "items": [
+        {
+          "title": "DAWs and recording software",
+          "body": "Programs such as GarageBand, Logic Pro, Ableton Live, FL Studio, REAPER and Cubase import a MIDI file as editable tracks — one per part — ready for instruments, tempo and mixing."
+        },
+        {
+          "title": "Notation apps",
+          "body": "[MuseScore](https://musescore.org), Sibelius, Finale and Dorico can open a MIDI file and lay the notes out on a staff, which is handy when you want to edit the notation itself or export a cleaner PDF or printout."
+        },
+        {
+          "title": "Synths, player pianos and MIDI players",
+          "body": "Any hardware or software synthesizer, player piano, or MIDI-controlled instrument can play the file directly: the notes and timing travel inside the file, so the performance follows the score rather than one device's settings."
+        }
+      ],
+      "table": {
+        "caption": "Programs that open a .mid file",
+        "columns": ["What you want to do", "Open it in", "What you get"],
+        "rows": [
+          {
+            "cells": [
+              "Arrange, remix, mix",
+              "GarageBand, Logic Pro, Ableton Live, FL Studio, REAPER, Cubase",
+              "Editable tracks — one per part — ready for instruments and tempo"
+            ]
+          },
+          {
+            "cells": [
+              "Edit the notation, print a clean copy",
+              "MuseScore, Sibelius, Finale, Dorico",
+              "Notes laid out on a staff, ready to correct and export as PDF"
+            ]
+          },
+          {
+            "cells": [
+              "Just play it",
+              "Any synthesizer, player piano or MIDI player",
+              "Direct playback of the note and timing data in the file"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "scanned-vs-text-pdfs",
       "title": "Scanned PDFs vs text-based PDFs",
       "body": "Not every sheet music PDF is built the same way, and the kind you have changes what the recognizer sees.",
@@ -77,13 +146,40 @@
       ]
     },
     {
-      "id": "same-converter",
-      "title": "The same converter, focused on PDF",
-      "body": "This page is the site's sheet music converter with the input set to PDF — nothing else about it changes. If you would rather start from the homepage and drop your file there, that leads to the same conversion. When you are ready, head back up to the tool and convert your PDF.",
+      "id": "worked-example",
+      "title": "A worked example: the CC0 demo score",
+      "body": "The converter ships with its own demo score, so you can watch a full run before risking one of your own files. It is an original exercise released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) — no copyright attaches to it, so you are free to reuse, edit and redistribute anything you make from it.",
+      "steps": [
+        {
+          "title": "Load the demo page",
+          "body": "Choose \"Load demo page\" in the converter. The exercise is one page of about twelve bars with a melody line and a bass line on two staves: small enough to follow, real enough to show how recognition handles two parts at once."
+        },
+        {
+          "title": "Run the conversion",
+          "body": "Start the conversion and the page reads straight through. Progress is named as it goes — the tool reports the parts it detects and flags the measures where it was least certain, so nothing waits silently."
+        },
+        {
+          "title": "Check the draft",
+          "body": "Play the MIDI back on the page against the score you can still see above it. Solo the melody, then the bass, then both together. On the clean demo page the flags are few; on a worn scan the same flags mark exactly where your editing should start."
+        },
+        {
+          "title": "Download and reuse",
+          "body": "Download the .mid and open it in any of the programs in the table above. Because the demo score is CC0, nothing about the melody or the resulting file stops you from rearranging it or sharing the result."
+        }
+      ]
+    },
+    {
+      "id": "photo-input",
+      "title": "Starting from a photo of the score instead?",
+      "body": "The same converter also reads photographs of sheet music. If your piece exists only on paper or as a phone photo, the homepage converter takes images directly — the recognition, the draft checking and the download are the same conversion from there.",
       "items": [
         {
-          "title": "Convert your PDF",
-          "body": "Scroll back to the converter at the top of this page, drop in your score, and download the MIDI when it is ready."
+          "title": "Drop the photo on the homepage converter",
+          "body": "[Open the homepage converter](/) and drop your photo straight in. Straight-on shots in even light with the whole page in frame read far better than angled or shadowed ones."
+        },
+        {
+          "title": "Or turn the photo into a PDF for this page",
+          "body": "If you would rather keep the whole job on this page, photograph or scan your pages into a single PDF and drop that here. An image-only PDF is read with the same optical recognition as a photo — the difference is only the wrapper."
         }
       ]
     }
@@ -96,6 +192,10 @@
     {
       "question": "Is my sheet music PDF uploaded or stored anywhere?",
       "answer": "No. The PDF is processed in your own browser and is not uploaded to a server or stored. Details are on the privacy page."
+    },
+    {
+      "question": "Does it work on handwritten scores?",
+      "answer": "Not reliably. The recognition is trained on printed staff notation, so handwriting, facsimile manuscripts and ornate engraved styles give much weaker results than clean print. You can still try a page — the draft and its flagged measures will tell you how far recognition got — but expect to correct most of it by hand."
     }
   ]
 }
