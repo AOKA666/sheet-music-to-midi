@@ -585,16 +585,16 @@ main > .ss-section > .ss-container {
   border-radius: 0;
   padding: 0;
 }
-/* Questions: an open accordion on hairlines instead of stacked cards. */
+/* Questions: an open accordion separated by space and tone, no hairlines
+   (hairlines are kept for real tables and form fields only). */
 .ss-section--questions .ss-faq {
   max-inline-size: 72ch;
-  gap: 0;
+  gap: var(--space-s-m);
 }
 .ss-section--questions .ss-faq-item {
   background: none;
   border-radius: 0;
   padding: 0;
-  border-block-end: 1px solid var(--line);
 }
 
 /* ── FAQ ────────────────────────────────────────────────────────────────── */
