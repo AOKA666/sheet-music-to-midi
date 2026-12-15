@@ -1260,6 +1260,7 @@ main > .ss-section > .ss-container {
 }
 
 .ss-drop-title {
+  margin: 0;
   font-family: var(--font-display);
   font-size: var(--step-1);
   font-weight: 600;
@@ -1268,6 +1269,7 @@ main > .ss-section > .ss-container {
 }
 
 .ss-drop-hint {
+  margin: 0;
   font-size: var(--step--1);
   color: var(--ink-quiet);
   max-inline-size: min(46ch, 100%);
@@ -1719,10 +1721,6 @@ select.ss-field-control {
 .ss-export:hover {
   background: var(--accent);
   color: var(--on-accent);
-}
-
-.ss-again {
-  align-self: flex-start;
 }
 
 .ss-empty {
@@ -2181,18 +2179,3 @@ select.ss-field-control {
   text-align: center;
 }
 
-/* ── Voice solo (listen to one staff of the draft) ──────────────────────── */
-.ss-voice-solo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  white-space: nowrap;
-}
-
-.ss-voice-solo > span {
-  font-weight: 600;
-}
-
-.ss-voice-solo select {
-  inline-size: auto;
-}

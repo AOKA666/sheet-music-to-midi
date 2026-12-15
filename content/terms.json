@@ -30,6 +30,41 @@
       "id": "questions",
       "title": "Questions about these terms",
       "body": "Use the [contact form](/contact/) to raise a concern. The [privacy policy](/privacy/) describes how the site handles your information."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "What you may do",
+      "body": "You may use the tool to convert sheet music you have the right to use, preview the draft, and download the MIDI file for any purpose those rights allow. No account is needed and none exists."
+    },
+    {
+      "id": "prohibited-use",
+      "title": "What you may not do",
+      "body": "You may not copy scores the tool reads, sell mass-conversion as a service, probe, overload or interfere with the site or its hosting, misrepresent the site as affiliated with any brand it mentions, or use it for any unlawful purpose."
+    },
+    {
+      "id": "consequences",
+      "title": "What happens if you break these terms",
+      "body": "The site's owner may limit, suspend or block your access to the service, in whole or in part, with or without notice, and may take any further measure the law allows. Where an account or payment existed, a subscription could be cancelled without refunding used portions; this site currently has neither, so the practical measure is loss of access."
+    },
+    {
+      "id": "warranty",
+      "title": "No warranty on results",
+      "body": "The service is provided as is. A converted MIDI file is a draft that can contain wrong notes, missing voices or wrong timing. You check the result before you rely on it, and the site makes no promise about accuracy, availability or fitness for your purpose."
+    },
+    {
+      "id": "liability",
+      "title": "Limitation of liability",
+      "body": "To the extent the law allows, the site's owner is not liable for any loss or damage that follows from using or being unable to use the service, including from a bad conversion or a lost file."
+    },
+    {
+      "id": "rights-and-affiliation",
+      "title": "Rights in your scores and in others' names",
+      "body": "You keep all rights in the scores you convert. Brand names mentioned on this site, such as other converters named in comparisons, belong to their owners; this site is independent and is not affiliated with, endorsed or sponsored by any of them."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "These terms may change; the current version on this page is the one that applies to your use."
     }
   ],
   "schema": {

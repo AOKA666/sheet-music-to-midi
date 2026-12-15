@@ -477,20 +477,45 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
               </div>
             </div>
 
-            <div className="ss-field">
-              <label htmlFor="ss-clef">{t.clef}</label>
-              <select
-                id="ss-clef"
-                className="ss-field-control ss-select"
-                value={clef}
-                data-tool-input="staff"
-                onChange={(e) => onClef(e.target.value as "treble" | "bass")}
-              >
-                <option value="treble">{t.clefTreble}</option>
-                <option value="bass">{t.clefBass}</option>
-              </select>
-            </div>
           </div>
+
+          {/* Rarely tuned settings live in one collapsed group so the first
+              screen stays the input, the start button and the result (P5:
+              few controls, no redundancy). */}
+          <details className="ss-options">
+            <summary className="ss-options-summary">
+              <span className="ss-options-label">{t.moreOptions}</span>
+            </summary>
+            <div className="ss-settings ss-options-body">
+              <div className="ss-field">
+                <label htmlFor="ss-clef">{t.clef}</label>
+                <select
+                  id="ss-clef"
+                  className="ss-field-control ss-select"
+                  value={clef}
+                  data-tool-input="staff"
+                  onChange={(e) => onClef(e.target.value as "treble" | "bass")}
+                >
+                  <option value="treble">{t.clefTreble}</option>
+                  <option value="bass">{t.clefBass}</option>
+                </select>
+              </div>
+              <div className="ss-field">
+                <label htmlFor="ss-audition">{t.audition}</label>
+                <select
+                  id="ss-audition"
+                  className="ss-field-control ss-select"
+                  value={audition}
+                  data-tool-input="audition"
+                  onChange={(e) => onAudition(e.target.value as "both" | "melody" | "bass")}
+                >
+                  <option value="both">{t.auditionBoth}</option>
+                  <option value="melody">{t.auditionMelody}</option>
+                  <option value="bass">{t.auditionBass}</option>
+                </select>
+              </div>
+            </div>
+          </details>
 
           <button
             type="button"
@@ -606,20 +631,6 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                         {mmss(position)} / {mmss(total)}
                       </output>
                     </div>
-                    <label className="ss-voice-solo" htmlFor="ss-audition">
-                      <span>{t.audition}</span>
-                      <select
-                        id="ss-audition"
-                        className="ss-field-control ss-select"
-                        value={audition}
-                        data-tool-input="audition"
-                        onChange={(e) => onAudition(e.target.value as "both" | "melody" | "bass")}
-                      >
-                        <option value="both">{t.auditionBoth}</option>
-                        <option value="melody">{t.auditionMelody}</option>
-                        <option value="bass">{t.auditionBass}</option>
-                      </select>
-                    </label>
                     <button
                       type="button"
                       className="ss-export"
@@ -679,10 +690,6 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                       </button>
                     </div>
                   ) : null}
-
-                  <button type="button" className="ss-demo ss-again" onClick={() => fileInput.current?.click()}>
-                    {t.tryAnother}
-                  </button>
               </div>
           ) : null}
         </div>
