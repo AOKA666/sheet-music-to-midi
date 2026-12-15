@@ -44,11 +44,7 @@ export function HomePage({
   const usage = sections.filter(section => section.id === "how-to");
   const closing = sections.find(section => section.id === "return");
   const faq = c.faq ?? [];
-  const overview = sections.filter(section => !usage.includes(section) && section !== closing)
-    .map(section => section.table && section.items ? {
-      ...section, items: undefined,
-      table: { ...section.table, rows: section.items.map(item => ({ cells: [item.title ?? "", item.body ?? ""] })) },
-    } : section);
+  const overview = sections.filter(section => !usage.includes(section) && section !== closing);
   const cta = c.ctas?.[0];
   const lead = splitLead(c.heroText ?? "");
 

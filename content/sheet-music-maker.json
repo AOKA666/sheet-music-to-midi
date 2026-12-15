@@ -1,0 +1,123 @@
+{
+  "title": "Sheet Music Maker – Sheet Music to MIDI",
+  "description": "Write a short melody in your browser and get real engraved sheet music. Tap the keys, hear it play, print it or download a MIDI file — free, with nothing uploaded.",
+  "h1": "Sheet Music Maker",
+  "heroText": "Tap the keys to write a short melody and see it engraved as real sheet music while you write. Play it back, print it or save it as a MIDI file. Everything runs in your browser — your melody never leaves your device — and the tool is free with no sign-up.",
+  "ctas": [
+    {
+      "label": "Start writing a melody",
+      "href": "/sheet-music-maker/",
+      "primary": true
+    },
+    {
+      "label": "Have a printed score instead? Convert it to MIDI",
+      "href": "/pdf-to-midi-converter/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "body": "The maker engraves what you play as standard staff notation as you go, so what you see is what you would hand to a musician.",
+      "id": "what-you-get",
+      "items": [
+        {
+          "body": "Each key press is drawn on the staff immediately, with the right notehead for the length you picked — eighth, quarter or half — and correct octave placement.",
+          "title": "Live engraving"
+        },
+        {
+          "body": "Play the whole melody back at the tempo you set, and pause it from the same button. The pause control sits on the thing that plays.",
+          "title": "Honest playback"
+        },
+        {
+          "body": "Print or save the page as a PDF: the print layout keeps just the melody name and the staff, sized for paper.",
+          "title": "Print and PDF"
+        },
+        {
+          "body": "Download a standard .mid file that opens in any DAW, notation editor or MIDI player.",
+          "title": "MIDI export"
+        }
+      ],
+      "title": "What you get"
+    },
+    {
+      "body": "Three steps from blank staff to a printed page or a MIDI file.",
+      "id": "how-to-make",
+      "steps": [
+        {
+          "body": "Name the melody, then tap the keys C through B. Pick a note length and octave first — the key adds the note at that setting, and a rest adds a silence of the same length.",
+          "title": "Tap out your melody"
+        },
+        {
+          "body": "Press Play to hear it at your chosen tempo. Made a mistake? Undo takes back the last note or rest, and Clear starts over. The staff redraws with every change.",
+          "title": "Listen and fix"
+        },
+        {
+          "body": "Print / PDF gives you a clean sheet with the melody's name above the staff; Download MIDI gives you the same notes as a .mid file for your editor or player.",
+          "title": "Print or download"
+        }
+      ],
+      "title": "How to make sheet music"
+    },
+    {
+      "body": "Where the maker shines, and where a different tool serves you better.",
+      "id": "good-fit",
+      "items": [
+        {
+          "body": "Short original melodies, exercises, warm-ups and motifs you want written down, played back and printed.",
+          "title": "Melodies from scratch"
+        },
+        {
+          "body": "Because every note you enter is exact, the engraving is exact — there is no reading step to go wrong.",
+          "title": "Perfectly accurate output"
+        },
+        {
+          "body": "Already have printed music? The maker writes new music; it does not read pages. For that, use the [PDF to MIDI converter](/pdf-to-midi-converter/), which reads a score and hands you a MIDI draft.",
+          "title": "Existing scores"
+        },
+        {
+          "body": "Single-line melodies in C major. Key signatures and accidentals are not part of the maker yet.",
+          "title": "One voice, C major"
+        }
+      ],
+      "title": "What the maker is for"
+    },
+    {
+      "body": "The maker is free to use and runs entirely in your browser. There is no sign-up, no upload and no watermark — your melody is typed into your own browser and exported from it. The site records only an anonymous summary of tool use, never the notes you write. If you want a second opinion on what a tool can read or make, or a question about your melody, [write to us](/contact/).",
+      "id": "free-and-private",
+      "title": "Free, and private by design"
+    },
+    {
+      "body": "Your staff is ready from the first key press. [Start writing a melody](/sheet-music-maker/), or convert an existing score on the [PDF to MIDI converter](/pdf-to-midi-converter/) page.",
+      "id": "try-it",
+      "steps": [
+        {
+          "body": "Tap your first note and hear it engraved.",
+          "title": "Make sheet music now"
+        }
+      ],
+      "title": "Make sheet music now"
+    }
+  ],
+  "faq": [
+    {
+      "answer": "Yes. The maker on this page is free, with no sign-up and no watermark. You can write a melody, play it, print it and download the MIDI file without an account.",
+      "question": "Is the sheet music maker free?"
+    },
+    {
+      "answer": "No. Your melody exists only in your browser. The engraving, playback and MIDI export all run on your own device, and the site never receives the notes you write.",
+      "question": "Does my melody get uploaded anywhere?"
+    },
+    {
+      "answer": "Tap Undo to take back the last note or rest, one step at a time, or Clear to empty the staff and start again. Both sit right beside the keys they affect.",
+      "question": "How do I fix a wrong note?"
+    },
+    {
+      "answer": "The download is a standard .mid file that opens in any DAW or notation editor, so you can add instruments, harmonies or further notation there.",
+      "question": "Can I keep editing the melody afterwards?"
+    },
+    {
+      "answer": "The maker writes single-line melodies in C major. It does not read existing pages — for that, use the PDF to MIDI converter, which reads a printed score and gives you a MIDI draft you can correct.",
+      "question": "Can it read a printed score or add key signatures?"
+    }
+  ]
+}
