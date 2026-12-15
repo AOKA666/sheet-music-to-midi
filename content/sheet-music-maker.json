@@ -92,7 +92,7 @@
       "body": "The recognition runs in your browser, on your own device. That shapes two things: what happens to your score, and what the output still asks of you.",
       "items": [
         {
-          "title": "Your score never leaves the device",
+          "title": "Read on your device — never uploaded",
           "body": "The photo or PDF is read where it sits. Recognition happens inside the browser, and nothing is uploaded to a server along the way."
         },
         {
@@ -133,7 +133,7 @@
     },
     {
       "question": "Can I finish a conversion without an internet connection?",
-      "answer": "Yes, once the converter page has loaded. Because the recognition is local to your device rather than on a server, a conversion can complete even with the connection dropped."
+      "answer": "Yes, once the converter page has loaded. The score is read on your device — never uploaded — so a conversion can complete even with the connection dropped."
     }
   ]
 }
