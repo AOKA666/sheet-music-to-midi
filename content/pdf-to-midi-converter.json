@@ -206,6 +206,7 @@
     },
     {
       "id": "photo-input",
+      "anchorIds": ["same-converter"],
       "title": "Have a photo, not a PDF? Use the home converter",
       "body": "The same converter also reads photographs of sheet music. If your piece exists only on paper or as a phone photo, the homepage converter takes images directly — the recognition, the draft checking and the download are the same conversion from there.",
       "items": [
