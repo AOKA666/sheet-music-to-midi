@@ -213,12 +213,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/pdf-to-midi-converter/",
+      "contentKey": "pdf-to-midi-converter",
+      "role": "tool_variant",
+      "title": "PDF to MIDI Converter — Turn Sheet Music PDFs into MIDI",
+      "description": "Convert a sheet music PDF into a MIDI file online. Optical music recognition reads printed staff notation in your browser, then download the MIDI file.",
+      "index": true,
+      "navLabel": "PDF to MIDI",
+      "lastModified": "2026-12-15",
+      "canonical": "/pdf-to-midi-converter/"
     }
   ],
   "nav": [
     {
       "label": "Converter",
       "href": "/#converter"
+    },
+    {
+      "label": "PDF to MIDI",
+      "href": "/pdf-to-midi-converter/"
     },
     {
       "label": "Contact",
@@ -932,6 +947,10 @@
         {
           "label": "Converter",
           "href": "/"
+        },
+        {
+          "label": "PDF to MIDI",
+          "href": "/pdf-to-midi-converter/"
         },
         {
           "label": "Service Availability",

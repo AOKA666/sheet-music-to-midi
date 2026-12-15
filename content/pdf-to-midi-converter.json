@@ -1,0 +1,101 @@
+{
+  "title": "PDF to MIDI Converter — Turn Sheet Music PDFs into MIDI",
+  "description": "Convert a sheet music PDF into a MIDI file online. Optical music recognition reads the printed staff notation in your browser, then you download the MIDI file.",
+  "h1": "PDF to MIDI Converter",
+  "heroText": "Drop a sheet music PDF into the converter below and get a playable MIDI file. Optical music recognition reads the printed staff notation page by page, and recognition runs entirely in your browser — the PDF never uploads. Once the draft is ready you can listen against the original, fix the flagged measures, and download the .mid from the same page.",
+  "ctas": [
+    {
+      "label": "Convert a PDF now",
+      "href": "/pdf-to-midi-converter/",
+      "primary": true
+    },
+    {
+      "label": "How your file is handled",
+      "href": "/privacy/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "From PDF to MIDI in four steps",
+      "body": "The whole conversion happens on this page. There is nothing to install and nowhere else to go.",
+      "items": [
+        {
+          "title": "Open this page",
+          "body": "The converter is already set up for PDF input, so you can start dropping your score straight away."
+        },
+        {
+          "title": "Drop your sheet music PDF",
+          "body": "Drag the file onto the tool or pick it from your device. A PDF score with several pages works too."
+        },
+        {
+          "title": "Watch it process page by page",
+          "body": "The tool reads the staff notation one page at a time and shows progress as it goes, so you always know where the conversion stands."
+        },
+        {
+          "title": "Download the MIDI file",
+          "body": "When recognition finishes, the .mid file is ready on the same page — play it back there first, then download it for your music software."
+        }
+      ]
+    },
+    {
+      "id": "scanned-vs-text-pdfs",
+      "title": "Scanned PDFs vs text-based PDFs",
+      "body": "Not every sheet music PDF is built the same way, and the kind you have changes what the recognizer sees.",
+      "items": [
+        {
+          "title": "Text-based PDFs",
+          "body": "These are exported from notation software, and the notation is drawn sharply at full resolution. Recognition on these is usually the most reliable, because every stem, beam and notehead is crisp."
+        },
+        {
+          "title": "Image-only scans",
+          "body": "These are photographs or scans stored as pictures inside the PDF. The recognizer reads them with optical music recognition, and accuracy depends on scan quality: straight pages, even lighting and clear print give much better results than skew, shadows or faint copy."
+        },
+        {
+          "title": "What to expect honestly",
+          "body": "Treat the result as a draft you check, not a finished transcription. Clean printed scores convert well; dense layouts and poor scans need more correction. Tempo markings may not be read, so the MIDI may play at a default tempo until you adjust it in your software."
+        }
+      ]
+    },
+    {
+      "id": "check-and-fix",
+      "title": "Check and fix the MIDI draft before export",
+      "body": "The converter is built around checking the result, not just producing it.",
+      "items": [
+        {
+          "title": "Play back side by side",
+          "body": "Listen to the MIDI while looking at the original PDF pages. Mismatched rhythms and wrong octaves stand out quickly when you hear and see them together."
+        },
+        {
+          "title": "Listen to one part at a time",
+          "body": "Solo individual parts to check a single line without the rest of the arrangement hiding a mistake."
+        },
+        {
+          "title": "Fix the flagged measures",
+          "body": "Measures where recognition was uncertain are flagged in the draft. Those flags mark where misplaced notes most likely need your correction, so you spend your editing time where it matters instead of hunting bar by bar."
+        }
+      ]
+    },
+    {
+      "id": "same-converter",
+      "title": "The same converter, focused on PDF",
+      "body": "This page is the site's sheet music converter with the input set to PDF — nothing else about it changes. If you would rather start from the homepage and drop your file there, that leads to the same conversion. When you are ready, head back up to the tool and convert your PDF.",
+      "items": [
+        {
+          "title": "Convert your PDF",
+          "body": "Scroll back to the converter at the top of this page, drop in your score, and download the MIDI when it is ready."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to convert a PDF to MIDI?",
+      "answer": "No. The converter on this page works without signing up or logging in — open the page, drop your PDF, and the MIDI file is ready to download."
+    },
+    {
+      "question": "Is my sheet music PDF uploaded or stored anywhere?",
+      "answer": "No. The PDF is processed in your own browser and is not uploaded to a server or stored. Details are on the privacy page."
+    }
+  ]
+}
