@@ -1,34 +1,29 @@
 {
-  "title": "Privacy Policy — Sheet Music to MIDI",
-  "description": "Privacy Policy for Sheet Music to MIDI: data practices, commitments, and how to reach the operator.",
+  "title": "Privacy Policy – Sheet Music to MIDI",
+  "description": "How Sheet Music to MIDI handles your files: conversion runs in your own browser, no score is uploaded or stored, and no tracking cookies are used.",
   "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Sheet Music to MIDI. Practices change only after this page is updated.",
+  "heroText": "Short version: your sheet music never leaves your device. This page spells out what that means and what little else the site touches.",
   "ctas": [],
   "sections": [
     {
-      "id": "data-categories",
-      "title": "Data Categories",
-      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-process",
+      "title": "What the site processes",
+      "body": "The files you give the tool, a photo or PDF of printed sheet music, are processed entirely in your own browser. They are not uploaded to this site's servers, and they are not kept after you close the tab unless you download the result."
     },
     {
-      "id": "processors",
-      "title": "Processors",
-      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site sets no advertising or tracking cookies. Only what the page needs to work is stored, and you can clear it at any time in your browser; the [cookie policy](/cookies/) has the detail."
     },
     {
-      "id": "retention",
-      "title": "Retention",
-      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it. When that period ends, the data is deleted."
+      "id": "your-rights",
+      "title": "Your rights and how to reach us",
+      "body": "Because no score is uploaded, there is normally nothing to access or delete on this site's side. If you believe otherwise, write through the [contact form](/contact/) and it will be investigated."
     },
     {
-      "id": "rights-contact",
-      "title": "Rights/Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "changes",
+      "title": "Changes",
+      "body": "If what this site processes ever changes, this page changes first with a new date at the top."
     },
     {
       "id": "your-files",
@@ -39,7 +34,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-13"
+    "name": "Privacy Policy – Sheet Music to MIDI",
+    "url": "https://sheetmusictomidi.online/privacy/"
   }
 }

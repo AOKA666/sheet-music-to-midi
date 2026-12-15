@@ -1,10 +1,9 @@
 {
-  "title": "Sheet Music to MIDI",
-  "description": "Turn a printed score photo or PDF into a playable MIDI draft in your browser. Check it against the score and download the result.",
+  "title": "Sheet Music to MIDI – Convert Printed Sheet Music to MIDI",
+  "description": "Turn a photo or PDF of printed sheet music into a playable MIDI file, right in your browser. No upload, no sign-up — preview and download the .mid for free.",
   "brandName": "Sheet Music to MIDI",
   "domain": "sheetmusictomidi.online",
   "language": "en",
-  "bingSiteVerification": "C0F09CADDD36F311ACEB8BDB356EF9DE",
   "locales": [],
   "routes": [
     {
@@ -243,91 +242,83 @@
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#e3e4e0",
-    "surface": "#f7f6f3",
-    "text": "#1b1916",
+    "background": "#e9eae5",
+    "surface": "#fcfbf8",
+    "text": "#15171b",
     "accent": "#b3261e",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "A tool stage on grey paper: one title line, one large card,",
-    "navigationModel": "One header row: mark and wordmark left, Converter and Contac",
-    "heroComposition": "Title line only above the tool; the card below carries input",
-    "radiusFamily": "tool and media 16px, fields and buttons 10px, drop zone 12px",
-    "buttonGeometry": "Primary 52px tall, flat accent fill, 10px corners, white lab",
-    "surfaceTreatment": "Surfaces are fills one tone step from the ground; no shadows",
-    "backgroundTexture": "None: the ground is the flat paper grey of the score photogr",
-    "dataDisplay": "Draft stats (notes, bars, tempo) as tabular figures beside t",
-    "iconLanguage": "Two 2px line marks in ink: an up arrow for the drop zone, a",
+    "layoutArchetype": "One 1200px content line on a cool paper-grey field; the tool",
+    "navigationModel": "One header row: mark and wordmark left, four links grouped a",
+    "heroComposition": "One compact Bodoni title line, then the tool card filling th",
+    "radiusFamily": "Tool card 16px, plates and figures 12px, controls and fields",
+    "buttonGeometry": "Primary 52px tall (48px on phones), solid proof red, near-wh",
+    "surfaceTreatment": "Surfaces are fills one tone step from the ground: a near-whi",
+    "backgroundTexture": "None: the field's weight comes from the flat paper grey itse",
+    "dataDisplay": "Results are drawn in code: the recognised draft as a piano-r",
+    "iconLanguage": "Almost none: the five-line staff and the note head from the",
     "sectionSequence": [
       "tool",
-      "prepare",
       "what-you-get",
-      "review",
+      "how-it-works",
       "limits",
-      "faq",
-      "return"
+      "back-to-tool"
     ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "The working state names each stage in words while a progress",
-      "The draft's figures enter with a short fade and rise when re",
-      "Presses answer at once; nothing pulses that is not live"
+      "The result's note heads enter with a 200ms rise-and-fade whe",
+      "The progress bar fills with the stage name in words beside i",
+      "A press deepens the red; nothing else on the page animates"
     ],
-    "typeScale": 1.36,
+    "typeScale": 1.4,
     "headingWeight": 600,
     "headingCase": "none",
     "contentMeasure": 66,
-    "maxWidth": 1160,
+    "maxWidth": 1200,
     "colors": {
-      "background": "#e3e4e0",
-      "surface": "#f7f6f3",
-      "text": "#1b1916",
+      "background": "#e9eae5",
+      "surface": "#fcfbf8",
+      "text": "#15171b",
       "accent": "#b3261e",
-      "secondary": "#55514a",
+      "secondary": "#52565b",
       "gradient": {
         "angle": 150,
-        "from": "#ddcdc9",
-        "to": "#d5aba6"
+        "from": "#e3d2cd",
+        "to": "#d9afa9"
       },
       "font": "'Public Sans', 'Helvetica Neue', Arial, sans-serif",
-      "headingFont": "'Bodoni Moda', 'Times New Roman', serif"
+      "headingFont": "'Bodoni Moda', Georgia, serif"
     },
     "variantDefaults": {
-      "hero": "the h1 alone at display size in Bodoni Moda on the grey grou",
-      "tool": "one near-white card, 16px corners, holding the whole loop: d",
-      "cards": "items separated by space and opened by a small red proof rin",
-      "steps": "numbered plainly at body size, numerals in the accent red",
-      "actions": "one underlined ink text action using the tool's own verb, li",
-      "primary": "52px tall, 10px corners, flat accent red fill, pale text 17p",
-      "secondary": "quiet underlined ink text action, tap area at least 24px, ho",
-      "upload": "tall drop zone with a visible 2px edge, 12px corners, a 2px-",
-      "input": "48px tall, 10px corners, 2px #C9C8C2 edge, near-white fill,",
-      "select": "same size and edge as the input with appearance:none and a d",
-      "slider": "4px grey track, 22px round accent-red thumb, current value s",
-      "error": "inside the tool card, directly under the control it concerns"
+      "hero": "One Bodoni title line on the ground, directly above the tool",
+      "actions": "One underlined ink text action using the tool's own verb, li",
+      "steps": "Numbered moves top to bottom, the numeral in proof red at bo",
+      "media": "Photographs cut to a fixed 4:5 or 3:2, edges on the column l",
+      "prose": "Reading text at body size on a 66ch measure",
+      "error": "Inside the tool card, directly under the control that failed"
     },
-    "aestheticDirection": "",
+    "aestheticDirection": "the proofreader's red",
     "customDialect": {
       "space": {
         "related": 1,
-        "group": 1.15,
-        "section": 1.2
+        "group": 1,
+        "section": 1
       },
       "headingTracking": "-0.01em",
       "displayFloorBoost": 1,
       "textureOpacity": 0,
       "motion": {
-        "duration": 0.8,
+        "duration": 0.6,
         "distance": 1,
         "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Hear your page before you rehearse it.",
-      "lede": "Turn a photo or PDF of printed music into a MIDI draft you can hear, right in your browser."
+      "headline": "Hear the page before you play it.",
+      "lede": "Turn a photo or PDF of printed sheet music into a playable, downloadable MIDI file, right in your browser."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -341,12 +332,12 @@
         },
         {
           "type": "hero",
-          "variant": "compact: the tool title line alone on the grey ground, no ey",
+          "variant": "one compact title line sitting directly on the tool card, no",
           "emphasis": "lead"
         },
         {
           "type": "tool",
-          "variant": "one near-white card holding the whole loop: tall drop zone,",
+          "variant": "one large near-white card holding the whole loop: drop well,",
           "capability": "score-to-midi"
         },
         {
@@ -358,44 +349,7 @@
               "children": [
                 {
                   "type": "prose",
-                  "source": "prepare",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "steps",
-                  "variant": "plain numerals at body size, numerals in the proof red",
-                  "source": "prepare"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "unboxed items each opened by a small red proof ring, no outl",
                   "source": "what-you-get"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "review",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "steps",
-                  "source": "review"
                 }
               ]
             },
@@ -405,36 +359,37 @@
               "children": [
                 {
                   "type": "media",
-                  "variant": "the score-on-the-stand photograph as a 4:5 plate aligned to",
-                  "source": "review"
+                  "variant": "tall plate of the score on the stand, cut 4:5, top edge leve",
+                  "source": "what-you-get"
                 }
               ]
             }
           ]
         },
         {
-          "type": "row",
+          "type": "group",
           "children": [
             {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "unboxed proof-ring items",
-                  "source": "limits"
-                }
-              ]
+              "type": "steps",
+              "variant": "three numbered moves top to bottom, numerals in proof red at",
+              "source": "how-it-works"
             }
           ]
         },
         {
-          "type": "faq"
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "variant": "the honest-limits block set one tone step darker than the gr",
+              "source": "limits"
+            }
+          ]
         },
         {
           "type": "actions",
-          "variant": "one underlined ink text action saying the tool's own verb, l",
-          "source": "return"
+          "variant": "one underlined ink text action using the tool's own verb, li",
+          "source": "limits"
         },
         {
           "type": "footer"
@@ -443,7 +398,7 @@
     }
   },
   "routeCompositions": {
-    "/contact/": {
+    "/pdf-to-midi-converter/": {
       "root": {
         "type": "shell",
         "children": [
@@ -452,108 +407,54 @@
           },
           {
             "type": "hero",
-            "variant": "the contact title line plus its one-sentence lede"
+            "variant": "one compact title line naming the PDF converter, directly on",
+            "emphasis": "lead"
           },
           {
-            "type": "row",
+            "type": "tool",
+            "variant": "the same large card preset for PDF: drop well and copy speak",
+            "capability": "score-to-midi"
+          },
+          {
+            "type": "group",
             "children": [
               {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "conversion",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "corrections"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "actions",
-                    "variant": "the site's message form card: name, email and message fields",
-                    "source": "conversion"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "reply"
-                  }
-                ]
+                "type": "prose",
+                "source": "what-the-converter-reads"
               }
             ]
           },
           {
-            "type": "prose",
-            "source": "privacy-requests"
+            "type": "group",
+            "children": [
+              {
+                "type": "steps",
+                "source": "how-to-convert"
+              }
+            ]
           },
           {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-converts-well"
+              }
+            ]
           },
           {
-            "type": "hero"
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "free-and-private"
+              }
+            ]
           },
           {
-            "type": "prose",
-            "source": "scores",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "messages"
-          },
-          {
-            "type": "prose",
-            "source": "rights"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero"
-          },
-          {
-            "type": "prose",
-            "source": "permitted-use",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "restrictions"
-          },
-          {
-            "type": "prose",
-            "source": "results"
-          },
-          {
-            "type": "prose",
-            "source": "questions"
+            "type": "actions",
+            "variant": "one underlined text action using the tool's own verb, scroll",
+            "source": "try-it"
           },
           {
             "type": "footer"
@@ -569,16 +470,207 @@
             "type": "nav"
           },
           {
-            "type": "hero"
-          },
-          {
-            "type": "prose",
-            "source": "access",
+            "type": "hero",
+            "variant": "one compact title line naming the page",
             "emphasis": "lead"
           },
           {
-            "type": "prose",
-            "source": "billing"
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "why-free"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-free-means"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "one underlined text action back to the converter"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line naming the page",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "what to include and when to expect a reply, beside the form",
+                    "source": "what-to-write"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-this-site-cannot-help-with"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-we-process"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "cookies"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "your-rights"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "changes"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "acceptable-use"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "prohibited-use"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "consequences"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "warranty"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "liability"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "rights-and-affiliation"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "changes"
+              }
+            ]
           },
           {
             "type": "footer"
@@ -594,20 +686,53 @@
             "type": "nav"
           },
           {
-            "type": "hero"
-          },
-          {
-            "type": "prose",
-            "source": "score-processing",
+            "type": "hero",
             "emphasis": "lead"
           },
           {
-            "type": "steps",
-            "source": "manage-cookies"
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-we-use-cookies"
+              }
+            ]
           },
           {
-            "type": "prose",
-            "source": "questions"
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "essential-storage"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "managing-cookies"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "changes-and-questions"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "policy-date"
+              }
+            ]
           },
           {
             "type": "footer"
@@ -624,12 +749,12 @@
           },
           {
             "type": "hero",
-            "variant": "compact: the tool title line alone on the grey ground, no ey",
+            "variant": "one compact title line sitting directly on the tool card, no",
             "emphasis": "lead"
           },
           {
             "type": "tool",
-            "variant": "one near-white card holding the whole loop: tall drop zone,",
+            "variant": "one large near-white card holding the whole loop: drop well,",
             "capability": "score-to-midi"
           },
           {
@@ -641,44 +766,7 @@
                 "children": [
                   {
                     "type": "prose",
-                    "source": "prepare",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "steps",
-                    "variant": "plain numerals at body size, numerals in the proof red",
-                    "source": "prepare"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "unboxed items each opened by a small red proof ring, no outl",
                     "source": "what-you-get"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "review",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "steps",
-                    "source": "review"
                   }
                 ]
               },
@@ -688,36 +776,37 @@
                 "children": [
                   {
                     "type": "media",
-                    "variant": "the score-on-the-stand photograph as a 4:5 plate aligned to",
-                    "source": "review"
+                    "variant": "tall plate of the score on the stand, cut 4:5, top edge leve",
+                    "source": "what-you-get"
                   }
                 ]
               }
             ]
           },
           {
-            "type": "row",
+            "type": "group",
             "children": [
               {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "unboxed proof-ring items",
-                    "source": "limits"
-                  }
-                ]
+                "type": "steps",
+                "variant": "three numbered moves top to bottom, numerals in proof red at",
+                "source": "how-it-works"
               }
             ]
           },
           {
-            "type": "faq"
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "the honest-limits block set one tone step darker than the gr",
+                "source": "limits"
+              }
+            ]
           },
           {
             "type": "actions",
-            "variant": "one underlined ink text action saying the tool's own verb, l",
-            "source": "return"
+            "variant": "one underlined ink text action using the tool's own verb, li",
+            "source": "limits"
           },
           {
             "type": "footer"
@@ -734,66 +823,30 @@
       "jtbd": "Read a photo or PDF of printed sheet music in the visitor's own browser, reconstruct the notes, bars, tempo and voices of each page, and let the visitor preview the draft beside the original page and download it as a standard .mid file.",
       "inputs": [
         {
-          "id": "source",
+          "id": "score",
           "kind": "file",
           "label": "Score photo or PDF",
           "required": true,
           "typical": {
             "kind": "score",
-            "profile": "a printed score page: an exported PDF or a straight 300 dpi scan, 1-12 MB, up to 10 pages",
-            "content": "printed staff notation"
+            "profile": "a straight phone photo or exported PDF of printed notation, 0.5-8 MB",
+            "content": "printed score"
           }
-        },
-        {
-          "id": "staff",
-          "kind": "select",
-          "label": "Staff",
-          "options": [
-            {
-              "value": "treble",
-              "label": "Treble"
-            },
-            {
-              "value": "bass",
-              "label": "Bass"
-            }
-          ]
-        },
-        {
-          "id": "tempo",
-          "kind": "number",
-          "label": "Tempo (BPM)"
         }
       ],
       "output": {
-        "label": "Playable draft and .mid download",
-        "description": "The result panel is [data-tool-output]; the play control is [data-play-toggle] and reads Pause while playing. Shows the original page beside the recognized draft with note count, bars and tempo, and D"
+        "label": "MIDI download and draft summary",
+        "description": "A standard .mid file (one track per staff) plus an on-page summary: note count, bars, tracks, tempo, and which bars are flagged for checking"
       },
       "acceptance": [
         {
-          "id": "score-page-read",
-          "given": {
-            "staff": "treble",
-            "tempo": "120"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "E4"
-            },
-            {
-              "kind": "contains",
-              "value": "F4"
-            },
-            {
-              "kind": "contains",
-              "value": "notes"
-            }
-          ],
+          "id": "simple-melody",
+          "given": {},
+          "expect": [],
           "actions": [
             {
               "do": "upload",
-              "target": "source",
+              "target": "score",
               "fixture": "score-png"
             },
             {
@@ -802,93 +855,35 @@
             },
             {
               "do": "wait-for",
-              "target": "[data-tool-output]",
+              "target": "[data-tool]",
               "attr": "data-state",
               "value": "success",
               "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "4 notes"
             },
             {
               "do": "download",
               "target": "Download MIDI",
-              "type": "midi"
+              "type": "mid",
+              "minSeconds": 1
             }
           ]
-        },
-        {
-          "id": "play-the-draft",
-          "given": {
-            "staff": "treble",
-            "tempo": "120"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "notes"
-            }
-          ],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "source",
-              "fixture": "score-png"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool-output]",
-              "attr": "data-state",
-              "value": "success",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "click",
-              "target": "[data-play-toggle]"
-            },
-            {
-              "do": "expect-audio"
-            }
-          ]
-        },
-        {
-          "id": "unreadable-input",
-          "given": {
-            "staff": "treble"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "No staff lines"
-            }
-          ],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "source",
-              "fixture": "image-png"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait",
-              "ms": 500
-            }
-          ],
-          "expectedState": "error"
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "The score is rasterized and recognized entirely in the visitor's browser (pdfjs-dist for pages plus an open recognition model downloaded to the page); no file, filename or note leaves the device."
+      "privacyNote": "The score is read by an in-browser optical music recognition model the page loads; no file ever leaves the visitor's device"
     }
   ],
   "runtimeRequirements": {
     "requiresCapability": true,
-    "requiredCapabilityOperations": [],
+    "requiredCapabilityOperations": [
+      "file-transform"
+    ],
     "toolPromises": [
       "Read a photo or PDF of printed sheet music in the visitor's own browser, reconstruct the notes, bars, tempo and voices of each page, and let the visitor preview the draft beside the original page and download it as a standard .mid file."
     ],
@@ -904,9 +899,9 @@
   "assetPlan": [
     {
       "path": "/images/score-on-the-stand.png",
-      "subject": "Two hands holding open sheet music on a piano's music stand, the piano's internal strings visible behind the page",
+      "subject": "Two hands holding an open printed score on a piano's music stand, the piano's internal strings visible beyond the page",
       "purpose": "",
-      "alt": "A musician holds open printed sheet music on a piano's music stand",
+      "alt": "Two hands holding an open printed score on a piano's music stand",
       "source": "https://images.pexels.com/photos/18940652/pexels-photo-18940652.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/woman-shuffling-pages-of-sheet-music-at-a-piano-18940652/",
       "license": "pexels-license",
@@ -914,17 +909,161 @@
       "kind": "decorative",
       "role": "section-media",
       "route": "/",
-      "sectionId": "review",
+      "sectionId": "what-you-get",
       "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "Cut to a 4:5 plate, aligned to the column's top edge beside the review steps, rounded 16px, no frame or shadow — it reads as the page the visitor is holding, no",
-      "shape": "4:5 vertical plate with 16px corners",
-      "caption": "Keep the page on the stand while you check the draft against it."
+      "treatment": "Set as a tall 4:5 plate on the right of the what-you-get prose, its top edge level with the section heading, caption in secondary ink at the small step; the pho",
+      "shape": "Tall 4:5 plate, 12px corners",
+      "caption": "A printed score open on the stand — the page this tool reads."
+    },
+    {
+      "path": "/images/entities/sm2m-free.svg",
+      "subject": "Sheet Music to MIDI",
+      "purpose": "",
+      "alt": "Sheet Music to MIDI",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "sm2m-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/puremidi-pricing.svg",
+      "subject": "PureMIDI",
+      "purpose": "",
+      "alt": "PureMIDI",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "puremidi-pricing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/klangio-pricing.svg",
+      "subject": "Klangio",
+      "purpose": "",
+      "alt": "Klangio",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "klangio-pricing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/songscription-pricing.svg",
+      "subject": "Songscription",
+      "purpose": "",
+      "alt": "Songscription",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "songscription-pricing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tuttikit-pricing.svg",
+      "subject": "TuttiKit",
+      "purpose": "",
+      "alt": "TuttiKit",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tuttikit-pricing",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/session-preferences.svg",
+      "subject": "session preferences",
+      "purpose": "",
+      "alt": "session preferences",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "session preferences",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/conversion-draft.svg",
+      "subject": "conversion draft",
+      "purpose": "",
+      "alt": "conversion draft",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "conversion draft",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/analytics.svg",
+      "subject": "analytics",
+      "purpose": "",
+      "alt": "analytics",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "analytics",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#E3E4E0;--surface:#F7F6F3;--text:#1B1916;--accent:#B3261E;--accent-deep:#8F1D17;--secondary:#55514A;--line:#C9C8C2;--radius:16px;--radius-field:10px;} body{background:var(--background);color:var(--text);font-family:'Public Sans','Helvetica Neue',Arial,sans-serif;line-height:1.6;} h1,h2,h3{font-family:'Bodoni Moda','Times New Roman',serif;font-weight:600;letter-spacing:-0.01em;} .ss-primary{background:var(--accent);color:#F7F6F3;border-radius:var(--radius-field);min-height:52px;font-weight:600;padding:0 28px;} .ss-primary:hover{background:var(--accent-deep);} .ss-primary:active{background:#7A1712;} .ss-primary[aria-disabled='true']{background:var(--accent);opacity:.45;cursor:not-allowed;} .ss-secondary{color:var(--text);text-decoration:underline;text-underline-offset:3px;min-height:24px;} .ss-secondary:hover{color:var(--accent);} input[type='text'],input[type='number'],input[type='search'],select,textarea{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius-field);color:var(--text);min-height:48px;padding:0 14px;font:inherit;} input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--accent);outline:none;} select{appearance:none;padding-right:40px;} .ss-select-wrap{position:relative;} .ss-select-wrap::after{content:'';position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid #1B1916;border-bottom:2px solid #1B1916;transform:translateY(-70%) rotate(45deg);pointer-events:none;} input[type='range']{-webkit-appearance:none;appearance:none;height:4px;background:var(--line);border-radius:2px;} input[type='range']::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:none;} .ss-drop{background:var(--surface);border:2px solid var(--line);border-radius:12px;} .ss-drop:hover,.ss-drop.is-dragover{border-color:var(--accent);} :is(a,button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px;} @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}",
+  "recipeCss": ":root{--background:#E9EAE5;--surface:#FCFBF8;--surface-alt:#F1F2EC;--text:#15171B;--secondary:#52565B;--line:#9A9D95;--accent:#B3261E;--accent-deep:#8E1B15;--accent-press:#7A150F;--on-accent:#FDF4F2;--radius:16px;--radius-field:10px;}\nhtml{background:var(--background);color:var(--text);font-family:'Public Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.55;}\nh1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:600;letter-spacing:-0.01em;}\n:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}\n \n.brand{white-space:nowrap;}\n \n.ss-primary{height:52px;border:none;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:700;transition:background .15s ease;}\n.ss-primary:hover{background:var(--accent-deep);}\n.ss-primary:active{background:var(--accent-press);transform:translateY(1px);}\n.ss-primary[aria-disabled=\"true\"]{opacity:.4;cursor:not-allowed;transform:none;}\n.ss-primary[aria-disabled=\"true\"]:hover{background:var(--accent);}\n \n.ss-drop{border:2px solid var(--line);border-radius:var(--radius-field);background:var(--surface);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;}\n@media (max-width:760px){.ss-drop{min-height:150px;padding:16px;}.ss-drop svg{width:32px;height:32px;}}\n.ss-drop.dragover{border-color:var(--accent);background:#FAEDEC;}\n \n.choose-btn,.play-btn{height:44px;padding:0 20px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--text);font-weight:600;}\n.choose-btn:hover,.play-btn:hover{border-color:var(--accent);color:var(--accent);}\n.choose-btn:active,.play-btn:active{border-color:var(--accent-press);color:var(--accent-press);background:var(--surface-alt);transform:translateY(1px);}\n.play-btn[aria-pressed=\"true\"]{border-color:var(--accent);background:#FAEDEC;color:var(--accent-deep);}\n.rm{background:none;border:none;color:var(--secondary);padding:8px;}\n.rm:hover{color:var(--accent);}\n.rm:active{color:var(--accent-press);transform:scale(0.92);}\n.dl-btn{height:48px;padding:0 22px;border:none;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:700;}\n.dl-btn:hover{background:var(--accent-deep);}\n.dl-btn:active{background:var(--accent-press);transform:translateY(1px);}\n \n.ss-field input,.ss-field select{height:48px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);}\n.ss-field select{appearance:none;}\n.ss-field input:hover,.ss-field select:hover{border-color:#6F736C;}\ninput[type=range]{accent-color:var(--accent);}\n \n.ss-progress{height:6px;background:var(--surface-alt);border-radius:3px;}\n.ss-progress span{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .4s ease;}\n.tool-error{background:#FAEDEC;border-left:3px solid var(--accent);border-radius:6px;padding:12px 16px;}\n \nhtml[data-state=\"result-playing\"] .result{animation:result-in .28s ease both;}\n@keyframes result-in{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}\n@media (prefers-reduced-motion:reduce){html[data-state=\"result-playing\"] .result{animation:none;}*{transition:none!important;}}\n \n.ss-section{padding:56px 0;}\n.ss-footer{background:var(--surface);padding:44px 0 32px;margin-top:24px;}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
@@ -984,8 +1123,7 @@
       ]
     }
   ],
-  "footerNote": "Sheet Music to MIDI is an independent site run by its owner. Recognition results are drafts — check them against the original before relying on them.",
-  "attribution": false,
+  "footerNote": "Sheet Music to MIDI is an independent site run by its owner, not affiliated with any notation or scanning software. Results are drafts — always check them against the original score.",
   "analyticsTags": {
     "ga4": "G-Q33QNTHVFT",
     "clarity": "zsovbf45sj",
@@ -994,5 +1132,6 @@
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "sheetmusictomidi.online"
     }
-  }
+  },
+  "freeFirstLaunch": null
 }

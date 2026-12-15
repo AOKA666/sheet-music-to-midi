@@ -1,11 +1,11 @@
 {
   "name": "Sheet Music to MIDI",
   "short_name": "Sheet Music to MIDI",
-  "description": "Turn a printed score photo or PDF into a playable MIDI draft in your browser. Check it against the score and download the result.",
+  "description": "Turn a photo or PDF of printed sheet music into a playable MIDI file, right in your browser. No upload, no sign-up — preview and download the .mid for free.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#e3e4e0",
-  "theme_color": "#e3e4e0",
+  "background_color": "#e9eae5",
+  "theme_color": "#e9eae5",
   "icons": [
     {
       "src": "/favicon.svg",

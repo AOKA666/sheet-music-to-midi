@@ -1,7 +1,15 @@
 {
   "available": [
     "/images/score-on-the-stand.png",
-    "/images/vision-manifest.json"
+    "/images/vision-manifest.json",
+    "/images/entities/sm2m-free.svg",
+    "/images/entities/puremidi-pricing.svg",
+    "/images/entities/klangio-pricing.svg",
+    "/images/entities/songscription-pricing.svg",
+    "/images/entities/tuttikit-pricing.svg",
+    "/images/entities/session-preferences.svg",
+    "/images/entities/conversion-draft.svg",
+    "/images/entities/analytics.svg"
   ],
   "missing": []
 }

@@ -1,0 +1,35 @@
+{
+  "title": "Pricing – Sheet Music to MIDI",
+  "description": "Sheet Music to MIDI is free: no account, no subscription, no upload to a server and no ads. Here is why, and what that means for the tool.",
+  "h1": "Pricing",
+  "heroText": "There are no plans to describe, because Sheet Music to MIDI is free. There is no account to create, no subscription to cancel, no credit pack to buy and no advertising on the site. The conversion runs in your own browser, so a use costs the site nothing and you nothing.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "why-free",
+      "title": "Why it is free",
+      "body": "The reading and the whole conversion run on your own device. Because a use costs the site nothing and you nothing, there is no meter to run and nothing to gate. Other services charge because they read scores on servers they pay to run."
+    },
+    {
+      "id": "what-free-means",
+      "title": "What free means here",
+      "body": "No sign-up, no page limits, no watermark on the download and no export behind a payment. If you want to support the site, the best way is to use the tool and tell people it worked: start at the [home page](/). If something looks wrong in a result, the [contact form](/contact/) reaches the owner."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will there be a paid plan?",
+      "answer": "There is none today and nothing on this page to buy. If that ever changes, this page is where the plans would be described, with their prices and limits, before anything on the site asks you to pay."
+    },
+    {
+      "question": "Do I need to cancel anything?",
+      "answer": "No. Nothing renews and nothing is charged, so there is nothing to cancel."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Pricing – Sheet Music to MIDI",
+    "url": "https://sheetmusictomidi.online/pricing/"
+  }
+}
