@@ -535,8 +535,7 @@ main > .ss-section > .ss-container {
 .ss-section--voice-check .ss-step {
   background: none;
   border-radius: 0;
-  padding: 0 0 0 var(--space-s-m);
-  border-inline-start: 3px solid var(--accent, var(--accent-bright));
+  padding: 0;
 }
 .ss-section--prepare .ss-steps {
   grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
@@ -546,8 +545,6 @@ main > .ss-section > .ss-container {
   background: none;
   border-radius: 0;
   padding: 0;
-  border-block-start: 1px solid var(--line);
-  padding-block-start: var(--space-s);
 }
 /* One column of roomy cards: two 24rem cards squeeze each body line to
    ~37 characters, below the readable measure. */
@@ -568,9 +565,6 @@ main > .ss-section > .ss-container {
   border-radius: 0;
   padding: var(--space-m) 0;
 }
-.ss-section--review .ss-step + .ss-step {
-  border-block-start: 1px solid var(--line);
-}
 .ss-section--review .ss-step-no {
   font-size: var(--step-2);
 }
@@ -587,8 +581,7 @@ main > .ss-section > .ss-container {
 .ss-section--how-to .ss-step {
   background: none;
   border-radius: 0;
-  padding: var(--space-s) 0 0;
-  border-block-start: 3px solid var(--accent, var(--accent-bright));
+  padding: 0;
 }
 /* Questions: an open accordion on hairlines instead of stacked cards. */
 .ss-section--questions .ss-faq {
