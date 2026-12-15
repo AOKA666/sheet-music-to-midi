@@ -11,6 +11,7 @@ import { CookiesPage } from "./CookiesPage";
 import { PricingPage } from "./PricingPage";
 import { PrivacyPage } from "./PrivacyPage";
 import { TermsPage } from "./TermsPage";
+import { SheetMusicMakerPage } from "./SheetMusicMakerPage";
 import { RefundPage } from "./RefundPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -32,5 +33,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/refund/": RefundPage,
+  "/sheet-music-maker/": SheetMusicMakerPage,
 };
 

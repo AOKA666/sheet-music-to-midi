@@ -224,6 +224,17 @@
       "navLabel": "PDF to MIDI",
       "lastModified": "2026-12-15",
       "canonical": "/pdf-to-midi-converter/"
+    },
+    {
+      "path": "/sheet-music-maker/",
+      "contentKey": "sheet-music-maker",
+      "role": "guide",
+      "title": "Sheet Music Maker: What It Is and How It Fits Your Workflow",
+      "description": "What sheet music maker software does, the popular options, and how to turn an existing printed score into MIDI first with our browser converter before editing it.",
+      "index": true,
+      "navLabel": "Sheet Music Maker Guide",
+      "lastModified": "2026-12-15",
+      "canonical": "/sheet-music-maker/"
     }
   ],
   "nav": [
@@ -234,6 +245,10 @@
     {
       "label": "PDF to MIDI",
       "href": "/pdf-to-midi-converter/"
+    },
+    {
+      "label": "Sheet Music Maker Guide",
+      "href": "/sheet-music-maker/"
     },
     {
       "label": "Contact",

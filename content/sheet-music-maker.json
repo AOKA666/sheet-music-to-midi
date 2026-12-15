@@ -1,0 +1,139 @@
+{
+  "title": "Sheet Music Maker: What It Is and How It Fits Your Workflow",
+  "description": "What sheet music maker software does, the popular options, and how to turn an existing printed score into MIDI first with our browser converter before editing it.",
+  "h1": "Sheet Music Maker: Software, Options, and Where Conversion Fits In",
+  "heroText": "A sheet music maker is the program where notation gets written, edited and printed. This page explains what those programs do, how music gets into them, and where this site fits in: the converter here turns a printed score — a phone photo or a sheet music PDF — into a MIDI file, so if you already hold paper, conversion comes first and the editing happens in your maker afterwards.",
+  "ctas": [
+    {
+      "label": "Convert your printed score first",
+      "href": "/pdf-to-midi-converter/",
+      "primary": true
+    },
+    {
+      "label": "How your file is handled",
+      "href": "/privacy/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-a-sheet-music-maker",
+      "title": "What a sheet music maker is",
+      "body": "Sheet music maker software lets a musician write out or generate print-ready notation from the music they have in mind. You put notes onto staves — by typing, importing or scanning — and the program handles the layout, the engraving conventions and the export to print or PDF. Composers, arrangers, teachers and students all reach for one at the point where the music has to exist as editable, readable notation rather than as a recording or a stack of paper."
+    },
+    {
+      "id": "popular-options",
+      "title": "The popular options, and how music gets into them",
+      "body": "A handful of names cover most of the field. They differ in platform and price, but music reaches the staff through the same three doors in all of them: manual note entry with a mouse, keyboard or instrument, importing a MIDI file someone or something else produced, or scanning an existing printed score. The first door is accurate but slow; the second starts from a file; the third starts from paper — and paper is where this site comes in.",
+      "items": [
+        {
+          "title": "MuseScore",
+          "body": "Free and open-source notation software with a large community around it, and a common starting point for students and teachers."
+        },
+        {
+          "title": "Finale",
+          "body": "A long-established desktop notation program aimed at professional engraving work."
+        },
+        {
+          "title": "Sibelius",
+          "body": "Another established desktop notation program, widely used in studios and schools."
+        },
+        {
+          "title": "Flat",
+          "body": "A web-based notation editor that runs in the browser rather than as a desktop install."
+        }
+      ]
+    },
+    {
+      "id": "direction-of-conversion",
+      "title": "Which direction the conversion runs",
+      "body": "This site's tool works in one direction only: from printed staff notation to MIDI. You give it a phone photo or a sheet music PDF, and it reads the notation on the page into a MIDI file. It does not create notation from MIDI files — if your starting point is already a MIDI and what you want is a score, that job belongs to your sheet music maker's MIDI import, not to this converter."
+    },
+    {
+      "id": "the-workflow",
+      "title": "Already have a printed score? The workflow",
+      "body": "If your starting point is a printed or scanned score, the sheet music maker comes second. First the paper becomes a file you can edit, in three steps:",
+      "items": [
+        {
+          "title": "Convert the score first",
+          "body": "Run the page through the [converter](/pdf-to-midi-converter/). It reads the staff notation from your photo or PDF and hands you a playable MIDI draft to download."
+        },
+        {
+          "title": "Check the flagged measures against the original",
+          "body": "Play the draft back while reading your score. The converter marks the measures where recognition was uncertain, so you start checking there instead of hunting bar by bar through the whole piece."
+        },
+        {
+          "title": "Import the MIDI into your sheet music maker",
+          "body": "Bring the file into MuseScore, Finale, Sibelius or Flat. The notes and rhythm arrive as editable material, and from there you do the correcting, the engraving and the final export of clean notation — exactly the work a maker is built for."
+        }
+      ]
+    },
+    {
+      "id": "what-to-expect-from-a-scan",
+      "title": "What to expect when a score is scanned into notation",
+      "body": "Scanning printed notation into editable form has known limits. None of them are hidden here; they simply set what the draft is worth on arrival and where your editing time goes.",
+      "items": [
+        {
+          "title": "The result needs checking, measure by measure",
+          "body": "Any scan into notation — by any tool — produces a result that has to be checked against the original score, measure by measure. Build that review into the job rather than treating the scan as the finish line."
+        },
+        {
+          "title": "Tempo markings may not be read",
+          "body": "The words and marks on the page that set tempo may not survive recognition, so the MIDI can play back at a default tempo until you set it yourself in your notation program."
+        },
+        {
+          "title": "The file you get is a standard one",
+          "body": "The export is a downloadable .mid file, which opens in the standard music software you already use — notation programs and DAWs alike."
+        }
+      ]
+    },
+    {
+      "id": "where-processing-happens",
+      "title": "Where the recognition runs, and what that does not change",
+      "body": "The recognition runs in your browser, on your own device. That shapes two things: what happens to your score, and what the output still asks of you.",
+      "items": [
+        {
+          "title": "Your score never leaves the device",
+          "body": "The photo or PDF is read where it sits. Recognition happens inside the browser, and nothing is uploaded to a server along the way."
+        },
+        {
+          "title": "Local processing is not perfect processing",
+          "body": "Running on your device keeps the score private, but it does not make recognition flawless — the output is a draft, and the review against your original score described above is still yours to do before you edit."
+        }
+      ]
+    },
+    {
+      "id": "start-with-your-score",
+      "title": "Start with the score you already hold",
+      "body": "If you are reading this with a printed or scanned score in front of you, the converter is the first step: [convert it to MIDI](/pdf-to-midi-converter/), check the flagged measures against the original, and take the file into whichever maker you use. The tool lives on its own page — open it when you are ready, score in hand."
+    },
+    {
+      "id": "what-this-page-does-not-cover",
+      "title": "What this page does not cover",
+      "body": "This page is a guide to the category and the workflow around it. Three things sit deliberately outside it:",
+      "items": [
+        {
+          "title": "No reviews or rankings",
+          "body": "The programs named above are the common options, not a ranked list. Which one suits you depends on your platform, budget and repertoire, and this site takes no position on the choice."
+        },
+        {
+          "title": "No audio-to-MIDI transcription",
+          "body": "The converter reads printed notation only. If your starting point is a recording rather than a score, that is a different task this site does not do."
+        },
+        {
+          "title": "No handwritten scores",
+          "body": "Recognition is built for printed staff notation. Handwritten manuscripts fall outside what it reads."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does converting a score cost anything, or need an account?",
+      "answer": "No. The converter is completely free, with no account, no sign-up and no paywall — recognition, playback check and download are all included."
+    },
+    {
+      "question": "Can I finish a conversion without an internet connection?",
+      "answer": "Yes, once the converter page has loaded. Because the recognition is local to your device rather than on a server, a conversion can complete even with the connection dropped."
+    }
+  ]
+}
