@@ -32,9 +32,14 @@ export type CSection = {
  * rows of short entries instead of one tall column.
  */
 export function ItemGrid({ items, className }: { items: Item[]; className?: string }) {
+  // Sentence-length point bodies set three across run about 38 characters a
+  // line; cap those grids at two columns so prose keeps a readable measure.
+  const columns = pointColumns(items.length);
+  const longBodies = items.some((item) => (item.body ?? "").length > 140);
+  const data = String(columns === 3 && longBodies ? 2 : columns);
   return (
     <div className="ss-set">
-      <ul className={className ? `ss-points ${className}` : "ss-points"} data-columns={String(pointColumns(items.length))}>
+      <ul className={className ? `ss-points ${className}` : "ss-points"} data-columns={data}>
         {items.map((item, i) => (
           <li key={item.title ?? i} className="ss-point">
             {item.title ? <h3 className="ss-point-title">{item.title}</h3> : null}

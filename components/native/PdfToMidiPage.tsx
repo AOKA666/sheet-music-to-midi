@@ -18,6 +18,8 @@ type PdfToMidiContent = {
   ctas?: { label?: string; href?: string; primary?: boolean }[];
   sections?: CSection[];
   faq?: { question: string; answer: string }[];
+  closingTitle?: string;
+  closingLead?: string;
 };
 
 export function PdfToMidiPage({
@@ -64,7 +66,7 @@ export function PdfToMidiPage({
         </Section>
       ) : null}
 
-      <Section id="convert-your-pdf" className="ss-closing">
+      <Section id="convert-your-pdf" className="ss-closing" title={c.closingTitle} lead={c.closingLead}>
         {route.lastModified && (
           <small>
             Last updated <time dateTime={route.lastModified}>{route.lastModified}</time>
