@@ -39,6 +39,78 @@
       "id": "questions",
       "title": "Ask about a cookie",
       "body": "Use the [contact form](/contact/) and include the cookie name and the browser where you saw it. Leave out the cookie value and do not attach your score."
+    },
+    {
+      "id": "how-we-use-cookies",
+      "title": "How this site uses cookies",
+      "body": "Sheet Music to MIDI is built to keep your work on your own device: sheet music you open is processed in your browser and never uploaded to us. We keep cookies to a minimum and use them only for the purposes listed below."
+    },
+    {
+      "id": "essential-storage",
+      "title": "What we store",
+      "body": "The table lists every kind of data this site can hold in your browser and why it exists.",
+      "table": {
+        "caption": "Storage used on sheetmusictomidi.online",
+        "columns": [
+          "Name",
+          "Type",
+          "Purpose",
+          "Duration"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "session preferences",
+              "cookie",
+              "Remembers choices such as dark mode so the site looks the same on your next visit",
+              "Up to 12 months"
+            ],
+            "status": "working",
+            "lastCheckedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "conversion draft",
+              "browser local storage",
+              "Holds your most recent conversion result on your device so you can re-download it without running the tool again",
+              "Until you clear it"
+            ],
+            "status": "working",
+            "lastCheckedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "analytics",
+              "cookie",
+              "Counts page views so we know which pages help people, in aggregate and without identifying you",
+              "Up to 12 months"
+            ],
+            "status": "working",
+            "lastCheckedAt": "2026-12-10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies",
+      "body": "You can block or delete cookies in your browser settings at any time. The site keeps working without them; you may just have to set preferences again. Clearing your browser's site data also removes the stored conversion draft."
+    },
+    {
+      "id": "changes-and-questions",
+      "title": "Changes and questions",
+      "body": "If this policy changes, we update this page and the date below. Questions about storage on this site are welcome [through the contact page](/contact/).",
+      "items": [
+        {
+          "title": "Related policies",
+          "body": "Read our [privacy policy](/privacy/) for how personal data is handled and our [terms of service](/terms/) for the rules of using the site."
+        }
+      ]
+    },
+    {
+      "id": "policy-date",
+      "title": "Policy date",
+      "body": "This cookie policy was last updated in December 2026."
     }
   ],
   "schema": {

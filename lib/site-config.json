@@ -222,7 +222,7 @@
       "description": "Convert sheet music PDF to MIDI online. Optical music recognition reads printed staff notation in your browser, then you download the MIDI file.",
       "index": true,
       "navLabel": "PDF to MIDI",
-      "lastModified": "2026-12-16",
+      "lastModified": "2026-12-15",
       "canonical": "/pdf-to-midi-converter/"
     },
     {

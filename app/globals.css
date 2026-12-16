@@ -472,6 +472,10 @@ main > .ss-section > .ss-container {
 .ss-table tbody th {
   font-weight: 600;
   color: var(--text);
+  /* The row's label keeps a readable column: the value columns beside it never
+     squeeze it to a sliver of wrapped words. The kit's .ss-scroll box scrolls
+     the table on a narrow screen, so this only widens the label column. */
+  min-inline-size: min(10rem, 45vw);
 }
 
 .ss-table tbody tr + tr th,

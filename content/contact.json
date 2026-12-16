@@ -24,6 +24,30 @@
       "id": "reply",
       "title": "What to expect",
       "body": "The owner reviews messages sent through the form; there is no fixed response time. For a question about a charge, see [billing inquiries](/refund/). The site cannot repair a score or obtain permission to use it for you."
+    },
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Three kinds of message reach the owner of this site.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "If a page of music came out with notes in the wrong places, include which page you gave the tool and what you expected to hear. That is what makes a wrong result traceable."
+        },
+        {
+          "title": "A missing feature or a question",
+          "body": "Requests for file formats, handling of unusual scores, or anything the tool will not read are all welcome, even when the answer is no."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "If you believe your data was stored somewhere it should not have been, say so and it will be investigated. See the [privacy policy](/privacy/) for what the site does and does not keep."
+        }
+      ]
+    },
+    {
+      "id": "what-this-site-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Two jobs sit outside what this tool does, so writing about them will not change the answer: turning a recording into notes, and turning a MIDI file into sheet music. Both go in the opposite direction to what the reader does. For the tool itself, start at the [home page](/)."
     }
   ],
   "schema": {

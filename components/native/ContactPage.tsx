@@ -20,7 +20,14 @@ type ContactContent = {
   sections?: CSection[];
 };
 
-const PLACED = ["conversion", "corrections", "reply", "privacy-requests"];
+const PLACED = [
+  "conversion",
+  "what-to-write",
+  "corrections",
+  "what-this-site-cannot-help-with",
+  "reply",
+  "privacy-requests",
+];
 
 function SectionBlock({
   section,
@@ -73,7 +80,11 @@ export function ContactPage({
       <div className="ss-contact-layout">
         <div className="ss-contact-prose">
           {byId.has("conversion") ? <SectionBlock section={byId.get("conversion")} lead /> : null}
+          {byId.has("what-to-write") ? <SectionBlock section={byId.get("what-to-write")} /> : null}
           {byId.has("corrections") ? <SectionBlock section={byId.get("corrections")} /> : null}
+          {byId.has("what-this-site-cannot-help-with") ? (
+            <SectionBlock section={byId.get("what-this-site-cannot-help-with")} />
+          ) : null}
           {byId.has("reply") ? <SectionBlock section={byId.get("reply")} /> : null}
           {rest.map((section) => (
             <SectionBlock key={section.id} section={section} />

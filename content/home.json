@@ -233,7 +233,7 @@
       "steps": [
         {
           "title": "Choose your score",
-          "body": "Drop a PDF or a photo of printed music into the converter."
+          "body": "Open the score you prepared in the converter at the top of this page."
         },
         {
           "title": "Read and listen",
@@ -259,7 +259,7 @@
     },
     {
       "question": "Is my PDF sharp enough?",
-      "answer": "Open your PDF at a high zoom level before you convert it. If stems and beams blur together when you enlarge, work from a clearer copy rather than stretching the same scan."
+      "answer": "Check it at a high zoom level first. Crisp noteheads and unbroken staff lines mean a clean read; soft edges and broken lines mean the reader will guess, so scan or source a cleaner copy before you convert."
     },
     {
       "id": "review",
@@ -316,7 +316,7 @@
             "name": "Is my PDF sharp enough?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Open your PDF at a high zoom level before you convert it. If stems and beams blur together when you enlarge, work from a clearer copy rather than stretching the same scan."
+              "text": "Check it at a high zoom level first. Crisp noteheads and unbroken staff lines mean a clean read; soft edges and broken lines mean the reader will guess, so scan or source a cleaner copy before you convert."
             }
           },
           {
