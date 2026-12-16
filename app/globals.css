@@ -463,6 +463,14 @@ main > .ss-section > .ss-container {
   overflow-wrap: anywhere;
 }
 
+/* Inside the kit's .ss-scroll box the table scrolls instead of squeezing:
+   every column keeps a readable minimum width and the box carries the
+   overflow, so no value cell is squeezed below the width of its words. */
+.ss-scroll > .ss-table th,
+.ss-scroll > .ss-table td {
+  min-inline-size: 10rem;
+}
+
 .ss-table thead th {
   background: var(--surface-alt);
   color: var(--text);
