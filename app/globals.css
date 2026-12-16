@@ -976,8 +976,9 @@ main > .ss-section > .ss-container {
 /* ── Contact ────────────────────────────────────────────────────────────── */
 /* The form is the page's action surface: beside the reading on a desktop (the
    reading wider, seven of twelve columns), ahead of it on a phone, where most
-   visitors arrive straight from a failed conversion. The reading column
-   carries the page's four sections, so the two columns finish together. */
+   visitors arrive straight from a failed conversion. The form column carries
+   the card and the "What to expect" section, so the two columns finish
+   together. */
 .ss-contact-layout {
   inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
   margin-inline: auto;

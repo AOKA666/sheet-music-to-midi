@@ -1,8 +1,8 @@
 // Contact: the message form is the page's action surface. On a desktop it
-// sits beside the reading (what to send, named by the approved sections); on
-// a phone it leads, because most visitors arrive straight from a failed
-// conversion. The reading column carries all four sections, so the two
-// columns finish together and neither is left half empty.
+// sits beside the reading, and its column carries the "What to expect"
+// section below the card, so the two columns finish together and neither is
+// left half empty. On a phone the form leads, because most visitors arrive
+// straight from a failed conversion.
 
 import { Section } from "../Layout";
 import type { PageContent } from "../../lib/content";
@@ -85,7 +85,6 @@ export function ContactPage({
           {byId.has("what-this-site-cannot-help-with") ? (
             <SectionBlock section={byId.get("what-this-site-cannot-help-with")} />
           ) : null}
-          {byId.has("reply") ? <SectionBlock section={byId.get("reply")} /> : null}
           {rest.map((section) => (
             <SectionBlock key={section.id} section={section} />
           ))}
@@ -98,6 +97,7 @@ export function ContactPage({
           <div className="ss-contact-card">
             <ContactForm t={t} />
           </div>
+          {byId.has("reply") ? <SectionBlock section={byId.get("reply")} /> : null}
         </div>
       </div>
 
