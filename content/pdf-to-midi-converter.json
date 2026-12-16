@@ -2,7 +2,7 @@
   "title": "PDF to MIDI Converter — Turn Sheet Music PDFs into MIDI",
   "description": "Convert sheet music PDF to MIDI online. Optical music recognition reads the printed staff notation in your browser, then you download the MIDI file.",
   "h1": "PDF to MIDI Converter",
-  "heroText": "Drop a sheet music PDF into the converter below and get a playable MIDI file. Optical music recognition reads the printed staff notation page by page, and recognition runs entirely in your browser — the PDF never uploads. Once the draft is ready you can listen against the original, fix the flagged measures, and download the .mid from the same page.",
+  "heroText": "To convert PDF to MIDI, choose a printed score in the converter at the top of this page. Recognition runs in your browser without uploading the PDF. Listen to the draft against the original before downloading the .mid file.",
   "ctas": [
     {
       "label": "Convert a PDF now",
@@ -23,8 +23,8 @@
       "body": "The whole conversion from PDF score to MIDI happens on this page: nothing to install, nowhere else to go.",
       "items": [
         {
-          "title": "Open this page",
-          "body": "The converter is already set up for PDF input, so you can start dropping your score straight away."
+          "title": "Check the notation",
+          "body": "Look for clear noteheads on five-line staves. A lyrics sheet with chord names alone does not show the melody or its rhythm."
         },
         {
           "title": "Drop your sheet music PDF",
@@ -83,7 +83,11 @@
       ],
       "table": {
         "caption": "Programs that open a .mid file",
-        "columns": ["What you want to do", "Open it in", "What you get"],
+        "columns": [
+          "What you want to do",
+          "Open it in",
+          "What you get"
+        ],
         "rows": [
           {
             "cells": [
@@ -153,7 +157,11 @@
       "body": "The converter ships with its own demo score, so you can watch a full PDF to MIDI sheet music conversion before risking one of your own files. It is an original exercise released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) — no copyright attaches to it, so you are free to reuse, edit and redistribute anything you make from it.",
       "table": {
         "caption": "What a good draft passes, item by item",
-        "columns": ["Check", "How", "What passes"],
+        "columns": [
+          "Check",
+          "How",
+          "What passes"
+        ],
         "rows": [
           {
             "cells": [
@@ -206,7 +214,9 @@
     },
     {
       "id": "photo-input",
-      "anchorIds": ["same-converter"],
+      "anchorIds": [
+        "same-converter"
+      ],
       "title": "Have a photo, not a PDF? Use the home converter",
       "body": "The same converter also reads photographs of sheet music. If your piece exists only on paper or as a phone photo, the homepage converter takes images directly — the recognition, the draft checking and the download are the same conversion from there.",
       "items": [
