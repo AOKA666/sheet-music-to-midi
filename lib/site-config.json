@@ -235,6 +235,17 @@
       "navLabel": "Sheet Music Maker Guide",
       "lastModified": "2026-12-15",
       "canonical": "/sheet-music-maker/"
+    },
+    {
+      "path": "/best-sheet-music-to-midi-converters/",
+      "contentKey": "best-sheet-music-to-midi-converters",
+      "role": "guide",
+      "title": "Best Sheet Music to MIDI Converters — What to Compare, Honestly",
+      "description": "An honest comparison of sheet music to MIDI converters: accuracy on printed and handwritten scores, input and export formats, privacy, free allowance and price — and where this site's in-browser photo and PDF converter fits.",
+      "index": true,
+      "navLabel": "Best Converters",
+      "lastModified": "2026-12-17",
+      "canonical": "/best-sheet-music-to-midi-converters/"
     }
   ],
   "nav": [
@@ -247,15 +258,25 @@
       "href": "/pdf-to-midi-converter/"
     },
     {
-      "label": "Sheet Music Maker Guide",
-      "href": "/sheet-music-maker/"
-    },
-    {
       "label": "Contact",
       "href": "/contact/"
     }
   ],
-  "navGroups": [],
+  "navGroups": [
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "Sheet Music Maker",
+          "href": "/sheet-music-maker/"
+        },
+        {
+          "label": "Best Converters",
+          "href": "/best-sheet-music-to-midi-converters/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
     "background": "#e3e4e0",
@@ -970,6 +991,19 @@
         {
           "label": "Service Availability",
           "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Sheet Music Maker",
+          "href": "/sheet-music-maker/"
+        },
+        {
+          "label": "Best Converters",
+          "href": "/best-sheet-music-to-midi-converters/"
         }
       ]
     },

@@ -1,0 +1,178 @@
+{
+  "title": "Best Sheet Music to MIDI Converters — What to Compare, Honestly",
+  "description": "An honest comparison of sheet music to MIDI converters: accuracy on printed and handwritten scores, input and export formats, privacy, free allowance and price — and where this site's in-browser photo and PDF converter fits.",
+  "h1": "Best Sheet Music to MIDI Converters: What Actually Matters",
+  "heroText": "There is no single best sheet music to MIDI converter — the right one depends on what you hold (a phone photo, a PDF, a MIDI file) and what you need back (a playable MIDI draft, or editable, print-ready notation). This page gives you the criteria worth comparing, an honest table of where each category of converter stands, and a plain statement of what this site's own converter does and does not do.",
+  "ctas": [
+    {
+      "label": "Convert a photo or PDF to MIDI",
+      "href": "/#converter",
+      "primary": true
+    },
+    {
+      "label": "About the PDF to MIDI converter",
+      "href": "/pdf-to-midi-converter/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-best-means",
+      "title": "What \"best\" means for a sheet music to MIDI converter",
+      "body": "Comparing converters by marketing claims gets you nowhere. Compare them on six things you can actually check, and weigh them by the job you need done:",
+      "items": [
+        {
+          "title": "Recognition accuracy: printed vs handwritten",
+          "body": "This is the whole product. Printed, cleanly engraved scores are what optical music recognition handles best; handwritten manuscripts are far harder, and every tool's accuracy drops on them. Ask what happens where the tool is unsure — a converter that flags uncertain measures is worth more than one that silently guesses."
+        },
+        {
+          "title": "Input formats: photo, PDF, MusicXML",
+          "body": "What can you actually feed it? Some converters take only PDF uploads; others accept a phone photo of a page; some import MusicXML files that another program already exported. Match the input to what you have in hand — for most people that is a photo or a PDF of an existing score."
+        },
+        {
+          "title": "Export formats: MIDI, MusicXML",
+          "body": "A MIDI file plays back in players, DAWs and notation programs; a MusicXML file carries more notation detail into editors. If your next step is editing in notation software, MusicXML or a well-formed MIDI matters; if you just want to hear the piece, MIDI is enough."
+        },
+        {
+          "title": "Privacy handling",
+          "body": "Upload-based converters send your file to a server; in-browser converters read it on your own device. Neither is wrong, but your score may be unpublished or copyrighted material — check which model a converter uses before you hand it a page."
+        },
+        {
+          "title": "Free allowance and price",
+          "body": "Some tools are free with an account, some cap pages or conversions per day, some charge a subscription or a license. Read what the free tier actually includes before you build a workflow on it — a tool that converts one page free is a demo, not a tool. This site's converter is free with no account at all."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "An honest comparison: where each category stands",
+      "body": "Four categories cover the field: converters that run in the browser on your own device (this site's model), pure online converters where you upload a file, desktop notation software with score-reading built in, and dedicated OCR-based services. The table describes the categories typically — individual products vary, and this site's row states its own facts.",
+      "table": {
+        "columns": [
+          "What to compare",
+          "This site (in-browser converter)",
+          "Typical pure online converter",
+          "Typical desktop notation software",
+          "Typical OCR-based service"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What it takes in",
+              "A photo or PDF of printed sheet music; no MusicXML or MIDI import",
+              "Uploaded PDFs or images; some also take MusicXML or audio",
+              "Manual entry, MIDI and MusicXML imports, plus scanning printed scores",
+              "Uploaded PDFs and scans; some advertise handwriting recognition"
+            ]
+          },
+          {
+            "cells": [
+              "What it gives back",
+              "A playable MIDI draft and a standard .mid download",
+              "MIDI, often MusicXML as well",
+              "Editable, print-ready notation; exports PDF, MusicXML and MIDI",
+              "MusicXML or MIDI, aimed at notation software"
+            ]
+          },
+          {
+            "cells": [
+              "Privacy",
+              "Recognition runs in your browser; the file never leaves your device",
+              "Your file is uploaded to their server — read the privacy policy",
+              "Everything stays on your computer",
+              "Your file is uploaded for recognition on their servers"
+            ]
+          },
+          {
+            "cells": [
+              "Free allowance and cost",
+              "Free, no account or sign-up, no conversion cap to pay past",
+              "Free tiers commonly cap pages or conversions; paid plans beyond",
+              "Free options exist alongside paid licenses or subscriptions",
+              "Usually trials, subscriptions or per-page pricing"
+            ]
+          },
+          {
+            "cells": [
+              "Reverse direction: MIDI to sheet music",
+              "Not offered — out of scope by design",
+              "Some do both directions, some one",
+              "Yes, through MIDI import",
+              "Rarely the focus"
+            ]
+          },
+          {
+            "cells": [
+              "Where it wins",
+              "Holding paper or a PDF and wanting a private, free, playable draft fast",
+              "Quick one-off conversions where uploading the file is acceptable",
+              "Producing final, editable, engraved notation you will print",
+              "Dense or complex scores where a MusicXML draft to correct is the goal"
+            ]
+          }
+        ],
+        "caption": "Categories are described typically; no tool wins every column. This site's column states its own capability, including what it does not do."
+      }
+    },
+    {
+      "id": "when-each-fits",
+      "title": "When each type fits the job",
+      "body": "Pick by your starting point and your finish line, not by feature lists:",
+      "items": [
+        {
+          "title": "You hold paper or a PDF and want MIDI",
+          "body": "An in-browser converter fits: no upload, no account, and you get a playable draft and a .mid file you can check against the original page. That is exactly the job this site does."
+        },
+        {
+          "title": "You want editable, print-ready notation",
+          "body": "Desktop notation software fits — it is the only category whose output is engraved notation. Convert the printed score to MIDI or MusicXML first, then import and edit it there; the conversion still has to come from somewhere."
+        },
+        {
+          "title": "You need MusicXML output or handwriting read",
+          "body": "An OCR-based service is the likely fit, at the cost of uploading your file and usually paying. Take the draft it returns into your notation software and correct it there."
+        },
+        {
+          "title": "You already have a MIDI and want a score",
+          "body": "No sheet music to MIDI converter helps — that is the reverse direction. Your notation program's MIDI import is the tool for that job, as our [sheet music maker guide](/sheet-music-maker/) explains."
+        }
+      ]
+    },
+    {
+      "id": "what-this-site-does",
+      "title": "What this site's converter does — and does not do",
+      "body": "Honest comparison includes the home team's limits. This site's converter does one thing: it reads printed staff notation from a photo or PDF in your browser and hands you a MIDI draft. The facts, both ways:",
+      "items": [
+        {
+          "title": "What it does",
+          "body": "Reads printed notation from a score photo or sheet music PDF on your own device, plays the draft back beside the original page, flags the measures where recognition was uncertain, and gives you a standard .mid download — free, with no account."
+        },
+        {
+          "title": "What it does not do",
+          "body": "It does not create sheet music from MIDI files, it does not read handwritten manuscripts, and it does not export MusicXML — MIDI only. If you need those, the comparison above points you at the categories that do."
+        },
+        {
+          "title": "Where the draft still needs you",
+          "body": "No recognition, here or anywhere, replaces checking. Play the draft against the original score, start with the flagged measures, and correct in your own software before you rely on the result."
+        }
+      ]
+    },
+    {
+      "id": "try-it",
+      "title": "Try the converter on your own score",
+      "body": "The best test of any converter is your own page. [Open the converter](/) at the top of this site, drop in a photo or PDF of a printed score, and hear the draft beside the original before you download the MIDI. If your page is a PDF specifically, the [PDF to MIDI converter](/pdf-to-midi-converter/) page covers that input in detail; if your plan is to edit the result into clean notation afterwards, the [sheet music maker guide](/sheet-music-maker/) picks up where the conversion ends."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the best free sheet music to MIDI converter?",
+      "answer": "The honest answer: the one whose input, output and privacy model match your job. If you hold a photo or PDF of a printed score and want a free, private MIDI draft with no account, this site's in-browser converter does exactly that. If you need editable notation or MusicXML output instead, the comparison table above shows which category to reach for."
+    },
+    {
+      "question": "Can any converter read handwritten sheet music?",
+      "answer": "Handwritten manuscripts are much harder than printed notation, and every converter's accuracy drops on them. Some OCR-based services advertise handwriting recognition; this site's converter does not read handwriting at all — printed staff notation only. Whatever you use, expect to check the draft against the original measure by measure."
+    },
+    {
+      "question": "Can a converter turn MIDI back into sheet music?",
+      "answer": "That is the reverse direction, and this site deliberately does not do it. Notation software imports MIDI and lays it out as editable notation, which is the right tool for that job — see our sheet music maker guide for the workflow."
+    }
+  ]
+}

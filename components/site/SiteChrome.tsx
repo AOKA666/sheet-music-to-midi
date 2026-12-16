@@ -48,6 +48,7 @@ export function SiteHeader({
 }) {
   const t = uiStringsFor(config.language);
   const nav = config.nav ?? [];
+  const firstNavGroup = (config.navGroups ?? [])[0];
   const pathname = usePathname();
   const here = pathname || currentPath || "/";
   const brand: ReactNode = (
@@ -66,6 +67,16 @@ export function SiteHeader({
       <Header
         brand={brand}
         links={nav.map((link) => navLink(link.label, link.href, here))}
+        group={
+          firstNavGroup
+            ? {
+                label: firstNavGroup.label,
+                links: firstNavGroup.items.map((item) =>
+                  navLink(item.label, item.href, here)
+                ),
+              }
+            : undefined
+        }
         menuLabel={t.openMenu}
       />
     </div>
