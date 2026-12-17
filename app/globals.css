@@ -355,6 +355,21 @@ main > .ss-section > .ss-container {
   color: var(--text-muted);
 }
 
+/* A section that puts an aside beside its prose shares the page between the
+   two columns, so the prose column is the measure's share of it, not the
+   measure on its own: the lead fills the column it is given, and the aside
+   keeps a width a table can be read in. Without this the prose stopped short
+   of its column and the aside was squeezed to a sliver, leaving an empty
+   half of the page beside the text. */
+.ss-section:has(.ss-body[data-aside]) .ss-flow > .ss-lead {
+  max-inline-size: none;
+}
+.ss-section:has(.ss-body[data-aside]) .ss-body[data-aside] > :last-child {
+  flex-basis: 26rem;
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+
 .ss-points {
   gap: var(--space-s);
 }
