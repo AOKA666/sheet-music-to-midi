@@ -1736,6 +1736,47 @@ select.ss-field-control {
   color: var(--on-accent);
 }
 
+/* The trust line under the export control, and the one-time feedback invite
+   shown once per session after a successful read. */
+.ss-trust-line {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.ss-trust-line a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.ss-feedback {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  padding: var(--space-s-m);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.ss-feedback-text {
+  margin: 0;
+  font-weight: 600;
+}
+
+.ss-feedback-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.ss-feedback-link {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .ss-empty {
   display: flex;
   flex-direction: column;
