@@ -41,7 +41,11 @@ export function HomePage({
   const language = (config as unknown as { language?: string }).language ?? "en";
   const t = uiStringsFor(language);
   const sections = c.sections ?? [];
-  const usage = sections.filter(section => section.id === "how-to");
+  // The record's answer-first sections: the rewritten how-to plus the worked
+  // example, the two misreads, the demo walk-through and whole-book PDFs,
+  // kept contiguous after the figure, in the owner's order.
+  const afterFigure = ["how-to", "worked-example", "two-misreads", "check-demo", "whole-books"];
+  const usage = sections.filter(section => afterFigure.includes(section.id));
   const closing = sections.find(section => section.id === "return");
   const faq = c.faq ?? [];
   const overview = sections.filter(section => !usage.includes(section) && section !== closing)
