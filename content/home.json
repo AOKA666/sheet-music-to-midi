@@ -413,11 +413,11 @@
     },
     {
       "question": "How do I check that both piano parts line up?",
-      "answer": "Solo each hand with the “Listen to” control — Melody, then Bass — then play both together. If a lower note sounds later than the chord it belongs to, that beat is where the two staves disagree; click the note in the roll to see where it landed."
+      "answer": "Solo each hand with the “Listen to” control — Melody, then Bass — then play both together, and click a note in the roll to see where it landed. The check that catches a mismatch is in the [review steps](#review) above."
     },
     {
       "question": "Which bars should I review first?",
-      "answer": "The bars the reader marked in crimson — those are the measures it was unsure about. Then listen across a tempo marking or a key change: the first note after a change can expose a mistake a steady passage hides."
+      "answer": "The bars the reader marked in crimson — those are the measures it was unsure about. The [review steps](#review) above say which of those bars to listen across first."
     },
     {
       "question": "Do I need an account?",
@@ -477,7 +477,7 @@
             "name": "How do I check that both piano parts line up?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Solo each hand with the “Listen to” control — Melody, then Bass — then play both together. If a lower note sounds later than the chord it belongs to, that beat is where the two staves disagree; click the note in the roll to see where it landed."
+              "text": "Solo each hand with the “Listen to” control — Melody, then Bass — then play both together, and click a note in the roll to see where it landed. The check that catches a mismatch is in the review steps above."
             }
           },
           {
@@ -485,7 +485,7 @@
             "name": "Which bars should I review first?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The bars the reader marked in crimson — those are the measures it was unsure about. Then listen across a tempo marking or a key change: the first note after a change can expose a mistake a steady passage hides."
+              "text": "The bars the reader marked in crimson — those are the measures it was unsure about. The review steps above say which of those bars to listen across first."
             }
           },
           {
