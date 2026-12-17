@@ -106,7 +106,7 @@
         },
         {
           "title": "Mark what you heard",
-          "body": "Click a suspect note in the roll to select it — the editor names its bar, beat and pitch, ready to fix on the spot."
+          "body": "Click a suspect note in the roll to leave it marked — the spot is easy to find again once both hands play together."
         }
       ]
     },
@@ -354,11 +354,11 @@
       "items": [
         {
           "title": "A pitch a step off",
-          "body": "A note on a ledger line, far from the staff, can be read a staff position from the truth — the page has an E, the draft sounds a D or an F. Click the note in the roll: the editor names its bar, beat and pitch. “Up a semitone” or “Down a semitone” moves it until it matches the page."
+          "body": "A note on a ledger line, far from the staff, can be read a staff position from the truth — the page has an E, the draft sounds a D or an F. The select-and-nudge fix in the editing steps above puts it back where the page has it."
         },
         {
           "title": "A note the reader invented",
-          "body": "A slur or a dynamic curve over the staff can be taken for a ledger line, adding one stray high note that is not on the page at all. Click it and press Delete, then drag the playback position back a bar and replay — the fix should sit in context."
+          "body": "A slur or a dynamic curve over the staff can be taken for a ledger line, adding one stray high note that is not on the page at all. The delete-and-replay check in the editing steps above clears it and confirms the rest of the bar was read straight."
         }
       ]
     },
