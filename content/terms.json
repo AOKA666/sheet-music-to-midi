@@ -29,42 +29,99 @@
     {
       "id": "questions",
       "title": "Questions about these terms",
-      "body": "Use the [contact form](/contact/) to raise a concern. The [privacy policy](/privacy/) describes how the site handles your information."
+      "body": "Raise a concern with the [contact form](/contact/). The [privacy policy](/privacy/) covers how your information is handled.",
+      "table": {
+        "caption": "Where each question is answered",
+        "columns": [
+          "If you want to know",
+          "Read this section"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "May I convert a score of my own?",
+              "What you may do"
+            ]
+          },
+          {
+            "cells": [
+              "What is off-limits?",
+              "What you may not do"
+            ]
+          },
+          {
+            "cells": [
+              "What if I break the terms?",
+              "What happens if you break these terms"
+            ]
+          },
+          {
+            "cells": [
+              "Can I rely on a converted file?",
+              "No warranty on results"
+            ]
+          },
+          {
+            "cells": [
+              "Who answers for a bad conversion?",
+              "Limitation of liability"
+            ]
+          },
+          {
+            "cells": [
+              "Whose rights are these?",
+              "Rights in your scores and in others' names"
+            ]
+          },
+          {
+            "cells": [
+              "Can the terms change?",
+              "Changes to these terms"
+            ]
+          },
+          {
+            "cells": [
+              "Who do I write to?",
+              "Questions about these terms"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "acceptable-use",
       "title": "What you may do",
-      "body": "You may use the tool to convert sheet music you have the right to use, preview the draft, and download the MIDI file for any purpose those rights allow. No account is needed and none exists."
+      "body": "Convert scores you have the right to use, preview the draft, download the MIDI for any purpose those rights allow; no account is needed, and none exists."
     },
     {
       "id": "prohibited-use",
       "title": "What you may not do",
-      "body": "You may not copy scores the tool reads, sell mass-conversion as a service, probe, overload or interfere with the site or its hosting, misrepresent the site as affiliated with any brand it mentions, or use it for any unlawful purpose."
+      "body": "Do not copy scores the tool reads, sell mass conversion as a service, probe, overload or interfere with the site or its hosting, claim affiliation with brands named here, or use it unlawfully."
     },
     {
       "id": "consequences",
       "title": "What happens if you break these terms",
-      "body": "The site's owner may limit, suspend or block your access to the service, in whole or in part, with or without notice, and may take any further measure the law allows. Where an account or payment existed, a subscription could be cancelled without refunding used portions; this site currently has neither, so the practical measure is loss of access."
+      "body": "The owner may limit, suspend or block access, wholly or partly, with or without notice, and take any further measure the law allows. This site has no subscription, so the practical measure is loss of access."
     },
     {
       "id": "warranty",
       "title": "No warranty on results",
-      "body": "The service is provided as is. A converted MIDI file is a draft that can contain wrong notes, missing voices or wrong timing. You check the result before you rely on it, and the site makes no promise about accuracy, availability or fitness for your purpose."
+      "body": "The service is provided as is. A converted MIDI file is a draft: it can hold wrong notes, missing voices or wrong timing, so check it before relying on it. No accuracy, availability or fitness is promised."
     },
     {
       "id": "liability",
       "title": "Limitation of liability",
-      "body": "To the extent the law allows, the site's owner is not liable for any loss or damage that follows from using or being unable to use the service, including from a bad conversion or a lost file."
+      "body": "As far as the law allows, the owner is not liable for loss or damage from using, or failing to use, the service, including a bad conversion or a lost file."
     },
     {
       "id": "rights-and-affiliation",
       "title": "Rights in your scores and in others' names",
-      "body": "You keep all rights in the scores you convert. Brand names mentioned on this site, such as other converters named in comparisons, belong to their owners; this site is independent and is not affiliated with, endorsed or sponsored by any of them."
+      "body": "You keep all rights in the scores you convert. Brand names mentioned here belong to their owners; this site is independent and is not affiliated with, endorsed or sponsored by any of them."
     },
     {
       "id": "changes",
       "title": "Changes to these terms",
-      "body": "These terms may change; the current version on this page is the one that applies to your use."
+      "body": "These terms may change; the version on this page applies to your use."
     }
   ],
   "schema": {

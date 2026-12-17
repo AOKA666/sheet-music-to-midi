@@ -239,7 +239,7 @@
         },
         {
           "title": "Read and listen",
-          "body": "Select “Read the score” and play the draft. Compare the flagged bars with the page."
+          "body": "Play the draft the reader gives you and compare the flagged bars with the page — the [demo steps](#check-demo) below show how, bar by bar."
         },
         {
           "title": "Save the MIDI file",
@@ -252,7 +252,7 @@
       "id": "worked-example",
       "title": "Worked example: the CC0 demo, bar by bar",
       "body": "“Load demo page” draws its own page: an original exercise released under CC0 1.0 (public domain) — twelve bars in C major, 4/4, quarter-note melody on the upper staff, half-note bass on the lower one. Here is the whole page, so you can check the draft bar by bar:",
-      "table": {
+      "aside": {
         "columns": [
           "Bar",
           "Melody (right hand)",
@@ -377,7 +377,7 @@
         },
         {
           "title": "Hear each hand alone",
-          "body": "Set “Listen to” to Melody only, then Bass only — each voice solos while the roll keeps both staves in view."
+          "body": "Set “Listen to” to Melody, then to Bass — each voice is checked on its own, against the printed page."
         },
         {
           "title": "Download the MIDI",
@@ -417,7 +417,7 @@
     },
     {
       "question": "Which bars should I review first?",
-      "answer": "The bars the reader marked in crimson — those are the measures it was unsure about. The [review steps](#review) above say which of those bars to listen across first."
+      "answer": "The [review steps](#review) above say which bars to listen across first: the reader flags the bars it was unsure about, and you start there."
     },
     {
       "question": "Do I need an account?",
@@ -485,7 +485,7 @@
             "name": "Which bars should I review first?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The bars the reader marked in crimson — those are the measures it was unsure about. The review steps above say which of those bars to listen across first."
+              "text": "The review steps above say which bars to listen across first: the reader flags the bars it was unsure about, and you start there."
             }
           },
           {

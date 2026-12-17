@@ -155,7 +155,25 @@
       "id": "worked-example",
       "title": "Worked example: this CC0 exercise score, checked item by item",
       "body": "The converter ships with its own demo score, so you can watch a full PDF to MIDI sheet music conversion before risking one of your own files. It is an original exercise released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) — no copyright attaches to it, so you are free to reuse, edit and redistribute anything you make from it.",
-      "table": {
+      "steps": [
+        {
+          "title": "Load the demo page",
+          "body": "Choose \"Load demo page\" in the converter: one page of about twelve bars, a melody line and a bass line on two staves — small enough to follow, real enough to show recognition handling two parts."
+        },
+        {
+          "title": "Run the conversion",
+          "body": "Start the conversion and the page reads straight through, naming progress as it goes — the tool reports the parts it detects and flags the measures where it was least certain."
+        },
+        {
+          "title": "Check the draft",
+          "body": "Play the MIDI back against the score above it, soloing the melody, then the bass, then both. On the clean demo page the flags are few; on a worn scan they mark exactly where editing should start."
+        },
+        {
+          "title": "Download and reuse",
+          "body": "Download the .mid and open it in any of the programs in the table above. Because the demo score is CC0, nothing stops you rearranging it or sharing the result."
+        }
+      ],
+      "aside": {
         "caption": "What a good draft passes, item by item",
         "columns": [
           "Check",
@@ -192,25 +210,7 @@
             ]
           }
         ]
-      },
-      "steps": [
-        {
-          "title": "Load the demo page",
-          "body": "Choose \"Load demo page\" in the converter: one page of about twelve bars, a melody line and a bass line on two staves — small enough to follow, real enough to show recognition handling two parts."
-        },
-        {
-          "title": "Run the conversion",
-          "body": "Start the conversion and the page reads straight through, naming progress as it goes — the tool reports the parts it detects and flags the measures where it was least certain."
-        },
-        {
-          "title": "Check the draft",
-          "body": "Play the MIDI back against the score above it, soloing the melody, then the bass, then both. On the clean demo page the flags are few; on a worn scan they mark exactly where editing should start."
-        },
-        {
-          "title": "Download and reuse",
-          "body": "Download the .mid and open it in any of the programs in the table above. Because the demo score is CC0, nothing stops you rearranging it or sharing the result."
-        }
-      ]
+      }
     },
     {
       "id": "photo-input",

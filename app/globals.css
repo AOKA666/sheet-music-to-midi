@@ -585,6 +585,31 @@ main > .ss-section > .ss-container {
 .ss-section--prepare .ss-step-body {
   max-inline-size: 58ch;
 }
+/* The remaining step lists kept the default 15rem card grid, which squeezed
+   each body line to about 25 characters. They now share the same wide
+   composition as the other step sections: a column of at least 26rem, with
+   the body measure held at 58 characters. */
+.ss-section--how-it-works .ss-steps,
+.ss-section--check-demo .ss-steps,
+.ss-section--worked-example .ss-steps,
+.ss-section--how-to-convert .ss-steps {
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+  gap: var(--space-m);
+}
+.ss-section--how-it-works .ss-step-body,
+.ss-section--check-demo .ss-step-body,
+.ss-section--worked-example .ss-step-body,
+.ss-section--how-to-convert .ss-step-body {
+  max-inline-size: 58ch;
+}
+.ss-section--how-it-works .ss-step,
+.ss-section--check-demo .ss-step,
+.ss-section--worked-example .ss-step,
+.ss-section--how-to-convert .ss-step {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
 .ss-section--how-to .ss-steps {
   grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
   gap: var(--space-m);
@@ -738,6 +763,28 @@ main > .ss-section > .ss-container {
 
 .ss-legal-section {
   scroll-margin-block-start: var(--space-xl);
+}
+
+/* The closing clauses of a legal page are short, independent statements.
+   Stacked one per row they ran well past a screen and a half of prose with
+   nothing to look at. They now sit in a two-column grid, so the run reads
+   as a compact set of clauses beside the index instead of a long column. */
+.ss-legal-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  align-content: start;
+  gap: var(--space-m) var(--space-l);
+}
+
+.ss-legal-body > .ss-legal-section:has(.ss-table),
+.ss-legal-body > .ss-legal-section:has(.ss-scroll) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 700px) {
+  .ss-legal-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .ss-legal-title {

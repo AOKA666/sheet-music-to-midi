@@ -62,6 +62,9 @@ export type PageSection = {
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
+  /** A short table drawn beside the prose, so a long section never leaves an
+   *  empty half of the page. Rendered by the layout kit's own aside slot. */
+  aside?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
 };
 
@@ -186,6 +189,9 @@ export function sanitizePageContent(page: PageContent): PageContent {
       table: section.table
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,
+      aside: section.aside
+        ? { ...section.aside, caption: section.aside.caption ? sanitizeHeading(section.aside.caption) : section.aside.caption }
+        : section.aside,
     })),
     faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
   };
