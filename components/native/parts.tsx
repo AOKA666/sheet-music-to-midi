@@ -24,6 +24,9 @@ export type CSection = {
   items?: Item[];
   steps?: Step[];
   table?: CopyTable;
+  /** A short table drawn beside the prose, so a long section never leaves an
+   *  empty half of the page. Rendered by the layout kit's own aside slot. */
+  aside?: CopyTable;
 };
 
 /**
@@ -177,6 +180,7 @@ export function ContentSections({
           title={section.title}
           band={(bandFrom + index) % 2 === 1}
           className={`ss-section--${section.id}`}
+          aside={section.aside ? <CopyTable table={section.aside} /> : undefined}
         >
           {(section.anchorIds ?? []).map((anchorId) => (
             // Anchors the site's own links target when the section that carries

@@ -59,7 +59,7 @@ export function SheetMusicMakerPage({
             <a
               key={cta.href ?? i}
               className={cta.primary || i === 0 ? "ss-primary" : "ss-secondary"}
-              href={cta.href ?? "/pdf-to-midi-converter/"}
+              href={cta.href ?? "/#converter"}
             >
               {cta.label}
             </a>
