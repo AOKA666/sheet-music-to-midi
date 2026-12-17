@@ -350,17 +350,41 @@
     {
       "id": "two-misreads",
       "title": "The two misreads — and the fix",
-      "body": "Two misreads come up again and again on a page like the demo, and both are fixed without leaving the converter:",
+      "body": "Two misreads come up again and again on a page like the demo, and both are fixed without leaving the converter.",
       "items": [
         {
           "title": "A pitch a step off",
-          "body": "A note on a ledger line, far from the staff, can be read a staff position from the truth — the page has an E, the draft sounds a D or an F. The select-and-nudge fix in the editing steps above puts it back where the page has it."
+          "body": "A note on a ledger line, far from the staff, can be read a staff position from the truth — the page has an E, the draft sounds a D or an F."
         },
         {
           "title": "A note the reader invented",
-          "body": "A slur or a dynamic curve over the staff can be taken for a ledger line, adding one stray high note that is not on the page at all. The delete-and-replay check in the editing steps above clears it and confirms the rest of the bar was read straight."
+          "body": "A slur or a dynamic curve over the staff can be taken for a ledger line, adding one stray high note that is not on the page at all."
         }
-      ]
+      ],
+      "aside": {
+        "caption": "The two misreads, and the fix for each",
+        "columns": [
+          "Misread",
+          "What it sounds like",
+          "The fix"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A pitch a step off",
+              "The page has an E, the draft sounds a D or an F",
+              "Select and nudge the note back to where the page has it"
+            ]
+          },
+          {
+            "cells": [
+              "A note the reader invented",
+              "One stray high note that is not on the page at all",
+              "Delete it, replay, and confirm the rest of the bar was read straight"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "check-demo",
@@ -377,7 +401,7 @@
         },
         {
           "title": "Hear each hand alone",
-          "body": "Set “Listen to” to Melody, then to Bass — each voice is checked on its own, against the printed page."
+          "body": "Use the “Listen to” control, then compare what you hear against the printed page."
         },
         {
           "title": "Download the MIDI",
