@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import {
   decodeSource,
@@ -50,6 +51,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   const [audioBlocked, setAudioBlocked] = useState(false);
   const [over, setOver] = useState(false);
   const [pageCut, setPageCut] = useState<{ read: number; total: number } | null>(null);
+  const [feedback, setFeedback] = useState(false);
 
   const fileInput = useRef<HTMLInputElement | null>(null);
   const tempoInput = useRef<HTMLInputElement | null>(null);
@@ -93,6 +95,21 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }, [phase]);
+
+  // Trust experiment: after a successful conversion, invite feedback once per
+  // visitor session. Marks the session first, so it never asks twice, and
+  // adds no analytics event of its own.
+  useEffect(() => {
+    if (phase !== "ready" || !draft || notes.length === 0) return;
+    let seen = true;
+    try {
+      seen = sessionStorage.getItem("exp-2026-12-17-trust-feedback") === "1";
+      if (!seen) sessionStorage.setItem("exp-2026-12-17-trust-feedback", "1");
+    } catch {
+      seen = true; // storage unavailable: stay quiet rather than nag
+    }
+    if (!seen) setFeedback(true);
+  }, [phase, draft, notes.length]);
 
   const absSeconds = useCallback(
     (note: ScoreNote, bpm: number) => ((note.bar * beatsPerBar + note.start) * 60) / Math.max(20, bpm),
@@ -641,6 +658,25 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                       {t.exportMidi}
                     </button>
                   </div>
+
+                  <p className="ss-trust-line">
+                    {t.trustLine}
+                    <Link href="/refund/">{t.trustLink}</Link>.
+                  </p>
+
+                  {feedback ? (
+                    <div className="ss-feedback" role="status">
+                      <p className="ss-feedback-text">{t.feedbackInvite}</p>
+                      <div className="ss-feedback-actions">
+                        <Link className="ss-feedback-link" href="/contact/">
+                          {t.feedbackInviteCta}
+                        </Link>
+                        <button type="button" className="ss-demo" onClick={() => setFeedback(false)}>
+                          {t.feedbackDismiss}
+                        </button>
+                      </div>
+                    </div>
+                  ) : null}
 
                   <p className="ss-flagged" data-transport-state>
                     {playing ? t.transportPlaying : t.transportReady}

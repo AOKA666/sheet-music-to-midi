@@ -66,6 +66,11 @@ const primary = {
   transportPlaying: "Playing the draft",
   exportMidi: "Download MIDI",
   exportMidiShort: "Download MIDI",
+  trustLine: "If a conversion ever fails to do what our terms promise, the unused part is refunded — see our ",
+  trustLink: "14-day policy",
+  feedbackInvite: "Did the draft sound right?",
+  feedbackInviteCta: "Tell us which bar was off",
+  feedbackDismiss: "Dismiss",
   exportEmptyHint:
     "There is nothing to download yet, because no notes were found. A PDF with a text layer or a sharp photo of the printed page reads best — or open the demo score to see what a finished reading gives you.",
   exportEmptyMidi: "Download the empty MIDI",
