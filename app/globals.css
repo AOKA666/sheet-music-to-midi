@@ -2300,3 +2300,99 @@ select.ss-field-control {
   text-align: center;
 }
 
+
+/* --- Score reader: whole-zone file input, live progress, kept result --- */
+
+/* The file input covers the whole drop area, so a click anywhere in the
+   zone (including the pill) opens the picker. It stays in the tab order,
+   so the keyboard path is unchanged. */
+.ss-drop { position: relative; }
+.ss-drop .ss-file-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+.ss-drop .ss-file-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+.ss-drop > *:not(.ss-file-input) { position: relative; z-index: 1; }
+
+/* Indeterminate bar: the file is being opened and read, its length unknown. */
+.ss-bar.is-indeterminate { overflow: hidden; }
+.ss-bar.is-indeterminate .ss-bar-fill {
+  width: 35% !important;
+  animation: ss-bar-slide 1.4s ease-in-out infinite;
+}
+@keyframes ss-bar-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(320%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-bar.is-indeterminate .ss-bar-fill { animation: none; width: 100% !important; }
+}
+
+/* The step list under the bar: what the reader is doing right now. */
+.ss-steps-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ss-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.ss-step-mark {
+  flex: 0 0 1.1em;
+  text-align: center;
+  font-size: 0.95em;
+}
+.ss-step.is-current { color: var(--ink); font-weight: 600; }
+.ss-step.is-done { color: var(--muted); }
+
+/* The file being read, and the seconds it has taken. */
+.ss-progress-file {
+  margin: 6px 0 0;
+  font-size: 0.92rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.ss-progress-size { color: var(--muted); }
+.ss-elapsed {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A finished draft survives a failed later attempt. */
+.ss-kept { margin-top: 18px; }
+.ss-kept-note {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+/* The error panel's own actions. */
+.ss-error-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* The start button while a read is running. */
+.ss-start[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
