@@ -6,6 +6,8 @@ import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import {
   decodeSource,
   demoSource,
+  isSupportedFile,
+  isTooLarge,
   noteSeconds,
   pitchName,
   ReadError,
@@ -45,8 +47,15 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   const [loadedSource, setLoadedSource] = useState<Source | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [errorCode, setErrorCode] = useState<string | null>(null);
-  const [stage, setStage] = useState<Stage>({ label: "render", done: 0, total: 1 });
+  const [stage, setStage] = useState<Stage>({ label: "open", done: 0, total: 1 });
+  const [elapsed, setElapsed] = useState(0);
+  /** The visitor asked for another read while this one was still running. */
+  const [busy, setBusy] = useState(false);
+  /** The size of the file being read, in bytes, so the panel can say how big it is. */
+  const [fileBytes, setFileBytes] = useState(0);
   const [playing, setPlaying] = useState(false);
+  /** The file the visitor picked, so the panel can name it while it opens. */
+  const [openName, setOpenName] = useState<string | null>(null);
   const [position, setPosition] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [audioBlocked, setAudioBlocked] = useState(false);
@@ -66,6 +75,19 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   const total = draft ? Math.max(1, noteSeconds({ ...draft, tempo })) : 0;
 
   const resultRef = useRef<HTMLDivElement | null>(null);
+
+  // The clock under the progress bar: seconds since the read started, so a
+  // long score never looks stalled.
+  useEffect(() => {
+    if (phase !== "working") {
+      setElapsed(0);
+      return;
+    }
+    const started = Date.now();
+    setElapsed(0);
+    const id = window.setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 1000);
+    return () => window.clearInterval(id);
+  }, [phase]);
 
   const stopAll = useCallback(() => {
     for (const pair of nodesRef.current) {
@@ -183,11 +205,15 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       const text =
         code === "too-small"
           ? t.errTooSmall
-          : code === "unsupported"
-            ? t.errUnsupported
-            : code === "empty"
-              ? t.errEmpty
-              : t.errGeneric;
+          : code === "too-large"
+            ? t.errTooLarge
+            : code === "unsupported"
+              ? t.errUnsupported
+              : code === "decode"
+                ? t.errDecode
+                : code === "empty"
+                  ? t.errEmpty
+                  : t.errGeneric;
       setError(text);
       // The reason code travels with the state so the measurement kit can
       // report why a run failed instead of an unnamed error.
@@ -244,16 +270,31 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
 
   const runFile = useCallback(
     async (picked: File) => {
+      // The same two checks the reader makes, made here before anything
+      // starts: a file this reader cannot open, or one too heavy to hold in
+      // the browser, is refused straight away. No conversion runs, no task
+      // starts, and the visitor is told why in a sentence they can act on.
+      if (!isSupportedFile(picked)) {
+        fail(new ReadError("unsupported", "type"));
+        return;
+      }
+      if (isTooLarge(picked)) {
+        fail(new ReadError("too-large", "size"));
+        return;
+      }
       stopAll();
       setPlaying(false);
       setPhase("working");
       setError(null);
       setErrorCode(null);
-      setDraft(null);
-      setNotes([]);
+      setBusy(false);
+      // A finished draft stays on the page while a new file is read. If this
+      // read fails, the visitor can still download what they already had.
       setPosition(0);
       setFileName(picked.name);
-      setStage({ label: "render", done: 0, total: 1 });
+      setOpenName(picked.name);
+      setFileBytes(picked.size);
+      setStage({ label: "open", done: 0, total: 1 });
       try {
         const source = await decodeSource(picked, (s) => setStage(s), MAX_FREE_PAGES);
         setLoadedSource(source);
@@ -317,6 +358,9 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
     setLoadedSource(null);
     setPosition(0);
     setSelected(null);
+    setBusy(false);
+    setOpenName(null);
+    setFileBytes(0);
     if (fileInput.current) fileInput.current.value = "";
   }, [stopAll]);
 
@@ -351,6 +395,12 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   );
 
   const onStart = useCallback(() => {
+    // One read at a time: a second press while the reader works changes
+    // nothing, so the visitor is told why instead of watching a dead click.
+    if (phase === "working") {
+      setBusy(true);
+      return;
+    }
     if (file) {
       void runFile(file);
       return;
@@ -358,13 +408,12 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
     // A demo score is already loaded: a second press keeps the read it has
     // instead of clearing a result the visitor is looking at.
     if (loadedSource) {
-      if (phase === "working" || draft) return;
+      if (draft) return;
       void readSource(loadedSource);
       return;
     }
     fileInput.current?.click();
   }, [draft, file, loadedSource, phase, readSource, runFile]);
-
   const onExport = useCallback(() => {
     if (!draft) return;
     const blob = midiBlob({ ...draft, tempo }, notes);
@@ -403,6 +452,38 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
         : formatMessage(t.summaryNoBars, { tempo, pages })
     : "";
   const working = phase === "working";
+  /** The size of the file being read, in MB, for the progress line. */
+  const fileSizeMb = fileBytes / (1024 * 1024);
+
+  /** "Choose another file": drop the current file and open the picker again. */
+  const chooseAnother = useCallback(() => {
+    setFile(null);
+    setFileName(null);
+    setFileBytes(0);
+    setOpenName(null);
+    setError(null);
+    setErrorCode(null);
+    setPhase("idle");
+    setBusy(false);
+    if (fileInput.current) {
+      fileInput.current.value = "";
+      fileInput.current.click();
+    }
+  }, []);
+
+  // The elapsed counter runs once a second while the reader works, so the
+  // visitor can see the read is moving rather than stuck.
+  useEffect(() => {
+    if (!working) {
+      setElapsed(0);
+      return;
+    }
+    const started = Date.now();
+    const timer = window.setInterval(() => {
+      setElapsed(Math.max(1, Math.round((Date.now() - started) / 1000)));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [working]);
   const progressPct = working ? Math.round((Math.min(stage.done, stage.total) / Math.max(1, stage.total)) * 100) : 0;
 
   return (
@@ -437,6 +518,12 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
             onDrop={(e) => {
               e.preventDefault();
               setOver(false);
+              // One read at a time: a drop while the reader works would only
+              // throw the running read away, so the visitor is told why.
+              if (phase === "working") {
+                setBusy(true);
+                return;
+              }
               const picked = e.dataTransfer.files?.[0];
               if (picked) {
                 setFile(picked);
@@ -462,11 +549,24 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
               onChange={(e) => {
                 const picked = e.target.files?.[0];
                 if (!picked) return;
+                // One read at a time: picking a file while the reader works
+                // changes nothing, so the visitor is told why instead of
+                // watching a dead click.
+                if (phase === "working") {
+                  setBusy(true);
+                  return;
+                }
                 setFile(picked);
                 void runFile(picked);
               }}
             />
           </label>
+
+          {busy ? (
+            <p className="ss-busy-note" role="status">
+              {t.busyNote}
+            </p>
+          ) : null}
 
           {fileName ? (
             <div className="ss-filecard">
@@ -549,10 +649,10 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
 
           <button
             type="button"
-            className="ss-primary ss-start"
+            className={`ss-primary ss-start${working ? " is-disabled" : ""}`}
             data-tool-primary
             data-jtbd-action
-            aria-disabled={file || loadedSource ? "false" : "true"}
+            aria-disabled={working || !(file || loadedSource) ? "true" : "false"}
             onClick={onStart}
           >
             {working
@@ -575,32 +675,97 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
           {working ? (
             <div className="ss-progress">
               <p className="ss-progress-label">
-                {stage.label === "render"
-                  ? formatMessage(t.stageRender, { page: Math.min(stage.done + 1, stage.total), total: stage.total })
-                  : stage.label === "build"
-                    ? t.stageBuild
-                    : formatMessage(t.stageRead, { page: Math.min(stage.done + 1, stage.total), total: stage.total })}
+                {stage.label === "open"
+                  ? t.stageOpen
+                  : stage.label === "render"
+                    ? formatMessage(t.stageRender, { page: Math.min(stage.done + 1, stage.total), total: stage.total })
+                    : stage.label === "build"
+                      ? t.stageBuild
+                      : formatMessage(t.stageRead, { page: Math.min(stage.done + 1, stage.total), total: stage.total })}
               </p>
+              {fileName ? (
+                <p className="ss-progress-file">
+                  {fileName}
+                  <span className="ss-progress-size"> · {fileSizeMb.toFixed(1)} MB</span>
+                </p>
+              ) : null}
               <div
-                className="ss-bar"
+                className={`ss-bar${stage.label === "open" ? " is-indeterminate" : ""}`}
                 role="progressbar"
                 aria-valuemin={0}
                 aria-valuemax={100}
-                aria-valuenow={progressPct}
+                aria-valuenow={stage.label === "open" ? undefined : progressPct}
                 aria-label={t.toolName}
               >
                 <span className="ss-bar-fill" style={{ width: `${Math.max(4, progressPct)}%` }} />
               </div>
+              <ol className="ss-steps-list">
+                {(["open", "render", "read", "build"] as const).map((step) => {
+                  const order = ["open", "render", "read", "build"];
+                  const current = order.indexOf(stage.label);
+                  const here = order.indexOf(step);
+                  const state = here < current ? "done" : here === current ? "current" : "todo";
+                  return (
+                    <li key={step} className={`ss-step is-${state}`} data-step={step} data-step-state={state}>
+                      <span className="ss-step-mark" aria-hidden="true">
+                        {state === "done" ? "✓" : state === "current" ? "●" : "○"}
+                      </span>
+                      <span className="ss-step-text">
+                        {step === "open"
+                          ? t.stepOpen
+                          : step === "render"
+                            ? t.stepRender
+                            : step === "read"
+                              ? t.stepRead
+                              : t.stepBuild}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
               <p className="ss-progress-hint">{t.workingHint}</p>
+              <p className="ss-elapsed" role="status">
+                {formatMessage(t.workingElapsed, { seconds: elapsed })}
+              </p>
             </div>
           ) : null}
 
           {phase === "error" && error ? (
             <div className="ss-error" role="alert" data-tool-output data-state="error">
               <p>{error}</p>
-              <button type="button" className="ss-demo" onClick={() => (file ? void runFile(file) : void runDemo())}>
-                {t.retry}
-              </button>
+              <div className="ss-error-actions">
+                {errorCode === "too-large" || errorCode === "unsupported" ? null : (
+                  <button type="button" className="ss-demo" onClick={() => (file ? void runFile(file) : void runDemo())}>
+                    {t.retry}
+                  </button>
+                )}
+                <button type="button" className="ss-demo" onClick={chooseAnother}>
+                  {t.chooseAnother}
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {phase === "error" && draft ? (
+            <div className="ss-kept" data-kept-result>
+              <p className="ss-kept-note">{t.keptResult}</p>
+              <div className="ss-output" data-state="success">
+                <div className="ss-output-head">
+                  <p className="ss-summary">{summary}</p>
+                </div>
+                {thumb ? (
+                  <img className="ss-thumb" src={thumb} alt={t.sourceAlt} width={720} height={960} />
+                ) : null}
+                {notes.length > 0 ? (
+                  <ul className="ss-notes">
+                    {notes.map((n) => (
+                      <li key={`${n.bar}-${n.start}-${n.midi}`}>
+                        {pitchName(n.midi)} · {n.bar + 1}.{n.start + 1}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
             </div>
           ) : null}
 

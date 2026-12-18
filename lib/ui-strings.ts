@@ -33,6 +33,14 @@ const primary = {
   dropHint: "A PDF or a photo of the page, read on your device — never uploaded.",
   chooseFile: "Choose file",
   chooseAnother: "Choose another file",
+  busyNote: "Still reading the score you gave it — one read at a time. It will finish on its own.",
+  stageOpen: "Opening your file…",
+  stepOpen: "Open the file",
+  stepRender: "Render the pages",
+  stepRead: "Read the staves",
+  stepBuild: "Write the draft",
+  workingElapsed: "{seconds}s — keep this tab open; nothing is uploaded.",
+  keptResult: "Your previous draft is still here — download it below.",
   fileClear: "Clear",
   loadDemo: "Load demo page",
   demoCredit: "Example: an original exercise, released under CC0 1.0 (public domain).",
@@ -117,7 +125,9 @@ const primary = {
 
   // errors, each next to the control that caused it
   errTooSmall: "This image is too small to read. Use a photo at least 1000 pixels wide.",
-  errUnsupported: "That is not a file this reader opens. Use a PDF, PNG, JPG or WebP.",
+  errUnsupported: "This file type is not supported. Upload a PDF, PNG, JPG or WebP of the score.",
+  errTooLarge:
+    "This file is larger than 40 MB, which is more than this reader opens in the browser. Split the score into smaller files, or export fewer pages, and try again.",
   errDecode: "The file could not be opened. It may be damaged or password-protected.",
   errEmpty: "No staff lines came out of this file — it may not be printed music, or the photo is too soft to read. Try a sharper photo of a score page.",
   errGeneric: "This score could not be read. Try another copy, or a sharper photo of the printed page.",

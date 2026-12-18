@@ -57,7 +57,7 @@ export type ReadSettings = {
   pages: number;
 };
 
-export type ReadErrorCode = "too-small" | "unsupported" | "decode" | "empty";
+export type ReadErrorCode = "too-small" | "too-large" | "unsupported" | "decode" | "empty";
 
 export class ReadError extends Error {
   code: ReadErrorCode;
@@ -524,6 +524,36 @@ function isPdf(file: File): boolean {
   return file.type === "application/pdf" || name.endsWith(".pdf");
 }
 
+/** The file kinds this reader opens in the browser. */
+const SUPPORTED_EXTENSIONS = [".pdf", ".png", ".jpg", ".jpeg", ".webp"];
+const SUPPORTED_MIME_TYPES = [
+  "application/pdf",
+  "image/png",
+  "image/jpeg",
+  "image/jpg",
+  "image/webp",
+];
+
+/** The biggest file this reader opens; a bigger one is refused before any work. */
+export const MAX_FILE_BYTES = 40 * 1024 * 1024;
+
+/** Whether the file is one of the kinds this reader opens.
+ *
+ *  The MIME type and the name are both consulted: a browser reports an empty
+ *  type for some files, and a wrong name for others. */
+export function isSupportedFile(file: File): boolean {
+  const name = (file.name || "").toLowerCase();
+  const byName = SUPPORTED_EXTENSIONS.some((ext) => name.endsWith(ext));
+  const mime = (file.type || "").toLowerCase();
+  const byType = SUPPORTED_MIME_TYPES.includes(mime);
+  return byName || byType;
+}
+
+/** Whether the file is too big for this reader to open. */
+export function isTooLarge(file: File): boolean {
+  return file.size > MAX_FILE_BYTES;
+}
+
 async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: number): Promise<Source> {
   const pdfjs = await import("pdfjs-dist");
   pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
@@ -593,6 +623,12 @@ export async function decodeSource(
   maxPages: number = MAX_PAGES,
 ): Promise<Source> {
   try {
+    if (!isSupportedFile(file)) {
+      throw new ReadError("unsupported", "type");
+    }
+    if (isTooLarge(file)) {
+      throw new ReadError("too-large", "size");
+    }
     if (isPdf(file)) return await decodePdf(file, onStage, maxPages);
     return await decodeImage(file);
   } catch (error) {

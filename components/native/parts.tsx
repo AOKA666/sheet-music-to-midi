@@ -67,7 +67,7 @@ export function StepList({ steps }: { steps: Step[] }) {
             <span className="ss-step-no" aria-hidden="true">
               {i + 1}
             </span>
-            {step.title}
+            <span className="ss-step-text">{step.title}</span>
           </h3>
           {step.body ? (
             <p className="ss-step-body">
