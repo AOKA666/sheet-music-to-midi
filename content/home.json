@@ -63,6 +63,31 @@
       ]
     },
     {
+      "id": "pages-per-conversion",
+      "title": "How many pages one conversion reads",
+      "body": "The converter reads a PDF page by page, in your own browser. One read covers up to 60 pages of the file, so a multi-page score arrives as one draft. A file with more pages than that is read up to the last page the browser can render, and the result tells you how many of the total pages were read. There is no page limit to unlock and no plan to buy: the ceiling is the browser's own, not the site's. For a long book, convert it section by section and read each part on its own."
+    },
+    {
+      "id": "runs-on-your-device",
+      "title": "It runs on your device, so the time depends on your device",
+      "body": "The reading happens in your own browser, not on a server, so how long it takes depends on your computer or phone. A recent machine gets through a page quickly; an older one or a busy phone takes longer on the same file. The page shows a running seconds counter while the work is going on, so you can see that it is moving."
+    },
+    {
+      "id": "what-you-see-while-it-reads",
+      "title": "What the page shows while it reads",
+      "body": "Four steps light up in order: Open the file, Render the pages, Read the staves, Write the draft. The progress line says \"Opening your file…\", then \"Rendering page 1 of N\", then \"Reading the staves, page 1 of N\", then \"Writing the draft\". The name of your file and its size in MB stay on screen the whole time, next to the seconds counter and the reminder to keep this tab open; nothing is uploaded."
+    },
+    {
+      "id": "what-makes-it-slower",
+      "title": "What makes it slower",
+      "body": "A long score or a large file takes longer, because every page is rendered and read on your device. Files over 40 MB are refused with a clear message before the read starts, so split a bigger score into smaller files and convert them one after another. The counter keeps moving throughout, so a long read never looks stuck."
+    },
+    {
+      "id": "no-upload-no-queue",
+      "title": "No upload, no queue",
+      "body": "Your score never leaves your device. Nothing is uploaded to a server, so there is no waiting line and nothing of yours waits behind anyone else's conversion. Keep this tab open until the draft appears."
+    },
+    {
       "id": "why-first-pass",
       "title": "Why the first read gets notes wrong",
       "body": "The reader decides every pitch from pixels, so its mistakes cluster where the print is ambiguous. Those mistakes are why the first pass is a draft to check, not a finished file — you hear all of it here before you download anything, instead of discovering a wrong note only once the file is unlocked.",
@@ -194,7 +219,7 @@
     {
       "id": "prepare",
       "title": "Prepare your score",
-      "body": "Use a page where you can make out the smallest marks at a glance. A sharp image helps separate symbols that sit close together.",
+      "body": "Use a page where you can make out the smallest marks at a glance. A sharp image helps separate symbols that sit close together. If your score is a PDF, the [pdf to midi](/pdf-to-midi-converter/) page covers multi-page files in detail.",
       "aside": {
         "caption": "What a usable page looks like",
         "columns": [
