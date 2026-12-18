@@ -181,7 +181,7 @@
     {
       "id": "in-browser",
       "title": "Recognition happens in the browser; the file is not uploaded",
-      "body": "The reading step on this site runs on your own device. When you drop a photo or PDF into the converter, the page is processed in the browser on your machine — the file is not uploaded to a server, and the site keeps no copy of it. Nothing you bring here leaves the device you brought it to.\n\nThat matters for a score, because printed music is often material you are not free to publish: an arrangement you made for a band, a copyrighted edition, a manuscript from an archive. Keeping the reading step on the device means the decision about what you share stays yours.",
+      "body": "The reading step on this site runs on your own device. When you drop a photo or PDF into the converter, the page is processed in the browser on your machine: no file, filename or note leaves the device, and the site keeps no copy of it.\n\nThat matters for a score, because printed music is often material you are not free to publish: an arrangement you made for a band, a copyrighted edition, a manuscript from an archive. Keeping the reading step on the device means the decision about what you share stays yours.",
       "aside": {
         "caption": "Where the page is read: on your device, and kept by nobody.",
         "columns": [
@@ -264,7 +264,7 @@
     },
     {
       "question": "Do I need to upload my score anywhere?",
-      "answer": "Not here. The converter on this site reads your photo or PDF in your own browser and the file is never uploaded. If you use another converter, check whether it works by upload before you hand it an unpublished or copyrighted page."
+      "answer": "Not here. The converter on this site reads your photo or PDF in your own browser, so no file, filename or note leaves the device. If you use another converter, check whether it works by upload before you hand it an unpublished or copyrighted page."
     }
   ]
 }
