@@ -408,7 +408,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
     // A demo score is already loaded: a second press keeps the read it has
     // instead of clearing a result the visitor is looking at.
     if (loadedSource) {
-      if (phase === "working" || draft) return;
+      if (draft) return;
       void readSource(loadedSource);
       return;
     }
@@ -754,13 +754,13 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                   <p className="ss-summary">{summary}</p>
                 </div>
                 {thumb ? (
-                  <img className="ss-thumb" src={thumb} alt={t.thumbAlt} width={720} height={960} />
+                  <img className="ss-thumb" src={thumb} alt={t.sourceAlt} width={720} height={960} />
                 ) : null}
                 {notes.length > 0 ? (
                   <ul className="ss-notes">
                     {notes.map((n) => (
-                      <li key={`${n.measure}-${n.beat}-${n.pitch}-${n.name}`}>
-                        {n.name} · {n.measure + 1}.{n.beat + 1} · {n.velocity}
+                      <li key={`${n.bar}-${n.start}-${n.midi}`}>
+                        {pitchName(n.midi)} · {n.bar + 1}.{n.start + 1}
                       </li>
                     ))}
                   </ul>

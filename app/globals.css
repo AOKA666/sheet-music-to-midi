@@ -438,7 +438,14 @@ main > .ss-section > .ss-container {
   font-weight: 600;
 }
 
+.ss-step-text {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: break-word;
+}
+
 .ss-step-no {
+  flex: 0 0 auto;
   font-family: var(--font-display);
   font-size: var(--step-1);
   color: var(--accent);
@@ -2345,20 +2352,23 @@ select.ss-field-control {
   display: grid;
   gap: 6px;
 }
-.ss-step {
+/* These rows are scoped to the reader's own list: the content card below
+   reuses the .ss-step name, and an unscoped rule here would squeeze the
+   card's heading into its content width. */
+.ss-steps-list .ss-step {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 0.92rem;
   color: var(--muted);
 }
-.ss-step-mark {
+.ss-steps-list .ss-step-mark {
   flex: 0 0 1.1em;
   text-align: center;
   font-size: 0.95em;
 }
-.ss-step.is-current { color: var(--ink); font-weight: 600; }
-.ss-step.is-done { color: var(--muted); }
+.ss-steps-list .ss-step.is-current { color: var(--ink); font-weight: 600; }
+.ss-steps-list .ss-step.is-done { color: var(--muted); }
 
 /* The file being read, and the seconds it has taken. */
 .ss-progress-file {
