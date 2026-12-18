@@ -186,7 +186,7 @@
         },
         {
           "title": "When a paid step is genuinely reasonable",
-          "body": "Paying is fair where the tool does something a browser cannot: another service that reads handwriting, or a large batch of pages through that service's own server-side model. This site's own converter is not one of them — it reads the score in the visitor's browser, so no file, filename or note leaves the device. Where a paid step is on the table, the fair test is still the same — listen to a draft of your own score first, on a trial or a refundable tier, before you buy a year."
+          "body": "Paying is fair where the tool does something a browser cannot: another service that reads handwriting, or a large batch of pages through that service's own server-side model. This site's own converter is not one of them. Where a paid step is on the table, the fair test is still the same — listen to a draft of your own score first, on a trial or a refundable tier, before you buy a year."
         }
       ],
       "aside": {
@@ -602,7 +602,7 @@
     },
     {
       "question": "Can I hear a result before paying a converter?",
-      "answer": "With this site's converter, yes: the draft plays in the page, in your browser, before you download anything, and the whole job is free with no account. For a converter that only hands over a file after payment, ask for a trial on your own score and treat a draft you can play as the condition of buying."
+      "answer": "With this site's converter, yes: hearing the draft comes free and with no account, before any buying step rather than after one. For a converter that only hands over a file after payment, ask for a trial on your own score and treat a draft you can play as the condition of buying."
     },
     {
       "question": "Is a photo of sheet music a real conversion?",
