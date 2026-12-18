@@ -60,7 +60,38 @@
           "title": "Check and download",
           "body": "Play the draft beside the original, fix your ear on the flagged measures, then download the MIDI file and open it in your own software."
         }
-      ]
+      ],
+      "aside": {
+        "caption": "At a glance",
+        "columns": [
+          "Step",
+          "What you do",
+          "Time"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1. Give it a page",
+              "Drop in a PDF or a photo of one printed page",
+              "Seconds"
+            ]
+          },
+          {
+            "cells": [
+              "2. Let it read",
+              "The browser reads the page; you wait on your own device",
+              "10-60 s"
+            ]
+          },
+          {
+            "cells": [
+              "3. Listen and fix",
+              "Play each voice, fix wrong notes, export the MIDI",
+              "A few minutes"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "pages-per-conversion",
@@ -133,7 +164,38 @@
           "title": "Mark what you heard",
           "body": "Click a suspect note in the roll to leave it marked — the spot is easy to find again once both hands play together."
         }
-      ]
+      ],
+      "aside": {
+        "caption": "What each voice should carry",
+        "columns": [
+          "Voice",
+          "Sounds like",
+          "Where it goes wrong"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Soprano and alto",
+              "The tune on top",
+              "Two notes swapped at a repeat"
+            ]
+          },
+          {
+            "cells": [
+              "Tenor",
+              "The held line under the tune",
+              "Ledger lines read as rests"
+            ]
+          },
+          {
+            "cells": [
+              "Bass",
+              "The low line, mostly long notes",
+              "Beams counted as extra notes"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "error-places",
@@ -181,7 +243,38 @@
           "title": "Or edit after the download",
           "body": "The .mid keeps one track per staff. In your sequencer's event list, the bar and beat you flagged here is where the same event sits."
         }
-      ]
+      ],
+      "aside": {
+        "caption": "The three fixes that cover most drafts",
+        "columns": [
+          "What you see",
+          "Where it is",
+          "The fix"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A note in the wrong beat",
+              "Rhythm column of the piano roll",
+              "Drag it to the beat grid"
+            ]
+          },
+          {
+            "cells": [
+              "A missing note",
+              "A gap under a held melody line",
+              "Add it in the piano roll"
+            ]
+          },
+          {
+            "cells": [
+              "A chord split into single notes",
+              "The same step, several pitches",
+              "Merge them into one chord"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "export-checklist",
@@ -219,7 +312,7 @@
     {
       "id": "prepare",
       "title": "Prepare your score",
-      "body": "Use a page where you can make out the smallest marks at a glance. A sharp image helps separate symbols that sit close together. If your score is a PDF, the [pdf to midi](/pdf-to-midi-converter/) page covers multi-page files in detail.",
+      "body": "Before you start: check the page count and the resolution of the scan. A file whose pages are 200 dpi or lower loses the small flags and the ledger lines, and those are exactly the marks a reader needs to place a note in the right beat.",
       "aside": {
         "caption": "What a usable page looks like",
         "columns": [
@@ -290,7 +383,45 @@
           "title": "Mark trouble spots",
           "body": "Keep a list of flagged measures by page and bar number. Then listen across a tempo marking or a key change: the first note after a change can expose a mistake that a steady passage hides."
         }
-      ]
+      ],
+      "aside": {
+        "caption": "Before you trust the draft",
+        "columns": [
+          "Check",
+          "How",
+          "Pass looks like"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Notes",
+              "Count them against the printed page",
+              "Same number of notes"
+            ]
+          },
+          {
+            "cells": [
+              "Length",
+              "Play the MIDI once",
+              "Ends on the last bar line"
+            ]
+          },
+          {
+            "cells": [
+              "Voices",
+              "Play one voice alone",
+              "The melody is on its own"
+            ]
+          },
+          {
+            "cells": [
+              "Export",
+              "Save the .mid",
+              "A file a DAW opens"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "how-to",
@@ -470,7 +601,40 @@
           "title": "Download the MIDI",
           "body": "Press “Download MIDI” for a standard .mid file, one track per staff, ready for your sequencer."
         }
-      ]
+      ],
+      "aside": {
+        "caption": "What the demo proves",
+        "columns": [
+          "Step",
+          "What it shows"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Load the page",
+              "The reader takes a real printed page, not a synthetic one"
+            ]
+          },
+          {
+            "cells": [
+              "Read it",
+              "The number of notes, the bars and the voices appear"
+            ]
+          },
+          {
+            "cells": [
+              "Play it",
+              "The tune is the tune on the printed page"
+            ]
+          },
+          {
+            "cells": [
+              "Export it",
+              "The .mid opens in any DAW"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "whole-books",
