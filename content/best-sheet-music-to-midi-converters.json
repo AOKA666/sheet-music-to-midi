@@ -43,6 +43,294 @@
       ]
     },
     {
+      "id": "verify-first",
+      "title": "Verify first: run your own score before you decide",
+      "body": "Every table on this page describes categories, not your score. The only comparison worth trusting is the one you run yourself: take the page you actually need converted, push it through the converter in front of you, and listen to what comes back before you commit to anything. Three things make that run worth doing:",
+      "steps": [
+        {
+          "title": "Use a page you know well",
+          "body": "Pick a score whose notes and rhythm you can sing or play from memory — a beginner exercise, a familiar hymn, a piece you play yourself. A page you know cold turns every small mistake in the draft into something you catch immediately."
+        },
+        {
+          "title": "Play the draft against the original",
+          "body": "Play the original recording or your own playing side by side with the converter's draft. Wrong notes, a shifted bar line, a dropped beat and a wrong tempo each sound different, so you learn what the converter did well and what it did not."
+        },
+        {
+          "title": "Write down what you would have to fix",
+          "body": "Count the measures you would have to correct by hand. That number — not the feature list — is what tells you whether the converter saves you time or adds a second job. This site's converter shows the measures it was unsure about, so start your count there."
+        }
+      ],
+      "aside": {
+        "caption": "A 60-second check, before you choose",
+        "columns": [
+          "Step",
+          "What you do",
+          "What it tells you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1. Load",
+              "Drop in one page you know",
+              "Whether your input is accepted at all"
+            ]
+          },
+          {
+            "cells": [
+              "2. Listen",
+              "Play the draft once through",
+              "Whether the melody and rhythm survive"
+            ]
+          },
+          {
+            "cells": [
+              "3. Look",
+              "Open the flagged measures",
+              "Where the recognition actually failed"
+            ]
+          },
+          {
+            "cells": [
+              "4. Decide",
+              "Count the corrections you would make",
+              "Whether it is worth your workflow"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "five-checks",
+      "title": "Five checks you can repeat: voices, accidentals, rhythm, pages, export format",
+      "body": "These five are the ones converters describe differently in their own words. Ask each vendor the same question about each one, then repeat the answers on your own score. A vendor that answers with a feature list rather than a behaviour is telling you something.",
+      "items": [
+        {
+          "title": "1. Voices: does it keep more than one line apart?",
+          "body": "A melody with accompaniment is two voices, and a converter that flattens them into one line sounds thin and unusable. Ask what happens to the lower voice, and listen for it. This site's converter reads the staff as written, so a two-voice exercise arrives with both lines present — but the separation is the reader's to confirm."
+        },
+        {
+          "title": "2. Accidentals: do sharps, flats and naturals survive?",
+          "body": "A wrong accidental changes the music, and it is the mistake a draft hides best, because the melody still sounds recognisable. Ask which accidentals the tool reads, and check the key signature and every printed accidental by eye. F and C accidentals are the ones most worth checking."
+        },
+        {
+          "title": "3. Rhythm: are note lengths and rests kept, or rounded?",
+          "body": "Dotted notes, triplets and tied durations are where a converter's rhythm handling shows. Ask whether rests are read at all, and whether tuplets survive. If the answer is that rhythm is simplified, treat the draft as a sketch of the rhythm, not a transcription of it."
+        },
+        {
+          "title": "4. Pages: how many pages does one conversion cover?",
+          "body": "A single-page limit is the most common hidden cap in this category. Ask what a free allowance covers — one page, one conversion, one file — and what happens on the second page. A cap of one page means a four-page piece is four separate jobs with four separate drafts."
+        },
+        {
+          "title": "5. Export format: what file comes out, and can you open it?",
+          "body": "Ask for the actual file extension, not the word \"MIDI\". A .mid file opens in a player, a DAW and most notation programs; a proprietary format does not. Check whether the download is a plain MIDI file you can inspect, and whether anything else is bundled with it."
+        }
+      ],
+      "aside": {
+        "caption": "The five checks as one question each",
+        "columns": [
+          "Check",
+          "Ask the vendor",
+          "Red flag"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Voices",
+              "How are two lines kept apart?",
+              "One flattened line"
+            ]
+          },
+          {
+            "cells": [
+              "Accidentals",
+              "Which accidentals are read?",
+              "\"Mostly\""
+            ]
+          },
+          {
+            "cells": [
+              "Rhythm",
+              "Are rests and tuplets read?",
+              "Rhythm is simplified"
+            ]
+          },
+          {
+            "cells": [
+              "Pages",
+              "How many pages per conversion?",
+              "One page, silently"
+            ]
+          },
+          {
+            "cells": [
+              "Export",
+              "Which file extension comes out?",
+              "A proprietary format"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hear-before-you-pay",
+      "title": "Whether you can hear the result before you pay",
+      "body": "A converter that will not let you hear a result until you pay is asking you to buy an outcome you have never tested. That matters most where the work is unpredictable — a photo of an old print, a dense score, anything handwritten — because those are exactly the cases where you need to hear the draft before deciding it is worth anything.",
+      "items": [
+        {
+          "title": "A playable draft before the purchase",
+          "body": "The useful question is not \"is it free\" but \"can I listen first\". If a tool only hands you a file after payment, you have no way to tell a good conversion from a bad one without paying for the second one too. This site's converter plays the draft in the page, in your browser, before you download anything."
+        },
+        {
+          "title": "What a free allowance actually includes",
+          "body": "Read the allowance as a job, not a number: one page of your own score, one run, one download. A free allowance that lets you convert your actual piece once is worth more than a larger quota of a demo page. This site's converter has no account and no cap to pay past — the whole job is free."
+        },
+        {
+          "title": "When a paid step is genuinely reasonable",
+          "body": "Paying is fair where the tool does something a browser cannot: a service that reads handwriting, or a large batch of pages through a server-side model. In those cases the fair test is still the same — listen to a draft of your own score first, on a trial or a refundable tier, before you buy a year."
+        }
+      ],
+      "aside": {
+        "caption": "What a trial has to show you",
+        "columns": [
+          "Ask for",
+          "Why it decides the purchase"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A draft of your own page",
+              "Only your score shows the truth"
+            ]
+          },
+          {
+            "cells": [
+              "A play button on the result",
+              "You judge by ear, not by a file name"
+            ]
+          },
+          {
+            "cells": [
+              "The flagged uncertain measures",
+              "You see where it is guessing"
+            ]
+          },
+          {
+            "cells": [
+              "A downloadable file, not a preview",
+              "A preview is not a result"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "photos-and-scans",
+      "title": "Whether photos and scans count as conversion",
+      "body": "Sometimes a page of sheet music is only available as a photograph: a phone shot of a book, a scan from a library, a screenshot of a PDF. Whether that counts as a real conversion depends on what the tool promises. Two different things are often sold under one name:",
+      "items": [
+        {
+          "title": "A photo is an input, not a lesser input",
+          "body": "Optical music recognition reads a photograph of printed notation perfectly well — the picture is a picture of a score, and the recognition reads the notation on it. A clean, straight-on photo of one page is a legitimate input, not a demo. This site's converter takes a photo of a page directly and runs the same recognition on it."
+        },
+        {
+          "title": "What makes a photo legible",
+          "body": "What decides the outcome is not the medium but the page: flat lighting, the whole page in frame, no shadow across the staff, and enough resolution that note heads are separate dots rather than one grey smear. Shoot straight on, in even light, with the whole page in frame, and keep the file large."
+        },
+        {
+          "title": "When a photo is genuinely not enough",
+          "body": "Some pages defeat every converter: a folded or torn page, a shadow across the staff, a low-resolution phone photo where the note heads blur together, handwriting, or a score photographed from an angle. If the page is that bad, no tool gives you a clean result — you need a better photograph, not a different converter."
+        }
+      ],
+      "aside": {
+        "caption": "Input to result, side by side",
+        "columns": [
+          "Input",
+          "What the tool reads",
+          "Typical outcome"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Photo of a printed page",
+              "The notation on the page",
+              "A playable draft you check by ear"
+            ]
+          },
+          {
+            "cells": [
+              "Flat PDF of a score",
+              "The same notation, sharper",
+              "A draft with fewer uncertain measures"
+            ]
+          },
+          {
+            "cells": [
+              "Handwritten manuscript",
+              "Nothing reliable",
+              "Not this site's job at all"
+            ]
+          },
+          {
+            "cells": [
+              "Angled or shadowed photo",
+              "Part of the staff only",
+              "A draft with gaps you must fill"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "where-the-file-opens",
+      "title": "Where the exported file opens",
+      "body": "A converted score is only useful if the next program opens it. Ask which file you get, then open it in the program you will actually use before you believe the conversion.",
+      "items": [
+        {
+          "title": "A standard .mid file opens almost everywhere",
+          "body": "A plain MIDI file plays in system players, in DAWs such as Logic, Ableton, GarageBand and FL Studio, and in notation programs that import MIDI. It carries note pitches, lengths and tempo — not the engraving, so what you see on screen becomes your own layout."
+        },
+        {
+          "title": "MusicXML is the editable-notation route",
+          "body": "MusicXML carries notation structure — staves, beams, voices, slurs — into editors such as MuseScore, Sibelius and Dorico. If your next step is editing the score properly, a MusicXML draft is what you want; if you only need to hear the piece and play along, MIDI is enough and far simpler."
+        },
+        {
+          "title": "Check the file, not the label",
+          "body": "Open the downloaded file in a plain text editor: a real MIDI file starts with the bytes MThd, and a real MusicXML file with an XML declaration and a <score-partwise> element. If the file does not begin that way, it is a wrapper, a preview or a proprietary format, and it will not travel."
+        }
+      ],
+      "aside": {
+        "caption": "The export, and where it opens",
+        "columns": [
+          "File",
+          "Opens in",
+          "Carries"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "MIDI (.mid)",
+              "Players, DAWs, notation programs",
+              "Pitches, lengths, tempo"
+            ]
+          },
+          {
+            "cells": [
+              "MusicXML (.musicxml)",
+              "MuseScore, Sibelius, Dorico",
+              "Notation structure for editing"
+            ]
+          },
+          {
+            "cells": [
+              "This site's export",
+              "The same, as a standard .mid",
+              "Pitches, lengths, tempo"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "comparison",
       "title": "An honest comparison: where each category stands",
       "body": "Four categories cover the field: converters that run in the browser on your own device (this site's model), pure online converters where you upload a file, desktop notation software with score-reading built in, and dedicated OCR-based services. The table describes the categories typically — individual products vary, and this site's row states its own facts.",
@@ -156,9 +444,147 @@
       ]
     },
     {
+      "id": "this-site-on-the-five-checks",
+      "title": "This site's converter measured on the five checks, and where it falls short",
+      "body": "The same five checks, applied to the converter at the top of this page, so you can hold it against the others yourself:",
+      "items": [
+        {
+          "title": "Voices — present, but you confirm the split",
+          "body": "The staff is read as written, so a melody with accompaniment comes back with both lines. A dense polyphonic passage is where you check the lower voice yourself, measure by measure."
+        },
+        {
+          "title": "Accidentals — read, and worth checking by eye",
+          "body": "Printed sharps, flats and naturals are read, along with the key signature. Because a wrong accidental is the mistake a draft hides best, check every printed accidental against the original."
+        },
+        {
+          "title": "Rhythm — note lengths kept, rests are the weak spot",
+          "body": "Note lengths and tempo come through, so the pulse of the piece survives. Rests are the part to listen for first: a missing rest leaves a hole in the phrase that is easy to hear and easy to fix."
+        },
+        {
+          "title": "Pages — one page at a time, with the limit stated",
+          "body": "The converter works on a single page of a score. A longer piece is converted page by page, and the page limit is stated in the tool rather than left for you to discover."
+        },
+        {
+          "title": "Export format — a standard .mid, nothing bundled",
+          "body": "The download is a plain MIDI file that opens in players, DAWs and notation programs, with no proprietary wrapper around it. What the file does not carry is the original engraving — layout, beams and slurs are yours to rebuild if you need them."
+        }
+      ],
+      "aside": {
+        "caption": "This site on the five checks",
+        "columns": [
+          "Check",
+          "How this site's converter behaves",
+          "Where it falls short"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Voices",
+              "Both lines of a two-voice page are read",
+              "Dense polyphony needs your own ear"
+            ]
+          },
+          {
+            "cells": [
+              "Accidentals",
+              "Sharps, flats, naturals and key signature",
+              "Check each one against the print"
+            ]
+          },
+          {
+            "cells": [
+              "Rhythm",
+              "Note lengths and tempo kept",
+              "Rests are the first thing to check"
+            ]
+          },
+          {
+            "cells": [
+              "Pages",
+              "One page per run, limit stated in the tool",
+              "A long piece is page by page"
+            ]
+          },
+          {
+            "cells": [
+              "Export",
+              "A plain standard .mid file",
+              "No MusicXML, no engraving"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "feature-table-traps",
+      "title": "What a feature table hides",
+      "body": "A comparison table looks decisive and hides the most important facts. These are the things a table usually leaves out, and how to get at each of them:",
+      "items": [
+        {
+          "title": "\"Recognises sheet music\" without saying which kind",
+          "body": "Printed engraving and handwriting are different problems with different results. Ask what the tool reads and whether handwriting is included, and read what it does not claim."
+        },
+        {
+          "title": "\"Free\" without the page count",
+          "body": "A free tier often means one page, one file or one conversion a day. Ask for the number, and whether the limit resets daily or is one-off."
+        },
+        {
+          "title": "\"Accurate\" without a measure of what",
+          "body": "Accuracy is a claim about a dataset nobody shows you. Ask how accuracy is measured, and test it on a page with the features you actually need — voices, accidentals, rests."
+        },
+        {
+          "title": "\"Secure\" without saying whether you upload",
+          "body": "An upload model and a local model are different privacy promises. Ask whether the file leaves your device; if it does, ask what is kept and for how long."
+        },
+        {
+          "title": "\"Exports MIDI and MusicXML\" without saying which is the real output",
+          "body": "Some tools make MusicXML the paid output and MIDI the free preview. Check which format the free tier actually delivers, and open the file before you rely on it."
+        }
+      ],
+      "aside": {
+        "caption": "Table claim, and the question that answers it",
+        "columns": [
+          "What the table says",
+          "The question to ask"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "\"Recognises sheet music\"",
+              "Printed notation only, or handwriting too?"
+            ]
+          },
+          {
+            "cells": [
+              "\"Free to use\"",
+              "How many pages, and does the limit reset?"
+            ]
+          },
+          {
+            "cells": [
+              "\"High accuracy\"",
+              "Measured how, and on what kind of score?"
+            ]
+          },
+          {
+            "cells": [
+              "\"Secure and private\"",
+              "Does the file leave my device?"
+            ]
+          },
+          {
+            "cells": [
+              "\"Exports MIDI and MusicXML\"",
+              "Which format does the free tier deliver?"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "try-it",
-      "title": "Try the converter on your own score",
-      "body": "The best test of any converter is your own page. [Open the converter](/) at the top of this site, drop in a photo or PDF of a printed score, and hear the draft beside the original before you download the MIDI. If your page is a PDF specifically, the [PDF to MIDI converter](/pdf-to-midi-converter/) page covers that input in detail; if your plan is to edit the result into clean notation afterwards, the [sheet music maker guide](/sheet-music-maker/) picks up where the conversion ends."
+      "title": "Back to the converter at the top: try it once",
+      "body": "The best test of any converter is your own page. [Open the converter](#converter) at the top of this page, drop in a photo or PDF of a printed score, and hear the draft beside the original before you download the MIDI. If your page is a PDF specifically, the [PDF to MIDI converter](/pdf-to-midi-converter/) page covers that input in detail; if your plan is to edit the result into clean notation afterwards, the [sheet music maker guide](/sheet-music-maker/) picks up where the conversion ends."
     }
   ],
   "faq": [
@@ -173,6 +599,18 @@
     {
       "question": "Can a converter turn MIDI back into sheet music?",
       "answer": "That is the reverse direction, and this site deliberately does not do it. Notation software imports MIDI and lays it out as editable notation, which is the right tool for that job — see our sheet music maker guide for the workflow."
+    },
+    {
+      "question": "Can I hear a result before paying a converter?",
+      "answer": "With this site's converter, yes: the draft plays in the page, in your browser, before you download anything, and the whole job is free with no account. For a converter that only hands over a file after payment, ask for a trial on your own score and treat a draft you can play as the condition of buying."
+    },
+    {
+      "question": "Is a photo of sheet music a real conversion?",
+      "answer": "Yes — optical music recognition reads a photograph of printed notation, so a clean, straight-on photo of one page is a legitimate input and not a demo. What decides the outcome is the page, not the medium: flat light, the whole page in frame and enough resolution for note heads to stay separate. A shadowed or angled shot of a torn page defeats every converter."
+    },
+    {
+      "question": "What file does this site's converter download, and what opens it?",
+      "answer": "A plain standard MIDI file (.mid). It opens in system players, in DAWs such as Logic, Ableton, GarageBand and FL Studio, and in notation programs that import MIDI. It carries pitches, note lengths and tempo — not the original engraving, so if you need print-ready notation, import it into notation software and lay it out there."
     }
   ]
 }

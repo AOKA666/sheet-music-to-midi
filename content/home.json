@@ -195,6 +195,44 @@
       "id": "prepare",
       "title": "Prepare your score",
       "body": "Use a page where you can make out the smallest marks at a glance. A sharp image helps separate symbols that sit close together.",
+      "aside": {
+        "caption": "What a usable page looks like",
+        "columns": [
+          "Check",
+          "Ready",
+          "Not ready"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Smallest mark",
+              "The clef and every notehead are readable at a glance",
+              "The clef is soft and the noteheads blur into the staff"
+            ]
+          },
+          {
+            "cells": [
+              "Edges",
+              "The clef, the time signature and the last barline are all inside the picture",
+              "The first barline or the final barline is cut off"
+            ]
+          },
+          {
+            "cells": [
+              "Light",
+              "No reflection across the noteheads and no shadow in the fold",
+              "A glare band runs over the black noteheads"
+            ]
+          },
+          {
+            "cells": [
+              "Enlarged PDF",
+              "Stems and beams stay separate when you zoom in",
+              "Stems and beams blur into one grey smear"
+            ]
+          }
+        ]
+      },
       "steps": [
         {
           "title": "Frame the whole page",
