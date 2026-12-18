@@ -113,6 +113,7 @@
         ]
       },
       "anchorIds": [
+        "direction-of-conversion",
         "conversion-direction",
         "one-direction"
       ]
@@ -143,7 +144,9 @@
         ]
       },
       "anchorIds": [
+        "the-workflow",
         "workflow",
+        "start-with-your-score",
         "start-from-a-score",
         "paper-score-to-import"
       ]
@@ -211,7 +214,7 @@
     {
       "id": "not-covered",
       "title": "What this page does not cover",
-      "body": "Three things, so nobody buys the wrong tool.\n\nIt does not review or rank converters for you. Accuracy on printed and handwritten scores, which input and export formats each tool takes, how each one handles privacy, and what each one's free allowance and price look like are all questions with their own answers — those are on our [comparison of sheet music to MIDI converters](/best-sheet-music-to-midi-converters/), which is the page to read when you are choosing between tools.\n\nIt does not write notation for you. The converter reads a page that already exists; it does not compose, and it does not engrave. Writing a piece from scratch is what the notation program is for.\n\nIt does not turn MIDI back into sheet music. That direction runs inside your notation program instead: import the MIDI and the program lays it out as editable notation.",
+      "body": "Three things, so nobody buys the wrong tool.\n\nIt does not review or rank converters for you. Accuracy on printed and handwritten scores, which input and export formats each tool takes, how each one handles privacy, and what each one's free allowance and price look like are all questions with their own answers — those are on our [comparison of sheet music to MIDI converters](/best-sheet-music-to-midi-converters/), which is the page to read when you are choosing between tools.\n\nIt does not write notation for you. It takes a page you already have and hands you a draft to check; there is no blank staff to write on, and nothing is engraved for you. Writing a piece from scratch is what the notation program is for, and it is the better tool for it: a person writing a melody knows the interval they want between two notes, while a reader working from a picture can only guess.\n\nIt does not turn MIDI back into sheet music. That direction runs inside your notation program instead: import the MIDI and the program lays it out as editable notation.",
       "aside": {
         "caption": "Where each question belongs.",
         "columns": [

@@ -147,7 +147,7 @@
         },
         {
           "title": "Photo",
-          "body": "A picture of the page taken with a phone camera. It is the roughest of the three: lens distortion, uneven light and a tilted sheet all move the staves. Shoot straight on, in even light, with the whole page in frame."
+          "body": "A picture of the page taken with a phone camera. It is the roughest of the three: lens distortion, uneven light and a tilted sheet all move the staves. One page at a time, and a page with no fold or curl in it, is what this reader handles best."
         }
       ],
       "aside": {
@@ -347,7 +347,7 @@
       "items": [
         {
           "title": "Drop the photo on the homepage converter",
-          "body": "[Open the homepage converter](/) and drop your photo straight in. Straight-on shots in even light with the whole page in frame read far better than angled or shadowed ones."
+          "body": "[Open the homepage converter](/) and drop your photo straight in. One photo is one page: shoot each page separately and drop them in turn if the piece runs to several."
         },
         {
           "title": "Or turn the photo into a PDF for this page",
