@@ -197,7 +197,10 @@
         },
         {
           "title": "Read the converter's own report",
-          "body": "Convert the file and read the summary line the tool prints above the piano roll: the number of bars and notes it found, and how many of those bars it is unsure about. A page of clean export fills the roll with bars and no flags; a blurry scan tends to come back with fewer bars and flags on several of them."
+          "body": [
+          "Convert the file and read the summary line the tool prints above the piano roll: the number of bars and notes it found, and how many of those bars it is unsure about.",
+          "A page of clean export fills the roll with bars and no flags; a blurry scan tends to come back with fewer bars and flags on several of them."
+        ]
         }
       ]
     },

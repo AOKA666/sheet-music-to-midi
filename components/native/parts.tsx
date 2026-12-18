@@ -7,7 +7,7 @@ import { Section, pointColumns } from "../Layout";
 import { RichText } from "../../lib/rich-text";
 
 export type Item = { title?: string; body?: string; label?: string; href?: string };
-export type Step = { title?: string; body?: string };
+export type Step = { title?: string; body?: string | string[] };
 export type CopyTable = {
   caption?: string;
   columns?: string[];
@@ -70,9 +70,21 @@ export function StepList({ steps }: { steps: Step[] }) {
             <span className="ss-step-text">{step.title}</span>
           </h3>
           {step.body ? (
-            <p className="ss-step-body">
-              <RichText text={step.body} />
-            </p>
+            Array.isArray(step.body) ? (
+              /* Several facts in one step read as a short list, not as one
+                 dense paragraph: the words stay exactly as they were. */
+              <ul className="ss-step-points">
+                {step.body.map((line, l) => (
+                  <li key={l}>
+                    <RichText text={line} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="ss-step-body">
+                <RichText text={step.body} />
+              </p>
+            )
           ) : null}
         </li>
       ))}
@@ -194,7 +206,11 @@ export function ContentSections({
           ) : null}
           {section.table ? <CopyTable table={section.table} /> : null}
           {section.items?.length ? <ItemGrid items={section.items} /> : null}
-          {section.steps?.length ? <StepList steps={section.steps} /> : null}
+          {/* Called, not used as a component, so the kit's own Section sees the
+              native <ol> of steps and can lay this section out as a reading
+              column: a lead of its own width no longer sits beside an empty
+              half of the page. */}
+          {section.steps?.length ? StepList({ steps: section.steps }) : null}
         </Section>
       ))}
     </>
