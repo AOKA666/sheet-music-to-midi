@@ -649,6 +649,77 @@ main > .ss-section > .ss-container {
   border-radius: 0;
   padding: 0;
 }
+
+/* A step that carries several facts reads as a short list instead of one
+   dense paragraph. The words stay exactly as the copy has them. */
+.ss-step-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.ss-step-points > li {
+  position: relative;
+  padding-inline-start: 1.15rem;
+}
+
+.ss-step-points > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.62em;
+  inline-size: 0.42rem;
+  block-size: 0.42rem;
+  border-radius: 50%;
+  background: var(--accent, currentColor);
+}
+
+/* The three steps of "How the conversion runs" read as rows: the step's
+   name in a short label column, its text beside it in a full measure, so
+   each step can be taken in on its own instead of as a wall of prose. */
+.ss-section--how-it-works .ss-steps {
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 78ch;
+  gap: var(--space-s);
+}
+
+.ss-section--how-it-works .ss-step {
+  display: grid;
+  grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr);
+  gap: var(--space-s-m);
+  align-items: start;
+}
+
+.ss-section--how-it-works .ss-step-title {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.ss-section--how-it-works .ss-step-body {
+  max-inline-size: 58ch;
+}
+/* The worked example's lead is one short line; beside its 681px-tall table it
+   left a 606px empty column. The short part now leads above the long one and
+   the table takes the full line under it. */
+.ss-section--worked-example .ss-body[data-aside] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ss-group);
+}
+
+.ss-section--worked-example .ss-body[data-aside] > :first-child,
+.ss-section--worked-example .ss-body[data-aside] > :last-child {
+  min-inline-size: 0;
+  max-inline-size: none;
+}
+
+.ss-section--worked-example .ss-body[data-aside] > :last-child .ss-table {
+  inline-size: 100%;
+}
+
 /* Questions: an open accordion separated by space and tone, no hairlines
    (hairlines are kept for real tables and form fields only). */
 .ss-section--questions .ss-faq {
