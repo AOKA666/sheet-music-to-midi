@@ -34,7 +34,7 @@
         },
         {
           "title": "Privacy handling",
-          "body": "This site's converter reads the file on your device — never uploaded. Pure online converters work by upload instead, so check which model a converter uses before you hand it a page — your score may be unpublished or copyrighted material."
+          "body": "This site's converter reads the file in your browser: no file, filename or note leaves the device, so nothing is uploaded. Pure online converters work by upload instead, so check which model a converter uses before you hand it a page — your score may be unpublished or copyrighted material."
         },
         {
           "title": "Free allowance and price",
@@ -186,7 +186,7 @@
         },
         {
           "title": "When a paid step is genuinely reasonable",
-          "body": "Paying is fair where the tool does something a browser cannot: a service that reads handwriting, or a large batch of pages through a server-side model. In those cases the fair test is still the same — listen to a draft of your own score first, on a trial or a refundable tier, before you buy a year."
+          "body": "Paying is fair where the tool does something a browser cannot: another service that reads handwriting, or a large batch of pages through that service's own server-side model. This site's own converter is not one of them — it reads the score in the visitor's browser, so no file, filename or note leaves the device. Where a paid step is on the table, the fair test is still the same — listen to a draft of your own score first, on a trial or a refundable tier, before you buy a year."
         }
       ],
       "aside": {
@@ -364,7 +364,7 @@
           {
             "cells": [
               "Privacy",
-              "Read on your device — never uploaded",
+              "Read on your device — no file, filename or note leaves the device",
               "Your file is uploaded to their server — read the privacy policy",
               "Everything stays on your computer",
               "Your file is uploaded for recognition on their servers"
