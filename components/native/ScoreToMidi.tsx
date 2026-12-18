@@ -44,6 +44,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   const [file, setFile] = useState<File | null>(null);
   const [loadedSource, setLoadedSource] = useState<Source | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
   const [stage, setStage] = useState<Stage>({ label: "render", done: 0, total: 1 });
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
@@ -188,6 +189,9 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
               ? t.errEmpty
               : t.errGeneric;
       setError(text);
+      // The reason code travels with the state so the measurement kit can
+      // report why a run failed instead of an unnamed error.
+      setErrorCode(code);
       setPhase("error");
       setPlaying(false);
       stopAll();
@@ -220,6 +224,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       // failed read, not an empty draft worth listening to.
       if (next.notes.length === 0) {
         setError(t.errEmpty);
+        setErrorCode("empty");
         setPhase("error");
         stopAll();
         return;
@@ -243,6 +248,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       setPlaying(false);
       setPhase("working");
       setError(null);
+      setErrorCode(null);
       setDraft(null);
       setNotes([]);
       setPosition(0);
@@ -286,6 +292,10 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
     try {
       const source = demoSource();
       setLoadedSource(source);
+      // The first read is a real run like any other: it passes through the
+      // working state, so the measurement kit sees a start and a finish.
+      // Going straight from idle to a result reports nothing.
+      setPhase("working");
       void readSource(source, true).catch(fail);
     } catch (err) {
       fail(err);
@@ -302,6 +312,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
     setThumb(null);
     setPageCut(null);
     setError(null);
+    setErrorCode(null);
     setPhase("idle");
     setLoadedSource(null);
     setPosition(0);
@@ -402,6 +413,8 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       data-capability="score-to-midi"
       data-operation="tool-spec"
       data-state={phase === "ready" ? "success" : phase}
+      data-error={phase === "error" ? errorCode || "unknown" : undefined}
+      data-task-reason={phase === "error" ? errorCode || "unknown" : undefined}
       aria-busy={working ? "true" : "false"}
       aria-labelledby="ss-tool-title"
     >
