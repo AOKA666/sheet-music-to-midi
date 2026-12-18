@@ -365,9 +365,14 @@ main > .ss-section > .ss-container {
   max-inline-size: none;
 }
 .ss-section:has(.ss-body[data-aside]) .ss-body[data-aside] > :last-child {
-  flex-basis: 26rem;
+  /* The aside keeps a width a table can be read in on a wide screen, but it
+     must never be wider than the column it sits in: capped at its own
+     container and allowed to shrink, so a wide table inside it scrolls in
+     the scroll box instead of pushing the whole page past the viewport. */
+  flex-basis: min(26rem, 100%);
   flex-grow: 0;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-inline-size: 0;
 }
 
 .ss-points {

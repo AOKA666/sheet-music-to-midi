@@ -238,8 +238,8 @@
           "body": "Open the score you prepared in the converter at the top of this page."
         },
         {
-          "title": "Read and listen",
-          "body": "Play the draft the reader gives you and compare the flagged bars with the page — the [demo steps](#check-demo) below show how, bar by bar."
+          "title": "Play the draft",
+          "body": "The reader turns the page into a draft you can play back in your browser. Listen to it against the printed score before you export — the [demo steps](#check-demo) below show how, bar by bar."
         },
         {
           "title": "Save the MIDI file",
@@ -396,8 +396,8 @@
           "body": "Press “Load demo page”. The tool draws a clean engraved page — the CC0 exercise above — and reads it exactly as it would read a page you dropped in."
         },
         {
-          "title": "Read and listen",
-          "body": "Press “Read the score”, then play the draft. Any bar the reader was unsure about is marked in crimson; start there and compare what you hear with the table above."
+          "title": "Play the draft",
+          "body": "The demo page is read as soon as it loads, so the draft is already waiting. Press play and compare what you hear with the table above. Any bar the reader was unsure about is marked in crimson; start there."
         },
         {
           "title": "Hear each hand alone",
@@ -441,7 +441,7 @@
     },
     {
       "question": "Which bars should I review first?",
-      "answer": "The [review steps](#review) above say which bars to listen across first: the reader flags the bars it was unsure about, and you start there."
+      "answer": "The [demo steps](#check-demo) below mark the bars the reader was unsure about in crimson, and that is where you start listening."
     },
     {
       "question": "Do I need an account?",
@@ -509,7 +509,7 @@
             "name": "Which bars should I review first?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The review steps above say which bars to listen across first: the reader flags the bars it was unsure about, and you start there."
+              "text": "The demo steps below mark the bars the reader was unsure about in crimson, and that is where you start listening."
             }
           },
           {

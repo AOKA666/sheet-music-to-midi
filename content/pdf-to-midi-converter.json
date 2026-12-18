@@ -133,6 +133,131 @@
       ]
     },
     {
+      "id": "three-kinds-of-input",
+      "title": "Three kinds of input: software-exported PDF, scan, or photo",
+      "body": "The same PDF to MIDI converter reads all three, but they start from different sources and reach the reader in different conditions. Knowing which one you hold tells you what to expect before you convert.",
+      "items": [
+        {
+          "title": "Software-exported PDF",
+          "body": "Printed from MuseScore, Sibelius, Finale or Dorico. The page is vectors and text, every staff line is a drawn line, and the notation is sharp at any zoom. This is the input a PDF to MIDI converter reads most reliably."
+        },
+        {
+          "title": "Scanned PDF",
+          "body": "A paper score put through a scanner or a phone document camera and saved as PDF. The pages are pictures inside the file, so the reader works from the pixels: a straight page in even light reads well, a skewed or shadowed one costs accuracy."
+        },
+        {
+          "title": "Photo",
+          "body": "A picture of the page taken with a phone camera. It is the roughest of the three: lens distortion, uneven light and a tilted sheet all move the staves. Shoot straight on, in even light, with the whole page in frame."
+        }
+      ],
+      "aside": {
+        "caption": "Which input you have, and what to expect from it",
+        "columns": [
+          "Input",
+          "Where the notation comes from",
+          "What to expect"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Software-exported PDF",
+              "Vectors and text drawn by the notation program",
+              "Sharpest reading; expect the fewest corrections"
+            ]
+          },
+          {
+            "cells": [
+              "Scanned PDF",
+              "Pictures of paper pages inside the file",
+              "Depends on scan quality: straight and evenly lit reads well"
+            ]
+          },
+          {
+            "cells": [
+              "Photo",
+              "Camera pixels of a printed page",
+              "Roughest; shoot straight on, in even light, page in frame"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "identify-your-pdf",
+      "title": "Three steps to work out which kind of PDF you have",
+      "body": "You do not need to open the file in a special program to find out. These three checks tell you what you are holding.",
+      "steps": [
+        {
+          "title": "Try to select the text on the page",
+          "body": "Open the PDF and drag across a line of the title or the words under the staves. If text highlights, the file has a text layer and was made by software or by OCR — but a staff is still a picture, so the notes are read from the image either way."
+        },
+        {
+          "title": "Ask where the file came from",
+          "body": "If it came out of your notation program, it is the sharp kind. If it came from a scanner app or a document camera on your phone, it is a picture of paper. If you do not know, the first check usually settles it."
+        },
+        {
+          "title": "Read the converter's own report",
+          "body": "Convert the file and read the summary line the tool prints above the piano roll: the number of bars and notes it found, and how many of those bars it is unsure about. A page of clean export fills the roll with bars and no flags; a blurry scan tends to come back with fewer bars and flags on several of them."
+        }
+      ]
+    },
+    {
+      "id": "when-recognition-is-uncertain",
+      "title": "When recognition is uncertain, what the page shows and how to continue",
+      "body": "The reader does not hide the places it was unsure of. It marks them, and you can carry on from there.",
+      "items": [
+        {
+          "title": "The uncertain bars are marked in crimson",
+          "body": "In the piano roll, every bar the reader was unsure about is drawn in crimson while the rest stay in the normal ink, and the caption under the roll says so in words. Above the roll, the summary line gives the number of bars and notes it read, and, when there are any, a second line tells you how many bars need a look."
+        },
+        {
+          "title": "The draft is still editable",
+          "body": "Click any bar to open its notes and correct them there: you can move a note up or down a semitone, or delete it. A note you change stays marked, so you can see what you touched. Play the result back, solo one part at a time, and fix what you hear before you download."
+        },
+        {
+          "title": "A file with no music in it says so on the page",
+          "body": "If no staff lines come out of the file, the tool reports that in place next to the control and offers to try again — the message says the file may not be printed music, or the photo may be too soft, and asks for a sharper photo of a score page. Nothing is downloaded, and you keep the control you started from."
+        }
+      ]
+    },
+    {
+      "id": "what-cannot-convert",
+      "title": "What genuinely cannot convert: encrypted files, text-only pages, and images that are not scores",
+      "body": "Some files are not a reading problem, and no amount of retrying will make them work.",
+      "items": [
+        {
+          "title": "Encrypted or password-protected PDFs",
+          "body": "The reader cannot open a file it is not allowed to see, and the page says the file could not be opened and may be damaged or password-protected. Remove the password first, or export the pages again from the program that made them, and convert the open copy."
+        },
+        {
+          "title": "Pages with no staves on them",
+          "body": "A lyrics sheet, a chord chart, a letter or a page of prose has no staff lines to read. The tool says it found no printed staff notation and points you at a page of music instead."
+        },
+        {
+          "title": "Images that are not printed music",
+          "body": "A photograph of a screen showing a score, a badly cropped page where the staves are cut off, or a page of handwritten manuscript will not give you a usable draft. Restore the full page, or use a cleaner source file."
+        }
+      ]
+    },
+    {
+      "id": "photo-route",
+      "anchorIds": [
+        "home-photo-input"
+      ],
+      "title": "If it cannot convert, use the photo route",
+      "body": "When a PDF will not read, the shortest way forward is usually to take a picture of the page instead. The [homepage converter](/) takes a photo directly and runs the same recognition, the same draft and the same download.",
+      "items": [
+        {
+          "title": "Why the photo route gets further",
+          "body": "A PDF keeps whatever the scanner or the document camera put there: a skewed sheet, a shadow across the staves, a page cropped so the last bars are missing. A new photo of the same printed page can fix all three at once, and the recognition behind it is unchanged."
+        },
+        {
+          "title": "How to hand the photo over",
+          "body": "Open the converter on the home page and drop the photo into its upload area — the page describes the shot that reads best. The draft you check and the .mid you download are the same ones this page gives you."
+        }
+      ]
+    },
+    {
       "id": "check-and-fix",
       "title": "Check and fix the MIDI draft before export",
       "body": "The converter is built around checking the result, not just producing it.",

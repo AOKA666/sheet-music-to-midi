@@ -39,7 +39,11 @@
             ]
           }
         ]
-      }
+      },
+      "anchorIds": [
+        "what-is-sheet-music-maker",
+        "what-is-a-sheet-music-maker"
+      ]
     },
     {
       "id": "common-software-and-entry",
@@ -71,7 +75,11 @@
             ]
           }
         ]
-      }
+      },
+      "anchorIds": [
+        "popular-options",
+        "common-software"
+      ]
     },
     {
       "id": "one-direction",
@@ -103,7 +111,11 @@
             ]
           }
         ]
-      }
+      },
+      "anchorIds": [
+        "conversion-direction",
+        "one-direction"
+      ]
     },
     {
       "id": "paper-score-to-import",
@@ -129,7 +141,12 @@
             ]
           }
         ]
-      }
+      },
+      "anchorIds": [
+        "workflow",
+        "start-from-a-score",
+        "paper-score-to-import"
+      ]
     },
     {
       "id": "what-to-expect",
@@ -155,7 +172,11 @@
             ]
           }
         ]
-      }
+      },
+      "anchorIds": [
+        "after-the-import",
+        "what-to-expect"
+      ]
     },
     {
       "id": "in-browser",
@@ -181,7 +202,11 @@
             ]
           }
         ]
-      }
+      },
+      "anchorIds": [
+        "where-processing-happens",
+        "in-browser"
+      ]
     },
     {
       "id": "not-covered",
@@ -213,7 +238,11 @@
             ]
           }
         ]
-      }
+      },
+      "anchorIds": [
+        "not-covered",
+        "what-this-page-does-not-cover"
+      ]
     }
   ],
   "faq": [
