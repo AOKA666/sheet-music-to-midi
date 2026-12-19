@@ -128,7 +128,12 @@ const primary = {
   errUnsupported: "This file type is not supported. Upload a PDF, PNG, JPG or WebP of the score.",
   errTooLarge:
     "This file is larger than 40 MB, which is more than this reader opens in the browser. Split the score into smaller files, or export fewer pages, and try again.",
-  errDecode: "The file could not be opened. It may be damaged or password-protected.",
+  errDecode:
+    "This PDF could not be opened in your browser. Open it once on your own computer to check it, then save it again and try that copy.",
+  errPassword:
+    "This PDF is password-protected, so it cannot be read here. Open it on your own computer, remove the password, save it again, and upload that copy.",
+  errDamaged:
+    "This PDF is damaged or incomplete, so it cannot be read here. Open it once on your own computer, save it again, and upload that copy.",
   errEmpty: "No staff lines came out of this file — it may not be printed music, or the photo is too soft to read. Try a sharper photo of a score page.",
   errGeneric: "This score could not be read. Try another copy, or a sharper photo of the printed page.",
   retry: "Try again",

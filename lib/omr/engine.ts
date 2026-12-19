@@ -57,7 +57,16 @@ export type ReadSettings = {
   pages: number;
 };
 
-export type ReadErrorCode = "too-small" | "too-large" | "unsupported" | "decode" | "empty";
+export type ReadErrorCode =
+  | "too-small"
+  | "too-large"
+  | "unsupported"
+  | "decode"
+  | "empty"
+  /** The PDF asks for a password before it opens. */
+  | "password"
+  /** The PDF is damaged, or its embedded resources are missing. */
+  | "damaged";
 
 export class ReadError extends Error {
   code: ReadErrorCode;
@@ -554,16 +563,73 @@ export function isTooLarge(file: File): boolean {
   return file.size > MAX_FILE_BYTES;
 }
 
+/** Which failure a PDF.js error really is, so the visitor is told what to do
+ * next instead of guessing. PDF.js reports a locked file as a password
+ * exception and a broken file as an invalid or missing one. */
+function pdfReadError(error: unknown): ReadError {
+  const name = error && typeof error === "object" && "name" in error ? String((error as { name: unknown }).name) : "";
+  const message = error instanceof Error ? error.message : String(error ?? "");
+  if (name === "PasswordException" || /password/i.test(message)) {
+    return new ReadError("password", message || "password");
+  }
+  if (name === "InvalidPDFException" || name === "MissingPDFException") {
+    return new ReadError("damaged", message || name);
+  }
+  return new ReadError("decode", message || "decode");
+}
+
+/** Read a picked file into memory, telling the page how far it has got.
+ *
+ *  The read of a big file over a slow line is the longest silent wait in the
+ *  whole tool, and it is the wait a visitor gives up on. The file is read in
+ *  pieces so the page can show the bytes arriving instead of an idle bar. */
+async function readFileBytes(file: File, onStage: (s: Stage) => void): Promise<ArrayBuffer> {
+  const total = Math.max(1, file.size);
+  if (typeof file.stream === "function" && file.size > 1024 * 1024) {
+    const reader = file.stream().getReader();
+    const chunks: Uint8Array[] = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value) {
+        chunks.push(value);
+        got += value.byteLength;
+      }
+      onStage({ label: "open", done: got, total });
+    }
+    const out = new Uint8Array(got);
+    let at = 0;
+    for (const chunk of chunks) {
+      out.set(chunk, at);
+      at += chunk.byteLength;
+    }
+    onStage({ label: "open", done: total, total });
+    return out.buffer;
+  }
+  onStage({ label: "open", done: 0, total });
+  const buffer = await file.arrayBuffer();
+  onStage({ label: "open", done: total, total });
+  return buffer;
+}
+
 async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: number): Promise<Source> {
   const pdfjs = await import("pdfjs-dist");
   pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
-  const data = new Uint8Array(await file.arrayBuffer());
-  const doc = await pdfjs.getDocument({
-    data,
-    cMapUrl: "/pdfjs/cmaps/",
-    cMapPacked: true,
-    standardFontDataUrl: "/pdfjs/standard_fonts/",
-  }).promise;
+  const data = new Uint8Array(await readFileBytes(file, onStage));
+  let doc: Awaited<ReturnType<typeof pdfjs.getDocument>["promise"]>;
+  try {
+    doc = await pdfjs.getDocument({
+      data,
+      cMapUrl: "/pdfjs/cmaps/",
+      cMapPacked: true,
+      standardFontDataUrl: "/pdfjs/standard_fonts/",
+    }).promise;
+  } catch (error) {
+    // A locked or broken PDF is a common download, and it fails the same way
+    // every time. Naming the reason lets the page offer a way forward.
+    throw pdfReadError(error);
+  }
   const total = Math.min(doc.numPages, maxPages, MAX_PAGES);
   const pages: Gray[] = [];
   const thumbs: string[] = [];
@@ -580,7 +646,13 @@ async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: numb
     if (!ctx) throw new ReadError("decode", "canvas");
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    await page.render({ canvasContext: ctx, viewport } as unknown as Parameters<typeof page.render>[0]).promise;
+    try {
+      await page.render({ canvasContext: ctx, viewport } as unknown as Parameters<typeof page.render>[0]).promise;
+    } catch (error) {
+      // A page that will not draw is the same story as a page that will not
+      // open: the file itself is the problem, not the read.
+      throw pdfReadError(error);
+    }
     pages.push(grayFromCanvas(canvas));
     if (i === 0) thumbs.push(canvasToThumb(canvas));
     page.cleanup();

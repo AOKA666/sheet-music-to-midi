@@ -70,6 +70,9 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   const rafRef = useRef(0);
   const originRef = useRef(0);
   const positionRef = useRef(0);
+  /** Every read gets a number. Only the newest number may write to the page,
+   *  so a slow read that finishes after a newer one cannot overwrite it. */
+  const runTokenRef = useRef(0);
 
   const beatsPerBar = draft?.beatsPerBar ?? 4;
   const total = draft ? Math.max(1, noteSeconds({ ...draft, tempo })) : 0;
@@ -200,7 +203,10 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   }, [stopAll]);
 
   const fail = useCallback(
-    (err: unknown) => {
+    (err: unknown, token?: number) => {
+      // A failure from a read the visitor has already replaced must not
+      // overwrite the newer one: the newest read owns the message.
+      if (token !== undefined && token !== runTokenRef.current) return;
       const code = err instanceof ReadError ? err.code : "decode";
       const text =
         code === "too-small"
@@ -209,11 +215,15 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
             ? t.errTooLarge
             : code === "unsupported"
               ? t.errUnsupported
-              : code === "decode"
-                ? t.errDecode
-                : code === "empty"
-                  ? t.errEmpty
-                  : t.errGeneric;
+                : code === "password"
+                  ? t.errPassword
+                  : code === "damaged"
+                    ? t.errDamaged
+                    : code === "decode"
+                      ? t.errDecode
+                      : code === "empty"
+                        ? t.errEmpty
+                        : t.errGeneric;
       setError(text);
       // The reason code travels with the state so the measurement kit can
       // report why a run failed instead of an unnamed error.
@@ -226,17 +236,25 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   );
 
   const readSource = useCallback(
-    async (source: Source, immediate = false) => {
+    async (source: Source, immediate = false, token?: number) => {
+      // A read that the visitor has already replaced stops here rather than
+      // writing an old draft over a newer one.
+      const stale = () => token !== undefined && token !== runTokenRef.current;
+      if (stale()) return;
       setStage({ label: "read", done: 0, total: Math.max(1, source.pages.length) });
       // Let the working state paint before the heavy read starts: the browser
       // cannot draw the progress bar while the reading blocks the main thread.
       if (!immediate) await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+      if (stale()) return;
       const typed = tempoInput.current ? Number(tempoInput.current.value) : tempo;
       const bpm = Number.isFinite(typed) ? Math.min(300, Math.max(20, Math.round(typed))) : tempo;
       // The whole file is read the way the reader itself decides: pages up to
       // the tool's cap, the reader's own beat grid and voice count. The only
       // settings a visitor gives are the staff clef and the tempo.
-      const raw = readDraft(source, bpm, (s) => setStage(s), clef);
+      const raw = readDraft(source, bpm, (s) => {
+        if (!stale()) setStage(s);
+      }, clef);
+      if (stale()) return;
       // A page full of tables and rules can look like a couple of stray notes.
       // Read that as "no notation here" rather than publishing a wrong score.
       const pagesRead = Math.max(1, source.pages.length);
@@ -270,16 +288,19 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
 
   const runFile = useCallback(
     async (picked: File) => {
+      // This read becomes the current one. Any read still running is now
+      // stale: it may finish, but it must not write to the page.
+      const token = ++runTokenRef.current;
       // The same two checks the reader makes, made here before anything
       // starts: a file this reader cannot open, or one too heavy to hold in
       // the browser, is refused straight away. No conversion runs, no task
       // starts, and the visitor is told why in a sentence they can act on.
       if (!isSupportedFile(picked)) {
-        fail(new ReadError("unsupported", "type"));
+        fail(new ReadError("unsupported", "type"), token);
         return;
       }
       if (isTooLarge(picked)) {
-        fail(new ReadError("too-large", "size"));
+        fail(new ReadError("too-large", "size"), token);
         return;
       }
       stopAll();
@@ -296,11 +317,20 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       setFileBytes(picked.size);
       setStage({ label: "open", done: 0, total: 1 });
       try {
-        const source = await decodeSource(picked, (s) => setStage(s), MAX_FREE_PAGES);
+        const source = await decodeSource(
+          picked,
+          (s) => {
+            if (token === runTokenRef.current) setStage(s);
+          },
+          MAX_FREE_PAGES,
+        );
+        if (token !== runTokenRef.current) return;
         setLoadedSource(source);
-        await readSource(source);
+        // The token travels with the read: a file picked while this one is
+        // still running must not be overwritten by the older read's draft.
+        await readSource(source, false, token);
       } catch (err) {
-        fail(err);
+        fail(err, token);
       }
     },
     [fail, readSource, stopAll],
@@ -484,6 +514,9 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
     }, 1000);
     return () => window.clearInterval(timer);
   }, [working]);
+  // While the file is being read the bar follows the bytes that have
+  // arrived, so a big download shows movement instead of an idle bar.
+  const isOpen = stage.label === "open";
   const progressPct = working ? Math.round((Math.min(stage.done, stage.total) / Math.max(1, stage.total)) * 100) : 0;
 
   return (
@@ -676,7 +709,9 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
             <div className="ss-progress">
               <p className="ss-progress-label">
                 {stage.label === "open"
-                  ? t.stageOpen
+                  ? progressPct > 0 && progressPct < 100
+                    ? `${t.stageOpen} ${progressPct}%`
+                    : t.stageOpen
                   : stage.label === "render"
                     ? formatMessage(t.stageRender, { page: Math.min(stage.done + 1, stage.total), total: stage.total })
                     : stage.label === "build"
@@ -694,7 +729,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
                 role="progressbar"
                 aria-valuemin={0}
                 aria-valuemax={100}
-                aria-valuenow={stage.label === "open" ? undefined : progressPct}
+                aria-valuenow={isOpen && progressPct <= 0 ? undefined : progressPct}
                 aria-label={t.toolName}
               >
                 <span className="ss-bar-fill" style={{ width: `${Math.max(4, progressPct)}%` }} />
@@ -734,7 +769,10 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
             <div className="ss-error" role="alert" data-tool-output data-state="error">
               <p>{error}</p>
               <div className="ss-error-actions">
-                {errorCode === "too-large" || errorCode === "unsupported" ? null : (
+                {errorCode === "too-large" ||
+                errorCode === "unsupported" ||
+                errorCode === "password" ||
+                errorCode === "damaged" ? null : (
                   <button type="button" className="ss-demo" onClick={() => (file ? void runFile(file) : void runDemo())}>
                     {t.retry}
                   </button>

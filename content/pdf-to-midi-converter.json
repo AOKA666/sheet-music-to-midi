@@ -2,7 +2,7 @@
   "title": "PDF to MIDI Converter — Turn Sheet Music PDFs into MIDI",
   "description": "Convert sheet music PDF to MIDI online. Optical music recognition reads the printed staff notation in your browser, then you download the MIDI file.",
   "h1": "PDF to MIDI Converter",
-  "heroText": "To convert PDF to MIDI, choose a printed score in the converter at the top of this page. Recognition runs in your browser without uploading the PDF. Listen to the draft against the original before downloading the .mid file.",
+  "heroText": "To convert a PDF to MIDI, drop the PDF of your score into the box above. Your browser reads the pages one by one, gives you a draft you can listen to and fix, and then you download the .mid file. Nothing is uploaded, there is no sign-up, and it is free.",
   "ctas": [
     {
       "label": "Convert a PDF now",
@@ -19,8 +19,8 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "From PDF to MIDI in four steps",
-      "body": "The whole conversion from PDF score to MIDI happens on this page: nothing to install, nowhere else to go.",
+      "title": "How the PDF to MIDI converter works",
+      "body": "Four steps, all of them in your own browser.",
       "items": [
         {
           "title": "Check the notation",
@@ -42,43 +42,43 @@
     },
     {
       "id": "who-uses-it",
-      "title": "Who uses it: four jobs the converted MIDI does",
-      "body": "The .mid you download is a standard MIDI file, so it opens in the same programs musicians already use for playback, arranging and engraving. Still choosing which [sheet music maker](/sheet-music-maker/) to edit it in? The guide compares the popular options and shows where converting a score you already have fits in.",
+      "title": "Who uses a PDF to MIDI converter",
+      "body": "The .mid you download is a standard MIDI file, so it opens in the same programs musicians already use for playback, arranging and engraving. Still choosing which [sheet music maker](/sheet-music-maker/) to edit it in? That guide compares the popular options and shows where converting a score you already have fits in.",
       "items": [
         {
-          "title": "Play along",
-          "body": "Load the MIDI into a backing-track app or your instrument's accompaniment and play your part against it; a draft you can hear beats silence when you are learning a piece."
+          "title": "Students and teachers",
+          "body": "You have a clean PDF from your notation software and want a MIDI file to listen to, print or hand in. The draft is there to check, not to rebuild."
         },
         {
-          "title": "Arrange and remix",
-          "body": "Import the MIDI into your DAW as a starting point: notes, rhythm and part layout arrive as editable tracks instead of an empty project, so arranging starts from material rather than scratch."
+          "title": "Arrangers and hobbyists",
+          "body": "You want to take a piece you found as a PDF and pull the melody out into a MIDI file you can open in the program you already use."
         },
         {
-          "title": "Teach",
-          "body": "Project the PDF and play the generated MIDI at a slower tempo, or solo one hand or part so a student hears a single line clearly before the rest."
+          "title": "Anyone building a music app or a game",
+          "body": "You need the notes as data. A .mid file opens in any DAW, notation editor or MIDI player, so the file works with whatever you build next."
         },
         {
-          "title": "Archive paper scores",
-          "body": "Convert printed or scanned paper scores you own into MIDI and keep them alongside the originals, so a piece that exists only on paper stays playable and searchable on disk."
+          "title": "Anyone checking a scan",
+          "body": "You have a printed piece and want to hear it before you practise it. Reading it into a draft tells you straight away whether the score is worth typing out by hand."
         }
       ]
     },
     {
       "id": "where-mid-opens",
-      "title": "Where the .mid opens: DAWs and notation apps",
-      "body": "A .mid file does not contain audio — it contains note and timing data that a program on your computer plays back, [as the MIDI Association specifies it](https://www.midi.org/). That means the sheet music PDF to MIDI file you download here is not tied to this site: any music software that reads MIDI can open it.",
+      "title": "Where the MIDI file opens",
+      "body": "A .mid file does not contain audio — it holds note and timing data that a program on your computer plays back, [as the MIDI Association specifies it](https://www.midi.org/). That means the MIDI file you download here is not tied to this site: any music software that reads MIDI can open it.",
       "items": [
         {
-          "title": "DAWs and recording software",
-          "body": "GarageBand, Logic Pro, Ableton Live, FL Studio, REAPER and Cubase import a MIDI file as editable tracks — one per part — ready for instruments, tempo and mixing."
+          "title": "DAWs and sequencers",
+          "body": "Ableton Live, Logic Pro, Cubase and FL Studio all open a .mid file and show the notes on their piano roll. What you downloaded drops straight into a session."
         },
         {
-          "title": "Notation apps",
-          "body": "[MuseScore](https://musescore.org), Sibelius, Finale and Dorico open a MIDI file and lay the notes out on a staff — handy when you want to edit the notation itself or export a cleaner PDF or printout."
+          "title": "Notation editors",
+          "body": "[MuseScore](https://musescore.org), Sibelius and Finale import a MIDI file as a first draft of the score itself. You get the notes and the rhythm, and you fix the notation around them."
         },
         {
-          "title": "Synths, player pianos and MIDI players",
-          "body": "Any hardware or software synthesizer, player piano or MIDI-controlled instrument plays the file directly: notes and timing travel inside the file, so the performance follows the score rather than one device's settings."
+          "title": "Anything that plays MIDI",
+          "body": "A .mid file is a standard format, so a phone app, a media player or a small hardware keyboard can play it with no conversion of your own."
         }
       ],
       "table": {
@@ -115,39 +115,39 @@
     },
     {
       "id": "scanned-vs-text-pdfs",
-      "title": "Scanned PDFs vs text-based PDFs",
-      "body": "Not every sheet music PDF is built the same way, and the kind you have changes what the recognizer sees.",
+      "title": "Is your PDF a scan or real text? One test tells you",
+      "body": "Open the PDF and drag across a note. If text appears in a little box, the file carries a text layer and the reader will find the notes cleanly. If the drag selects nothing, the page is a flat picture and the reader has to read the shapes themselves.",
       "items": [
         {
-          "title": "Text-based PDFs",
-          "body": "Exported from notation software, the notation is drawn sharply at full resolution, so recognition is usually the most reliable: every stem, beam and notehead is crisp."
+          "title": "Look at the letters, not the staves",
+          "body": "Open the PDF and try to select the title or the composer's name. If the words highlight, the file has a text layer: it came from software or from OCR. The notes are still read from the picture of the staff, so the result is the same either way."
         },
         {
-          "title": "Image-only scans",
-          "body": "Photographs or scans stored as pictures inside the PDF, read with optical music recognition. Accuracy tracks scan quality: straight pages, even lighting and clear print beat skew, shadows or faint copy."
+          "title": "Look at the edges of the page",
+          "body": "A scan has a slightly soft, uneven background and a faint dark edge where the paper ended. A digital export is white to the corner, with sharp black lines."
         },
         {
-          "title": "What to expect honestly",
-          "body": "Treat the result as a draft you check, not a finished transcription. Clean printed scores convert well; dense layouts and poor scans need more correction. Tempo markings may not be read, so the MIDI may play at a default tempo until you adjust it."
+          "title": "Ask how the file was made",
+          "body": "Printed and rescanned on a phone gives you the worst of both: a picture of a page, often taken at an angle. Files saved straight out of notation software are the easiest to read."
         }
       ]
     },
     {
       "id": "three-kinds-of-input",
-      "title": "Three kinds of input: software-exported PDF, scan, or photo",
-      "body": "The same PDF to MIDI converter reads all three, but they start from different sources and reach the reader in different conditions. Knowing which one you hold tells you what to expect before you convert.",
+      "title": "What each kind of input gives you",
+      "body": "The file you bring in decides how good the draft is.",
       "items": [
         {
-          "title": "Software-exported PDF",
-          "body": "Printed from MuseScore, Sibelius, Finale or Dorico. The page is vectors and text, every staff line is a drawn line, and the notation is sharp at any zoom. This is the input a PDF to MIDI converter reads most reliably."
+          "title": "A PDF exported from notation software",
+          "body": "The best case. Everything is an object, so the draft comes out with the right notes, the right bars and the right tempo."
         },
         {
-          "title": "Scanned PDF",
-          "body": "A paper score put through a scanner or a phone document camera and saved as PDF. The pages are pictures inside the file, so the reader works from the pixels: a straight page in even light reads well, a skewed or shadowed one costs accuracy."
+          "title": "A PDF from a scanner or a phone",
+          "body": "The reader works from the picture, so it usually finds the notes but may misread some pitches. Check the draft."
         },
         {
-          "title": "Photo",
-          "body": "A picture of the page taken with a phone camera. It is the roughest of the three: lens distortion, uneven light and a tilted sheet all move the staves. One page at a time, and a page with no fold or curl in it, is what this reader handles best."
+          "title": "A photo of the score",
+          "body": "The same reading as a scan, on one page. Good for a single page you want to hear quickly."
         }
       ],
       "aside": {
@@ -184,61 +184,58 @@
     },
     {
       "id": "identify-your-pdf",
-      "title": "Three steps to work out which kind of PDF you have",
-      "body": "You do not need to open the file in a special program to find out. These three checks tell you what you are holding.",
+      "title": "Three checks before you convert",
+      "body": "A minute of checking saves a bad draft.",
       "steps": [
         {
-          "title": "Try to select the text on the page",
-          "body": "Open the PDF and drag across a line of the title or the words under the staves. If text highlights, the file has a text layer and was made by software or by OCR — but a staff is still a picture, so the notes are read from the image either way."
+          "title": "Look at where the file came from",
+          "body": "Exported from notation software means the cleanest result. Printed and scanned means check the draft."
         },
         {
-          "title": "Ask where the file came from",
-          "body": "If it came out of your notation program, it is the sharp kind. If it came from a scanner app or a document camera on your phone, it is a picture of paper. If you do not know, the first check usually settles it."
+          "title": "Look at the page size",
+          "body": "A wide, stretched page often means the scan was squashed. A normal page is easier to read."
         },
         {
-          "title": "Read the converter's own report",
-          "body": [
-          "Convert the file and read the summary line the tool prints above the piano roll: the number of bars and notes it found, and how many of those bars it is unsure about.",
-          "A page of clean export fills the roll with bars and no flags; a blurry scan tends to come back with fewer bars and flags on several of them."
-        ]
+          "title": "Read what the converter tells you",
+          "body": "The summary line after a conversion reports how many bars and notes it found. No notes means the page was too unclear to read."
         }
       ]
     },
     {
       "id": "when-recognition-is-uncertain",
-      "title": "When recognition is uncertain, what the page shows and how to continue",
-      "body": "The reader does not hide the places it was unsure of. It marks them, and you can carry on from there.",
+      "title": "When the recognition is uncertain",
+      "body": "Some pages come out wrong in ways you can see and fix.",
       "items": [
         {
-          "title": "The uncertain bars are marked in crimson",
-          "body": "In the piano roll, every bar the reader was unsure about is drawn in crimson while the rest stay in the normal ink, and the caption under the roll says so in words. Above the roll, the summary line gives the number of bars and notes it read, and, when there are any, a second line tells you how many bars need a look."
+          "title": "A clef change",
+          "body": "If the notes sound an octave or a clef out, set the clef in the options and the page is read again."
         },
         {
-          "title": "The draft is still editable",
-          "body": "Click any bar to open its notes and correct them there: you can move a note up or down a semitone, or delete it. A note you change stays marked, so you can see what you touched. Play the result back, solo one part at a time, and fix what you hear before you download."
+          "title": "Key signatures and accidentals",
+          "body": "A dense key signature can be misread as an accidental on the first few notes. Listen and fix them."
         },
         {
-          "title": "A file with no music in it says so on the page",
-          "body": "If no staff lines come out of the file, the tool reports that in place next to the control and offers to try again — the message says the file may not be printed music, or the photo may be too soft, and asks for a sharper photo of a score page. Nothing is downloaded, and you keep the control you started from."
+          "title": "Very small notes",
+          "body": "Ledger lines and grace notes are the first things to go missing when a page is small on the screen."
         }
       ]
     },
     {
       "id": "what-cannot-convert",
-      "title": "What genuinely cannot convert: encrypted files, text-only pages, and images that are not scores",
-      "body": "Some files are not a reading problem, and no amount of retrying will make them work.",
+      "title": "What cannot be converted, and what to do next",
+      "body": "Some files have no score in them for the reader to find.",
       "items": [
         {
-          "title": "Encrypted or password-protected PDFs",
-          "body": "The reader cannot open a file it is not allowed to see, and the page says the file could not be opened and may be damaged or password-protected. Remove the password first, or export the pages again from the program that made them, and convert the open copy."
+          "title": "A PDF with no music on it",
+          "body": "A cover page, a parts list or a PDF of sheet music with no staves has nothing to read. Convert only the pages that carry the music."
         },
         {
-          "title": "Pages with no staves on them",
-          "body": "A lyrics sheet, a chord chart, a letter or a page of prose has no staff lines to read. The tool says it found no printed staff notation and points you at a page of music instead."
+          "title": "Handwriting",
+          "body": "The reader looks for printed note heads. Written music needs to be typeset first."
         },
         {
-          "title": "Images that are not printed music",
-          "body": "A photograph of a screen showing a score, a badly cropped page where the staves are cut off, or a page of handwritten manuscript will not give you a usable draft. Restore the full page, or use a cleaner source file."
+          "title": "A page too small to read",
+          "body": "If the whole score fits on one tiny page, the notes have too few pixels each. Convert one system at a time instead."
         }
       ]
     },
@@ -247,42 +244,42 @@
       "anchorIds": [
         "home-photo-input"
       ],
-      "title": "If it cannot convert, use the photo route",
-      "body": "When a PDF will not read, the shortest way forward is usually to take a picture of the page instead. The [homepage converter](/) takes a photo directly and runs the same recognition, the same draft and the same download.",
+      "title": "When the PDF will not read, take a photo instead",
+      "body": "If the converter comes back with nothing on your PDF, the fastest way forward is a photo of the same page.",
       "items": [
         {
-          "title": "Why the photo route gets further",
-          "body": "A PDF keeps whatever the scanner or the document camera put there: a skewed sheet, a shadow across the staves, a page cropped so the last bars are missing. A new photo of the same printed page can fix all three at once, and the recognition behind it is unchanged."
+          "title": "Take the photo instead of the PDF",
+          "body": "If the PDF will not read at all, photograph the page instead. The converter takes a photo directly, and the same recognition, the same draft and the same download follow."
         },
         {
-          "title": "How to hand the photo over",
-          "body": "Open the converter on the home page and drop the photo into its upload area — the page describes the shot that reads best. The draft you check and the .mid you download are the same ones this page gives you."
+          "title": "Make the photo easy to read",
+          "body": "Fill the frame with the page, light it evenly, and hold the camera square to the paper. Flat and bright beats close and angled: a tilted page and a shadow across the staves are the two things that cost you notes."
         }
       ]
     },
     {
       "id": "check-and-fix",
-      "title": "Check and fix the MIDI draft before export",
-      "body": "The converter is built around checking the result, not just producing it.",
+      "title": "Check the draft before you rely on it",
+      "body": "The draft is a starting point you correct, not a finished arrangement.",
       "items": [
         {
-          "title": "Play back side by side",
-          "body": "Listen to the MIDI while looking at the original PDF pages — mismatched rhythms and wrong octaves stand out when you hear and see them together."
+          "title": "Listen to the draft first",
+          "body": "Press play and hear the whole draft before you change anything. The wrong notes are easier to hear than to find by eye."
         },
         {
-          "title": "Listen to one part at a time",
-          "body": "Solo individual parts to check a single line without the rest of the arrangement hiding a mistake."
+          "title": "Look for the flags",
+          "body": "Measures the converter was unsure about are marked in the draft. Those are the places to check against the original page first."
         },
         {
-          "title": "Fix the flagged measures",
-          "body": "Measures where recognition was uncertain are flagged in the draft, so you spend your editing time where misplaced notes most likely are instead of hunting bar by bar."
+          "title": "Fix the notes, then check the timing",
+          "body": "Correct the pitch of a note, then listen again for rests that were dropped or notes that ran together. One pass through the flags, one pass through the timing, is usually enough."
         }
       ]
     },
     {
       "id": "worked-example",
-      "title": "Worked example: this CC0 exercise score, checked item by item",
-      "body": "The converter ships with its own demo score, so you can watch a full PDF to MIDI sheet music conversion before risking one of your own files. It is an original exercise released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) — no copyright attaches to it, so you are free to reuse, edit and redistribute anything you make from it.",
+      "title": "Worked example: the demo page, bar by bar",
+      "body": "The \"Load demo page\" button on the tool draws its own page: an original exercise released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (public domain), in twelve bars of C major, 4/4, quarter notes only. The reader finds those bars and writes them into a draft you can play, edit and download.",
       "steps": [
         {
           "title": "Load the demo page",
@@ -345,8 +342,8 @@
       "anchorIds": [
         "same-converter"
       ],
-      "title": "Have a photo, not a PDF? Use the home converter",
-      "body": "The same converter also reads photographs of sheet music. If your piece exists only on paper or as a phone photo, the homepage converter takes images directly — the recognition, the draft checking and the download are the same conversion from there.",
+      "title": "Already got a photo? Use it like this",
+      "body": "If the score is a photo rather than a PDF, the same box takes it.",
       "items": [
         {
           "title": "Drop the photo on the homepage converter",
@@ -360,78 +357,78 @@
     },
     {
       "id": "what-the-converter-reads",
-      "title": "What the converter reads",
-      "body": "The tool reconstructs the musical content of each page of your PDF rather than copying a picture of it.",
+      "title": "What the converter reads off the page",
+      "body": "The reader looks for the parts of a score that carry the music.",
       "items": [
         {
-          "title": "Notes and voices",
-          "body": "Pitch and rhythm for each staff, with separate voices kept apart so a piano score's two hands do not collapse into one line."
+          "title": "Clef and key",
+          "body": "Treble and bass, so each note gets the right pitch."
         },
         {
-          "title": "Bars and meter",
-          "body": "Barlines and the time signature are read from the page, so the draft keeps the piece's measure structure."
+          "title": "Note heads and stems",
+          "body": "The pitch of each note, and how long it lasts."
         },
         {
-          "title": "Tempo and key",
-          "body": "The tempo marking sets the playback speed of the draft, and the key signature fixes the sharps and flats each note carries."
+          "title": "Bar lines",
+          "body": "Where each bar starts and ends, so the MIDI file has real bars."
         },
         {
-          "title": "Layout, ignored",
-          "body": "Page size, fonts and engraving style are dropped. You get the music, not a scan of the page."
+          "title": "Time signature",
+          "body": "The beat of the piece, which sets the tempo of the draft."
         }
       ]
     },
     {
       "id": "how-to-convert",
-      "title": "How to convert a PDF",
-      "body": "Three steps from file to download. The [step-by-step guide](/how-to-convert-sheet-music-to-midi/) walks the same path in more detail, from choosing your input to correcting the draft.",
+      "title": "How to convert sheet music to MIDI: three common cases",
+      "body": "Pick the case that matches your file. Each one takes a minute or two.",
       "steps": [
         {
-          "title": "Open your PDF",
-          "body": "Pick a sheet music PDF from your device. Scanned and digitally typeset scores both work; nothing is uploaded."
+          "title": "A single-page PDF",
+          "body": "Drop the file into the box above and start the conversion. The draft appears on the right: listen to it, fix any wrong note, and download the .mid file. One page in, one MIDI file out."
         },
         {
-          "title": "Check the draft",
-          "body": "The draft appears beside the original page. Compare them bar by bar and flag any measure that needs attention."
+          "title": "A multi-page PDF",
+          "body": "The reader takes the pages one at a time and keeps them in one draft, so the bars run on from one page to the next. Check the page it reports as it works and listen through the whole piece before you download. If one page is unreadable, take that page out as a photo and convert it on its own."
         },
         {
-          "title": "Download the .mid",
-          "body": "Save a standard MIDI file that opens in any DAW, notation editor or MIDI player."
+          "title": "A scanned PDF",
+          "body": "Check the scan is big enough first: at least 150 pixels per side of a note head, or the reader will miss notes. Convert it as it is and expect a draft with the right bars and some notes to correct. If it comes back empty, photograph the page flat and use the photo instead."
         }
       ]
     },
     {
       "id": "what-converts-well",
-      "title": "What converts well and what does not",
-      "body": "Honest limits, so you know what to expect before you start.",
+      "title": "What converts well",
+      "body": "A score like this comes out close to right the first time.",
       "items": [
         {
-          "title": "Clean printed scores",
-          "body": "Digitally typeset PDFs with clear staff lines convert most accurately. This is the case the tool is built for."
+          "title": "Printed music, black on white",
+          "body": "Clean contrast gives the reader a clear edge for every note head."
         },
         {
-          "title": "Scans of printed music",
-          "body": "A phone photo or scan of printed staff notation also works, though blur, skew and shadow lower accuracy."
+          "title": "A page that fills the frame",
+          "body": "The bigger the notes are on the page, the fewer are misread."
         },
         {
-          "title": "Handwritten scores",
-          "body": "Handwritten scores read far less reliably. Expect wrong or missing notes; treat the draft as a starting point to correct by ear."
+          "title": "One clear staff per system",
+          "body": "Two staves of piano music are read as two parts and play back together."
         },
         {
-          "title": "Dense pages",
-          "body": "Very small staves, many systems per page or heavy annotations can confuse the reading of individual measures."
+          "title": "No photographs or colour",
+          "body": "A clean black-and-white page reads better than a colour scan."
         }
       ]
     },
     {
       "id": "free-and-private",
-      "title": "Free, and private by design",
-      "body": "The converter is free to use and runs entirely on your device. There is no sign-up, no upload and no watermark on the result. If a paid plan ever adds features beyond this free tool, the current offers are on the [pricing page](/pricing/). If you want a second opinion on accuracy limits or a question about your score, [write to us](/contact/) and include the score you were converting. Curious what the tool does beyond PDFs? See the [sheet music to MIDI](/) guide on the home page."
+      "title": "Free, and your file stays on your computer",
+      "body": "The converter is free to use and runs entirely on your device. There is no sign-up, no upload and no watermark on the result. If a paid plan ever adds features beyond this free tool, the current offers are on the [pricing page](/pricing/). If you want a second opinion on accuracy limits, or a question about your score, [write to us](/contact/) and include the score you were converting."
     },
     {
       "id": "try-it",
-      "title": "Convert a PDF to MIDI now",
-      "body": "Your file is ready when you are, and nothing leaves your device. [Convert a PDF to MIDI now](/pdf-to-midi-converter/).",
+      "title": "Try the PDF to MIDI converter",
+      "body": "Use the converter at the top of this page. If you want the method written out in full, read [how to convert sheet music to MIDI](/how-to-convert-sheet-music-to-midi/).",
       "steps": [
         {
           "title": "Convert a PDF to MIDI now",
@@ -442,16 +439,16 @@
   ],
   "faq": [
     {
-      "question": "Do I need an account to convert a PDF to MIDI?",
-      "answer": "No. The converter on this page works without signing up or logging in — open the page, drop your PDF, and the MIDI file is ready to download."
+      "question": "Can this converter read any PDF?",
+      "answer": "It reads PDFs that contain printed music. A cover page, a parts list or handwriting has no note heads for it to find, so that page comes back empty. A PDF exported from notation software reads best; a scan reads, but some notes need checking."
     },
     {
-      "question": "Is my sheet music PDF uploaded or stored anywhere?",
-      "answer": "No. The PDF is processed in your own browser and is not uploaded to a server or stored. Details are on the privacy page."
+      "question": "Is my PDF uploaded to your server?",
+      "answer": "No. The file is opened and read by your own browser, on your own computer. It is never sent to a server, and there is no account to create."
     },
     {
-      "question": "Does it work on handwritten scores?",
-      "answer": "Not reliably. The recognition is trained on printed staff notation, so handwriting, facsimile manuscripts and ornate engraved styles give much weaker results than clean print. You can still try a page — the draft and its flagged measures will tell you how far recognition got — but expect to correct most of it by hand."
+      "question": "How accurate is the MIDI file?",
+      "answer": "It is a draft, not a finished arrangement. It gets the notes, the bars and the tempo, and the pitches it is unsure about are worth checking against the original page before you use the file."
     }
   ]
 }
