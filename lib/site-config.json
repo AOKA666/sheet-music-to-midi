@@ -10,7 +10,7 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Sheet Music to MIDI | Convert a Score Photo or PDF",
+      "title": "Sheet Music to MIDI Converter | Score Photo or PDF",
       "description": "Use Sheet Music to MIDI to read a photo or PDF of printed music, listen to the draft beside the score, and save a .mid file.",
       "index": true,
       "canonical": "/",
@@ -43,7 +43,7 @@
       "copyContractRef": "copy:265a48391bdd7e2cc596e71f61743dae1bc17e4fc9237443bdcbd7ac12a1cf0b",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-19"
     },
     {
       "path": "/contact/",
@@ -246,6 +246,17 @@
       "navLabel": "Best Converters",
       "lastModified": "2026-12-17",
       "canonical": "/best-sheet-music-to-midi-converters/"
+    },
+    {
+      "path": "/how-to-convert-sheet-music-to-midi/",
+      "contentKey": "how-to-convert-sheet-music-to-midi",
+      "role": "guide",
+      "title": "How to Convert Sheet Music to MIDI: A Practical Guide",
+      "description": "Convert printed sheet music photos or PDFs to MIDI, then review, correct, and export the result using this browser-based optical music recognition tool.",
+      "index": true,
+      "navLabel": "How to Convert",
+      "lastModified": "2026-12-19",
+      "canonical": "/how-to-convert-sheet-music-to-midi/"
     }
   ],
   "nav": [
@@ -273,6 +284,10 @@
         {
           "label": "Best Converters",
           "href": "/best-sheet-music-to-midi-converters/"
+        },
+        {
+          "label": "How to Convert",
+          "href": "/how-to-convert-sheet-music-to-midi/"
         }
       ]
     }
@@ -1004,6 +1019,10 @@
         {
           "label": "Best Converters",
           "href": "/best-sheet-music-to-midi-converters/"
+        },
+        {
+          "label": "How to Convert",
+          "href": "/how-to-convert-sheet-music-to-midi/"
         }
       ]
     },

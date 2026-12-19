@@ -1,0 +1,173 @@
+{
+  "title": "How to Convert Sheet Music to MIDI: A Practical Guide",
+  "description": "Convert printed sheet music photos or PDFs to MIDI, then review, correct, and export the result using this browser-based optical music recognition tool.",
+  "h1": "How to Convert Sheet Music to MIDI",
+  "heroText": "Converting sheet music to MIDI is a four-part workflow: prepare a clear source, recognize it in your browser, compare the result measure by measure, and correct the draft before export. Start with the summary below, then use the converter when you are ready to try your own photo, scan, or PDF.",
+  "ctas": [
+    {
+      "label": "Convert sheet music to MIDI",
+      "href": "/#converter",
+      "primary": true
+    },
+    {
+      "label": "Use the PDF converter",
+      "href": "/pdf-to-midi-converter/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "four-step-summary",
+      "title": "The four-step conversion workflow",
+      "body": "The reliable route is not simply upload and download. It is prepare, recognize, review, correct, and export. The sections below follow that order so you can see what each stage should produce before moving on.",
+      "items": [
+        {
+          "title": "Prepare the source",
+          "body": "Use a clear photo, scan, or PDF of printed staff notation. Check cropping, page order, and legibility before recognition."
+        },
+        {
+          "title": "Recognize in the browser",
+          "body": "Add the score to the converter and let browser-based optical music recognition produce a draft."
+        },
+        {
+          "title": "Review measure by measure",
+          "body": "Replay the draft and compare it with the source, checking notes, rhythm, markings, signatures, and flagged measures."
+        },
+        {
+          "title": "Correct and export",
+          "body": "Fix mistakes in the controls the live converter provides, download the .mid file, and verify it in notation software."
+        }
+      ]
+    },
+    {
+      "id": "prepare-the-source",
+      "title": "Prepare a clear photo, scan, or PDF",
+      "body": "The converter is designed for printed staff notation. Start with one well-lit page, crop away unrelated material while keeping every staff and all necessary notation visible, and arrange multi-page material in the correct page order. If a page is damaged, cropped, blurred, or missing notation, fix or replace it before conversion when possible.\n\nFor a phone photo, place the paper flat, keep the camera parallel to it, use even light, and make sure the notation is sharp and free of shadows. A scan should preserve the same clarity and include the full music system being converted. When using a PDF, check that its pages display as readable score images rather than tiny, low-resolution previews.\n\nBefore uploading, confirm that printed notation is present. This workflow does not convert audio recordings, and the tool does not support handwritten scores.",
+      "items": [
+        {
+          "title": "Check the crop",
+          "body": "Keep every staff, clef, signature, and note in view; remove unrelated borders or objects when possible."
+        },
+        {
+          "title": "Check the sequence",
+          "body": "Make sure the pages appear in the order a reader should follow them."
+        },
+        {
+          "title": "Check legibility",
+          "body": "Look for sharp staff lines, readable noteheads, visible accidentals, and even lighting across the page."
+        }
+      ]
+    },
+    {
+      "id": "run-the-conversion",
+      "title": "Upload, recognize, preview, and replay",
+      "body": "Add the prepared score to the converter. The intended workflow is for optical music recognition to run in your browser, producing a MIDI draft for review without sending the score to a server. Once processing finishes, preview the recognized draft and replay it before downloading.\n\nThe live interface should show the upload, processing, preview, and replay stages. Engineering must confirm the exact behavior and controls on the deployed version; this guide does not treat an unverified interface detail as available functionality. If the live converter does not expose a stage you expect, stop at that stage and review what it actually provides rather than looking for an unsupported control.",
+      "items": [
+        {
+          "title": "Upload the score",
+          "body": "Select the clear photo, scan, or PDF you prepared."
+        },
+        {
+          "title": "Process it in the browser",
+          "body": "The conversion is intended to run locally in your browser, keeping the score on your device."
+        },
+        {
+          "title": "Preview the draft",
+          "body": "Wait for recognition to finish, then inspect the generated result before relying on it."
+        },
+        {
+          "title": "Replay it",
+          "body": "Listen to the draft so obvious omissions, wrong notes, and rhythm errors become easier to spot."
+        }
+      ]
+    },
+    {
+      "id": "review-measure-by-measure",
+      "title": "Compare the source with the MIDI draft",
+      "body": "Use the same checkpoint for every measure: keep the source page visible, start the draft from the matching point, and check one bar at a time. Record each correction before moving on so the source, draft, and playback stay synchronized.\n\nCheck note pitches and accidentals, note and rest durations, the timing of the measure, tempo markings, time signatures, and key signatures. Also revisit any measures flagged by the converter as uncertain. Flagged measures are prompts for review, not proof that the rest of the score is correct.\n\nA useful worked checkpoint is: play the first measure of the source, stop at its bar line, replay the corresponding MIDI measure, and compare pitch and rhythm before continuing. Repeat the same test on a flagged measure and on the first measure after it.",
+      "items": [
+        {
+          "title": "Notes and rhythm",
+          "body": "Confirm each pitch, accidental, note duration, rest, and beat placement against the printed measure."
+        },
+        {
+          "title": "Markings and signatures",
+          "body": "Check tempo markings, time signatures, and key signatures where the source shows them."
+        },
+        {
+          "title": "Flagged measures",
+          "body": "Give uncertain measures extra attention, then check the transition into the following measure."
+        }
+      ]
+    },
+    {
+      "id": "correct-recognized-values",
+      "title": "Correct the recognized draft",
+      "body": "Use the live converter’s correction controls to change mistaken notes, durations, rests, or other values that the interface actually provides. Do not look for an edit that the live page does not offer. If the converter only identifies an error without letting you repair it, keep the source beside the result and make the correction later in notation software.\n\nBefore downloading, replay the changed passage and confirm that it now matches the source. The MIDI is a draft for checking and refinement, not a guarantee of a fully accurate transcription.",
+      "items": [
+        {
+          "title": "Correct notes",
+          "body": "Change a recognized pitch or accidental when the live interface exposes an appropriate edit."
+        },
+        {
+          "title": "Correct durations and rests",
+          "body": "Repair note lengths, rests, or related timing values through the controls the live converter actually provides."
+        },
+        {
+          "title": "Correct other recognized values",
+          "body": "Use available controls for any other editable recognized values, then replay the affected passage before export."
+        }
+      ]
+    },
+    {
+      "id": "verify-the-exported-midi",
+      "title": "Open and verify the exported MIDI",
+      "body": "Download the .mid file, then open it in your notation software. Confirm that the file loads, plays, and aligns with the source rather than assuming that a successful download means a successful conversion. Listen through the measure-by-measure checkpoint again and watch for playback mismatches.\n\nImporting MIDI into notation software does not reproduce every visual detail of the printed page. When the source contains notation or markings that the converter cannot preserve reliably, or when a passage remains uncertain, enter or repair it manually in the notation program. If the tool does not provide the controls required for an accurate correction, manual re-entry is the appropriate next step.",
+      "items": [
+        {
+          "title": "Confirm the file loads",
+          "body": "Open the downloaded .mid file in notation software and make sure it appears as a MIDI sequence."
+        },
+        {
+          "title": "Confirm it plays",
+          "body": "Replay the file and listen for missing notes, wrong pitches, rhythm errors, or playback mismatches."
+        },
+        {
+          "title": "Confirm it aligns",
+          "body": "Compare the imported sequence with the source measure by measure, then complete any necessary manual corrections."
+        }
+      ]
+    },
+    {
+      "id": "common-problems",
+      "title": "Common failure reasons and safe next steps",
+      "body": "When the result looks wrong, avoid repeatedly converting the same poor source. Improve the input first, then retry and review the new draft.",
+      "items": [
+        {
+          "title": "Unclear images",
+          "body": "Use a sharper photo or higher-quality scan, keep the camera parallel, remove shadows, and crop without losing notation."
+        },
+        {
+          "title": "Multi-page PDFs",
+          "body": "Check page order and readability before conversion; use the dedicated PDF workflow when appropriate."
+        },
+        {
+          "title": "Damaged or missing notation",
+          "body": "Replace the source with a clearer copy when possible. If the missing material cannot be recovered, repair it manually after import."
+        },
+        {
+          "title": "Uncertain recognition",
+          "body": "Start with the converter’s flagged measures, compare them closely with the source, and correct them before export when live editing controls are available."
+        },
+        {
+          "title": "Playback mismatches",
+          "body": "Check note pitches, durations, rests, signatures, and tempo markings against the source, then repair the MIDI in notation software if needed."
+        }
+      ]
+    },
+    {
+      "id": "try-the-converter",
+      "title": "Try the converter with your own score",
+      "body": "Use the [sheet music to MIDI converter](/#converter) with a clear printed score, or go directly to the [PDF to MIDI converter](/pdf-to-midi-converter/) for a PDF workflow. If you are still comparing approaches, see [best sheet music to MIDI converters](/best-sheet-music-to-midi-converters/) for criteria that matter when choosing a converter."
+    }
+  ]
+}
