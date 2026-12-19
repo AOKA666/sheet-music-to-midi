@@ -125,7 +125,7 @@
       "items": [
         {
           "title": "Confirm the file loads",
-          "body": "Open the downloaded .mid file in notation software and make sure it appears as a MIDI sequence."
+          "body": "Import it through the program's MIDI route, not a scan or MusicXML import: in MuseScore, File → Open and pick the .mid file; in Finale or Sibelius, choose the MIDI import option. If the import dialog asks for a split point or tempo, accept the defaults first, then judge the result on the staff."
         },
         {
           "title": "Confirm it plays",
