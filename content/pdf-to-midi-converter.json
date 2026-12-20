@@ -21,7 +21,7 @@
       "id": "how-it-works",
       "title": "How the PDF to MIDI converter works",
       "body": "Four steps, all of them in your own browser.",
-      "items": [
+      "steps": [
         {
           "title": "Check the notation",
           "body": "Look for clear noteheads on five-line staves. A lyrics sheet with chord names alone does not show the melody or its rhythm."
