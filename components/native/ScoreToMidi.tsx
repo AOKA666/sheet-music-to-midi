@@ -35,7 +35,10 @@ function beatOf(note: ScoreNote, beatsPerBar: number): number {
   return note.bar * beatsPerBar + note.start;
 }
 
-export function ScoreToMidi({ t }: { t: UiStrings }) {
+export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean }) {
+  const alertRef = useRef<HTMLDivElement>(null);
+  const [attempt, setAttempt] = useState<File | "demo" | null>(null);
+  const [draftName, setDraftName] = useState("score-draft.mid");
   const [phase, setPhase] = useState<Phase>("idle");
   const [tempo, setTempo] = useState(120);
   const [clef, setClef] = useState<"treble" | "bass">("treble");
@@ -207,9 +210,13 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       // A failure from a read the visitor has already replaced must not
       // overwrite the newer one: the newest read owns the message.
       if (token !== undefined && token !== runTokenRef.current) return;
-      const code = err instanceof ReadError ? err.code : "decode";
+      const code = err instanceof ReadError
+        ? home && err.code === "unsupported" && err.message === "bitmap" ? "image-decode" : err.code
+        : home ? "unknown" : "decode";
       const text =
-        code === "too-small"
+        code === "image-decode" ? "The browser could not open this image. Export a fresh PNG or JPG and choose that copy."
+        : home && code === "decode" ? "The browser could not read this file. Check that it opens locally, then save a new copy."
+        : code === "too-small"
           ? t.errTooSmall
           : code === "too-large"
             ? t.errTooLarge
@@ -232,7 +239,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       setPlaying(false);
       stopAll();
     },
-    [stopAll, t],
+    [home, stopAll, t],
   );
 
   const readSource = useCallback(
@@ -277,6 +284,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       setDraft(next);
       setNotes(next.notes);
       setThumb(source.thumbs[0] ?? null);
+      setDraftName(`${source.fileName.replace(/\.[^.]+$/, "") || "score-draft"}.mid`);
       setFileName(source.fileName);
       setSelected(null);
       setPosition(0);
@@ -295,6 +303,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       // starts: a file this reader cannot open, or one too heavy to hold in
       // the browser, is refused straight away. No conversion runs, no task
       // starts, and the visitor is told why in a sentence they can act on.
+      setAttempt(null);
       if (!isSupportedFile(picked)) {
         fail(new ReadError("unsupported", "type"), token);
         return;
@@ -315,6 +324,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       setFileName(picked.name);
       setOpenName(picked.name);
       setFileBytes(picked.size);
+      setAttempt(picked);
       setStage({ label: "open", done: 0, total: 1 });
       try {
         const source = await decodeSource(
@@ -337,6 +347,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   );
 
   const runDemo = useCallback(async () => {
+    setAttempt("demo");
     stopAll();
     setPlaying(false);
     setPhase("working");
@@ -418,10 +429,10 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   const onClef = useCallback(
     (next: "treble" | "bass") => {
       setClef(next);
-      if (!loadedSource) return;
+      if (!loadedSource || (home && (phase === "working" || phase === "error"))) return;
       void readSource(loadedSource);
     },
-    [loadedSource, readSource],
+    [home, phase, loadedSource, readSource],
   );
 
   const onStart = useCallback(() => {
@@ -429,6 +440,12 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
     // nothing, so the visitor is told why instead of watching a dead click.
     if (phase === "working") {
       setBusy(true);
+      return;
+    }
+    if (home && phase === "error") {
+      if (attempt === "demo") void runDemo();
+      else if (attempt) void runFile(attempt);
+      else fileInput.current?.click();
       return;
     }
     if (file) {
@@ -443,19 +460,19 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       return;
     }
     fileInput.current?.click();
-  }, [draft, file, loadedSource, phase, readSource, runFile]);
+  }, [home, attempt, runDemo, draft, file, loadedSource, phase, readSource, runFile]);
   const onExport = useCallback(() => {
     if (!draft) return;
     const blob = midiBlob({ ...draft, tempo }, notes);
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "score-draft.mid";
+    a.download = home ? draftName : "score-draft.mid";
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
-  }, [draft, notes, tempo]);
+  }, [draft, notes, tempo, home, draftName]);
 
   const shift = (delta: number) => {
     if (selected === null) return;
@@ -487,6 +504,11 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
 
   /** "Choose another file": drop the current file and open the picker again. */
   const chooseAnother = useCallback(() => {
+    if (home) {
+      if (fileInput.current) fileInput.current.value = "";
+      fileInput.current?.click();
+      return;
+    }
     setFile(null);
     setFileName(null);
     setFileBytes(0);
@@ -499,7 +521,7 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
       fileInput.current.value = "";
       fileInput.current.click();
     }
-  }, []);
+  }, [home]);
 
   // The elapsed counter runs once a second while the reader works, so the
   // visitor can see the read is moving rather than stuck.
@@ -516,6 +538,11 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
   }, [working]);
   // While the file is being read the bar follows the bytes that have
   // arrived, so a big download shows movement instead of an idle bar.
+  useEffect(() => {
+    if (!home || phase !== "error") return;
+    alertRef.current?.focus({ preventScroll: true });
+    alertRef.current?.scrollIntoView({ block: "center", behavior: "instant" });
+  }, [home, phase, error]);
   const isOpen = stage.label === "open";
   const progressPct = working ? Math.round((Math.min(stage.done, stage.total) / Math.max(1, stage.total)) * 100) : 0;
 
@@ -685,11 +712,13 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
             className={`ss-primary ss-start${working ? " is-disabled" : ""}`}
             data-tool-primary
             data-jtbd-action
-            aria-disabled={working || !(file || loadedSource) ? "true" : "false"}
+            aria-disabled={working || (!(home && phase === "error") && !(file || loadedSource)) ? "true" : "false"}
             onClick={onStart}
           >
             {working
               ? formatMessage(t.startWorking, { page: Math.min(stage.done + 1, stage.total) })
+              : home && phase === "error"
+                ? !attempt ? t.chooseAnother : attempt === "demo" ? "Retry demo" : "Retry this file"
               : draft
                 ? t.startDone
                 : file || loadedSource
@@ -766,13 +795,20 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
           ) : null}
 
           {phase === "error" && error ? (
-            <div className="ss-error" role="alert" data-tool-output data-state="error">
-              <p>{error}</p>
+            <div ref={alertRef} tabIndex={home ? -1 : undefined} className="ss-error" role="alert" data-tool-output data-state="error">
+              {home && <strong>{!attempt ? "File not accepted" :
+                errorCode === "empty" ? "Conversion failed while reading notes" :
+                stage.label === "build" ? "Conversion failed while building the MIDI draft" :
+                stage.label === "read" ? "Conversion failed while reading notes" :
+                stage.label === "render" ? "Conversion failed while rendering the page" :
+                "Conversion failed while opening the file"}</strong>}
+              <p>{home && errorCode === "unknown" ? "The cause is unknown. Try again or choose another copy." : error}</p>
               <div className="ss-error-actions">
-                {errorCode === "too-large" ||
-                errorCode === "unsupported" ||
-                errorCode === "password" ||
-                errorCode === "damaged" ? null : (
+                {home ? attempt && (
+                  <button type="button" className="ss-primary ss-start" onClick={onStart}>
+                    {attempt === "demo" ? "Retry demo" : "Retry this file"}
+                  </button>
+                ) : !["too-large", "unsupported", "password", "damaged"].includes(errorCode ?? "") && (
                   <button type="button" className="ss-demo" onClick={() => (file ? void runFile(file) : void runDemo())}>
                     {t.retry}
                   </button>
@@ -787,6 +823,11 @@ export function ScoreToMidi({ t }: { t: UiStrings }) {
           {phase === "error" && draft ? (
             <div className="ss-kept" data-kept-result>
               <p className="ss-kept-note">{t.keptResult}</p>
+              {home && (
+                <button type="button" className="ss-export" data-export data-shipsite-export="midi" onClick={onExport}>
+                  Download previous draft (.mid)
+                </button>
+              )}
               <div className="ss-output" data-state="success">
                 <div className="ss-output-head">
                   <p className="ss-summary">{summary}</p>

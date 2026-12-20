@@ -63,7 +63,7 @@ export function HomePage({
           <h1 id="converter-title">{c.h1}</h1>
         </div>
         <div className="ss-hero-tool">
-          <ScoreToMidi t={t} />
+          <ScoreToMidi t={t} home />
         </div>
         {lead.rest ? (
           <p className="ss-hero-lead ss-hero-lead--after">
