@@ -199,11 +199,11 @@ export function ContentSections({
             // the content goes by a different id (e.g. #limits inside what-you-get).
             <span key={anchorId} id={anchorId} className="ss-anchor" />
           ))}
-          {section.body ? (
-            <p className="ss-lead">
-              <RichText text={section.body} />
+          {section.body && (section.id === "exported-midi-contents" ? section.body.split("\n\n") : [section.body]).map((paragraph, i) => (
+            <p className="ss-lead" key={i}>
+              <RichText text={paragraph} />
             </p>
-          ) : null}
+          ))}
           {section.table ? <CopyTable table={section.table} /> : null}
           {section.items?.length ? <ItemGrid items={section.items} /> : null}
           {/* Called, not used as a component, so the kit's own Section sees the
