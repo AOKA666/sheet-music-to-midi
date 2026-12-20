@@ -72,7 +72,7 @@ export function PdfToMidiPage({
             Last updated <time dateTime={route.lastModified}>{route.lastModified}</time>
           </small>
         )}
-        <div className="ss-closing-action">
+        <div className="ss-closing-action ss-label-row">
           {primary ? (
             <a className="ss-primary" href={toolHref(primary.href)}>
               {primary.label}
