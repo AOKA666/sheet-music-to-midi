@@ -584,7 +584,7 @@
     {
       "id": "try-it",
       "title": "Back to the converter at the top: try it once",
-      "body": "The best test of any converter is your own page. [Open the converter](#converter) at the top of this page, drop in a photo or PDF of a printed score, and hear the draft beside the original before you download the MIDI. If your page is a PDF specifically, the [PDF to MIDI converter](/pdf-to-midi-converter/) page covers that input in detail; if you want the whole method explained before you start, the [how to convert sheet music to MIDI guide](/how-to-convert-sheet-music-to-midi/) walks through it step by step; if your plan is to edit the result into clean notation afterwards, the [sheet music maker guide](/sheet-music-maker/) picks up where the conversion ends."
+      "body": "The best test of any converter is your own page. [Open the converter](#converter) at the top of this page, drop in a photo or PDF of a printed score, and hear the draft beside the original before you download the MIDI. If your page is a PDF specifically, the [PDF to MIDI converter](/pdf-to-midi-converter/) page covers that input in detail; if you want the whole method explained before you start, our step-by-step guide, [how to convert sheet music to midi](/how-to-convert-sheet-music-to-midi/), walks through it; if your plan is to edit the result into clean notation afterwards, the [sheet music maker guide](/sheet-music-maker/) picks up where the conversion ends."
     }
   ],
   "faq": [
