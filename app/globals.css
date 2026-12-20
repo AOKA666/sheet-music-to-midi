@@ -701,6 +701,30 @@ main > .ss-section > .ss-container {
 .ss-section--how-it-works .ss-step-body {
   max-inline-size: 58ch;
 }
+
+/* The "who uses it" list: four audiences, each a bold name over a long
+   paragraph, stacked into a wall. Each entry reads as a row instead: the
+   audience name in a short label column, its description beside it in a
+   full measure, so every item can be taken in on its own. */
+.ss-section--who-uses-it .ss-points {
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 78ch;
+  gap: var(--space-s);
+}
+
+.ss-section--who-uses-it .ss-point {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr);
+  gap: var(--space-s-m);
+  align-items: start;
+}
+
+.ss-section--who-uses-it .ss-points > li::before {
+  content: none;
+}
 /* The worked example's lead is one short line; beside its 681px-tall table it
    left a 606px empty column. The short part now leads above the long one and
    the table takes the full line under it. */
@@ -717,6 +741,26 @@ main > .ss-section > .ss-container {
 }
 
 .ss-section--worked-example .ss-body[data-aside] > :last-child .ss-table {
+  inline-size: 100%;
+}
+
+/* The fix-in-sequencer section's three-fix table sat in an aside column wider
+   than its own content, leaving a third of the row empty beside the steps.
+   Same repair as the worked example: the short aside leaves the side-by-side
+   row and spans the reading column under it. */
+.ss-section--fix-in-sequencer .ss-body[data-aside] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ss-group);
+}
+
+.ss-section--fix-in-sequencer .ss-body[data-aside] > :first-child,
+.ss-section--fix-in-sequencer .ss-body[data-aside] > :last-child {
+  min-inline-size: 0;
+  max-inline-size: none;
+}
+
+.ss-section--fix-in-sequencer .ss-body[data-aside] > :last-child .ss-table {
   inline-size: 100%;
 }
 
