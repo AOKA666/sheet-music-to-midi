@@ -199,7 +199,7 @@ export function ContentSections({
             // the content goes by a different id (e.g. #limits inside what-you-get).
             <span key={anchorId} id={anchorId} className="ss-anchor" />
           ))}
-          {section.body && (section.id === "exported-midi-contents" ? section.body.split("\n\n") : [section.body]).map((paragraph, i) => (
+          {section.body && (section.id === "exported-midi-contents" || section.id === "sixty-page-limit" ? section.body.split("\n\n") : [section.body]).map((paragraph, i) => (
             <p className="ss-lead" key={i}>
               <RichText text={paragraph} />
             </p>
