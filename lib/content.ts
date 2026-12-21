@@ -183,7 +183,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
     sections: (page.sections ?? []).map((section) => ({
       ...section,
       title: sanitizeHeading(section.title) || "Overview",
-      body: section.id === "exported-midi-contents" && section.body
+      body: (section.id === "exported-midi-contents" || section.id === "sixty-page-limit") && section.body
         ? section.body.split("\n\n").map(sanitizeProse).filter(Boolean).join("\n\n")
         : sanitizeProse(section.body),
       items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
