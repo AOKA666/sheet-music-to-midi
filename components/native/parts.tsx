@@ -34,7 +34,17 @@ export type CSection = {
  * for two or four points, three for three or more), so a long list reads as
  * rows of short entries instead of one tall column.
  */
-export function ItemGrid({ items, className }: { items: Item[]; className?: string }) {
+export function ItemGrid({
+  items,
+  className,
+  splitLead = false,
+}: {
+  items: Item[];
+  className?: string;
+  /** Splits each body after its first sentence: the lead is the line a reader
+   *  scans, the rest sits quieter under it. For sections whose items run long. */
+  splitLead?: boolean;
+}) {
   // Sentence-length point bodies set three across run about 38 characters a
   // line; cap those grids at two columns so prose keeps a readable measure.
   const columns = pointColumns(items.length);
@@ -47,14 +57,37 @@ export function ItemGrid({ items, className }: { items: Item[]; className?: stri
           <li key={item.title ?? i} className="ss-point">
             {item.title ? <h3 className="ss-point-title">{item.title}</h3> : null}
             {item.body ? (
-              <p className="ss-point-body">
-                <RichText text={item.body} />
-              </p>
+              splitLead ? (
+                <div className="ss-point-body">
+                  <SplitLead text={item.body} />
+                </div>
+              ) : (
+                <p className="ss-point-body">
+                  <RichText text={item.body} />
+                </p>
+              )
             ) : null}
           </li>
         ))}
       </ul>
     </div>
+  );
+}
+
+/** One point body split after its first sentence into a lead line and the
+ *  quieter detail under it. Every word of the body is kept. */
+function SplitLead({ text }: { text: string }) {
+  const split = text.match(/^(.{25,}?[.!?])\s+(?=[A-Z\[])(.+)$/);
+  if (!split) return <RichText text={text} />;
+  return (
+    <>
+      <p className="ss-point-lead">
+        <RichText text={split[1]} />
+      </p>
+      <p className="ss-point-more">
+        <RichText text={split[2]} />
+      </p>
+    </>
   );
 }
 
@@ -205,7 +238,9 @@ export function ContentSections({
             </p>
           ))}
           {section.table ? <CopyTable table={section.table} /> : null}
-          {section.items?.length ? <ItemGrid items={section.items} /> : null}
+          {section.items?.length ? (
+            <ItemGrid items={section.items} splitLead={section.id === "who-uses-it"} />
+          ) : null}
           {/* Called, not used as a component, so the kit's own Section sees the
               native <ol> of steps and can lay this section out as a reading
               column: a lead of its own width no longer sits beside an empty

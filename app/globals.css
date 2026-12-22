@@ -733,6 +733,20 @@ main > .ss-section > .ss-container {
 .ss-section--who-uses-it .ss-points > li::before {
   content: none;
 }
+
+/* The audience name leads, the first sentence of its description is the line
+   a reader scans, and the detail after it sits quieter and smaller, so each
+   row reads at a glance instead of as a block of prose. */
+.ss-section--who-uses-it .ss-point-lead {
+  margin: 0;
+  color: var(--text);
+}
+
+.ss-section--who-uses-it .ss-point-more {
+  margin: 0;
+  margin-block-start: 0.2rem;
+  font-size: var(--step--1);
+}
 /* The worked example's lead is one short line; beside its 681px-tall table it
    left a 606px empty column. The short part now leads above the long one and
    the table takes the full line under it. */
