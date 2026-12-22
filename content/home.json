@@ -12,6 +12,25 @@
   ],
   "sections": [
     {
+      "id": "quick-answer",
+      "title": "How do you convert sheet music to MIDI?",
+      "body": "Drop a photo or PDF of the score into the converter at the top of this page, and your browser reads it into a draft — the file never leaves your device. Play the draft back to hear it, fix any note the reader misread, then download the standard .mid file into your notation or sequencing software.",
+      "table": {
+        "caption": "Measured on the built-in demo score (CC0 1.0, public domain)",
+        "columns": [
+          "What the demo conversion measured",
+          "Value"
+        ],
+        "rows": [
+          { "cells": ["Bars read from the demo page", "12 bars"] },
+          { "cells": ["Voices read (melody and bass)", "2 voices"] },
+          { "cells": ["Tempo carried into the file", "120 BPM"] },
+          { "cells": ["Note events in the exported .mid", "59 notes"] }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
       "id": "what-you-get",
       "anchorIds": [
         "limits"

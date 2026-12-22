@@ -105,8 +105,35 @@ try {
   measure("demo bars read", bars === 12, bars, "bars", "the demo page is drawn with 12 bars, bounds 12..12");
   measure("demo tempo read", bpm >= 20 && bpm <= 300, bpm, "BPM", "bounds 20..300");
 
-  const marks = await page.evaluate(() => document.querySelectorAll("svg [aria-label]").length);
+  // the reader draws each note as a rect in the piano-roll svg (caption on the
+  // svg itself), so count the drawn marks there
+  const marks = await page.evaluate(() => document.querySelectorAll(".ss-roll svg rect").length);
   measure("notes drawn", marks > 0, marks, "marks", "at least one note drawn by the reader, bounds >0");
+
+  // The homepage's quick-answer section states the demo's measured numbers;
+  // they must match what the tool itself just showed at its defaults. Read the
+  // section's measured table cell by cell (textContent would run the cells
+  // together and a word boundary would vanish between them).
+  const quickRows = await page.evaluate(() =>
+    Array.from(document.querySelectorAll("#quick-answer table tr")).map((tr) =>
+      Array.from(tr.children).map((c) => (c.textContent || "").trim())
+    )
+  );
+  const quick = quickRows.flat().join(" ");
+  const cellFor = (re) => {
+    const row = quickRows.find((r) => r.length > 1 && re.test(r[0]));
+    return row ? row[1] : "";
+  };
+  const qBars = Number((/\d+/.exec(cellFor(/bars?\b/i)) || ["0"])[0]);
+  const qVoices = Number((/\d+/.exec(cellFor(/voices?\b/i)) || ["0"])[0]);
+  const qBpm = Number((/\d+/.exec(cellFor(/BPM|tempo/i)) || ["0"])[0]);
+  const qNotes = Number((/\d+/.exec(cellFor(/note events?\b/i)) || ["0"])[0]);
+  const caption = await page.evaluate(
+    () => (document.querySelector("#quick-answer table caption, #quick-answer figcaption, #quick-answer .ss-table-caption")?.textContent || "").trim()
+  );
+  measure("section labels the demo as measured, CC0", /CC0/i.test(caption) && /measured/i.test(caption), /CC0/i.test(caption) ? 1 : 0, "label", "the table caption names the built-in demo and CC0");
+  measure("section states the panel's bars", qBars === bars && qBars > 0, qBars, "bars", `section vs panel ${bars}`);
+  measure("section states the panel's default tempo", qBpm === bpm && qBpm > 0, qBpm, "BPM", `section vs panel ${bpm} (default, before the field changes)`);
 
   // set a tempo the visitor chose, then export: the file must carry it
   const tempoField = page.locator('[data-tool-input="tempo"]').first();
@@ -130,6 +157,8 @@ try {
     const quartersPerBar = 4;
     const fileBars = midi.quarters / quartersPerBar;
     measure("MIDI length matches the bars read", Math.abs(fileBars - (bars || 12)) <= 0.5, Number(fileBars.toFixed(2)), "bars", `file vs panel ${bars}, bounds +-0.5`);
+    measure("section's note events match the exported MIDI", qNotes > 0 && qNotes === midi.noteOns, qNotes, "notes", `section vs file ${midi.noteOns}`);
+    measure("section's voices match the exported MIDI tracks", qVoices > 0 && qVoices === midi.ntrks - 1, qVoices, "voices", `section vs file tracks ${midi.ntrks} - tempo track`);
   }
   await ctx.close();
 } finally {
