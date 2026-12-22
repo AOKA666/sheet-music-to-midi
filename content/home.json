@@ -26,8 +26,7 @@
           { "cells": ["Voices read (melody and bass)", "2 voices"] },
           { "cells": ["Tempo carried into the file", "120 BPM"] },
           { "cells": ["Note events in the exported .mid", "59 notes"] }
-        ],
-        "lastCheckedAt": "2026-12-22"
+        ]
       }
     },
     {
