@@ -279,7 +279,7 @@
     {
       "id": "worked-example",
       "title": "Worked example: the demo page, bar by bar",
-      "body": "The \"Load demo page\" button on the tool draws its own page: the original exercise credited beside the converter above, in twelve bars of C major, 4/4, quarter notes only. The reader finds those bars and writes them into a draft you can play, edit and download.",
+      "body": "The \"Load demo page\" button on the tool draws its own page: the score credited beside the converter above, in twelve bars of C major, 4/4, quarter notes only. The reader finds those bars and writes them into a draft you can play, edit and download.",
       "steps": [
         {
           "title": "Load the demo page",
