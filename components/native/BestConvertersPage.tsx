@@ -87,6 +87,11 @@ export function BestConvertersPage({
             </a>
           ))}
         </div>
+        <p>
+          Working from a photo of a printed page? The{" "}
+          <a href="/scan-sheet-music-to-midi/">scan to MIDI</a> guide covers photographing
+          the page so it converts well.
+        </p>
       </Section>
     </PageShell>
   );

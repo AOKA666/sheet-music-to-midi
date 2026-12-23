@@ -257,6 +257,17 @@
       "navLabel": "How to Convert",
       "lastModified": "2026-12-19",
       "canonical": "/how-to-convert-sheet-music-to-midi/"
+    },
+    {
+      "path": "/scan-sheet-music-to-midi/",
+      "contentKey": "scan-sheet-music-to-midi",
+      "role": "landing_variant",
+      "title": "Scan Sheet Music to MIDI — Convert a Score Photo or Scan",
+      "description": "Turn a photo or scan of printed sheet music into a MIDI file. Photograph the page well, run optical music recognition in your browser, and download the .mid.",
+      "index": true,
+      "navLabel": "Scan to MIDI",
+      "lastModified": "2026-12-23",
+      "canonical": "/scan-sheet-music-to-midi/"
     }
   ],
   "nav": [
@@ -288,6 +299,10 @@
         {
           "label": "How to Convert",
           "href": "/how-to-convert-sheet-music-to-midi/"
+        },
+        {
+          "label": "Scan to MIDI",
+          "href": "/scan-sheet-music-to-midi/"
         }
       ]
     }
@@ -1023,6 +1038,10 @@
         {
           "label": "How to Convert",
           "href": "/how-to-convert-sheet-music-to-midi/"
+        },
+        {
+          "label": "Scan to MIDI",
+          "href": "/scan-sheet-music-to-midi/"
         }
       ]
     },

@@ -167,7 +167,7 @@
     {
       "id": "try-the-converter",
       "title": "Try the converter with your own score",
-      "body": "Use the [sheet music to MIDI converter](/#converter) with a clear printed score, or go directly to the [PDF to MIDI converter](/pdf-to-midi-converter/) for a PDF workflow. If you are still comparing approaches, see [best sheet music to MIDI converters](/best-sheet-music-to-midi-converters/) for criteria that matter when choosing a converter."
+      "body": "Use the [sheet music to MIDI converter](/#converter) with a clear printed score, or go directly to the [PDF to MIDI converter](/pdf-to-midi-converter/) for a PDF workflow. If you are still comparing approaches, see [best sheet music to MIDI converters](/best-sheet-music-to-midi-converters/) for criteria that matter when choosing a converter. Holding a paper score rather than a file? The [scan sheet music to MIDI](/scan-sheet-music-to-midi/) page covers how to photograph it and what changes when the input is a photo."
     }
   ]
 }
