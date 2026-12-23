@@ -53,6 +53,11 @@ export function HowToConvertSheetMusicToMidiPage({
             </a>
           ))}
         </div>
+        <p>
+          Holding paper rather than a file? The{" "}
+          <a href="/scan-sheet-music-to-midi/">scan sheet music to MIDI</a> page covers
+          photographing the page and converting the photo.
+        </p>
       </Section>
     </PageShell>
   );

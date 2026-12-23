@@ -13,6 +13,7 @@ import { PrivacyPage } from "./PrivacyPage";
 import { TermsPage } from "./TermsPage";
 import { SheetMusicMakerPage } from "./SheetMusicMakerPage";
 import { BestConvertersPage } from "./BestConvertersPage";
+import { ScanSheetMusicToMidiPage } from "./ScanSheetMusicToMidiPage";
 import { HowToConvertSheetMusicToMidiPage } from "./HowToConvertSheetMusicToMidiPage";
 import { RefundPage } from "./RefundPage";
 
@@ -38,5 +39,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/sheet-music-maker/": SheetMusicMakerPage,
   "/best-sheet-music-to-midi-converters/": BestConvertersPage,
   "/how-to-convert-sheet-music-to-midi/": HowToConvertSheetMusicToMidiPage,
+  "/scan-sheet-music-to-midi/": ScanSheetMusicToMidiPage,
 };
 
