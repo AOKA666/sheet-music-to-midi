@@ -8,11 +8,6 @@
       "label": "Convert a score on this site",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See the detailed head-to-head",
-      "href": "/sheet-music-to-midi-converters-compared/",
-      "primary": false
     }
   ],
   "sections": [

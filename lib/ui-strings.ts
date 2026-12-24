@@ -148,6 +148,29 @@ const primary = {
   contactStored: "Thank you — your message is stored and will be read.",
   contactFailed: "The message did not reach the site. Try again in a moment.",
 
+  // pricing page
+  billingMonthly: "Monthly",
+  billingYearly: "Yearly — save 17%",
+  billingLabel: "Billing period",
+  recommendedBadge: "Recommended",
+  buyBoost: "Buy the Boost Pack — $5",
+  buyPro: "Get Pro — $9/mo",
+  buyProYear: "Get Pro yearly — $90 a year",
+  buyStudio: "Get Studio — $29/mo",
+  buyStudioYear: "Get Studio yearly — $290 a year",
+  planFreeLine: "Current plan: Free — reading on your own device, nothing is uploaded.",
+  planPackLine: "Current plan: Boost Pack — {pages} cloud pages left, and they never expire.",
+  planSubLine: "Current plan: {plan} — {pages} cloud pages left this month.",
+  payOkTitle: "Payment received — your {plan} is active",
+  payOkBody: "Your cloud pages are on your account. Start a conversion and the boosted reading uses them.",
+  payOkCta: "Convert a score now",
+  payErrTitle: "Checkout didn't finish",
+  payErrBody: "Nothing was charged. You can start the checkout again whenever you're ready.",
+  payErrCta: "Try the checkout again",
+  checkoutNote:
+    "Checkout opens on Waffo's secure payment page. Subscriptions renew at the same rate until you cancel; a Boost Pack is one payment.",
+  pricingFaqTitle: "Billing questions",
+
   // pricing
   resultsWeekOne: "{count} score read on this site in the last 7 days",
   resultsWeekMany: "{count} scores read on this site in the last 7 days",

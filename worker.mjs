@@ -20,6 +20,7 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 import { handleApi } from "./backend/api.mjs";
+import { checkoutHandoff } from "./lib/shipsite-checkout.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -210,8 +211,7 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
-export default {
-  async fetch(request, env, ctx) {
+async function handleSite(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     // The site's own API (backend/api.mjs): contact, the measurement kit's
@@ -278,5 +278,10 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
-  },
-};
+}
+
+// The kit's checkout handoff wraps the site's whole handler: an inline checkout
+// fetch (X-Shipsite-Checkout: inline-v1) is answered with the redirect target as
+// JSON, and GET /api/pay/status always carries the handoff header. QA measures
+// both widths on the deployed origin.
+export default { fetch: checkoutHandoff(handleSite) };

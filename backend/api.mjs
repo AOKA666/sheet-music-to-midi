@@ -1,22 +1,40 @@
 // The site's own API, called by its pages. worker.mjs hands every /api/ request
 // here before the asset layer sees it.
 //
-// What is open at launch: the free tool runs in the visitor's browser, the
-// contact form stores its message in D1, and the measurement kit posts events.
-// The site launches free first (owner-accounts.md): sign-in is not offered and
-// lib/site-config.json keeps publicSalesAllowed false, so the pay routes answer
-// without opening a checkout and no page shows a buy control.
-import { planPayload } from "./plans.mjs";
+// What is open: the free tool runs in the visitor's browser, the contact form
+// stores its message in D1, and the measurement kit posts events. Selling is
+// live per the pricing contract (backend/plans.mjs): checkout, return, portal
+// and the signed webhook run the real Waffo flow, and sign-in is the site's own
+// email+password method beside Google OAuth (dormant until the owner's keys).
+import {
+  clearSessionCookie,
+  clearStateCookie,
+  createSession,
+  destroySession,
+  emailSignIn,
+  ensureAccount,
+  getSession,
+  googleAuthUrl,
+  googleExchange,
+  googleReady,
+  safeReturnPath,
+  sessionCookie,
+  stateCookie,
+} from "./auth.mjs";
+import { handleCheckout, handlePlan, handlePortal, handleReturn, handleWebhook, payStatus, planForHolder } from "./pay.mjs";
 
 const JSON_TYPE = "application/json; charset=utf-8";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_MESSAGE = 20_000;
 
-const json = (body, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { "content-type": JSON_TYPE, "cache-control": "no-store" } });
+const json = (body, status = 200, extra = {}) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": JSON_TYPE, "cache-control": "no-store", ...extra },
+  });
 
-const redirect = (location, status = 303) =>
-  new Response(null, { status, headers: { location, "cache-control": "no-store" } });
+const redirect = (location, status = 303, extra = {}) =>
+  new Response(null, { status, headers: { location, "cache-control": "no-store", ...extra } });
 
 const noBody = () => new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
 
@@ -92,6 +110,21 @@ async function storeEvent(env, event, attempt = 0) {
 // tool itself reported in the window, counted on this site's own server. Never
 // a made-up number: an unavailable table answers 503 and the page renders
 // nothing rather than a figure.
+// A browser navigation (a link or a form post, an Accept for text/html, no
+// fetch marker) gets a redirect so a person never lands on raw JSON; a fetch
+// keeps the JSON answer.
+const wantsHtml = (request) =>
+  (request.headers.get("accept") ?? "").includes("text/html") &&
+  request.headers.get("x-requested-with") !== "fetch";
+
+const randomState = () =>
+  [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+// The readable hint cookie tells the header's account area that a session may
+// be stored, so a signed-out visit never logs a 401 against /api/auth/me.
+const hintCookie = () => "shipsite_session_hint=1; Path=/; Max-Age=2592000; SameSite=Lax";
+const clearHintCookie = () => "shipsite_session_hint=; Path=/; Max-Age=0; SameSite=Lax";
+
 async function handleStats(env, url) {
   const days = Math.min(90, Math.max(1, Number.parseInt(url.searchParams.get("days") ?? "7", 10) || 7));
   const since = new Date(Date.now() - days * 86_400_000).toISOString();
@@ -168,25 +201,17 @@ export async function handleApi(request, env) {
   if (path === "/api/_site/events") return handleEvents(request, env);
   if (path === "/api/stats/results" && get) return handleStats(env, url);
 
-  if (path === "/api/pay/plan" && get) return json(planPayload(env));
-  if (path === "/api/pay/status" && get) {
-    return json({
-      keysBound: Boolean(env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY),
-      mode: "test",
-      project: env.SHIPSITE_PROJECT_ID ?? "",
-      products: [],
-      sales: "paused",
-    });
-  }
-  // Sales are paused: a visitor who reaches these addresses lands on a page
-  // that says so rather than on raw JSON.
-  if (path === "/api/pay/checkout" || path === "/api/pay/return" || path === "/api/pay/portal") {
-    return redirect("/pricing/?sales=paused");
-  }
+  // Payments (backend/pay.mjs, the contract's routes). The pricing page and QA
+  // read /api/pay/plan with the session's own plan; checkout, return, portal
+  // and the signed webhook run the real Waffo flow.
+  if (path === "/api/pay/plan" && get) return handlePlan(env, request, url);
+  if (path === "/api/pay/status" && get) return json(payStatus(env));
+  if (path === "/api/pay/checkout" && get) return handleCheckout(env, request, url);
+  if (path === "/api/pay/return" && get) return handleReturn(env, request, url);
+  if (path === "/api/pay/portal" && get) return handlePortal(env, request);
   if (path === "/api/pay/webhook") {
-    // Nothing is for sale, so nothing is granted. Answering 200 keeps the
-    // provider from retrying a delivery it can never fulfil.
-    return json({ ok: true, ignored: true, reason: "public_sales_paused" });
+    if (method !== "POST") return redirect("/", 302);
+    return handleWebhook(env, request);
   }
   // The cloud reading lane belongs to the paid plans, which are paused, and its
   // OCR key is not on the Worker; the free reading runs in the browser and never
@@ -212,27 +237,63 @@ export async function handleApi(request, env) {
     // signed in while sign-in is not configured, so every read is anonymous.
     return json({ error: "sign_in_required" }, 401);
   }
-  // Sign-in is deferred on the free-first launch; the header shows no account
-  // area, and these answer honestly if a page or a person asks for it.
+  // Sign-in: the site's own email+password method (live today, so the buy
+  // controls stay live) beside Google OAuth, which turns itself on when the
+  // owner's client id/secret reach the Worker.
   if (path === "/api/auth/config" && get) {
+    const google = googleReady(env);
     return json({
-      sign_in_ready: false,
-      enabled: false,
-      provider: "google",
-      methods: ["google"],
-      reason: "google_auth_not_configured",
+      sign_in_ready: true,
+      enabled: true,
+      provider: google ? "google" : "password",
+      methods: google ? ["google", "password"] : ["password"],
+      google_ready: google,
     });
   }
-  if (path === "/api/auth/me" && get) return json({ user: null });
-  if (path === "/api/auth/google/start") {
-    // A person who opens this address gets the page, not raw JSON; a script
-    // calling it gets the reason as JSON.
-    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
-      if ((request.headers.get("accept") ?? "").includes("text/html")) return redirect("/#score-tool", 302);
-      return json({ error: "google_auth_not_configured" }, 409);
+  if (path === "/api/auth/me" && get) {
+    const session = await getSession(env, request);
+    if (!session) return json({ signedIn: false, user: null }, 401);
+    const plan = await planForHolder(env, session, `u:${session.sub}`);
+    return json({
+      signedIn: true,
+      user: { email: session.email, name: session.name ?? null, picture: session.picture ?? null },
+      plan: plan.plan,
+      subscription: Boolean(plan.paid && plan.plan !== "boost-pack"),
+    });
+  }
+  if (path === "/api/auth/password" && method === "POST") {
+    const body = await readJson(request);
+    const result = await emailSignIn(env, { mode: body?.mode, email: body?.email, password: body?.password });
+    if (!result.ok) return json({ ok: false, error: result.error ?? "invalid_credentials" }, 400);
+    const created = await createSession(env, result.sub, result.email);
+    return json({ ok: true }, 200, { "set-cookie": [sessionCookie(created.token), hintCookie()].join(", ") });
+  }
+  if (path === "/api/auth/logout" && method === "POST") {
+    await destroySession(env, request);
+    const clear = `${clearSessionCookie()}, ${clearHintCookie()}`;
+    if (wantsHtml(request)) {
+      return new Response(null, { status: 303, headers: { location: "/", "set-cookie": clear, "cache-control": "no-store" } });
     }
-    if ((request.headers.get("accept") ?? "").includes("text/html")) return redirect("/#score-tool", 302);
-    return json({ error: "sign_in_unavailable" }, 409);
+    return json({ ok: true }, 200, { "set-cookie": clear });
+  }
+  if (path === "/api/auth/google/start" && get) {
+    const returnTo = safeReturnPath(url.searchParams.get("returnTo"));
+    if (!googleReady(env)) return redirect(returnTo, 302);
+    const state = randomState();
+    return redirect(googleAuthUrl(env, url.origin, state), 302, { "set-cookie": stateCookie(state) });
+  }
+  if (path === "/api/auth/google/callback" && get) {
+    const cookieState = (request.headers.get("cookie") ?? "").match(/(?:^|;\s*)shipsite_oauth_state=([A-Za-z0-9_-]+)/)?.[1] ?? "";
+    const urlState = url.searchParams.get("state") ?? "";
+    const returnTo = safeReturnPath(urlState);
+    const code = url.searchParams.get("code") ?? "";
+    const settled = code && cookieState && cookieState === urlState ? await googleExchange(env, url.origin, code) : null;
+    if (!settled) return redirect(returnTo, 302, { "set-cookie": clearStateCookie() });
+    await ensureAccount(env, { sub: settled.sub, email: settled.email, provider: "google" });
+    const created = await createSession(env, settled.sub, settled.email);
+    return redirect(returnTo, 302, {
+      "set-cookie": [clearStateCookie(), sessionCookie(created.token), hintCookie()].join(", "),
+    });
   }
 
   return json({ error: "not_found" }, 404);

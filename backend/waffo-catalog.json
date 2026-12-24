@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-24T03:02:42.195Z",
+  "store_id": "STO_35iwIEd0h7vuEQB0t8FsMH",
+  "project_id": "prj_95fe6f51-c9d",
+  "tiers": {
+    "boost-pack": {
+      "id": "PROD_0ZqLHpQwAad8bjeSuWnfME",
+      "kind": "onetime",
+      "period": "none"
+    },
+    "pro": {
+      "id": "PROD_3lW5voIFgEcsXRXGhQvaLr",
+      "kind": "sub",
+      "period": "month"
+    },
+    "pro-annual": {
+      "id": "PROD_3BOxl5tNSKYHv0bw3epTS7",
+      "kind": "sub",
+      "period": "year"
+    },
+    "studio": {
+      "id": "PROD_3xnNrSKqh4EBwv4sEAivcr",
+      "kind": "sub",
+      "period": "month"
+    },
+    "studio-annual": {
+      "id": "PROD_5A3tTAE008ljSkxz9ey1Qt",
+      "kind": "sub",
+      "period": "year"
+    }
+  }
+}

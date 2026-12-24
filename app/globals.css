@@ -8,30 +8,29 @@
   /* The recipe's palette, spelled out here so this stylesheet never has to
      guess at a token it did not define. Grey-green desk ground, near-white
      sheets, ink text, the correction red as the one accent. */
-  --background: #E3E4E0;
+  --background: #EDEFEA;
   --accent: #B3261E;
   --accent-bright: #B3261E;
-  --accent-deep: #8F1D17;
-  --on-accent: #F7F6F3;
-  --paper: #FDFCFB;
-  --paper-soft: #F1EFEA;
-  --paper-edge: #DCDAD2;
-  --paper-2: #ECEAE4;
-  --paper-ink: #1B1916;
-  --paper-muted: #55514A;
-  --ink: #1B1916;
-  --ink-quiet: #55514A;
-  --paper-line: #C9C8C2;
-  --surface: #F7F6F3;
-  --surface-alt: #ECEAE4;
-  --band: #E9E8E2;
-  --bar: #E9E8E2;
-  --bar-raised: #FDFCFB;
-  --line: #C9C8C2;
-  --line-strong: #8A877E;
-  --text: #1B1916;
-  --text-muted: #55514A;
-  --ink: #1B1916;
+  --accent-deep: #8E1B15;
+  --on-accent: #FBF4F2;
+  --paper: #FBFBF8;
+  --paper-soft: #E2E5DE;
+  --paper-edge: #D6D9D1;
+  --paper-2: #E7EAE2;
+  --paper-ink: #14161A;
+  --paper-muted: #54585E;
+  --ink: #14161A;
+  --ink-quiet: #54585E;
+  --paper-line: #C6C9C1;
+  --surface: #FBFBF8;
+  --surface-alt: #E2E5DE;
+  --band: #E7EAE3;
+  --bar: #E7EAE3;
+  --bar-raised: #FBFBF8;
+  --line: #C6C9C1;
+  --line-strong: #868A80;
+  --text: #14161A;
+  --text-muted: #54585E;
   --font-body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
   --font-display: "Bodoni Moda", "Times New Roman", serif;
   --font-text: "Public Sans", "Helvetica Neue", Arial, sans-serif;
@@ -1021,6 +1020,170 @@ main > .ss-section > .ss-container {
 }
 
 /* ── Pricing ────────────────────────────────────────────────────────────── */
+/* The pricing page's own composition: the plan-state strip and checkout
+   notices under the h1, the approved comparison table with the tinted
+   recommended column, and the compact buy row that closes the page. */
+.ss-pricing {
+  inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding-block-end: var(--space-l);
+}
+
+.ss-pricing-h2 {
+  margin: 0;
+  font-size: var(--step-2);
+}
+
+.ss-pricing-lead {
+  margin: var(--space-2xs) 0 0;
+  color: var(--text-muted);
+  max-inline-size: 62ch;
+}
+
+.ss-plan-state {
+  margin: 0 0 var(--space-s);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  font-weight: 600;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+
+.ss-plan-state[data-paid="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.ss-pay-note {
+  margin: 0 0 var(--space-s);
+  padding: var(--space-m);
+  border-radius: var(--radius-panel);
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-inline-start: 4px solid var(--accent);
+}
+
+.ss-pay-note-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+
+.ss-pay-note-body {
+  margin: var(--space-2xs) 0 var(--space-s);
+  color: var(--paper-muted);
+}
+
+.ss-pay-note-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.ss-plan-copy {
+  margin: var(--space-2xs) 0 0;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  line-height: 1.55;
+}
+
+.ss-plan-rec {
+  display: inline-block;
+  margin-inline-start: 0.5rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.ss-plans-note {
+  margin: var(--space-s) 0 0;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  max-inline-size: 62ch;
+}
+
+.ss-pricing-open {
+  max-inline-size: 62ch;
+}
+
+.ss-pricing-open p {
+  margin: 0;
+}
+
+.ss-scroll .ss-compare {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--step-0);
+}
+
+.ss-compare caption {
+  text-align: start;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  padding-block-end: var(--space-2xs);
+}
+
+.ss-compare th,
+.ss-compare td {
+  text-align: start;
+  padding: 0.6rem 0.9rem;
+  border-block-end: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.ss-compare thead th {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  border-block-end: 2px solid var(--line-strong);
+}
+
+.ss-compare tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ss-compare .ss-compare-pro {
+  background: var(--paper-soft);
+}
+
+.ss-compare-note {
+  margin: var(--space-2xs) 0 0;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+
+.ss-pricing-buy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  align-items: center;
+  margin-block-start: var(--space-s);
+}
+
+a.ss-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.ss-pricing-faq {
+  max-inline-size: 70ch;
+}
+
 .ss-plans {
   display: grid;
   gap: var(--space-s);
