@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "One pack and two subscriptions. Every paid plan buys cloud pages: one page of a score read by the cloud engine is one cloud page.",
+      "body": "One pack and two subscriptions. Every paid plan buys cloud pages.",
       "items": [
         {
           "title": "Boost Pack",
@@ -41,7 +41,7 @@
     {
       "id": "compare",
       "title": "What separates the plans",
-      "body": "Every paid plan reads the same scores with the same engine. What differs is how many cloud pages you get and how you pay for them.",
+      "body": "What differs is how many cloud pages you get and how you pay for them.",
       "table": {
         "caption": "Plan limits and billing",
         "columns": [
@@ -57,8 +57,8 @@
               "$9/month",
               "$29/month"
             ],
-            "status": "working",
-            "observedAt": "2026-12-10"
+            "status": "working"
+            
           },
           {
             "label": "Cloud pages",
@@ -67,8 +67,8 @@
               "100 a month",
               "350 a month"
             ],
-            "status": "working",
-            "observedAt": "2026-12-10"
+            "status": "working"
+            
           },
           {
             "label": "Pages expire",
@@ -77,8 +77,8 @@
               "At the end of each billing month",
               "At the end of each billing month"
             ],
-            "status": "working",
-            "observedAt": "2026-12-10"
+            "status": "working"
+            
           },
           {
             "label": "Yearly option",
@@ -87,8 +87,8 @@
               "$90 a year",
               "$290 a year"
             ],
-            "status": "working",
-            "observedAt": "2026-12-10"
+            "status": "working"
+            
           }
         ]
       }

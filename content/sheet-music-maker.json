@@ -57,7 +57,7 @@
     {
       "id": "draft-limits",
       "title": "What the draft will not do",
-      "body": "A MIDI draft carries notes, timing and tracks. It does not carry fingerings, dynamics marks or layout, and handwriting does not convert reliably. If your score is a PDF, the PDF to MIDI page is the same tool set up for that input."
+      "body": "A MIDI draft carries notes, timing and tracks. It does not carry fingerings, dynamics marks or layout, and handwriting does not convert reliably. If your score is a PDF, the PDF to MIDI page is the same tool set up for that input. For writing new notes on the staff, the reference for free notation editors is MuseScore's own handbook ([musescore.org handbook](https://musescore.org/handbook/4)), which is where a finished MIDI draft usually ends up."
     }
   ],
   "faq": [

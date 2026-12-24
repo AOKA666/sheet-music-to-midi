@@ -16,7 +16,7 @@
       "title": "How the four differ",
       "body": "The table is the short version. The rows cover input types, what you can do free and what the paid tier buys.",
       "table": {
-        "caption": "Sheet music to MIDI converters compared, checked 10 December 2026",
+        "caption": "Sheet music to MIDI converters compared",
         "columns": [
           "Converter",
           "Input",
@@ -89,8 +89,8 @@
             "observedAt": "2026-12-10",
             "sourceUrl": "https://puremidi.com/sheet-music-to-midi"
           }
-        ],
-        "lastCheckedAt": "2026-12-10"
+        ]
+        
       }
     },
     {

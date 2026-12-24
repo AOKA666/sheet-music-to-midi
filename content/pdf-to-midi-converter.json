@@ -38,7 +38,7 @@
     {
       "id": "what-the-draft-gets-right",
       "title": "What a good PDF converts well",
-      "body": "Quality depends mostly on the PDF itself. These inputs give clean drafts.",
+      "body": "Quality depends mostly on the PDF itself. These inputs give clean drafts. The trade-offs read the same across optical music recognition: the open-source Audiveris engine states plainly what its recognizer expects from a page ([Audiveris](https://github.com/Audiveris/Audiveris)).",
       "items": [
         {
           "title": "Program-exported PDFs",

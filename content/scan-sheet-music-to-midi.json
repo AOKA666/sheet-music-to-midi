@@ -42,7 +42,7 @@
     {
       "id": "from-photo-to-file",
       "title": "From photo to MIDI file",
-      "body": "The scan page walks the same three steps as every tool on this site: the photo is read into a draft, you audition the flagged measures, and you download the MIDI. Because the draft is processed in your browser, it works offline on a plane or in a practice room with no signal."
+      "body": "The scan page walks the same three steps as every tool on this site: the photo is read into a draft, you audition the flagged measures, and you download the MIDI. Because the draft is processed in your browser, it works offline on a plane or in a practice room with no signal. Notation programs exchange those drafts in the MusicXML format ([musicxml.com](https://www.musicxml.com/)), so a scanned page can travel from this tool into the editor you already keep."
     }
   ],
   "faq": [

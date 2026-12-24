@@ -10,7 +10,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { label } from "../../lib/labels";
 import { ContactForm } from "./ContactForm";
-import { PageHead, type CSection } from "./parts";
+import { ItemGrid, PageHead, type CSection } from "./parts";
 import { PageShell } from "./PageShell";
 import { RichText } from "../../lib/rich-text";
 
@@ -49,6 +49,7 @@ function SectionBlock({
           <RichText text={section.body} />
         </p>
       ) : null}
+      {section.items?.length ? <ItemGrid items={section.items} /> : null}
     </section>
   );
 }

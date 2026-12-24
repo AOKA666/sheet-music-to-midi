@@ -73,7 +73,7 @@ export function PricingPage({
   // Free-first launch: no checkout control anywhere. Paid tiers keep their
   // prices and features but carry a "not on sale yet" note, nothing to buy.
   const checkoutAction = (): ReactNode => (
-    <span className="ss-secondary ss-plan-notonsale">{t.notOnSaleYet}</span>
+    <span className="ss-secondary ss-plan-notonsale">{t.notOnSaleShort}</span>
   );
 
   const planCopy: PlanStateCopy = {
