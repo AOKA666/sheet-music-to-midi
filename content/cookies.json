@@ -1,122 +1,34 @@
 {
-  "title": "Cookie Notice | Sheet Music to MIDI",
-  "description": "Understand how browser storage differs from score processing and how to clear site data for Sheet Music to MIDI.",
-  "h1": "Cookie Notice",
-  "heroText": "Cookies are small pieces of data a website can ask your browser to keep. Sheet Music to MIDI is an independent site run by its owner.",
+  "title": "Cookie Notice - Sheet Music to MIDI",
+  "description": "How Sheet Music to MIDI uses cookies and browser storage, and how to control them.",
+  "h1": "Cookie notice",
+  "heroText": "This page explains the small amount of browser storage this site keeps, and how to clear it.",
   "ctas": [],
   "sections": [
     {
-      "id": "score-processing",
-      "title": "Scores and browser storage",
-      "body": "When you open a sheet music PDF with printed staff notation in [Sheet Music to MIDI](/), the score is processed in your browser. See the [Privacy Policy](/privacy/) for how the site handles personal information.",
-      "items": [
-        {
-          "title": "What the preview shows",
-          "body": "The original and draft appear side by side so you can check musical details such as a tempo marking or key signature. Those details belong to the score, not to cookie settings."
-        },
-        {
-          "title": "What storage settings cannot change",
-          "body": "Changing cookie permissions does not extend recognition to handwritten scores."
-        }
-      ]
+      "id": "what-we-store",
+      "title": "What this site stores",
+      "body": "The converter on this site runs on your own device, so your scores and results are never uploaded or stored by us. The site keeps two small kinds of browser storage: a preference entry that remembers choices you made on the tool, and a session entry that keeps you signed in if you buy a plan. Both live only in your own browser."
     },
     {
-      "id": "manage-cookies",
-      "title": "Manage site data",
-      "body": "Use your browser’s privacy settings to review or remove cookies and other site data for this domain.",
-      "steps": [
-        {
-          "title": "Find the site entry",
-          "body": "Search for sheetmusictomidi.online in your browser’s site-data settings. Select the matching entry rather than clearing data for every site."
-        },
-        {
-          "title": "Check downloaded files separately",
-          "body": "Clearing site data does not delete files already saved to your device. Use your downloads folder to remove any exported files you no longer want."
-        }
-      ]
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Every browser lets you clear or block storage for one site: look in its settings under privacy or site data. Blocking storage means preferences reset on each visit and paid sign-in will not persist, while the free conversion on your own device keeps working either way."
     },
     {
       "id": "questions",
-      "title": "Ask about a cookie",
-      "body": "Use the [contact form](/contact/) and include the cookie name and the browser where you saw it. Leave out the cookie value and do not attach your score."
-    },
-    {
-      "id": "how-we-use-cookies",
-      "title": "How this site uses cookies",
-      "body": "Sheet Music to MIDI is built to keep your work on your own device: sheet music you open is processed in your browser and never uploaded to us. We keep cookies to a minimum and use them only for the purposes listed below."
-    },
-    {
-      "id": "essential-storage",
-      "title": "What we store",
-      "body": "The table lists every kind of data this site can hold in your browser and why it exists.",
-      "table": {
-        "caption": "Storage used on sheetmusictomidi.online",
-        "columns": [
-          "Name",
-          "Type",
-          "Purpose",
-          "Duration"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "session preferences",
-              "cookie",
-              "Remembers choices such as dark mode so the site looks the same on your next visit",
-              "Up to 12 months"
-            ],
-            "status": "working",
-            "lastCheckedAt": "2026-12-10"
-          },
-          {
-            "cells": [
-              "conversion draft",
-              "browser local storage",
-              "Holds your most recent conversion result on your device so you can re-download it without running the tool again",
-              "Until you clear it"
-            ],
-            "status": "working",
-            "lastCheckedAt": "2026-12-10"
-          },
-          {
-            "cells": [
-              "analytics",
-              "cookie",
-              "Counts page views so we know which pages help people, in aggregate and without identifying you",
-              "Up to 12 months"
-            ],
-            "status": "working",
-            "lastCheckedAt": "2026-12-10"
-          }
-        ]
-      }
-    },
-    {
-      "id": "managing-cookies",
-      "title": "Managing cookies",
-      "body": "You can block or delete cookies in your browser settings at any time. The site keeps working without them; you may just have to set preferences again. Clearing your browser's site data also removes the stored conversion draft."
-    },
-    {
-      "id": "changes-and-questions",
-      "title": "Changes and questions",
-      "body": "If this policy changes, we update this page and the date below. Questions about storage on this site are welcome [through the contact page](/contact/).",
-      "items": [
-        {
-          "title": "Related policies",
-          "body": "Read our [privacy policy](/privacy/) for how personal data is handled and our [terms of service](/terms/) for the rules of using the site."
-        }
-      ]
-    },
-    {
-      "id": "policy-date",
-      "title": "Policy date",
-      "body": "This cookie policy was last updated in December 2026."
+      "title": "Questions",
+      "body": "If something on this page is unclear, or you want to know exactly what a stored entry holds, write to us through the form on the [contact page](/contact/) and include the page you were on and the browser you use."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Notice",
+    "name": "Cookie notice",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sheet Music to MIDI"
+    },
     "url": "https://sheetmusictomidi.online/cookies/"
   }
 }

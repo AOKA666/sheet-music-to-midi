@@ -1,0 +1,161 @@
+{
+  "title": "Pricing — Longer Scores, Batch Conversion and More",
+  "description": "Plans for cloud reading of longer scores: a $5 one-time pack of 20 pages, Pro at $9 a month for 100 pages, Studio at $29 a month for 350. Cancel anytime.",
+  "h1": "Pricing",
+  "heroText": "The free conversion runs on your own device and needs no plan. These plans buy the cloud reading: a stronger engine for longer scores, batch conversion and work where your file needs a more careful read. Pick a pack for a one-off project or a subscription for steady work.",
+  "ctas": [
+    {
+      "label": "Convert free on my device",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "One pack and two subscriptions. Every paid plan buys cloud pages: one page of a score read by the cloud engine is one cloud page.",
+      "items": [
+        {
+          "title": "Boost Pack",
+          "body": "$5 once. 20 cloud pages that never expire. For a single score or a one-off project, with no subscription to cancel."
+        },
+        {
+          "title": "Pro",
+          "body": "$9 a month for 100 cloud pages a month. The working plan for a musician who converts scores every week."
+        },
+        {
+          "title": "Pro (yearly)",
+          "body": "$7.50 a month, save 17%. Billed $90 yearly. The same 100 cloud pages a month at the yearly rate."
+        },
+        {
+          "title": "Studio",
+          "body": "$29 a month for 350 cloud pages a month. For arrangers and teachers who read long scores in batches."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$24.17 a month, save 17%. Billed $290 yearly. The same 350 cloud pages a month at the yearly rate."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "Every paid plan reads the same scores with the same engine. What differs is how many cloud pages you get and how you pay for them.",
+      "table": {
+        "caption": "Plan limits and billing",
+        "columns": [
+          "Boost Pack",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$5 once",
+              "$9/month"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Cloud pages",
+              "20 total",
+              "100 a month"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Pages expire",
+              "Never",
+              "At the end of each billing month"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Yearly option",
+              "—",
+              "$90 a year"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "checkout",
+      "title": "Buy a plan",
+      "body": "Checkout opens for the plan you choose. Yearly plans bill once a year and renew at the same rate."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What counts as one cloud page?",
+      "answer": "One page of a score read by the cloud engine. A three-page PDF read with the cloud engine uses three pages, whether they come from a pack or a monthly allowance. Reading on your own device never uses any."
+    },
+    {
+      "question": "Do Boost Pack pages expire?",
+      "answer": "No. The 20 pages from a $5 Boost Pack never expire, so you can spread them over months. Subscription pages reset each billing month and do not carry over."
+    },
+    {
+      "question": "Can I cancel a subscription?",
+      "answer": "Yes, anytime. Cancelling keeps your plan working to the end of the paid period, and no further charge is made. Details are on the refund policy page."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "Refunds and cancellations follow the terms on the refund policy page. If a cloud read fails on a page you paid for, contact us through the form on the contact page and we will make it right."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Sheet Music to MIDI",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "url": "https://sheetmusictomidi.online/pricing/",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Boost Pack",
+        "price": "5.00",
+        "priceCurrency": "USD",
+        "description": "20 cloud pages, one-time, never expire"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "9.00",
+        "priceCurrency": "USD",
+        "description": "100 cloud pages a month, billed monthly"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro yearly",
+        "price": "90.00",
+        "priceCurrency": "USD",
+        "description": "100 cloud pages a month, billed yearly"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio",
+        "price": "29.00",
+        "priceCurrency": "USD",
+        "description": "350 cloud pages a month, billed monthly"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio yearly",
+        "price": "290.00",
+        "priceCurrency": "USD",
+        "description": "350 cloud pages a month, billed yearly"
+      }
+    ]
+  }
+}

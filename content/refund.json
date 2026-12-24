@@ -1,99 +1,34 @@
 {
-  "title": "Billing and Refund Inquiries | Sheet Music to MIDI",
-  "description": "Billing and refund inquiries for Sheet Music to MIDI: nothing is for sale today, the refund terms a future plan would follow, and how to reach the owner.",
-  "h1": "Billing and refund inquiries",
-  "heroText": "Nothing is for sale on this site at the moment, so there is no money to hand back today. This page sets out what would happen once a plan is on sale, so the answer is here before you buy anything.",
-  "ctas": [
-    {
-      "label": "Contact Sheet Music to MIDI",
-      "href": "/contact/",
-      "primary": false
-    }
-  ],
+  "title": "Refund Policy - Sheet Music to MIDI",
+  "description": "How refunds work for plans and credit packs on Sheet Music to MIDI, and how to request one.",
+  "h1": "Refund policy",
+  "heroText": "If a purchase on this site did not do what you needed, this page explains how to get your money back.",
+  "ctas": [],
   "sections": [
     {
-      "id": "nothing-is-on-sale-today",
-      "title": "Nothing is on sale today",
-      "body": "The converter runs free, with no account and no card. No plan is on sale, so no charge has been made and no receipt exists.",
-      "items": [
-        {
-          "title": "No payment has been taken",
-          "body": "Because no plan is on sale, no visitor has been charged and no subscription has been started. There is nothing to cancel and nothing to refund today."
-        },
-        {
-          "title": "The pricing page says the same thing",
-          "body": "The [pricing page](/pricing/) carries the current position: the converter is free to use, and what a plan would add is written up there without a price."
-        },
-        {
-          "title": "Your file never becomes a charge",
-          "body": "A score is read in your own browser and the .mid file is made there. The size of a file, the number of pages you convert and the length of a session are never turned into a bill."
-        }
-      ]
+      "id": "plans-and-packs",
+      "title": "Plans and packs",
+      "body": "Paid conversions come in two shapes. Subscriptions (Pro and Studio) bill monthly or yearly and can be cancelled anytime; cancelling keeps your allowance until the end of the period you paid for. The one-time pack costs $5 and buys 20 cloud pages that never expire, so an unused pack is straightforward to refund."
     },
     {
-      "id": "when-a-plan-is-on-sale",
-      "title": "When a plan is on sale",
-      "body": "The rules below would apply to any plan the site sells. They are published now so that nothing is decided at the moment you ask.",
-      "items": [
-        {
-          "title": "A cancelled plan runs to the end of the period you paid for",
-          "body": "Cancelling stops the next charge and leaves the plan working until the end of the period already paid. The plan is not cut short by cancelling."
-        },
-        {
-          "title": "Fourteen days to ask for a refund",
-          "body": "Within 14 days of a charge you can ask for a refund on the parts of the service you did not use. Tell us what you converted and what went wrong, and we will answer with what we can return."
-        },
-        {
-          "title": "Unused parts of a period are the measure",
-          "body": "A refund is worked out on the part of the period you did not use, not on the whole charge, where a breach has been confirmed or the service has been paused for a fault of ours."
-        },
-        {
-          "title": "A confirmed breach is settled without a refund",
-          "body": "Where a breach of the [terms](/terms/) has been confirmed, a subscription may be cancelled without a refund. Where no breach is confirmed, the paid period is honoured in full."
-        },
-        {
-          "title": "Fault on our side",
-          "body": "Where the converter does not do what the [terms](/terms/) say it does, the money for the affected period is returned. Write to us through the [contact page](/contact/) and say which file failed and how."
-        }
-      ]
+      "id": "requesting-a-refund",
+      "title": "Requesting a refund",
+      "body": "Write to us through the form on the [contact page](/contact/) within 14 days of the charge. Include the email address you paid with, the date of the charge and one line on what went wrong, so we can act on the request without more back and forth. Refunds on subscription periods that are part-used are decided case by case."
     },
     {
-      "id": "how-to-ask",
-      "title": "How to ask for a refund",
-      "body": "One place, and a reply in writing.",
-      "items": [
-        {
-          "title": "Use the contact form",
-          "body": "The [contact page](/contact/) form reaches the owner of the site. Say that you are asking for a refund, give the date of the charge and the address the charge was made to."
-        },
-        {
-          "title": "We answer in writing",
-          "body": "A refund request is answered by email, with the amount, the method and the steps. No request is left unanswered, and no request is handled by a chat window that disappears."
-        },
-        {
-          "title": "We do not ask for card details",
-          "body": "We never ask you to send a full card number or a security code by message or by the form. A refund is returned to the card that paid for it."
-        }
-      ]
-    },
-    {
-      "id": "changes-and-contact",
-      "title": "Changes and contact",
-      "body": "This policy can change, and there is one place to send anything about it.",
-      "items": [
-        {
-          "title": "When changes take effect",
-          "body": "A revised version is dated on this page. The date shown is 13 December 2026, and the version that applied when a charge was made is the one that governs that charge."
-        },
-        {
-          "title": "Where to send a question",
-          "body": "The [contact page](/contact/) form reaches the owner of the site. Use it for a refund request, for a question about a charge, or about a deletion request."
-        }
-      ]
+      "id": "failed-pages",
+      "title": "Failed conversions",
+      "body": "If a cloud page conversion fails and consumes an allowance page, tell us through the contact form with the file and the time of the attempt; failed pages are credited back. The free conversion on your own device never consumes anything, so failures there cost you nothing."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "Refund policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sheet Music to MIDI"
+    },
+    "url": "https://sheetmusictomidi.online/refund/"
   }
 }

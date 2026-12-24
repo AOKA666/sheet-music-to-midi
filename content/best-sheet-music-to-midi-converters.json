@@ -1,616 +1,228 @@
 {
-  "title": "Best Sheet Music to MIDI Converters — What to Compare, Honestly",
-  "description": "Compare sheet music to MIDI converters: accuracy, input formats, privacy and cost — and where this site's in-browser photo and PDF converter fits.",
-  "h1": "Best Sheet Music to MIDI Converters: What Actually Matters",
-  "heroText": "There is no single best sheet music to MIDI converter — the right one depends on what you hold (a phone photo, a PDF, a MIDI file) and what you need back (a playable MIDI draft, or editable, print-ready notation). This page gives you the criteria worth comparing, an honest table of where each category of converter stands, and a plain statement of what this site's own converter does and does not do.",
+  "title": "Best Sheet Music to MIDI Converters Compared (2026)",
+  "description": "Four sheet music to MIDI converters compared side by side: free use, page limits, handwriting and export formats, each checked on 10 Dec 2026.",
+  "h1": "The best sheet music to MIDI converters, compared",
+  "heroText": "Four converters that turn a sheet music PDF or photo into a playable MIDI file, compared on what they cost, what their free tier covers and where each one falls short. Every competitor fact below was checked on its own page on 10 December 2026; links on each row go to the source.",
   "ctas": [
     {
-      "label": "Convert a photo or PDF to MIDI",
-      "href": "/#converter",
+      "label": "Convert a score on this site",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "About the PDF to MIDI converter",
-      "href": "/pdf-to-midi-converter/"
+      "label": "See the detailed head-to-head",
+      "href": "/sheet-music-to-midi-converters-compared/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-best-means",
-      "title": "What \"best\" means for a sheet music to MIDI converter",
-      "body": "Comparing converters by marketing claims gets you nowhere. Compare them on six things you can actually check, and weigh them by the job you need done:",
-      "items": [
-        {
-          "title": "Recognition accuracy: printed vs handwritten",
-          "body": "This is the whole product. Printed, cleanly engraved scores are what optical music recognition handles best; handwritten manuscripts are far harder, and every tool's accuracy drops on them. Ask what happens where the tool is unsure — a converter that flags uncertain measures is worth more than one that silently guesses."
-        },
-        {
-          "title": "Input formats: photo, PDF, MusicXML",
-          "body": "What can you actually feed it? Some converters take only PDF uploads; others accept a phone photo of a page; some import MusicXML files that another program already exported. Match the input to what you have in hand — for most people that is a photo or a PDF of an existing score."
-        },
-        {
-          "title": "Export formats: MIDI, MusicXML",
-          "body": "A MIDI file plays back in players, DAWs and notation programs; a MusicXML file carries more notation detail into editors. If your next step is editing in notation software, MusicXML or a well-formed MIDI matters; if you just want to hear the piece, MIDI is enough."
-        },
-        {
-          "title": "Privacy handling",
-          "body": "This site's converter reads the file in your browser: no file, filename or note leaves the device, so nothing is uploaded. Pure online converters work by upload instead, so check which model a converter uses before you hand it a page — your score may be unpublished or copyrighted material."
-        },
-        {
-          "title": "Free allowance and price",
-          "body": "Some tools are free with an account, some cap pages or conversions per day, some charge a subscription or a license. Read what the free tier actually includes before you build a workflow on it — a tool that converts one page free is a demo, not a tool. This site's converter is free with no account at all."
-        }
-      ]
-    },
-    {
-      "id": "verify-first",
-      "title": "Verify first: run your own score before you decide",
-      "body": "Every table on this page describes categories, not your score. The only comparison worth trusting is the one you run yourself: take the page you actually need converted, push it through the converter in front of you, and listen to what comes back before you commit to anything. Three things make that run worth doing:",
-      "steps": [
-        {
-          "title": "Use a page you know well",
-          "body": "Pick a score whose notes and rhythm you can sing or play from memory — a beginner exercise, a familiar hymn, a piece you play yourself. A page you know cold turns every small mistake in the draft into something you catch immediately."
-        },
-        {
-          "title": "Play the draft against the original",
-          "body": "Play the original recording or your own playing side by side with the converter's draft. Wrong notes, a shifted bar line, a dropped beat and a wrong tempo each sound different, so you learn what the converter did well and what it did not."
-        },
-        {
-          "title": "Write down what you would have to fix",
-          "body": "Count the measures you would have to correct by hand. That number — not the feature list — is what tells you whether the converter saves you time or adds a second job. This site's converter shows the measures it was unsure about, so start your count there."
-        }
-      ],
-      "aside": {
-        "caption": "A 60-second check, before you choose",
-        "columns": [
-          "Step",
-          "What you do",
-          "What it tells you"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "1. Load",
-              "Drop in one page you know",
-              "Whether your input is accepted at all"
-            ]
-          },
-          {
-            "cells": [
-              "2. Listen",
-              "Play the draft once through",
-              "Whether the melody and rhythm survive"
-            ]
-          },
-          {
-            "cells": [
-              "3. Look",
-              "Open the flagged measures",
-              "Where the recognition actually failed"
-            ]
-          },
-          {
-            "cells": [
-              "4. Decide",
-              "Count the corrections you would make",
-              "Whether it is worth your workflow"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "five-checks",
-      "title": "Five checks you can repeat: voices, accidentals, rhythm, pages, export format",
-      "body": "These five are the ones converters describe differently in their own words. Ask each vendor the same question about each one, then repeat the answers on your own score. A vendor that answers with a feature list rather than a behaviour is telling you something.",
-      "items": [
-        {
-          "title": "1. Voices: does it keep more than one line apart?",
-          "body": "A melody with accompaniment is two voices, and a converter that flattens them into one line sounds thin and unusable. Ask what happens to the lower voice, and listen for it. This site's converter reads the staff as written, so a two-voice exercise arrives with both lines present — but the separation is the reader's to confirm."
-        },
-        {
-          "title": "2. Accidentals: do sharps, flats and naturals survive?",
-          "body": "A wrong accidental changes the music, and it is the mistake a draft hides best, because the melody still sounds recognisable. Ask which accidentals the tool reads, and check the key signature and every printed accidental by eye. F and C accidentals are the ones most worth checking."
-        },
-        {
-          "title": "3. Rhythm: are note lengths and rests kept, or rounded?",
-          "body": "Dotted notes, triplets and tied durations are where a converter's rhythm handling shows. Ask whether rests are read at all, and whether tuplets survive. If the answer is that rhythm is simplified, treat the draft as a sketch of the rhythm, not a transcription of it."
-        },
-        {
-          "title": "4. Pages: how many pages does one conversion cover?",
-          "body": "A single-page limit is the most common hidden cap in this category. Ask what a free allowance covers — one page, one conversion, one file — and what happens on the second page. A cap of one page means a four-page piece is four separate jobs with four separate drafts."
-        },
-        {
-          "title": "5. Export format: what file comes out, and can you open it?",
-          "body": "Ask for the actual file extension, not the word \"MIDI\". A .mid file opens in a player, a DAW and most notation programs; a proprietary format does not. Check whether the download is a plain MIDI file you can inspect, and whether anything else is bundled with it."
-        }
-      ],
-      "aside": {
-        "caption": "The five checks as one question each",
-        "columns": [
-          "Check",
-          "Ask the vendor",
-          "Red flag"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Voices",
-              "How are two lines kept apart?",
-              "One flattened line"
-            ]
-          },
-          {
-            "cells": [
-              "Accidentals",
-              "Which accidentals are read?",
-              "\"Mostly\""
-            ]
-          },
-          {
-            "cells": [
-              "Rhythm",
-              "Are rests and tuplets read?",
-              "Rhythm is simplified"
-            ]
-          },
-          {
-            "cells": [
-              "Pages",
-              "How many pages per conversion?",
-              "One page, silently"
-            ]
-          },
-          {
-            "cells": [
-              "Export",
-              "Which file extension comes out?",
-              "A proprietary format"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "hear-before-you-pay",
-      "title": "Whether you can hear the result before you pay",
-      "body": "A converter that will not let you hear a result until you pay is asking you to buy an outcome you have never tested. That matters most where the work is unpredictable — a photo of an old print, a dense score, anything handwritten — because those are exactly the cases where you need to hear the draft before deciding it is worth anything.",
-      "items": [
-        {
-          "title": "A playable draft before the purchase",
-          "body": "The useful question is not \"is it free\" but \"can I listen first\". If a tool only hands you a file after payment, you have no way to tell a good conversion from a bad one without paying for the second one too. This site's converter plays the draft in the page, in your browser, before you download anything."
-        },
-        {
-          "title": "What a free allowance actually includes",
-          "body": "Read the allowance as a job, not a number: one page of your own score, one run, one download. A free allowance that lets you convert your actual piece once is worth more than a larger quota of a demo page. This site's converter has no account and no cap to pay past — the whole job is free."
-        },
-        {
-          "title": "When a paid step is genuinely reasonable",
-          "body": "Paying is fair where the tool does something a browser cannot: another service that reads handwriting, or a large batch of pages through that service's own server-side model. This site's own converter is not one of them: a PDF or a photo of the page, read on your device — never uploaded. Where a paid step is on the table, the fair test is still the same — listen to a draft of your own score first, on a trial or a refundable tier, before you buy a year."
-        }
-      ],
-      "aside": {
-        "caption": "What a trial has to show you",
-        "columns": [
-          "Ask for",
-          "Why it decides the purchase"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "A draft of your own page",
-              "Only your score shows the truth"
-            ]
-          },
-          {
-            "cells": [
-              "A play button on the result",
-              "You judge by ear, not by a file name"
-            ]
-          },
-          {
-            "cells": [
-              "The flagged uncertain measures",
-              "You see where it is guessing"
-            ]
-          },
-          {
-            "cells": [
-              "A downloadable file, not a preview",
-              "A preview is not a result"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "photos-and-scans",
-      "title": "Whether photos and scans count as conversion",
-      "body": "Sometimes a page of sheet music is only available as a photograph: a phone shot of a book, a scan from a library, a screenshot of a PDF. Whether that counts as a real conversion depends on what the tool promises. Two different things are often sold under one name:",
-      "items": [
-        {
-          "title": "A photo is an input, not a lesser input",
-          "body": "Optical music recognition reads a photograph of printed notation perfectly well — the picture is a picture of a score, and the recognition reads the notation on it. A clean, straight-on photo of one page is a legitimate input, not a demo. This site's converter takes a photo of a page directly and runs the same recognition on it."
-        },
-        {
-          "title": "What makes a photo legible",
-          "body": "What decides the outcome is not the medium but the page: flat lighting, the whole page in frame, no shadow across the staff, and enough resolution that note heads are separate dots rather than one grey smear. Shoot straight on, in even light, with the whole page in frame, and keep the file large."
-        },
-        {
-          "title": "When a photo is genuinely not enough",
-          "body": "Some pages defeat every converter: a folded or torn page, a shadow across the staff, a low-resolution phone photo where the note heads blur together, handwriting, or a score photographed from an angle. If the page is that bad, no tool gives you a clean result — you need a better photograph, not a different converter."
-        }
-      ],
-      "aside": {
-        "caption": "Input to result, side by side",
-        "columns": [
-          "Input",
-          "What the tool reads",
-          "Typical outcome"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Photo of a printed page",
-              "The notation on the page",
-              "A playable draft you check by ear"
-            ]
-          },
-          {
-            "cells": [
-              "Flat PDF of a score",
-              "The same notation, sharper",
-              "A draft with fewer uncertain measures"
-            ]
-          },
-          {
-            "cells": [
-              "Handwritten manuscript",
-              "Nothing reliable",
-              "Not this site's job at all"
-            ]
-          },
-          {
-            "cells": [
-              "Angled or shadowed photo",
-              "Part of the staff only",
-              "A draft with gaps you must fill"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "where-the-file-opens",
-      "title": "Where the exported file opens",
-      "body": "A converted score is only useful if the next program opens it. Ask which file you get, then open it in the program you will actually use before you believe the conversion.",
-      "items": [
-        {
-          "title": "A standard .mid file opens almost everywhere",
-          "body": "A plain MIDI file plays in system players, in DAWs such as Logic, Ableton, GarageBand and FL Studio, and in notation programs that import MIDI. It carries note pitches, lengths and tempo — not the engraving, so what you see on screen becomes your own layout."
-        },
-        {
-          "title": "MusicXML is the editable-notation route",
-          "body": "MusicXML carries notation structure — staves, beams, voices, slurs — into editors such as MuseScore, Sibelius and Dorico. If your next step is editing the score properly, a MusicXML draft is what you want; if you only need to hear the piece and play along, MIDI is enough and far simpler."
-        },
-        {
-          "title": "Check the file, not the label",
-          "body": "Open the downloaded file in a plain text editor: a real MIDI file starts with the bytes MThd, and a real MusicXML file with an XML declaration and a <score-partwise> element. If the file does not begin that way, it is a wrapper, a preview or a proprietary format, and it will not travel."
-        }
-      ],
-      "aside": {
-        "caption": "The export, and where it opens",
-        "columns": [
-          "File",
-          "Opens in",
-          "Carries"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "MIDI (.mid)",
-              "Players, DAWs, notation programs",
-              "Pitches, lengths, tempo"
-            ]
-          },
-          {
-            "cells": [
-              "MusicXML (.musicxml)",
-              "MuseScore, Sibelius, Dorico",
-              "Notation structure for editing"
-            ]
-          },
-          {
-            "cells": [
-              "This site's export",
-              "The same, as a standard .mid",
-              "Pitches, lengths, tempo"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "comparison",
-      "title": "An honest comparison: where each category stands",
-      "body": "Four categories cover the field: converters that run in the browser on your own device (this site's model), pure online converters where you upload a file, desktop notation software with score-reading built in, and dedicated OCR-based services. The table describes the categories typically — individual products vary, and this site's row states its own facts.",
+      "id": "how-they-differ",
+      "title": "How the four differ",
+      "body": "The table is the short version. The rows cover input types, what you can do free and what the paid tier buys.",
       "table": {
+        "caption": "Sheet music to MIDI converters compared, checked 10 December 2026",
         "columns": [
-          "What to compare",
-          "This site (in-browser converter)",
-          "Typical pure online converter",
-          "Typical desktop notation software",
-          "Typical OCR-based service"
+          "Converter",
+          "Input",
+          "Free use",
+          "Paid",
+          "Best for"
         ],
         "rows": [
           {
             "cells": [
-              "What it takes in",
-              "A photo or PDF of printed sheet music; no MusicXML or MIDI import",
-              "Uploaded PDFs or images; some also take MusicXML or audio",
-              "Manual entry, MIDI and MusicXML imports, plus scanning printed scores",
-              "Uploaded PDFs and scans; some advertise handwriting recognition"
-            ]
+              "Sheet Music to MIDI (this site)",
+              "Photo, scan or sheet music PDF of printed notation",
+              "The whole conversion runs on your own device, no sign-up, no page count",
+              "Pro at $9 a month for 100 cloud pages; a $5 pack of 20 cloud pages that never expire",
+              "A free draft in seconds, then a stronger cloud reading for tricky scores"
+            ],
+            "status": "working",
+            "recordKey": "sm2m-own",
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://sheetmusictomidi.online/"
           },
           {
             "cells": [
-              "What it gives back",
-              "A playable MIDI draft and a standard .mid download",
-              "MIDI, often MusicXML as well",
-              "Editable, print-ready notation; exports PDF, MusicXML and MIDI",
-              "MusicXML or MIDI, aimed at notation software"
-            ]
+              "Klangio Scan2Notes",
+              "PDF, JPG or PNG, including guitar tab and drum notation; handwritten scores are less reliable",
+              "A demo scan of 12 bars, PDF export only",
+              "Pro unlocks around 50 scans a month plus MIDI, MusicXML, Guitar Pro and LilyPond export",
+              "Musicians who need engraved notation files, not just MIDI"
+            ],
+            "status": "working",
+            "recordKey": "klangio-scan2notes",
+            "evidenceRefs": [
+              "ev_149"
+            ],
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://klang.io/scan2notes/"
           },
           {
             "cells": [
-              "Privacy",
-              "Read on your device — no file, filename or note leaves the device",
-              "Your file is uploaded to their server — read the privacy policy",
-              "Everything stays on your computer",
-              "Your file is uploaded for recognition on their servers"
-            ]
+              "TuttiKit PDF to MIDI",
+              "A sheet music PDF or photo",
+              "Free tool, no sign-up for the base converter; files are processed on TuttiKit's server",
+              "Premium from EUR 5.99 a month: 30-page PDFs, batches, AI features",
+              "Quick server-side conversions of multi-page PDFs"
+            ],
+            "status": "working",
+            "recordKey": "tuttikit-pdf-to-midi",
+            "evidenceRefs": [
+              "ev_061",
+              "ev_084",
+              "ev_105"
+            ],
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://tuttikit.com/en/premium"
           },
           {
             "cells": [
-              "Free allowance and cost",
-              "Free, no account or sign-up, no conversion cap to pay past",
-              "Free tiers commonly cap pages or conversions; paid plans beyond",
-              "Free options exist alongside paid licenses or subscriptions",
-              "Usually trials, subscriptions or per-page pricing"
-            ]
-          },
-          {
-            "cells": [
-              "Reverse direction: MIDI to sheet music",
-              "Not offered — out of scope by design",
-              "Some do both directions, some one",
-              "Yes, through MIDI import",
-              "Rarely the focus"
-            ]
-          },
-          {
-            "cells": [
-              "Where it wins",
-              "Holding paper or a PDF and wanting a private, free, playable draft fast",
-              "Quick one-off conversions where uploading the file is acceptable",
-              "Producing final, editable, engraved notation you will print",
-              "Dense or complex scores where a MusicXML draft to correct is the goal"
-            ]
+              "PureMIDI Sheet Music to MIDI",
+              "Photo, sheet music PDF or MusicXML",
+              "A free preview of page 1; sign in to convert full files with credits",
+              "Credit packs from $4.99; a PDF of up to 4 pages costs 4 credits, each extra page 1 more",
+              "Occasional one-off conversions paid by credit"
+            ],
+            "status": "working",
+            "recordKey": "puremidi-sheet-music",
+            "evidenceRefs": [
+              "ev_150",
+              "ev_070"
+            ],
+            "observedAt": "2026-12-10",
+            "sourceUrl": "https://puremidi.com/sheet-music-to-midi"
           }
         ],
-        "caption": "Categories are described typically; no tool wins every column. This site's column states its own capability, including what it does not do."
+        "lastCheckedAt": "2026-12-10"
       }
     },
     {
-      "id": "when-each-fits",
-      "title": "When each type fits the job",
-      "body": "Pick by your starting point and your finish line, not by feature lists:",
+      "id": "where-each-is-strong",
+      "title": "Where each one is strongest",
+      "body": "The same job, four different bets on how you want to pay and what you want back.",
       "items": [
         {
-          "title": "You hold paper or a PDF and want MIDI",
-          "body": "An in-browser converter fits: no upload, no account, and you get a playable draft and a .mid file you can check against the original page. That is exactly the job this site does."
+          "title": "This site: free first, cloud second",
+          "body": "The free conversion runs on your own device and gives you a MIDI file without an account or upload. When a passage comes out wrong, the paid cloud reading runs the score through a stronger cloud model twice and keeps the better result."
         },
         {
-          "title": "You want editable, print-ready notation",
-          "body": "Desktop notation software fits — it is the only category whose output is engraved notation. Convert the printed score to MIDI or MusicXML first, then import and edit it there; the conversion still has to come from somewhere."
+          "title": "Klangio: notation export",
+          "body": "[Scan2Notes](https://klang.io/scan2notes/) reads guitar tab and drum parts too, and its paid tier exports MIDI, MusicXML, Guitar Pro and LilyPond. Handwritten pages are the weak spot it names itself."
         },
         {
-          "title": "You need MusicXML output or handwriting read",
-          "body": "An OCR-based service is the likely fit, at the cost of uploading your file and usually paying. Take the draft it returns into your notation software and correct it there."
+          "title": "TuttiKit: whole-PDF batches",
+          "body": "[TuttiKit](https://tuttikit.com/en/premium) splits one track per staff and carries the tempo from the score, and Premium takes PDFs up to 30 pages in batches. Your files leave your device, which some players mind."
         },
         {
-          "title": "You already have a MIDI and want a score",
-          "body": "No sheet music to MIDI converter helps — that is the reverse direction. Your notation program's MIDI import is the tool for that job, as our [sheet music maker guide](/sheet-music-maker/) explains."
+          "title": "PureMIDI: pay per score",
+          "body": "[PureMIDI](https://puremidi.com/sheet-music-to-midi) shows page 1 free so you can judge the draft before spending credits. It exports .mid and MusicXML, and it states plainly that handwritten scores are not supported."
         }
       ]
     },
     {
-      "id": "what-this-site-does",
-      "title": "What this site's converter does — and does not do",
-      "body": "Honest comparison includes the home team's limits. This site's converter does one thing: it reads printed staff notation from a photo or PDF in your browser and hands you a MIDI draft. The facts, both ways:",
+      "id": "what-omr-still-gets-wrong",
+      "title": "What recognition still gets wrong",
+      "body": "Every tool in this table is optical music recognition: it reads a picture of printed staff notation and guesses the notes. The guesses fail in the same places.",
       "items": [
         {
-          "title": "What it does",
-          "body": "Reads printed notation from a score photo or sheet music PDF on your own device, plays the draft back beside the original page, flags the measures where recognition was uncertain, and gives you a standard .mid download — free, with no account."
+          "title": "Handwritten scores",
+          "body": "Handwritten scores break most engines, because spacing and noteheads vary from bar to bar. Klangio calls its handwriting result less reliable; PureMIDI refuses handwriting outright. This site targets printed notation too."
         },
         {
-          "title": "What it does not do",
-          "body": "It does not create sheet music from MIDI files, it does not read handwritten manuscripts, and it does not export MusicXML — MIDI only. If you need those, the comparison above points you at the categories that do."
+          "title": "Dense textures",
+          "body": "Piano works with close two-hand voicing; small print and heavy scans cost accuracy everywhere. Expect to fix a few measures by hand on any tool."
         },
         {
-          "title": "Where the draft still needs you",
-          "body": "No recognition, here or anywhere, replaces checking. Play the draft against the original score, start with the flagged measures, and correct in your own software before you rely on the result."
+          "title": "Performance markings",
+          "body": "A tempo marking usually comes through as text, while subtle timing implied by it does not reach the MIDI file. Klangio does not read dynamics or articulation on any plan."
+        },
+        {
+          "title": "Flagged measures",
+          "body": "No converter marks its own mistakes loudly. This site's draft review puts the original and the MIDI side by side and flags the measures most likely to need fixing, so checking takes minutes instead of an evening."
         }
       ]
     },
     {
-      "id": "this-site-on-the-five-checks",
-      "title": "This site's converter measured on the five checks, and where it falls short",
-      "body": "The same five checks, applied to the converter at the top of this page, so you can hold it against the others yourself:",
-      "items": [
-        {
-          "title": "Voices — present, but you confirm the split",
-          "body": "The staff is read as written, so a melody with accompaniment comes back with both lines. A dense polyphonic passage is where you check the lower voice yourself, measure by measure."
-        },
-        {
-          "title": "Accidentals — read, and worth checking by eye",
-          "body": "Printed sharps, flats and naturals are read, along with the key signature. Because a wrong accidental is the mistake a draft hides best, check every printed accidental against the original."
-        },
-        {
-          "title": "Rhythm — note lengths kept, rests are the weak spot",
-          "body": "Note lengths and tempo come through, so the pulse of the piece survives. Rests are the part to listen for first: a missing rest leaves a hole in the phrase that is easy to hear and easy to fix."
-        },
-        {
-          "title": "Pages — one page at a time, with the limit stated",
-          "body": "The converter works on a single page of a score. A longer piece is converted page by page, and the page limit is stated in the tool rather than left for you to discover."
-        },
-        {
-          "title": "Export format — a standard .mid, nothing bundled",
-          "body": "The download is a plain MIDI file that opens in players, DAWs and notation programs, with no proprietary wrapper around it. What the file does not carry is the original engraving — layout, beams and slurs are yours to rebuild if you need them."
-        }
-      ],
-      "aside": {
-        "caption": "This site on the five checks",
-        "columns": [
-          "Check",
-          "How this site's converter behaves",
-          "Where it falls short"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Voices",
-              "Both lines of a two-voice page are read",
-              "Dense polyphony needs your own ear"
-            ]
-          },
-          {
-            "cells": [
-              "Accidentals",
-              "Sharps, flats, naturals and key signature",
-              "Check each one against the print"
-            ]
-          },
-          {
-            "cells": [
-              "Rhythm",
-              "Note lengths and tempo kept",
-              "Rests are the first thing to check"
-            ]
-          },
-          {
-            "cells": [
-              "Pages",
-              "One page per run, limit stated in the tool",
-              "A long piece is page by page"
-            ]
-          },
-          {
-            "cells": [
-              "Export",
-              "A plain standard .mid file",
-              "No MusicXML, no engraving"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "feature-table-traps",
-      "title": "What a feature table hides",
-      "body": "A comparison table looks decisive and hides the most important facts. These are the things a table usually leaves out, and how to get at each of them:",
-      "items": [
-        {
-          "title": "\"Recognises sheet music\" without saying which kind",
-          "body": "Printed engraving and handwriting are different problems with different results. Ask what the tool reads and whether handwriting is included, and read what it does not claim."
-        },
-        {
-          "title": "\"Free\" without the page count",
-          "body": "A free tier often means one page, one file or one conversion a day. Ask for the number, and whether the limit resets daily or is one-off."
-        },
-        {
-          "title": "\"Accurate\" without a measure of what",
-          "body": "Accuracy is a claim about a dataset nobody shows you. Ask how accuracy is measured, and test it on a page with the features you actually need — voices, accidentals, rests."
-        },
-        {
-          "title": "\"Secure\" without saying whether you upload",
-          "body": "An upload model and a local model are different privacy promises. Ask whether the file leaves your device; if it does, ask what is kept and for how long."
-        },
-        {
-          "title": "\"Exports MIDI and MusicXML\" without saying which is the real output",
-          "body": "Some tools make MusicXML the paid output and MIDI the free preview. Check which format the free tier actually delivers, and open the file before you rely on it."
-        }
-      ],
-      "aside": {
-        "caption": "Table claim, and the question that answers it",
-        "columns": [
-          "What the table says",
-          "The question to ask"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "\"Recognises sheet music\"",
-              "Printed notation only, or handwriting too?"
-            ]
-          },
-          {
-            "cells": [
-              "\"Free to use\"",
-              "How many pages, and does the limit reset?"
-            ]
-          },
-          {
-            "cells": [
-              "\"High accuracy\"",
-              "Measured how, and on what kind of score?"
-            ]
-          },
-          {
-            "cells": [
-              "\"Secure and private\"",
-              "Does the file leave my device?"
-            ]
-          },
-          {
-            "cells": [
-              "\"Exports MIDI and MusicXML\"",
-              "Which format does the free tier deliver?"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "try-it",
-      "title": "Back to the converter at the top: try it once",
-      "body": "The best test of any converter is your own page. [Open the converter](#converter) at the top of this page, drop in a photo or PDF of a printed score, and hear the draft beside the original before you download the MIDI. If your page is a PDF specifically, the [PDF to MIDI converter](/pdf-to-midi-converter/) page covers that input in detail; if you want the whole method explained before you start, our step-by-step guide, [how to convert sheet music to midi](/how-to-convert-sheet-music-to-midi/), walks through it; if your plan is to edit the result into clean notation afterwards, the [sheet music maker guide](/sheet-music-maker/) picks up where the conversion ends. And if the score you hold is a paper page rather than a file, [scan sheet music to MIDI](/scan-sheet-music-to-midi/) covers how to photograph it for the converter."
+      "id": "how-to-choose",
+      "title": "How to choose",
+      "body": "Match the converter to the score in your drawer. Printed sheet music PDF, want the result on your own machine without an account: use the [converter on this site](/) and check the draft review. Multi-page PDF with several instruments and no privacy concern: TuttiKit's batches. Need Guitar Pro or LilyPond out the other end: Klangio. One or two scores a year and happy to pay per file: PureMIDI's credits. Not sure how the steps fit together? Read [how to convert sheet music to MIDI](/how-to-convert-sheet-music-to-midi/) first."
     }
   ],
   "faq": [
     {
-      "question": "What is the best free sheet music to MIDI converter?",
-      "answer": "The honest answer: the one whose input, output and privacy model match your job. If you hold a photo or PDF of a printed score and want a free, private MIDI draft with no account, this site's in-browser converter does exactly that. If you need editable notation or MusicXML output instead, the comparison table above shows which category to reach for."
+      "question": "Do handwritten scores work with any of these converters?",
+      "answer": "No tool in this comparison handles handwriting well. Klangio Scan2Notes says its results on handwritten pages are less reliable than printed ones, and PureMIDI states that it does not support handwriting at all. This site is built for printed notation as well. For handwritten pages, expect heavy manual correction regardless of the tool you pick."
     },
     {
-      "question": "Can any converter read handwritten sheet music?",
-      "answer": "Handwritten manuscripts are much harder than printed notation, and every converter's accuracy drops on them. Some OCR-based services advertise handwriting recognition; this site's converter does not read handwriting at all — printed staff notation only. Whatever you use, expect to check the draft against the original measure by measure."
+      "question": "Which converter is genuinely free without an account?",
+      "answer": "On this site, the full conversion runs in your browser with no sign-up and no page count, and the MIDI file never leaves your device. TuttiKit's base converter is free without an account but processes files on its server. Klangio and PureMIDI both gate their full results behind sign-in or credits; Klangio's free tier is a 12-bar demo that exports only PDF."
     },
     {
-      "question": "Can a converter turn MIDI back into sheet music?",
-      "answer": "That is the reverse direction, and this site deliberately does not do it. Notation software imports MIDI and lays it out as editable notation, which is the right tool for that job — see our sheet music maker guide for the workflow."
+      "question": "What is the cheapest route for a multi-page PDF?",
+      "answer": "For long PDFs, TuttiKit Premium at EUR 5.99 a month handles 30-page files and batches. On this site a $5 pack buys 20 cloud pages once and they never expire, so a short multi-page project does not need a monthly plan. PureMIDI charges 4 credits for a PDF of up to 4 pages plus 1 credit per extra page."
     },
     {
-      "question": "Can I hear a result before paying a converter?",
-      "answer": "With this site's converter, yes: hearing the draft comes free and with no account, before any buying step rather than after one. For a converter that only hands over a file after payment, ask for a trial on your own score and treat a draft you can play as the condition of buying."
-    },
-    {
-      "question": "Is a photo of sheet music a real conversion?",
-      "answer": "Yes — optical music recognition reads a photograph of printed notation, so a clean, straight-on photo of one page is a legitimate input and not a demo. What decides the outcome is the page, not the medium: flat light, the whole page in frame and enough resolution for note heads to stay separate. A shadowed or angled shot of a torn page defeats every converter."
-    },
-    {
-      "question": "What file does this site's converter download, and what opens it?",
-      "answer": "A plain standard MIDI file (.mid). It opens in system players, in DAWs such as Logic, Ableton, GarageBand and FL Studio, and in notation programs that import MIDI. It carries pitches, note lengths and tempo — not the original engraving, so if you need print-ready notation, import it into notation software and lay it out there."
+      "question": "How current is this comparison?",
+      "answer": "Every competitor row was checked on the converter's own page on 10 December 2026, and each row links to that page, so you can verify any figure yourself. Prices and page allowances change often in this market; if a number here disagrees with the converter's site, trust the converter's site and write to us through the contact page."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "The best sheet music to MIDI converters, compared",
+        "description": "Four sheet music to MIDI converters compared side by side: free use, page limits, handwriting and export formats, each checked on 10 Dec 2026.",
+        "author": {
+          "@type": "Organization",
+          "name": "Sheet Music to MIDI"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Sheet Music to MIDI"
+        },
+        "url": "https://sheetmusictomidi.online/best-sheet-music-to-midi-converters/",
+        "datePublished": "2026-12-10"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do handwritten scores work with any of these converters?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No tool in this comparison handles handwriting well. Klangio Scan2Notes says its results on handwritten pages are less reliable than printed ones, and PureMIDI states that it does not support handwriting at all. This site is built for printed notation as well. For handwritten pages, expect heavy manual correction regardless of the tool you pick."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which converter is genuinely free without an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On this site, the full conversion runs in your browser with no sign-up and no page count, and the MIDI file never leaves your device. TuttiKit's base converter is free without an account but processes files on its server. Klangio and PureMIDI both gate their full results behind sign-in or credits; Klangio's free tier is a 12-bar demo that exports only PDF."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the cheapest route for a multi-page PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For long PDFs, TuttiKit Premium at EUR 5.99 a month handles 30-page files and batches. On this site a $5 pack buys 20 cloud pages once and they never expire, so a short multi-page project does not need a monthly plan. PureMIDI charges 4 credits for a PDF of up to 4 pages plus 1 credit per extra page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How current is this comparison?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every competitor row was checked on the converter's own page on 10 December 2026, and each row links to that page, so you can verify any figure yourself. Prices and page allowances change often in this market; if a number here disagrees with the converter's site, trust the converter's site and write to us through the contact page."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

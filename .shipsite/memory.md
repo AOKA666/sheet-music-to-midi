@@ -8,7 +8,8 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-23 · 站长已拍板：保留收费，换实现方式，立即接入支付。此前计划里「全站免费、不设付费」的约束被站长本条明确推翻。 — owner's words: "我要你现在就开始接入" — why: 产品方案此前卡在收费与免费的矛盾上；站长于2026-12-23明确选择保留收费并立即接入。 (from dijiang:turn_858c65c203e54d89aa53)
+- 2026-12-23 · 站主已定：保留收费、换实现方式，接入支付（2026-12-23）。旧合同「无收费」与该决定冲突，产品方案需放开收费再走 pricing/构建。待办：orq_r1bmbwcarn、orq_rn4uik5iho。 — owner's words: "「给我接入支付」「我要你现在就开始接入」" — why: 接入支付的规划因旧「免费无结账」合同卡住一次，站主明确选择保留收费并换实现；记下决定让后续重启直接按收费路线走。 (from dijiang:turn_34bfaeea1625415cbcf2)
 
 ## Never do
 - 2026-12-12 · orq_r136ihey1r is met by having no paid control at all: this site's frozen contract (.shipsite/plan/pricing.md) is ad_supported with tiers: [] and forbids site-owned prices, so never add "Get Pro — $2.99 first month, the — why: The owner's instruction to lead every paid control with an entry price presupposes paid controls; this site has none by contract (mon-impl-1, mon-impl-6, mon-accept-1), and the $2.99/$7.99 figures live only in retired git history (commit 6b6dcce) and as compet (from run_77e4a23f-c8a)
@@ -27,6 +28,7 @@ _(none yet)_
 - 2026-12-10 · 工具首屏的播放键在播放态必须同时改文字、图标与 aria-label 为 Pause；手机页眉在 900px 以下要收成标记 + 词标 + 菜单抽屉，否则 390 宽必横向溢出（实测溢出 608px）。 — why: 本次首页首屏实测回报这两条：播放态 aria-label 仍是 Play、手机导航把页面撑出视口；已写入 design_system 的 play-control 与 navigationModel。 (from run_b4bff294-db0-design)
 
 ## Lessons
+- 2026-12-24 · 修草稿用 self_check_draft 的 edits（不耗渲染次数）；SEARCH 文本必须从 read_draft 逐字复制——上一版因把 `s.addEventListener` 写成 `.s.addEventListener` 连续两批 edits 全部落空。 — why: run 设计阶段两次 edits 报 SEARCH not found，五点修复拖到下一回合才落地。 (from run_be0b831e-0b1-design)
 - 2026-12-19 · On /pdf-to-midi-converter/ and /, a visitor uploading several scores in a row could hit an error on the last attempt because older recognition runs could overlap newer ones; fixed with a run-token guard in components/nat — why: Session evidence (PC, China, 17:58) showed repeated uploads ending in an error though a MIDI had downloaded successfully mid-session; PDF-specific failures were previously collapsed into one generic "damaged or password-protected" message. (from run_f8776e32-e23)
 - 2026-12-17 · Home page sections that must not read as a bare 756px column with an empty right half: `two-misreads` and `worked-example` are composed from Layout.tsx's Section with an aside (prose 748px at x=120 + aside 416px at x=904 — why: Post-launch finding (route-1 column-void) on ver_9962dad6-cc8; the fix lives in app/globals.css (.ss-body[data-aside] grid 26rem reserve + lead cap removed), shared across every section with an aside, not page-local. (from run_98dc7b3c-4e9)
 - 2026-12-15 · 工具页的 moments 必须从一开始就声明并画出 error 时刻（错误框贴触发控件、带一个恢复动作），否则渲染测量会按阻断退回；未就绪主按钮的标签要写"缺什么"，结果区要带 150-400ms 入场动效并写 reduced-motion 规则。 — why: sheet-music-to-midi 首屏渲染（2026-12）被 measured_broken 点名 error-state、controls:active、motion:arrival 三项；修法已写入该站契约的 Components 与 visual_recipe。 (from run_fb40d9a9-f77-design)

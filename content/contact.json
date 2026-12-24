@@ -1,63 +1,49 @@
 {
-  "title": "Sheet Music to MIDI | Contact",
-  "description": "Contact Sheet Music to MIDI about a conversion error, a correction, or a privacy request. Find out what to include in your message.",
+  "title": "Contact Sheet Music to MIDI",
+  "description": "Write to the owner of Sheet Music to MIDI: report a wrong result, suggest a feature, or ask about plans and billing.",
   "h1": "Contact Sheet Music to MIDI",
-  "heroText": "Use the form to reach the owner. Sheet Music to MIDI is an independent site run by its owner.",
-  "ctas": [],
+  "heroText": "Use the message form below. Every message reaches the site's owner directly, and most get a reply within a few days.",
+  "ctas": [
+    {
+      "label": "Back to the converter",
+      "href": "/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "conversion",
-      "title": "Conversion problems",
-      "body": "Name the browser and device, say whether you used a photo or PDF, and give the page and bar number. Describe what you expected and what you heard instead. Please don't send the score."
-    },
-    {
-      "id": "corrections",
-      "title": "Page corrections",
-      "body": "Give the page address, quote the line in question, and describe the correction. Include a reference if it helps explain the change."
-    },
-    {
-      "id": "privacy-requests",
-      "title": "Privacy requests",
-      "body": "Describe the information and what you want done with it. See the [privacy policy](/privacy/) before sharing any personal details."
-    },
-    {
-      "id": "reply",
-      "title": "What to expect",
-      "body": "The owner reviews messages sent through the form; there is no fixed response time. For a question about a charge, see [billing inquiries](/refund/). The site cannot repair a score or obtain permission to use it for you."
-    },
-    {
-      "id": "what-to-write",
+      "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "Three kinds of message reach the owner of this site.",
+      "body": "One place per kind of message, so it can be acted on quickly.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "If a page of music came out with notes in the wrong places, include which page you gave the tool and what you expected to hear. That is what makes a wrong result traceable."
+          "body": "Include the score you used, the measures that came out wrong, and what you expected to hear."
         },
         {
-          "title": "A missing feature or a question",
-          "body": "Requests for file formats, handling of unusual scores, or anything the tool will not read are all welcome, even when the answer is no."
+          "title": "A missing feature",
+          "body": "Say what you tried to do and where the tool fell short."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "If you believe your data was stored somewhere it should not have been, say so and it will be investigated. See the [privacy policy](/privacy/) for what the site does and does not keep."
+          "title": "A plan or billing question",
+          "body": "Include the email address you paid with and roughly when."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Say what you want done and the email address on the account."
         }
       ]
     },
     {
-      "id": "what-this-site-cannot-help-with",
-      "title": "What this site cannot help with",
-      "body": "Two jobs sit outside what this tool does, so writing about them will not change the answer: turning a recording into notes, and turning a MIDI file into sheet music. Both go in the opposite direction to what the reader does. For the tool itself, start at the [home page](/)."
+      "id": "what-we-cannot-help-with",
+      "title": "What the site cannot help with",
+      "body": "Copyright questions about the score you are converting, transcription of audio recordings, and MIDI editing help are outside this site. Ask about the converter itself and you will get a straight answer."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact Sheet Music to MIDI",
-    "url": "https://sheetmusictomidi.online/contact/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Sheet Music to MIDI"
-    }
+    "@type": "ContactPage",
+    "name": "Contact Sheet Music to MIDI",
+    "url": "https://sheetmusictomidi.online/contact/"
   }
 }

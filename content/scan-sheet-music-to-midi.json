@@ -1,82 +1,82 @@
 {
-  "title": "Scan Sheet Music to MIDI — Convert a Score Photo or Scan",
-  "description": "Turn a photo or scan of printed sheet music into a MIDI file. Photograph the page well, run optical music recognition in your browser, and download the .mid.",
+  "title": "Scan Sheet Music to MIDI — Phone Photos to Playable MIDI",
+  "description": "Scan sheet music with your phone and get a MIDI file. The draft is processed in your browser on your device, free, with no sign-in or upload.",
   "h1": "Scan Sheet Music to MIDI",
-  "heroText": "You have printed sheet music on paper and want it as a MIDI file. Photograph the page, drop the photo into the converter on this page, and optical music recognition reads the staves in your own browser — free, without an account and without the file leaving your device. Then you listen to the draft against the original and download the .mid.",
+  "heroText": "Scan sheet music to MIDI with your phone: photograph a page of printed staff notation, get a playable MIDI draft in seconds, free, with no account. The draft is processed in your browser, so the photo stays on your device. Lighting and angle matter more than your camera, and the side-by-side review shows which measures to double-check.",
   "ctas": [
     {
-      "label": "Scan a page of sheet music now",
-      "href": "/scan-sheet-music-to-midi/#converter",
+      "label": "Scan my score",
+      "href": "/scan-sheet-music-to-midi/",
       "primary": true
     },
     {
-      "label": "Read the full how-to-convert guide",
-      "href": "/how-to-convert-sheet-music-to-midi/"
+      "label": "Read the how-to guide",
+      "href": "/how-to-convert-sheet-music-to-midi/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-scanning-means",
-      "title": "What scanning means here",
-      "body": "Scanning, on this page, does not mean archiving an image. It means a photo or scan of printed staff notation goes through optical music recognition — software that reads the staff lines, note heads, stems and rests as music — and comes out the other side as a playable MIDI file with real pitches and timing, ready to open in a player or a DAW. The recognition runs entirely in your browser: the photo never leaves your device, and you can finish a conversion with your connection switched off once the page has loaded. There is nothing to install and nowhere to sign in."
-    },
-    {
-      "id": "photograph-the-page",
-      "title": "How to photograph sheet music so it converts well",
-      "body": "The single biggest factor in how well a photo converts is the photo itself, not the software. A phone camera is entirely sufficient — these four habits are what separate a clean read from a garbled one.",
-      "items": [
+      "id": "phone-photo-tips",
+      "title": "A phone photo that converts cleanly",
+      "body": "Any recent phone works when the shot follows four rules.",
+      "steps": [
         {
-          "title": "Lay the page flat",
-          "body": "A page in a bound book curls away from the lens and pulls staff lines out of focus at the edges. Flat page, or hold the outer edge down."
+          "title": "Flat page, straight on",
+          "body": "Lay the page flat and shoot from directly above, so the staves run parallel to the frame."
         },
         {
-          "title": "Use even light, no glare or shadows",
-          "body": "Shadows across the staff can read as beams; glare from overhead lights can erase note heads. Soft, even light from the side works better than a direct flash."
+          "title": "Even light, no shadow",
+          "body": "Daylight or a bright room. Your own shadow across a staff is the top cause of wrong notes."
         },
         {
-          "title": "Frame the whole page",
-          "body": "Every staff in frame, edge to edge. A staff line cut off at the top of the photo is a part the reader cannot reconstruct."
+          "title": "Fill the frame",
+          "body": "Get close enough that the staff lines are thick and the noteheads clearly separated."
         },
         {
-          "title": "Shoot straight on",
-          "body": "Hold the camera parallel to the page, not at an angle. A skewed photo reads as slanted staff lines, and slanted lines misplace notes."
+          "title": "One page at a time",
+          "body": "Shoot each page separately, in order, rather than cramming a spread into one shot."
         }
       ]
     },
     {
-      "id": "converter",
-      "title": "Convert your scan right here",
-      "body": "The converter on this page is the working tool, not a preview of one. It is free, it asks for no account, and it runs the recognition on your device. The steps:\n\nDrop in your scan or photo — the JPG or PNG you just took, or an existing scan from a flatbed.\n\nWait for recognition to finish — the page shows progress while the reader works through the staves.\n\nListen to the draft beside the original — play the MIDI back with the paper in front of you, starting with the measures the reader flagged as uncertain.\n\nDownload the MIDI file — the .mid lands on your device, ready for your player or DAW.\n\nThe whole loop happens on this page: no sign-up before you start, no upload of your score at any step, and every feature on this site is free — there is no paid tier holding anything back."
-    },
-    {
-      "id": "what-converts-and-what-does-not",
-      "title": "What converts accurately and what does not",
-      "body": "Clean printed staff notation converts best: published scores and engraved PDFs printed clearly are the tool's home ground. Know the honest edges before you trust a draft. Handwritten scores are out of scope — the reader is built for printed symbols, and a hand-copied part will not survive the read. Some markings may be missed even on clean pages: tempo markings are the usual casualty, so a piece may come out at the wrong pace with the notes otherwise right. The reader flags the measures it is unsure about — check those flagged measures against the page before you trust the draft, and expect to correct a few by hand in whatever you open the file in."
-    },
-    {
-      "id": "when-a-photo-fails",
-      "title": "When a photo scan fails, or your score is already a file",
-      "body": "Two situations call for a different route. If a photographed page repeatedly reads badly — glare, curl, an old photocopy of a photocopy — and you have the score as a PDF, use [the PDF converter page](/pdf-to-midi-converter/) instead: it reads a sheet music PDF page by page, which sidesteps the camera altogether. And if what you have is not paper at all but an audio recording you want as MIDI, that is a different job — audio transcription — which this tool does not do."
-    },
-    {
-      "id": "go-deeper",
-      "title": "Go deeper",
-      "body": "If you want the full picture of preparing any score and what to do with the .mid afterwards, the how-to-convert guide at [/how-to-convert-sheet-music-to-midi/](/how-to-convert-sheet-music-to-midi/) walks the whole workflow step by step. And if you are weighing this tool against desktop software or upload-based services, the honest converters comparison at [/best-sheet-music-to-midi-converters/](/best-sheet-music-to-midi-converters/) lays out the alternatives and the criteria that actually matter, without crowning a winner."
-    },
-    {
-      "id": "scan-now",
-      "title": "Ready when your page is",
-      "body": "Flat page, even light, whole page in frame — then scan your sheet music in the converter at the top of this page and hear the draft for yourself."
+      "id": "from-photo-to-file",
+      "title": "From photo to MIDI file",
+      "body": "The scan page walks the same three steps as every tool on this site: the photo is read into a draft, you audition the flagged measures, and you download the MIDI. Because the draft is processed in your browser, it works offline on a plane or in a practice room with no signal."
     }
   ],
   "faq": [
     {
-      "question": "Can I convert a recording of a performance into MIDI here?",
-      "answer": "No. This tool reads printed staff notation from a photo or scan. Turning audio into MIDI is transcription, a different job that needs different software."
+      "question": "Can my phone really scan sheet music to MIDI?",
+      "answer": "Yes, for clearly printed pages. The draft conversion is processed in your browser on the phone itself, so there is nothing to install and no upload. Poor lighting or a tilted page is what causes errors, not the phone."
     },
     {
-      "question": "What can I open the downloaded .mid file in?",
-      "answer": "Any standard MIDI player, and any DAW or notation program that imports MIDI — the file carries the pitches and timing the reader found, so you can play it back or keep editing it."
+      "question": "Is the photo uploaded anywhere?",
+      "answer": "No, not for the free draft: the reading happens on your device and the file never leaves it. Only a paid cloud read sends your score to the site's server, and only when you choose that plan."
+    },
+    {
+      "question": "Why do some notes come out wrong?",
+      "answer": "Almost always the photo: shadow across a staff, a tilted page or a blurry notehead. Reshoot the page flat and evenly lit, then compare the flagged measures in the review."
+    },
+    {
+      "question": "Does scanning cost anything?",
+      "answer": "The draft scan is free with no sign-in and no daily count. Paid plans buy the stronger cloud read for scores the device cannot read cleanly."
+    },
+    {
+      "question": "Which is better, a photo or a PDF?",
+      "answer": "A PDF of the same score converts more cleanly because its symbols are exact. Photos are for paper you do not have as a file. If you have the PDF, use the PDF to MIDI converter instead."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Scan Sheet Music to MIDI",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
 }

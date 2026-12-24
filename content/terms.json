@@ -1,137 +1,35 @@
 {
-  "title": "Sheet Music to MIDI | Terms of Service",
-  "description": "Read the Sheet Music to MIDI terms of service for score rights, acceptable use, draft results and service restrictions.",
+  "title": "Terms of Service",
+  "description": "The terms for using Sheet Music to MIDI: what the service provides, acceptable use, and paid plan conditions.",
   "h1": "Terms of Service",
-  "heroText": "These terms apply when you use the converter or contact form. Sheet Music to MIDI is an independent site run by its owner and is not affiliated with the brands it names.",
+  "heroText": "Plain terms for using this converter and buying a plan.",
   "ctas": [],
   "sections": [
     {
-      "id": "permitted-use",
-      "title": "Permission and use",
-      "body": "Use only scores you are legally allowed to process, and check your rights before sharing a converted result. Do not send unlawful or malicious content, impersonate a rights holder, or interfere with the site or contact form."
-    },
-    {
-      "id": "restrictions",
-      "title": "If you break these terms",
-      "body": "The owner may restrict or suspend access, remove abusive messages, or terminate access for serious or repeated violations, subject to applicable law. The site has no accounts or subscriptions to freeze or cancel."
-    },
-    {
-      "id": "results",
-      "title": "Results and liability",
-      "body": "Recognition results are drafts and are provided as is. The site does not warrant accuracy, availability or fitness for a particular purpose.",
-      "items": [
-        {
-          "title": "Check before relying on a draft",
-          "body": "To the extent permitted by law, the owner is not liable for losses arising from errors, interrupted access or reliance on a draft. Nothing in these terms removes rights that the law makes mandatory."
-        }
-      ]
-    },
-    {
-      "id": "questions",
-      "title": "Questions about these terms",
-      "body": "Raise a concern with the [contact form](/contact/). The [privacy policy](/privacy/) covers how your information is handled.",
-      "table": {
-        "caption": "Where each question is answered",
-        "columns": [
-          "If you want to know",
-          "Read this section"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "May I convert a score of my own?",
-              "What you may do"
-            ]
-          },
-          {
-            "cells": [
-              "What is off-limits?",
-              "What you may not do"
-            ]
-          },
-          {
-            "cells": [
-              "What if I break the terms?",
-              "What happens if you break these terms"
-            ]
-          },
-          {
-            "cells": [
-              "Can I rely on a converted file?",
-              "No warranty on results"
-            ]
-          },
-          {
-            "cells": [
-              "Who answers for a bad conversion?",
-              "Limitation of liability"
-            ]
-          },
-          {
-            "cells": [
-              "Whose rights are these?",
-              "Rights in your scores and in others' names"
-            ]
-          },
-          {
-            "cells": [
-              "Can the terms change?",
-              "Changes to these terms"
-            ]
-          },
-          {
-            "cells": [
-              "Who do I write to?",
-              "Questions about these terms"
-            ]
-          }
-        ]
-      }
+      "id": "the-service",
+      "title": "The service",
+      "body": "Sheet Music to MIDI converts images and PDFs of printed sheet music into MIDI files. The draft conversion runs on your device; cloud reads and larger allowances are sold on paid plans. Sheet Music to MIDI is an independent site and is not affiliated with any notation software brand."
     },
     {
       "id": "acceptable-use",
-      "title": "What you may do",
-      "body": "Convert scores you have the right to use, preview the draft, download the MIDI for any purpose those rights allow; no account is needed, and none exists."
+      "title": "Acceptable use",
+      "body": "Convert only scores you have the right to use. Automated bulk scraping of the site is not permitted."
     },
     {
-      "id": "prohibited-use",
-      "title": "What you may not do",
-      "body": "Do not copy scores the tool reads, sell mass conversion as a service, probe, overload or interfere with the site or its hosting, claim affiliation with brands named here, or use it unlawfully."
+      "id": "paid-plans",
+      "title": "Paid plans and cancellation",
+      "body": "Paid plans bill through Stripe and renew until cancelled; you can cancel at any time and keep access to the end of the paid period. Refunds follow the refund policy."
     },
     {
-      "id": "consequences",
-      "title": "What happens if you break these terms",
-      "body": "The owner may limit, suspend or block access, wholly or partly, with or without notice, and take any further measure the law allows. This site has no subscription, so the practical measure is loss of access."
-    },
-    {
-      "id": "warranty",
-      "title": "No warranty on results",
-      "body": "The service is provided as is. A converted MIDI file is a draft: it can hold wrong notes, missing voices or wrong timing, so check it before relying on it. No accuracy, availability or fitness is promised."
-    },
-    {
-      "id": "liability",
-      "title": "Limitation of liability",
-      "body": "As far as the law allows, the owner is not liable for loss or damage from using, or failing to use, the service, including a bad conversion or a lost file."
-    },
-    {
-      "id": "rights-and-affiliation",
-      "title": "Rights in your scores and in others' names",
-      "body": "You keep all rights in the scores you convert. Brand names mentioned here belong to their owners; this site is independent and is not affiliated with, endorsed or sponsored by any of them."
-    },
-    {
-      "id": "changes",
-      "title": "Changes to these terms",
-      "body": "These terms may change; the version on this page applies to your use."
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The service converts scores as well as it can, but a conversion draft can contain errors. Check results before using them. The service is provided as is, and liability is limited to amounts paid in the current billing period."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of Service",
-    "url": "https://sheetmusictomidi.online/terms/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Sheet Music to MIDI"
-    }
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "url": "https://sheetmusictomidi.online/terms/"
   }
 }
