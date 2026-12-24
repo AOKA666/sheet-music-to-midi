@@ -319,92 +319,89 @@ function findHeads(bin: Uint8Array, w: number, h: number, s: StaffGeom): Head[] 
     const src = (y + y0) * w + x0;
     band.set(bin.subarray(src, src + bw), y * bw);
   }
-  // Take the staff lines out where nothing stands on them, so a note head
-  // reads as one blob rather than as the line it sits on.
+  // Length of the vertical dark run through every dark pixel: a bare staff
+  // line is a run of a few pixels, while the line a note head, a stem or a
+  // beam stands on continues into ink well above and below it. Erasing the
+  // line only where its run stays that short leaves a head as one blob
+  // instead of cutting it into the fragments the line crossed.
+  const vlen = new Uint16Array(bw * bh);
+  for (let x = 0; x < bw; x++) {
+    let start = 0;
+    for (let y = 1; y <= bh + 1; y++) {
+      const dark = y < bh ? band[y * bw + x] === 1 : false;
+      if (dark) continue;
+      const len = y - start;
+      if (len > 0) for (let yy = start; yy < y; yy++) vlen[yy * bw + x] = len;
+      start = y + 1;
+    }
+  }
+  const minKeep = Math.max(6, Math.round(sp * 0.25));
   for (const ly of s.lines) {
     const centre = Math.round(ly) - y0;
-    for (let d = -1; d <= 1; d++) {
+    for (let d = -2; d <= 2; d++) {
       const r = centre + d;
-      if (r < 3 || r >= bh - 3) continue;
+      if (r < 0 || r >= bh) continue;
       const o = r * bw;
       for (let x = 0; x < bw; x++) {
-        if (!band[o + x]) continue;
-        const up = band[o + x - 2 * bw];
-        const down = band[o + x + 2 * bw];
-        const up3 = band[o + x - 3 * bw];
-        const down3 = band[o + x + 3 * bw];
-        if (!((up && down) || (up3 && down3))) band[o + x] = 0;
+        if (band[o + x] && vlen[o + x] < minKeep) band[o + x] = 0;
       }
     }
   }
-  const seen = new Uint8Array(bw * bh);
+  // A note head reads as a run of dark pixels a head's width across on every
+  // row it spans. Runs are taken per row over the whole band, so a barline or
+  // a stem standing beside a head in the same row is its own run and never
+  // widens the head; a run this narrow that persists a head's height, with
+  // each row overlapping the one before, is one head.
+  const minW = sp * 0.95;
+  const maxW = sp * 1.6;
+  const minH = sp * 0.52;
+  const maxH = sp * 1.3;
+  type Group = { minx: number; maxx: number; start: number; last: number; sumx: number; n: number };
+  let groups: Group[] = [];
   const heads: Head[] = [];
-  const stack: number[] = [];
-  const pixels: number[] = [];
-  for (let p = 0; p < band.length; p++) {
-    if (!band[p] || seen[p]) continue;
-    stack.length = 0;
-    pixels.length = 0;
-    stack.push(p);
-    seen[p] = 1;
-    while (stack.length) {
-      const q = stack.pop() as number;
-      pixels.push(q);
-      const qx = q % bw;
-      const qy = (q - qx) / bw;
-      for (let dy = -1; dy <= 1; dy++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          if (!dx && !dy) continue;
-          const nx = qx + dx;
-          const ny = qy + dy;
-          if (nx < 0 || ny < 0 || nx >= bw || ny >= bh) continue;
-          const r = ny * bw + nx;
-          if (band[r] && !seen[r]) {
-            seen[r] = 1;
-            stack.push(r);
-          }
+  const close = (g: Group) => {
+    const height = g.last - g.start + 1;
+    if (height >= minH && height <= maxH) {
+      const cy = (g.start + g.last) / 2;
+      const cx = g.sumx / g.n;
+      heads.push({
+        x: cx + x0,
+        y: cy + y0,
+        open: isOpen(band, bw, bh, Math.round(cx), Math.round(cy)),
+      });
+    }
+  };
+  for (let y = 0; y < bh; y++) {
+    const o = y * bw;
+    const next: Group[] = [];
+    let x = 0;
+    while (x < bw) {
+      if (!band[o + x]) {
+        x += 1;
+        continue;
+      }
+      let e = x;
+      while (e < bw && band[o + e]) e += 1;
+      const wd = e - x;
+      if (wd >= minW && wd <= maxW) {
+        const g = groups.find((q) => x <= q.maxx && e - 1 >= q.minx && y - q.last <= 2);
+        if (g) {
+          g.minx = Math.min(g.minx, x);
+          g.maxx = Math.max(g.maxx, e - 1);
+          g.last = y;
+          g.sumx += (x + e - 1) / 2;
+          g.n += 1;
+          if (!next.includes(g)) next.push(g);
+        } else {
+          next.push({ minx: x, maxx: e - 1, start: y, last: y, sumx: (x + e - 1) / 2, n: 1 });
         }
       }
-      if (pixels.length > 6000) break;
+      x = e;
     }
-    if (pixels.length < 8 || pixels.length > 6000) continue;
-    const rowMin: number[] = [];
-    const rowMax: number[] = [];
-    let miny = Number.POSITIVE_INFINITY;
-    let maxy = Number.NEGATIVE_INFINITY;
-    for (const idx of pixels) {
-      const x = idx % bw;
-      const y = (idx - x) / bw;
-      if (y < miny) miny = y;
-      if (y > maxy) maxy = y;
-      if (rowMin[y] === undefined || x < rowMin[y]) rowMin[y] = x;
-      if (rowMax[y] === undefined || x > rowMax[y]) rowMax[y] = x;
-    }
-    const wide = (y: number): boolean => {
-      if (y < miny || y > maxy) return false;
-      const wd = rowMax[y] - rowMin[y] + 1;
-      return wd >= sp * 0.62 && wd <= sp * 1.95;
-    };
-    let start = -1;
-    for (let y = miny; y <= maxy + 1; y++) {
-      const on = wide(y);
-      if (on && start < 0) start = y;
-      if (!on && start >= 0) {
-        const bandHeight = y - start;
-        if (bandHeight >= sp * 0.52 && bandHeight <= sp * 1.3) {
-          const cy = (start + y - 1) / 2;
-          const row = Math.round(cy);
-          const cx = (rowMin[row] + rowMax[row]) / 2;
-          heads.push({
-            x: cx + x0,
-            y: cy + y0,
-            open: isOpen(band, bw, bh, Math.round(cx), row),
-          });
-        }
-        start = -1;
-      }
-    }
+    for (const g of groups) if (!next.includes(g)) close(g);
+    groups = next;
   }
+  for (const g of groups) close(g);
   heads.sort((a, b) => a.x - b.x);
   return heads;
 }
@@ -416,7 +413,7 @@ function diatonicMidi(baseLetter: number, baseOctave: number, steps: number): nu
   return 12 * (octave + 1) + SEMITONES[letter];
 }
 
-export type PageAnalysis = { notes: ScoreNote[]; staves: number; bars: number; staffBars: number[] };
+type PageAnalysis = { notes: ScoreNote[]; staves: number; bars: number; staffBars: number[] };
 
 /** Read one page's staves into notes (beats, not seconds). */
 export function analyzePage(
