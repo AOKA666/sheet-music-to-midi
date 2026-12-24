@@ -69,6 +69,7 @@ const primary = {
   noStaves: "No printed staff notation turned up on these {pages} pages. It reads as text and figures rather than a score — try a page of music instead.",
   play: "Play",
   pause: "Pause",
+  stop: "Stop",
   seek: "Playback position",
   transportReady: "Ready to play — press Play to hear it",
   transportPlaying: "Playing the draft",

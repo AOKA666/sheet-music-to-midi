@@ -870,8 +870,10 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
                   <div className="ss-transport">
                     <button
                       type="button"
-                      className={`ss-play${playing ? " is-playing" : ""}`}
+                      className={`ss-playhead${playing ? " is-playing" : ""}`}
+                      data-play
                       data-play-toggle
+                      aria-pressed={playing}
                       aria-label={playing ? t.pause : t.play}
                       onClick={() => {
                         if (playing) {
@@ -883,6 +885,20 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
                     >
                       <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span>
                       <span>{playing ? t.pause : t.play}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="ss-playhead"
+                      data-stop
+                      aria-label={t.stop}
+                      onClick={() => {
+                        pause();
+                        positionRef.current = 0;
+                        setPosition(0);
+                      }}
+                    >
+                      <span aria-hidden="true">■</span>
+                      <span>{t.stop}</span>
                     </button>
                     <div className="ss-seek">
                       <label htmlFor="ss-seek-input">{t.seek}</label>
