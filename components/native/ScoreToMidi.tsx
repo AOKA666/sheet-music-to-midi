@@ -605,7 +605,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
               type="file"
               className="ss-file-input"
               accept="application/pdf,image/png,image/jpeg,image/webp,image/*,application/pdf"
-              data-tool-input="source"
+              data-tool-input="score"
               onChange={(e) => {
                 const picked = e.target.files?.[0];
                 if (!picked) return;

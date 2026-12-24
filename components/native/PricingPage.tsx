@@ -70,18 +70,10 @@ export function PricingPage({
       </p>
     ) : null;
 
-  const checkoutAction = (tier: PlanTier, label: string, filled: boolean): ReactNode => (
-    <a
-      className={filled ? "ss-primary" : "ss-secondary"}
-      href={tier.checkout}
-      data-shipsite-checkout
-      data-product={tier.id}
-      data-shipsite-cta
-      data-shipsite-moment="page"
-      data-shipsite-offer={tier.id}
-    >
-      {label}
-    </a>
+  // Free-first launch: no checkout control anywhere. Paid tiers keep their
+  // prices and features but carry a "not on sale yet" note, nothing to buy.
+  const checkoutAction = (): ReactNode => (
+    <span className="ss-secondary ss-plan-notonsale">{t.notOnSaleYet}</span>
   );
 
   const planCopy: PlanStateCopy = {
@@ -151,7 +143,7 @@ export function PricingPage({
               period={BOOST_PACK.period}
               terms={BOOST_PACK.terms}
               features={BOOST_PACK.features}
-              action={checkoutAction(BOOST_PACK, t.buyBoost, false)}
+              action={checkoutAction()}
             >
               {itemBody(0)}
             </PlanCard>
@@ -168,7 +160,7 @@ export function PricingPage({
               features={PRO_MONTH.features}
               featured
               billing="month"
-              action={checkoutAction(PRO_MONTH, t.buyPro, true)}
+              action={checkoutAction()}
             >
               {itemBody(1)}
             </PlanCard>
@@ -185,7 +177,7 @@ export function PricingPage({
               features={PRO_YEAR.features}
               featured
               billing="year"
-              action={checkoutAction(PRO_YEAR, t.buyProYear, true)}
+              action={checkoutAction()}
             >
               {itemBody(2)}
             </PlanCard>
@@ -196,7 +188,7 @@ export function PricingPage({
               terms={STUDIO_MONTH.terms}
               features={STUDIO_MONTH.features}
               billing="month"
-              action={checkoutAction(STUDIO_MONTH, t.buyStudio, false)}
+              action={checkoutAction()}
             >
               {itemBody(3)}
             </PlanCard>
@@ -207,7 +199,7 @@ export function PricingPage({
               terms={STUDIO_YEAR.terms}
               features={STUDIO_YEAR.features}
               billing="year"
-              action={checkoutAction(STUDIO_YEAR, t.buyStudioYear, false)}
+              action={checkoutAction()}
             >
               {itemBody(4)}
             </PlanCard>
@@ -286,9 +278,7 @@ export function PricingPage({
               </p>
             ) : null}
             <div className="ss-pricing-buy">
-              {checkoutAction(BOOST_PACK, t.buyBoost, false)}
-              {checkoutAction(PRO_MONTH, t.buyPro, true)}
-              {checkoutAction(STUDIO_MONTH, t.buyStudio, false)}
+              <p className="ss-plans-note">{t.notOnSaleYet}</p>
             </div>
           </section>
         ) : null}

@@ -167,6 +167,7 @@ const primary = {
   payErrTitle: "Checkout didn't finish",
   payErrBody: "Nothing was charged. You can start the checkout again whenever you're ready.",
   payErrCta: "Try the checkout again",
+  notOnSaleYet: "Not on sale yet — plans arrive with payment later.",
   checkoutNote:
     "Checkout opens on Waffo's secure payment page. Subscriptions renew at the same rate until you cancel; a Boost Pack is one payment.",
   pricingFaqTitle: "Billing questions",

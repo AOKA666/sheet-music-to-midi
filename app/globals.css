@@ -1826,6 +1826,20 @@ select.ss-field-control {
   margin-block-start: var(--space-2xs);
 }
 
+.ss-plan-notonsale {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--ss-control);
+  padding-inline: var(--space-m);
+  border: 1px solid var(--line, color-mix(in srgb, currentColor 30%, transparent));
+  border-radius: var(--radius-control, var(--radius, 8px));
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 600;
+}
+
 .ss-hint {
   color: var(--text-muted);
 }

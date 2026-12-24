@@ -148,15 +148,16 @@ function findStaffs(bin: Uint8Array, w: number, h: number): StaffGeom[] {
     rows[y] = c;
   }
   const minCount = Math.max(24, w * 0.3);
-  const cands: { y: number; c: number }[] = [];
+  const cands: { y: number; c: number; row: number }[] = [];
   for (let y = 0; y < h; y++) {
     if (rows[y] < minCount) continue;
     const last = cands[cands.length - 1];
-    if (last && y - last.y <= 1) {
+    if (last && y - last.row <= 1) {
       last.y = (last.y * last.c + y * rows[y]) / (last.c + rows[y]);
       last.c += rows[y];
+      last.row = y;
     } else {
-      cands.push({ y, c: rows[y] });
+      cands.push({ y, c: rows[y], row: y });
     }
   }
   const staffs: StaffGeom[] = [];
