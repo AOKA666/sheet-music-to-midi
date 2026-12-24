@@ -1,5 +1,6 @@
 {
   "title": "Sheet Music to MIDI Converter | Score Photo or PDF",
+  "lastUpdated": "2026-12-24",
   "description": "Convert sheet music to MIDI in your browser. A photo, scan or PDF becomes a playable, downloadable MIDI file, with flagged measures showing what to fix. No sign-up.",
   "h1": "Sheet Music to MIDI",
   "heroText": "Drop a photo, scan or PDF of printed sheet music on this page and get a MIDI file you can play and download. The reading runs on your own device: no sign-up, no upload, and the whole result is yours to download as a .mid file, even before you pay anything. A side-by-side draft review shows the original next to the result and marks the measures most likely to need a fix.",
@@ -41,6 +42,7 @@
     },
     {
       "id": "how-it-works",
+      "wide": true,
       "title": "Three steps",
       "body": "From a photo on your desk to a MIDI file on your disk, with nothing to install.",
       "steps": [
@@ -83,6 +85,7 @@
     },
     {
       "id": "start-converting",
+      "wide": true,
       "title": "Start converting",
       "body": "Your first score is one drop away."
     }

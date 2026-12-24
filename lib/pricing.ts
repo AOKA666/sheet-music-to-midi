@@ -58,7 +58,6 @@ export const BOOST_PACK: PlanTier = {
 export const MAX_FREE_PAGES = 5;
 
 const PRO_FEATURES = [
-  "Boosted cloud reading: two engine passes, fewer wrong notes",
   "100 cloud pages per month",
   "Scores up to 30 pages, priority processing",
   "Full .mid download of the whole score",
@@ -91,7 +90,7 @@ export const PRO_YEAR: PlanTier = {
 };
 
 const STUDIO_FEATURES = [
-  "Everything in Pro",
+  "Everything in the $9 plan",
   "350 cloud pages per month",
   "Batch upload: up to 10 scores at once",
   "Licensed for commercial use in your arrangements",

@@ -58,7 +58,6 @@ export const TIERS = {
     price_usd: 9,
     limits: { usage_per_month: 100, metered_units_per_month: 100, max_pages_per_score: 30, max_file_mb: 50, batch_scores: 1 },
     entitlements: [
-      "Boosted cloud reading: two engine passes, fewer wrong notes",
       "100 cloud pages per month",
       "Scores up to 30 pages, priority processing",
       "Full .mid download of the whole score",
@@ -77,7 +76,6 @@ export const TIERS = {
     savings_pct: 17,
     limits: { usage_per_month: 100, metered_units_per_month: 100, max_pages_per_score: 30, max_file_mb: 50, batch_scores: 1 },
     entitlements: [
-      "Boosted cloud reading: two engine passes, fewer wrong notes",
       "100 cloud pages per month",
       "Scores up to 30 pages, priority processing",
       "Full .mid download of the whole score",
@@ -92,7 +90,7 @@ export const TIERS = {
     price_usd: 29,
     limits: { usage_per_month: 350, metered_units_per_month: 350, max_pages_per_score: 30, max_file_mb: 100, batch_scores: 10 },
     entitlements: [
-      "Everything in Pro",
+      "Everything in the $9 plan",
       "350 cloud pages per month",
       "Batch upload: up to 10 scores at once",
       "Licensed for commercial use in your arrangements",
@@ -110,7 +108,7 @@ export const TIERS = {
     savings_pct: 17,
     limits: { usage_per_month: 350, metered_units_per_month: 350, max_pages_per_score: 30, max_file_mb: 100, batch_scores: 10 },
     entitlements: [
-      "Everything in Pro",
+      "Everything in the $9 plan",
       "350 cloud pages per month",
       "Batch upload: up to 10 scores at once",
       "Licensed for commercial use in your arrangements",

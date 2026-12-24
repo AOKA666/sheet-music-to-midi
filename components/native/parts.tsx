@@ -11,7 +11,7 @@ export type Step = { title?: string; body?: string | string[] };
 export type CopyTable = {
   caption?: string;
   columns?: string[];
-  rows?: { cells: string[] }[];
+  rows?: { cells: string[]; label?: string }[];
   lastCheckedAt?: string;
 };
 export type CSection = {
@@ -27,6 +27,12 @@ export type CSection = {
   /** A short table drawn beside the prose, so a long section never leaves an
    *  empty half of the page. Rendered by the layout kit's own aside slot. */
   aside?: CopyTable;
+  /** This section joins the page's one composition: its children sit in the
+   *  flow block at the shared container edge and measure, instead of the
+   *  kit's Section laying it out as its own centered reading column (which
+   *  gave the page two competing left edges). Backgrounds and spacing stay
+   *  the section's own. */
+  wide?: boolean;
 };
 
 /**
@@ -163,21 +169,26 @@ export function CopyTable({ table }: { table: CopyTable }) {
             </tr>
           </thead>
           <tbody>
-            {rows.map((row, r) => (
-              <tr key={row.cells[0] ?? r}>
-                {row.cells.map((cell, c) =>
-                  c === 0 ? (
-                    <th key={c} scope="row" data-label={columns[c]}>
-                      {cell}
-                    </th>
-                  ) : (
-                    <td key={c} data-label={columns[c]}>
+            {rows.map((row, r) => {
+              // A row's label may be carried beside its cells (`label`) or sit
+              // in the first cell (the older shape). Either way it is the row's
+              // heading cell and every remaining cell a value, so the columns
+              // stay lined up under their headers.
+              const rowLabel = row.label ?? row.cells[0];
+              const cells = row.label ? row.cells : row.cells.slice(1);
+              return (
+                <tr key={rowLabel ?? r}>
+                  <th scope="row" data-label={columns[0]}>
+                    {rowLabel}
+                  </th>
+                  {cells.map((cell, c) => (
+                    <td key={c} data-label={columns[c + 1]}>
                       <CellText text={cell} />
                     </td>
-                  ),
-                )}
-              </tr>
-            ))}
+                  ))}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -218,36 +229,46 @@ export function ContentSections({
   const shown = sections.filter((section) => !(skip ?? []).includes(section.id));
   return (
     <>
-      {shown.map((section, index) => (
-        <Section
-          key={section.id}
-          id={section.id}
-          title={section.title}
-          band={(bandFrom + index) % 2 === 1}
-          className={`ss-section--${section.id}`}
-          aside={section.aside ? <CopyTable table={section.aside} /> : undefined}
-        >
-          {(section.anchorIds ?? []).map((anchorId) => (
-            // Anchors the site's own links target when the section that carries
-            // the content goes by a different id (e.g. #limits inside what-you-get).
-            <span key={anchorId} id={anchorId} className="ss-anchor" />
-          ))}
-          {section.body && (section.id === "exported-midi-contents" || section.id === "sixty-page-limit" ? section.body.split("\n\n") : [section.body]).map((paragraph, i) => (
-            <p className="ss-lead" key={i}>
-              <RichText text={paragraph} />
-            </p>
-          ))}
-          {section.table ? <CopyTable table={section.table} /> : null}
-          {section.items?.length ? (
-            <ItemGrid items={section.items} splitLead={section.id === "who-uses-it"} />
-          ) : null}
-          {/* Called, not used as a component, so the kit's own Section sees the
-              native <ol> of steps and can lay this section out as a reading
-              column: a lead of its own width no longer sits beside an empty
-              half of the page. */}
-          {section.steps?.length ? StepList({ steps: section.steps }) : null}
-        </Section>
-      ))}
+      {shown.map((section, index) => {
+        const body = (
+          <>
+            {(section.anchorIds ?? []).map((anchorId) => (
+              // Anchors the site's own links target when the section that carries
+              // the content goes by a different id (e.g. #limits inside what-you-get).
+              <span key={anchorId} id={anchorId} className="ss-anchor" />
+            ))}
+            {section.body && (section.id === "exported-midi-contents" || section.id === "sixty-page-limit" ? section.body.split("\n\n") : [section.body]).map((paragraph, i) => (
+              <p className="ss-lead" key={i}>
+                <RichText text={paragraph} />
+              </p>
+            ))}
+            {section.table ? <CopyTable table={section.table} /> : null}
+            {section.items?.length ? (
+              <ItemGrid items={section.items} splitLead={section.id === "who-uses-it"} />
+            ) : null}
+            {/* Called, not used as a component, so the kit's own Section sees the
+                native <ol> of steps and can lay this section out as a reading
+                column: a lead of its own width no longer sits beside an empty
+                half of the page. */}
+            {section.steps?.length ? StepList({ steps: section.steps }) : null}
+          </>
+        );
+        return (
+          <Section
+            key={section.id}
+            id={section.id}
+            title={section.title}
+            band={(bandFrom + index) % 2 === 1}
+            className={`ss-section--${section.id}`}
+            aside={section.aside ? <CopyTable table={section.aside} /> : undefined}
+          >
+            {/* A wide section keeps the page's one left edge: the flow block is
+                the only child, so the kit's Section no longer reads it as a
+                prose-only section and centers its container. */}
+            {section.wide ? <div className="ss-flow">{body}</div> : body}
+          </Section>
+        );
+      })}
     </>
   );
 }

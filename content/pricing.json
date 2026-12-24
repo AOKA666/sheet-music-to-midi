@@ -51,37 +51,41 @@
         ],
         "rows": [
           {
+            "label": "Price",
             "cells": [
-              "Price",
               "$5 once",
-              "$9/month"
+              "$9/month",
+              "$29/month"
             ],
             "status": "working",
             "observedAt": "2026-12-10"
           },
           {
+            "label": "Cloud pages",
             "cells": [
-              "Cloud pages",
               "20 total",
-              "100 a month"
+              "100 a month",
+              "350 a month"
             ],
             "status": "working",
             "observedAt": "2026-12-10"
           },
           {
+            "label": "Pages expire",
             "cells": [
-              "Pages expire",
               "Never",
+              "At the end of each billing month",
               "At the end of each billing month"
             ],
             "status": "working",
             "observedAt": "2026-12-10"
           },
           {
+            "label": "Yearly option",
             "cells": [
-              "Yearly option",
               "—",
-              "$90 a year"
+              "$90 a year",
+              "$290 a year"
             ],
             "status": "working",
             "observedAt": "2026-12-10"
