@@ -393,6 +393,11 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
     try {
       const source = demoSource();
       setLoadedSource(source);
+      // The page opens on the demo score, so this first run is the example's
+      // run: mark it as the sample's attempt, so the result it leaves on the
+      // page carries data-demo-result and the example's output is verifiable
+      // without pressing anything.
+      setAttempt("demo");
       // The first read is a real run like any other: it passes through the
       // working state, so the measurement kit sees a start and a finish.
       // Going straight from idle to a result reports nothing.

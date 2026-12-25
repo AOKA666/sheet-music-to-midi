@@ -55,12 +55,21 @@ export function ItemGrid({
   // line; cap those grids at two columns so prose keeps a readable measure.
   const columns = pointColumns(items.length);
   const longBodies = items.some((item) => (item.body ?? "").length > 140);
-  const data = String(columns === 3 && longBodies ? 2 : columns);
+  const capped = columns === 3 && longBodies;
+  const data = String(capped ? 2 : columns);
+  // An odd count in the capped two-column grid would leave the last point
+  // alone under a full row of two: let it span the row instead (the same
+  // rule the kit's ss-cards[data-odd] already applies).
+  const odd = capped && items.length % 2 === 1;
   return (
     <div className="ss-set">
-      <ul className={className ? `ss-points ${className}` : "ss-points"} data-columns={data}>
+      <ul className={className ? `ss-points ${className}` : "ss-points"} data-columns={data} {...(odd ? { "data-odd-span": "" } : {})}>
         {items.map((item, i) => (
-          <li key={item.title ?? i} className="ss-point">
+          <li
+            key={item.title ?? i}
+            className="ss-point"
+            style={odd && i === items.length - 1 ? { gridColumn: "1 / -1" } : undefined}
+          >
             {item.title ? <h3 className="ss-point-title">{item.title}</h3> : null}
             {item.body ? (
               splitLead ? (
