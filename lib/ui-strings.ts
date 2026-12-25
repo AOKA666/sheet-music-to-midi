@@ -136,7 +136,7 @@ const primary = {
   errDamaged:
     "This PDF is damaged or incomplete, so it cannot be read here. Open it once on your own computer, save it again, and upload that copy.",
   errEmpty: "No staff lines came out of this file — it may not be printed music, or the photo is too soft to read. Try a sharper photo of a score page.",
-  errNoStaves: "We could not find any staff lines on this page. This usually means the photo was blurry or taken at an angle, part of the staff was cut off, or the score is handwritten. Try a straight-on photo of a clearly printed page with all five staff lines visible, or use a PDF export instead.",
+  errNoStaves: "We found no staff lines on this page. This usually means the photo was blurry or taken at an angle, part of the staff was cut off, or the score is handwritten. Try a straight-on photo of a clearly printed page with all five staff lines visible, or use a PDF export instead.",
   errGeneric: "This score could not be read. Try another copy, or a sharper photo of the printed page.",
   retry: "Try again",
 

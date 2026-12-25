@@ -774,12 +774,13 @@ export function readDraft(
     barOffset += result.bars;
     if (barOffset >= read.bars) break;
   }
-  onStage({ label: "build", done: pageLimit, total: pageLimit });
   // A page with no staff at all would otherwise come back as a silent empty
-  // draft that later reads as a generic "unknown" failure: surface it.
+  // draft that later reads as a generic "unknown" failure: surface it before
+  // the build stage is announced, so the failure reads as a read failure.
   if (parts === 0) {
     throw new ReadError("no-staves", "No staff lines were found on any page of this file.");
   }
+  onStage({ label: "build", done: pageLimit, total: pageLimit });
   return { tempo, beatsPerBar: read.beatsPerBar, parts, bars: barOffset, notes, pages };
 }
 
