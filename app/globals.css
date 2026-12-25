@@ -1762,6 +1762,37 @@ a.ss-secondary {
   color: var(--accent-bright);
 }
 
+/* The example panel's main control is a button, not a text link: at least
+   44px tall (touch target) and at least 160px wide (30% of a 320px phone
+   panel and more), outlined in the accent so it reads as the panel's one
+   obvious action without competing with the tool's own primary button. The
+   other .ss-demo uses (retry, choose another, dismiss) stay small links. */
+.ss-example .ss-demo {
+  min-block-size: 44px;
+  min-inline-size: 160px;
+  justify-content: center;
+  padding: 0.45rem 1.1rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--accent-deep);
+  font-size: var(--step-0);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.ss-example .ss-demo:hover {
+  color: var(--accent-deep);
+  border-color: var(--accent-deep);
+  background: var(--paper-soft);
+}
+
+.ss-example .ss-demo:focus-visible {
+  outline: 3px solid var(--accent-bright);
+  outline-offset: 3px;
+}
+
 .ss-demo-credit {
   font-size: var(--step--1);
   color: var(--text-muted);
