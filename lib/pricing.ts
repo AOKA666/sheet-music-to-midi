@@ -117,7 +117,7 @@ export const STUDIO_YEAR: PlanTier = {
   priceLabel: "$24.17",
   period: "per month",
   billing: "year",
-  terms: "Billed once a year — cancel anytime.",
+  terms: "Save $58 a year versus paying monthly.",
   features: ["Everything in the monthly Studio plan"],
   checkout: "/api/pay/checkout?plan=studio-annual",
 };

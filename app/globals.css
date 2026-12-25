@@ -1106,6 +1106,9 @@ main > .ss-section > .ss-container {
   color: var(--text-muted);
   font-size: var(--step--1);
   line-height: 1.55;
+  /* Keep the paragraph in a 45-90 character measure even when the card
+     stretches wide (a lone card spans the full row). */
+  max-inline-size: 68ch;
 }
 
 .ss-plan-rec {
@@ -1200,7 +1203,10 @@ a.ss-secondary {
 .ss-plans {
   display: grid;
   gap: var(--space-s);
-  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  /* Two wide columns, not four narrow ones: the plans' copy reads at a
+     45-90 character measure. Four tracks of ~18rem squeezed every card's
+     paragraph to ~30 characters a line at 1440px. */
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
   align-items: stretch;
 }
 
