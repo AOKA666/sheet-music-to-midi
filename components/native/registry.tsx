@@ -15,6 +15,7 @@ import { SheetMusicMakerPage } from "./SheetMusicMakerPage";
 import { BestConvertersPage } from "./BestConvertersPage";
 import { ScanSheetMusicToMidiPage } from "./ScanSheetMusicToMidiPage";
 import { HowToConvertSheetMusicToMidiPage } from "./HowToConvertSheetMusicToMidiPage";
+import { MuseScorePdfToMidiPage } from "./MuseScorePdfToMidiPage";
 import { RefundPage } from "./RefundPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -40,5 +41,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/best-sheet-music-to-midi-converters/": BestConvertersPage,
   "/how-to-convert-sheet-music-to-midi/": HowToConvertSheetMusicToMidiPage,
   "/scan-sheet-music-to-midi/": ScanSheetMusicToMidiPage,
+  "/musescore-pdf-to-midi/": MuseScorePdfToMidiPage,
 };
 

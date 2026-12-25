@@ -28,7 +28,7 @@
       "steps": [
         {
           "title": "1. Capture the page",
-          "body": "Printed staff notation reads best when the whole system is flat, lit evenly and fills the frame. A [phone photo](/scan-sheet-music-to-midi/) taken straight above the page works; so does a scanner or an existing [sheet music PDF](/pdf-to-midi-converter/). Avoid shadows across the staves and pages photographed at a slant."
+          "body": "Printed staff notation reads best when the whole system is flat, lit evenly and fills the frame. A [phone photo](/scan-sheet-music-to-midi/) taken straight above the page works; so does a scanner or an existing [sheet music PDF](/pdf-to-midi-converter/). Avoid shadows across the staves and pages photographed at a slant. If the page came from MuseScore, the [MuseScore PDF to MIDI guide](/musescore-pdf-to-midi/) shows when to export from the source file instead of converting the PDF."
         },
         {
           "title": "2. Choose where the reading runs",

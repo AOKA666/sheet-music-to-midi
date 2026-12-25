@@ -353,6 +353,17 @@
       "copyContractRef": "copy:db4bd55587bb507017ced88573d1515af032f3cbce8e49cbed197ad9e9fe950f",
       "verdict": "not_applicable",
       "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/musescore-pdf-to-midi/",
+      "contentKey": "musescore-pdf-to-midi",
+      "role": "guide",
+      "title": "MuseScore PDF to MIDI: Export or Convert Online",
+      "description": "Have a MuseScore score? Export MIDI from the source file, or if you only have a PDF, convert it locally in your browser. Includes a verified CC0 test conversion.",
+      "index": true,
+      "navLabel": "MuseScore PDF to MIDI",
+      "lastModified": "2026-12-25",
+      "canonical": "/musescore-pdf-to-midi/"
     }
   ],
   "nav": [
@@ -1254,6 +1265,10 @@
         {
           "label": "Best converters compared",
           "href": "/best-sheet-music-to-midi-converters/"
+        },
+        {
+          "label": "MuseScore PDF to MIDI",
+          "href": "/musescore-pdf-to-midi/"
         },
         {
           "label": "Pricing",

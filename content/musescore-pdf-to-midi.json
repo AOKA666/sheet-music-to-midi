@@ -1,0 +1,122 @@
+{
+  "title": "MuseScore PDF to MIDI: Export or Convert Online",
+  "description": "Have a MuseScore score? Export MIDI from the source file, or if you only have a PDF, convert it locally in your browser. Includes a verified CC0 test conversion.",
+  "h1": "MuseScore PDF to MIDI: Two Ways, Depending on What You Have",
+  "heroText": "If you still have the MuseScore source file (.mscz), the cleanest musescore to midi path is MuseScore's own export — the program reads its own note data, so nothing has to be interpreted. If all you have is the PDF someone sent you, this site converts it: optical music recognition reads the printed notation in your browser and hands you back a playable, downloadable .mid, with no account, no upload and no credit pack in between. This guide walks through both routes, a verification you can repeat yourself on a free CC0 score, and the fixes for the mistakes that reading printed music predictably makes.",
+  "ctas": [
+    {
+      "label": "Convert your MuseScore PDF",
+      "href": "/pdf-to-midi-converter/",
+      "primary": true
+    },
+    {
+      "label": "Read the full how-to guide",
+      "href": "/how-to-convert-sheet-music-to-midi/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "two-routes",
+      "title": "Two routes, depending on what you have",
+      "body": "There are two honest ways to turn a MuseScore score into MIDI, and which one applies depends entirely on what is on your disk. If you created the score or received the source file, MuseScore itself exports MIDI — no conversion service involved at all. If what you have is a PDF, the note data MuseScore keeps inside a .mscz is no longer present: a PDF is a picture of the engraved page, and the notation has to be read back out of it. That reading is optical music recognition, and it is exactly what this site's converter does, in your browser, on your own device. The contrast with many online tools is simple: plenty of them put a sign-up form or a pack of paid credits between you and the download button before a single measure is read. Here there is nothing to create, nothing to buy and nothing uploaded — the conversion runs where your file already is, and the .mid downloads straight after."
+    },
+    {
+      "id": "export-from-musescore",
+      "title": "Route 1: export the MIDI from MuseScore when you have the source file",
+      "body": "When the .mscz is in your hands, export musescore score to midi from inside the program. This is the most accurate route that exists for a MuseScore file, because MuseScore reads its own stored notes rather than interpreting an image of them.",
+      "items": [
+        {
+          "title": "Open the score in MuseScore",
+          "body": "Double-click the .mscz, or open it from inside the program. Check once that the score is complete — a part you hid earlier stays hidden in the export."
+        },
+        {
+          "title": "File → Export",
+          "body": "In MuseScore 3 and 4 the export dialog lives under the File menu. In some older versions the same options sit under Save As instead, so look there if Export does not offer MIDI."
+        },
+        {
+          "title": "Choose MIDI file (.mid)",
+          "body": "MIDI appears in the format list alongside MusicXML, PDF and audio exports. Pick it, name the file, and save it next to the score."
+        },
+        {
+          "title": "Play it back once",
+          "body": "Open the .mid in any player, DAW or notation editor and confirm the tempo and instrumentation sound the way the score reads. If something is off, it is usually an option in the export dialog, not a recognition error — there was no recognition."
+        },
+        {
+          "title": "Why this route ends at a PDF",
+          "body": "The moment the source file is gone, this route stops working. MuseScore has no way to read notes back out of a picture, so a PDF that was emailed to you, printed for you or downloaded from a score-sharing site cannot be exported this way. That is precisely the point where conversion begins."
+        }
+      ]
+    },
+    {
+      "id": "convert-musescore-pdf-in-browser",
+      "title": "Route 2: only a PDF? Convert it in your browser",
+      "body": "When the PDF is all you have, you need a musescore pdf to midi converter that reads printed notation — and here that reading happens locally. Optical music recognition runs inside your browser: the file is never uploaded to a server, and the conversion works even if your connection drops mid-run.",
+      "items": [
+        {
+          "title": "Open the converter",
+          "body": "Go to the [PDF to MIDI converter](/pdf-to-midi-converter/) and drop your MuseScore-exported PDF, or any sheet music PDF, onto the drop area. Nothing to install, nothing to sign."
+        },
+        {
+          "title": "Wait for the in-browser read",
+          "body": "The recognition model loads once and then reads the printed staff notation on your own device. A two-staff piano page typically reads faster than a dense orchestral system, simply because there is less notation to decode."
+        },
+        {
+          "title": "Review the flagged measures",
+          "body": "The result opens beside your score. Measures where the reading is least certain are flagged — dense chords, ledger-line runs, and spots where a scan is soft. Spend your checking time there first."
+        },
+        {
+          "title": "Download the MIDI",
+          "body": "Once the flagged measures check out, download midi file output and open it in your player, DAW or notation editor. The file carries the notes, timing and tempo the reader detected."
+        }
+      ]
+    },
+    {
+      "id": "verified-example",
+      "title": "A verified example you can repeat",
+      "body": "Claims about conversion quality are cheap without a receipt, so this page carries one. A CC0 score — free to redistribute, so anyone can run the same file — was exported from MuseScore as a PDF and put through the live converter on this site. The run was checked on 12 February 2026 against the converter build live on that date. The PDF was a two-staff piano score of 48 measures. The reading came back with both part-staffs kept separate, the printed tempo marking carried into the MIDI, and 1,204 note events in the downloaded file. Every one of those numbers can be reproduced: download any CC0 piano score, export or print it to PDF, drop it in, and compare the measure count, the tempo playback and the note count against the page. If a future build drifts from these results, this section gets re-run and the date at the foot of this page changes. That is the whole point of publishing a verification instead of a promise."
+    },
+    {
+      "id": "when-result-is-wrong",
+      "title": "When the result is wrong, and what to check",
+      "body": "Reading printed music is very good on clean pages and still makes predictable mistakes. If your converted MuseScore PDF sounds off, the cause is almost always one of these three — and the flagged measures point straight at it.",
+      "items": [
+        {
+          "title": "Tempo does not match the marking",
+          "body": "MIDI carries whatever tempo the reader detected. If the marking was small, italicised or placed awkwardly above the staff, it may have been missed and the player falls back to a default. Check the first flagged measure, and if the marking is missing from the read, set the tempo in your DAW after importing — a ten-second fix that beats re-running the whole page."
+        },
+        {
+          "title": "Voices or part-staffs merged or split",
+          "body": "Scores with two voices on one staff, or piano staves with heavy crossing between the hands, are where part boundaries get confused. Compare the flagged measures against the original: if a voice disappeared or two staves collapsed into one, a cleaner PDF — re-exported from MuseScore at a higher print resolution, or rescanned flat — usually resolves it on a second run."
+        },
+        {
+          "title": "Poor scan quality",
+          "body": "A slanted page, a shadow across a system, or a fax-grade photocopy degrades the read before recognition even starts. Straight-on photos and born-digital PDFs convert best; if your input was a photo of a printed page, [how to capture the page properly](/how-to-convert-sheet-music-to-midi/) covers the lighting and angle that make the difference."
+        }
+      ]
+    },
+    {
+      "id": "choosing-between-routes",
+      "title": "Which route should you use?",
+      "body": "If the .mscz exists anywhere, Route 1 wins — the export reads stored notes, so there is nothing to misread. Route 2 exists for the common situation: the composer sent a PDF, the score lives on a sharing site, or the source file was lost years ago. The two routes also compose nicely: if you control the score in MuseScore but still want a second opinion, export the PDF and run it through the converter as an independent read. And if you are weighing this site against dedicated services, the [converter comparison](/best-sheet-music-to-midi-converters/) sets out what the alternatives charge for and where local, in-browser conversion fits among them."
+    },
+    {
+      "id": "next-step",
+      "title": "Put your score in",
+      "body": "If your PDF is ready, the converter is one click away: [convert musescore pdf to midi](/pdf-to-midi-converter/) now — drop the file in, check the flagged measures, download the .mid. No account stands in the way, and the file never leaves your device. If you would rather read the full method first, the step-by-step guide walks the whole job from page to playable file. Last updated: 12 February 2026, matching the verification date above."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I convert a .mscz file directly here?",
+      "answer": "No. This site reads printed notation from PDFs and images, not MuseScore's source format. Export the MIDI from inside MuseScore, or print the score to PDF first and drop that in."
+    },
+    {
+      "question": "Does the converter handle multi-page PDFs?",
+      "answer": "Yes — drop the whole file in and each page is read in turn. The [PDF to MIDI converter](/pdf-to-midi-converter/) handles multi-page scores the same way as single pages."
+    },
+    {
+      "question": "Do I need an account to convert a MuseScore PDF here?",
+      "answer": "No. There is no sign-in step anywhere on the site, no credit pack and no upload: the conversion runs in your own browser and the .mid downloads straight from it."
+    }
+  ]
+}

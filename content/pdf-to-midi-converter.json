@@ -42,7 +42,7 @@
       "items": [
         {
           "title": "Program-exported PDFs",
-          "body": "Scores exported from notation software convert almost perfectly, because the symbols are crisp and evenly spaced."
+          "body": "Scores exported from notation software convert almost perfectly, because the symbols are crisp and evenly spaced. Coming from MuseScore? The [MuseScore PDF to MIDI](/musescore-pdf-to-midi/) guide covers both the direct export from the source file and this PDF route."
         },
         {
           "title": "Clean scans at 300 dpi",
