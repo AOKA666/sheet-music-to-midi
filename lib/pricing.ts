@@ -75,8 +75,10 @@ export const PRO_MONTH: PlanTier = {
   checkout: "/api/pay/checkout?plan=pro",
 };
 
-// Yearly plans show their monthly equivalent as the big figure; the button
-// and the terms carry what is actually charged today ($90 once a year).
+// Yearly plans show their monthly equivalent as the big figure; the item copy
+// (content/pricing.json) carries what is actually charged today ($90 once a
+// year), so the card adds only what the yearly variant changes — the monthly
+// features are not repeated here or on the page twice.
 export const PRO_YEAR: PlanTier = {
   id: "pro-annual",
   name: "Pro",
@@ -84,8 +86,8 @@ export const PRO_YEAR: PlanTier = {
   priceLabel: "$7.50",
   period: "per month",
   billing: "year",
-  terms: "Billed $90 a year — save $18 a year compared to monthly.",
-  features: PRO_FEATURES,
+  terms: "Billed once a year — cancel anytime.",
+  features: ["Everything in the monthly Pro plan"],
   checkout: "/api/pay/checkout?plan=pro-annual",
 };
 
@@ -115,8 +117,8 @@ export const STUDIO_YEAR: PlanTier = {
   priceLabel: "$24.17",
   period: "per month",
   billing: "year",
-  terms: "Billed $290 a year — save $58 a year compared to monthly.",
-  features: STUDIO_FEATURES,
+  terms: "Billed once a year — cancel anytime.",
+  features: ["Everything in the monthly Studio plan"],
   checkout: "/api/pay/checkout?plan=studio-annual",
 };
 

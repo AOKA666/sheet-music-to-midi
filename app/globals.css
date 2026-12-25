@@ -1035,12 +1035,25 @@ main > .ss-section > .ss-container {
 .ss-pricing-h2 {
   margin: 0;
   font-size: var(--step-2);
+  text-wrap: balance;
+}
+
+/* The pricing composition sits directly in <main>, outside the kit's
+   .ss-section wrapper, so frame.css's balance/pretty type rules never reach
+   it: restate them here for this block only. */
+.ss-pricing :where(h2, h3) {
+  text-wrap: balance;
+}
+
+.ss-pricing :where(p, li) {
+  text-wrap: pretty;
 }
 
 .ss-pricing-lead {
   margin: var(--space-2xs) 0 0;
   color: var(--text-muted);
-  max-inline-size: 62ch;
+  max-inline-size: min(55rem, 100%);
+  text-wrap: balance;
 }
 
 .ss-plan-state {
