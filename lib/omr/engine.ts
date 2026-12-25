@@ -141,15 +141,108 @@ function binarize(g: Gray): Uint8Array {
 
 type StaffGeom = { top: number; bottom: number; spacing: number; lines: number[]; x0: number; x1: number };
 
-function findStaffs(bin: Uint8Array, w: number, h: number): StaffGeom[] {
+function findStaffs(bin: Uint8Array, w: number, h: number): { bin: Uint8Array; staffs: StaffGeom[] } {
   // First pass: strict enough to keep correct pages clean, but tuned for
   // common real-world phone photos (faint or thin printed lines, slight
   // skew, low DPI). If it finds nothing, one relaxed second pass over the
   // same binarized image gives very soft or underexposed scans one more
   // chance before the page is reported as having no staves at all.
   const first = findStaffsPass(bin, w, h, Math.max(18, w * 0.22), 2);
-  if (first.length > 0) return first;
-  return findStaffsPass(bin, w, h, Math.max(9, w * 0.11), 3);
+  if (first.length > 0) return { bin, staffs: first };
+  const relaxed = findStaffsPass(bin, w, h, Math.max(9, w * 0.11), 3);
+  if (relaxed.length > 0) return { bin, staffs: relaxed };
+  // A row projection only sees staff lines when they run level with the
+  // image: a photo taken at even 1–2° smears each line across tens of rows,
+  // and no threshold finds them. When both level passes fail, search small
+  // shears on a quarter-size copy, deskew the full image with the best one
+  // and read again. The deskewed binary image is returned with the staffs so
+  // every later step (clef, barlines, noteheads) works on the same lines.
+  const deskewed = deskewForStaffs(bin, w, h);
+  if (deskewed) {
+    const tilted = findStaffsPass(deskewed, w, h, Math.max(18, w * 0.22), 2);
+    if (tilted.length > 0) return { bin: deskewed, staffs: tilted };
+    const tiltedRelaxed = findStaffsPass(deskewed, w, h, Math.max(9, w * 0.11), 3);
+    if (tiltedRelaxed.length > 0) return { bin: deskewed, staffs: tiltedRelaxed };
+  }
+  return { bin, staffs: [] };
+}
+
+/** Shear angles tried when level reading fails, as tan(θ): about 1.1° to 5.1°. */
+const TILT_CANDIDATES = [0.02, -0.02, 0.04, -0.04, 0.065, -0.065, 0.09, -0.09];
+
+/** How strongly dark pixels fall into few rows: staff lines aligned on one
+    angle score far higher than the same pixels spread by tilt. */
+function projectionScore(bin: Uint8Array, w: number, h: number, tan: number): number {
+  const rows = new Float64Array(h);
+  let total = 0;
+  for (let y = 0; y < h; y++) {
+    const off = y * w;
+    for (let x = 0; x < w; x++) {
+      if (!bin[off + x]) continue;
+      const ny = Math.round(y + x * tan);
+      if (ny < 0 || ny >= h) continue;
+      rows[ny] += 1;
+      total += 1;
+    }
+  }
+  if (total === 0) return 0;
+  let sumSq = 0;
+  for (let i = 0; i < h; i++) sumSq += rows[i] * rows[i];
+  return sumSq / total;
+}
+
+function downscale2(bin: Uint8Array, w: number, h: number): { bin: Uint8Array; w: number; h: number } {
+  const sw = Math.ceil(w / 2);
+  const sh = Math.ceil(h / 2);
+  const out = new Uint8Array(sw * sh);
+  for (let y = 0; y < h; y++) {
+    const sy = y >> 1;
+    const off = y * w;
+    for (let x = 0; x < w; x++) {
+      if (bin[off + x]) out[sy * sw + (x >> 1)] = 1;
+    }
+  }
+  return { bin: out, w: sw, h: sh };
+}
+
+/** Deskew the full binary image with a vertical shear: row y' = y + x·tan.
+    For the small angles tried here this matches a rotation closely enough
+    for staff-line projection, and it keeps every pixel's column (x) so
+    barlines and noteheads keep their horizontal places. */
+function shearBin(bin: Uint8Array, w: number, h: number, tan: number): Uint8Array {
+  const out = new Uint8Array(bin.length);
+  for (let y = 0; y < h; y++) {
+    const off = y * w;
+    for (let x = 0; x < w; x++) {
+      if (!bin[off + x]) continue;
+      const ny = Math.round(y + x * tan);
+      if (ny < 0 || ny >= h) continue;
+      out[ny * w + x] = 1;
+    }
+  }
+  return out;
+}
+
+/** Find the shear that best aligns staff lines, or null when the image is
+    already level (or no angle improves on level reading). The search runs on
+    a half-scale copy, so nine angle probes cost a fraction of one full-size
+    projection pass. */
+function deskewForStaffs(bin: Uint8Array, w: number, h: number): Uint8Array | null {
+  const small = downscale2(bin, w, h);
+  let bestTan = 0;
+  const baseline = projectionScore(small.bin, small.w, small.h, 0);
+  let bestScore = baseline;
+  for (const tan of TILT_CANDIDATES) {
+    const score = projectionScore(small.bin, small.w, small.h, tan);
+    if (score > bestScore) {
+      bestScore = score;
+      bestTan = tan;
+    }
+  }
+  // An 8% sharpening over level reading means real lines came into phase;
+  // noise never sharpens a projection that much.
+  if (bestTan === 0 || bestScore < baseline * 1.08) return null;
+  return shearBin(bin, w, h, bestTan);
 }
 
 function findStaffsPass(
@@ -443,8 +536,8 @@ export function analyzePage(
   maxVoices: number = 0,
   maxBars: number = 0,
 ): PageAnalysis {
-  const bin = binarize(g);
-  const staffs = findStaffs(bin, g.w, g.h);
+  const raw = binarize(g);
+  const { bin, staffs } = findStaffs(raw, g.w, g.h);
   const notes: ScoreNote[] = [];
   const staffBars: number[] = [];
   let bars = 0;
