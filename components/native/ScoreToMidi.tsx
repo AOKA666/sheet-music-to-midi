@@ -147,55 +147,72 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
 
   const play = useCallback(
     async (from: number, bpm: number, list: ScoreNote[]) => {
-      const Ctor =
-        window.AudioContext ??
-        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!Ctor || list.length === 0) return;
-      if (!ctxRef.current) ctxRef.current = new Ctor();
-      const ctx = ctxRef.current;
-      if (ctx.state === "suspended") await ctx.resume();
-      stopAll();
-      const totalSeconds = Math.max(1, ((draft?.bars ?? 0) * beatsPerBar * 60) / Math.max(20, bpm));
-      const start = Math.max(0, Math.min(from, totalSeconds - 0.05));
-      const t0 = ctx.currentTime + 0.06;
-      originRef.current = t0 - start;
-      const pairs: AudioNodePair[] = [];
-      for (const note of list) {
-        const at = absSeconds(note, bpm);
-        if (at < start - 0.03) continue;
-        const when = originRef.current + at;
-        const dur = Math.max(0.09, (note.dur * 60) / Math.max(20, bpm));
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.value = 440 * Math.pow(2, (note.midi - 69) / 12);
-        const begin = Math.max(ctx.currentTime, when);
-        gain.gain.setValueAtTime(0.0001, begin);
-        gain.gain.exponentialRampToValueAtTime(0.2, begin + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, when + dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(begin);
-        osc.stop(when + dur + 0.03);
-        pairs.push({ osc, gain });
-      }
-      nodesRef.current = pairs;
-      setPlaying(true);
-      setAudioBlocked(false);
-      const tick = () => {
-        const now = ctx.currentTime - originRef.current;
-        if (now >= totalSeconds) {
+      // Mobile Chrome rejects ctx.resume() under the autoplay policy; play
+      // must never reject (an unhandled rejection surfaces as "Script error.").
+      try {
+        const Ctor =
+          window.AudioContext ??
+          (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        if (!Ctor || list.length === 0) return;
+        if (!ctxRef.current) ctxRef.current = new Ctor();
+        const ctx = ctxRef.current;
+        if (ctx.state === "suspended") await ctx.resume().catch(() => {});
+        if (ctx.state !== "running") {
           stopAll();
           setPlaying(false);
-          positionRef.current = totalSeconds;
-          setPosition(totalSeconds);
+          setAudioBlocked(true);
           return;
         }
-        positionRef.current = Math.max(0, now);
-        setPosition(Math.max(0, now));
+        stopAll();
+        const totalSeconds = Math.max(1, ((draft?.bars ?? 0) * beatsPerBar * 60) / Math.max(20, bpm));
+        const start = Math.max(0, Math.min(from, totalSeconds - 0.05));
+        const t0 = ctx.currentTime + 0.06;
+        originRef.current = t0 - start;
+        const pairs: AudioNodePair[] = [];
+        for (const note of list) {
+          const at = absSeconds(note, bpm);
+          if (at < start - 0.03) continue;
+          const when = originRef.current + at;
+          const dur = Math.max(0.09, (note.dur * 60) / Math.max(20, bpm));
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = 440 * Math.pow(2, (note.midi - 69) / 12);
+          const begin = Math.max(ctx.currentTime, when);
+          // Ramps must run forward in time: clamp the release so
+          // begin + 0.015 <= end holds even for the shortest notes.
+          const end = Math.max(begin + 0.015, when + dur);
+          gain.gain.setValueAtTime(0.0001, begin);
+          gain.gain.exponentialRampToValueAtTime(0.2, begin + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, end);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(begin);
+          osc.stop(end + 0.03);
+          pairs.push({ osc, gain });
+        }
+        nodesRef.current = pairs;
+        setPlaying(true);
+        setAudioBlocked(false);
+        const tick = () => {
+          const now = ctx.currentTime - originRef.current;
+          if (now >= totalSeconds) {
+            stopAll();
+            setPlaying(false);
+            positionRef.current = totalSeconds;
+            setPosition(totalSeconds);
+            return;
+          }
+          positionRef.current = Math.max(0, now);
+          setPosition(Math.max(0, now));
+          rafRef.current = requestAnimationFrame(tick);
+        };
         rafRef.current = requestAnimationFrame(tick);
-      };
-      rafRef.current = requestAnimationFrame(tick);
+      } catch {
+        stopAll();
+        setPlaying(false);
+        setAudioBlocked(true);
+      }
     },
     [absSeconds, beatsPerBar, draft, stopAll],
   );
