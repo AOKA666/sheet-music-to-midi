@@ -247,7 +247,9 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
                       ? t.errDecode
                       : code === "empty"
                         ? t.errEmpty
-                        : t.errGeneric;
+                        : code === "no-staves"
+                          ? t.errNoStaves
+                          : t.errGeneric;
       setError(text);
       // The reason code travels with the state so the measurement kit can
       // report why a run failed instead of an unnamed error.
@@ -447,9 +449,9 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
     (next: "treble" | "bass") => {
       setClef(next);
       if (!loadedSource || (home && (phase === "working" || phase === "error"))) return;
-      void readSource(loadedSource);
+      void readSource(loadedSource).catch(fail);
     },
-    [home, phase, loadedSource, readSource],
+    [home, phase, loadedSource, readSource, fail],
   );
 
   const onStart = useCallback(() => {
@@ -473,11 +475,11 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
     // instead of clearing a result the visitor is looking at.
     if (loadedSource) {
       if (draft) return;
-      void readSource(loadedSource);
+      void readSource(loadedSource).catch(fail);
       return;
     }
     fileInput.current?.click();
-  }, [home, attempt, runDemo, draft, file, loadedSource, phase, readSource, runFile]);
+  }, [home, attempt, runDemo, draft, file, loadedSource, phase, readSource, runFile, fail]);
   const onExport = useCallback(() => {
     if (!draft) return;
     const blob = midiBlob({ ...draft, tempo }, notes);

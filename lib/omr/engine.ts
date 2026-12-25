@@ -63,6 +63,8 @@ export type ReadErrorCode =
   | "unsupported"
   | "decode"
   | "empty"
+  /** No page of the file yielded a staff: the reader found no five-line system. */
+  | "no-staves"
   /** The PDF asks for a password before it opens. */
   | "password"
   /** The PDF is damaged, or its embedded resources are missing. */
@@ -140,6 +142,23 @@ function binarize(g: Gray): Uint8Array {
 type StaffGeom = { top: number; bottom: number; spacing: number; lines: number[]; x0: number; x1: number };
 
 function findStaffs(bin: Uint8Array, w: number, h: number): StaffGeom[] {
+  // First pass: strict enough to keep correct pages clean, but tuned for
+  // common real-world phone photos (faint or thin printed lines, slight
+  // skew, low DPI). If it finds nothing, one relaxed second pass over the
+  // same binarized image gives very soft or underexposed scans one more
+  // chance before the page is reported as having no staves at all.
+  const first = findStaffsPass(bin, w, h, Math.max(18, w * 0.22), 2);
+  if (first.length > 0) return first;
+  return findStaffsPass(bin, w, h, Math.max(9, w * 0.11), 3);
+}
+
+function findStaffsPass(
+  bin: Uint8Array,
+  w: number,
+  h: number,
+  minCount: number,
+  mergePx: number,
+): StaffGeom[] {
   const rows = new Int32Array(h);
   for (let y = 0; y < h; y++) {
     let c = 0;
@@ -147,12 +166,11 @@ function findStaffs(bin: Uint8Array, w: number, h: number): StaffGeom[] {
     for (let x = 0; x < w; x++) c += bin[off + x];
     rows[y] = c;
   }
-  const minCount = Math.max(24, w * 0.3);
   const cands: { y: number; c: number; row: number }[] = [];
   for (let y = 0; y < h; y++) {
     if (rows[y] < minCount) continue;
     const last = cands[cands.length - 1];
-    if (last && y - last.row <= 1) {
+    if (last && y - last.row <= mergePx) {
       last.y = (last.y * last.c + y * rows[y]) / (last.c + rows[y]);
       last.c += rows[y];
       last.row = y;
@@ -167,8 +185,8 @@ function findStaffs(bin: Uint8Array, w: number, h: number): StaffGeom[] {
     const gaps: number[] = [];
     for (let k = 1; k < 5; k++) gaps.push(five[k].y - five[k - 1].y);
     const med = [...gaps].sort((a, b) => a - b)[2];
-    let ok = med >= 3 && med <= 60;
-    if (ok) for (const g of gaps) if (g < med * 0.62 || g > med * 1.55) ok = false;
+    let ok = med >= 3 && med <= 90;
+    if (ok) for (const g of gaps) if (g < med * 0.55 || g > med * 1.7) ok = false;
     if (!ok) {
       i++;
       continue;
@@ -757,6 +775,11 @@ export function readDraft(
     if (barOffset >= read.bars) break;
   }
   onStage({ label: "build", done: pageLimit, total: pageLimit });
+  // A page with no staff at all would otherwise come back as a silent empty
+  // draft that later reads as a generic "unknown" failure: surface it.
+  if (parts === 0) {
+    throw new ReadError("no-staves", "No staff lines were found on any page of this file.");
+  }
   return { tempo, beatsPerBar: read.beatsPerBar, parts, bars: barOffset, notes, pages };
 }
 
