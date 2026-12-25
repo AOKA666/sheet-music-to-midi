@@ -56,9 +56,19 @@
     },
     {
       "id": "cloud-or-device",
-      "title": "Device draft or cloud read",
-      "body": "The free draft is processed in your browser and the PDF is never uploaded. Paid plans add a stronger cloud read for scores the device draft gets wrong, such as dense pages or faint scans."
+    "title": "Device draft or cloud read",
+    "body": "The free draft is processed in your browser and the PDF is never uploaded. Paid plans add a stronger cloud read for scores the device draft gets wrong, such as dense pages or faint scans.",
+    "aside": {
+      "caption": "Device draft and cloud read compared",
+      "columns": ["Device draft (free)", "Cloud read (paid plans)"],
+      "rows": [
+        { "label": "Where it runs", "cells": ["In your browser", "On the site's servers"] },
+        { "label": "Your PDF", "cells": ["Never uploaded", "Read in the cloud"] },
+        { "label": "Best for", "cells": ["Clean printed scores", "Dense pages or faint scans"] },
+        { "label": "Cost", "cells": ["Free, no account", "Paid plan (coming soon)"] }
+      ]
     }
+  }
   ],
   "faq": [
     {

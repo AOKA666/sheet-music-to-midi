@@ -744,12 +744,18 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
                   ? t.startReady
                   : t.startIdle}
           </button>
-          <button type="button" className="ss-demo" data-shipsite-example onClick={() => void runDemo()}>
-            {t.loadDemo}
-          </button>
-          <p className="ss-demo-credit" data-shipsite-example-credit>
-            {t.demoCredit}
-          </p>
+          {/* The sample lives in its own marked block, separate from the
+              customer's own upload action above, and the result it produces
+              carries data-demo-result so the example's output is verifiable. */}
+          <div className="ss-example" data-product-demo="public-sample">
+            <p className="ss-example-label">Example</p>
+            <button type="button" className="ss-demo" data-shipsite-example data-demo-sample onClick={() => void runDemo()}>
+              {t.loadDemo}
+            </button>
+            <p className="ss-demo-credit" data-shipsite-example-credit>
+              {t.demoCredit}
+            </p>
+          </div>
         </div>
 
         <div className="ss-result" ref={resultRef}>
@@ -868,7 +874,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
           ) : null}
 
           {phase === "ready" && draft ? (
-            <div className="ss-output" data-tool-output data-state="success">
+            <div className="ss-output" data-tool-output data-state="success" {...(attempt === "demo" ? { "data-demo-result": "" } : {})}>
               <div className="ss-output-head">
                 <p className="ss-summary">
                   {summary}

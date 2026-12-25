@@ -424,6 +424,13 @@ main > .ss-section > .ss-container {
   grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
 }
 
+/* An odd card in a two-column points list would otherwise hang alone on a
+   full row of its own (measured at 1440px: two 591px items, then a third
+   591px one 591px below). The last odd item spans the row instead. */
+.ss-points[data-columns="2"] > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .ss-steps {
   list-style: none;
   margin: 0;
@@ -1760,6 +1767,28 @@ a.ss-secondary {
   color: var(--text-muted);
 }
 
+/* The worked example sits in its own marked block, visually apart from the
+   customer's own upload action, so a sample interaction never reads as one. */
+.ss-example {
+  margin-block-start: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-xs);
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  background: var(--bar-raised);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: var(--space-2xs);
+}
+
+.ss-example-label {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .ss-tempo-field .ss-field-control {
   max-inline-size: 9rem;
 }
@@ -2498,6 +2527,12 @@ select.ss-field-control {
   grid-column: content;
   order: 4;
   margin-block-start: var(--space-m);
+  /* One readable measure: across the full 1169px content column this lead
+     ran ~93 characters a line at 1440px, past the 45–90 the eye tracks.
+     Both ch and rem mislead here (Public Sans's average glyph is 8.14px at
+     18px, this page's root is 17px, so 72ch/45rem still ran 94+): a fixed
+     700px cap measures ~84–88 characters a line. */
+  max-inline-size: 700px;
 }
 
 /* The settings row: one field per cell, each with its label on its own line
