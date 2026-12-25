@@ -409,8 +409,19 @@ main > .ss-section > .ss-container {
   max-inline-size: 58ch;
 }
 
+/* Wide columns for the same reason the plans grid has them: tracks of
+   16rem gave each card's paragraph ~33 characters a line at 1440px, under
+   the readable 45-character measure. */
 [data-columns="3"].ss-points {
-  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+}
+
+/* The kit's two-column rule fixes two halves whatever the container: in the
+   contact page's prose column (667px at 1440) each track read at ~31
+   characters a line. The same wide-track fit lets the count fall when the
+   container is narrow and stay two across a full-width section. */
+.ss-points[data-columns="2"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
 }
 
 .ss-steps {
@@ -419,7 +430,10 @@ main > .ss-section > .ss-container {
   padding: 0;
   display: grid;
   gap: var(--space-s);
-  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  /* 15rem tracks packed three-to-four step cards across at 1440px and read
+     at ~31–41 characters a line; wide tracks keep the step bodies in the
+     same readable measure the composed sections use. */
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
 }
 
 .ss-step {
@@ -454,6 +468,9 @@ main > .ss-section > .ss-container {
 .ss-step-body {
   margin-block: 0.35rem 0;
   color: var(--text-muted);
+  /* A step card on a page without its own composition gets the same
+     readable measure the composed sections use (45–90 characters a line). */
+  max-inline-size: 58ch;
 }
 
 /* ── Tables ─────────────────────────────────────────────────────────────── */
@@ -1678,7 +1695,9 @@ a.ss-secondary {
   margin: 0;
   font-size: var(--step--1);
   color: var(--ink-quiet);
-  max-inline-size: min(46ch, 100%);
+  /* The hint is the drop surface's reading text: 46ch squeezed it to ~34
+     characters a line, under the readable measure. */
+  max-inline-size: min(80ch, 100%);
 }
 
 /* The picker button inside the paper drop surface: an outlined button, so it
