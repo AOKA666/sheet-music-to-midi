@@ -230,8 +230,13 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       const code = err instanceof ReadError
         ? home && err.code === "unsupported" && err.message === "bitmap" ? "image-decode" : err.code
         : home ? "unknown" : "decode";
+      // The reader can carry a more specific sentence for this exact failure
+      // (an iPhone HEIC photo it could not open, a page that read too long);
+      // when it has one, that sentence is what the visitor reads.
       const text =
-        code === "image-decode" ? "The browser could not open this image. Export a fresh PNG or JPG and choose that copy."
+        err instanceof ReadError && err.detail
+          ? err.detail
+          : code === "image-decode" ? "The browser could not open this image. Export a fresh PNG or JPG and choose that copy."
         : home && code === "decode" ? "The browser could not read this file. Check that it opens locally, then save a new copy."
         : code === "too-small"
           ? t.errTooSmall
@@ -252,8 +257,18 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
                           : t.errGeneric;
       setError(text);
       // The reason code travels with the state so the measurement kit can
-      // report why a run failed instead of an unnamed error.
-      setErrorCode(code);
+      // report why a run failed instead of an unnamed error. The reader's
+      // own reason ("heic", "bitmap", "timeout", "no_staves") is what makes
+      // task_error classifiable, so it leads when it is a usable token;
+      // anything else (a pdf.js message, say) falls back to the page-level
+      // code, which is always a safe token.
+      const rawReason = (err instanceof ReadError && err.message ? err.message : code)
+        .replace(/-/g, "_")
+        .toLowerCase();
+      const reason = /^[a-z][a-z0-9_]{1,39}$/.test(rawReason)
+        ? rawReason
+        : code.replace(/-/g, "_").toLowerCase();
+      setErrorCode(reason);
       setPhase("error");
       setPlaying(false);
       stopAll();

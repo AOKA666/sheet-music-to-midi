@@ -126,7 +126,7 @@ const primary = {
 
   // errors, each next to the control that caused it
   errTooSmall: "This image is too small to read. Use a photo at least 1000 pixels wide.",
-  errUnsupported: "This file type is not supported. Upload a PDF, PNG, JPG or WebP of the score.",
+  errUnsupported: "This file type is not supported. Upload a PDF, PNG, JPG or WebP of the score. An iPhone photo in HEIC form is accepted, but only where this browser can open it.",
   errTooLarge:
     "This file is larger than 40 MB, which is more than this reader opens in the browser. Split the score into smaller files, or export fewer pages, and try again.",
   errDecode:

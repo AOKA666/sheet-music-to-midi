@@ -68,14 +68,20 @@ export type ReadErrorCode =
   /** The PDF asks for a password before it opens. */
   | "password"
   /** The PDF is damaged, or its embedded resources are missing. */
-  | "damaged";
+  | "damaged"
+  /** A page read ran past its time budget, or nothing else named the failure. */
+  | "unknown";
 
 export class ReadError extends Error {
   code: ReadErrorCode;
-  constructor(code: ReadErrorCode, message: string) {
+  /** A visitor-facing sentence with the way forward, when the reader has a
+   *  more specific one than the page's mapped message for this code. */
+  detail?: string;
+  constructor(code: ReadErrorCode, message: string, detail?: string) {
     super(message);
     this.name = "ReadError";
     this.code = code;
+    this.detail = detail;
   }
 }
 
@@ -86,6 +92,13 @@ const SEMITONES = [0, 2, 4, 5, 7, 9, 11];
 /** A printed page narrower than this carries no readable staff. */
 export const MIN_READABLE_WIDTH = 320;
 const MAX_PAGES = 60;
+/**
+ * The soft budget for one page's read. The read is synchronous and runs
+ * without a worker in this build, so it cannot be interrupted mid-call:
+ * the clock is checked after each page and turns a page that hangs the
+ * reader into a stop with a way forward instead of a frozen tab.
+ */
+const PAGE_READ_TIMEOUT_MS = 60_000;
 const BEATS_PER_BAR = 4;
 
 export function pitchName(midi: number): string {
@@ -643,13 +656,15 @@ function isPdf(file: File): boolean {
 }
 
 /** The file kinds this reader opens in the browser. */
-const SUPPORTED_EXTENSIONS = [".pdf", ".png", ".jpg", ".jpeg", ".webp"];
+const SUPPORTED_EXTENSIONS = [".pdf", ".png", ".jpg", ".jpeg", ".webp", ".heic", ".heif"];
 const SUPPORTED_MIME_TYPES = [
   "application/pdf",
   "image/png",
   "image/jpeg",
   "image/jpg",
   "image/webp",
+  "image/heic",
+  "image/heif",
 ];
 
 /** The biggest file this reader opens; a bigger one is refused before any work. */
@@ -696,22 +711,30 @@ async function readFileBytes(file: File, onStage: (s: Stage) => void): Promise<A
   const total = Math.max(1, file.size);
   if (typeof file.stream === "function" && file.size > 1024 * 1024) {
     const reader = file.stream().getReader();
-    const chunks: Uint8Array[] = [];
+    // One buffer, allocated once from the file's own size, with every chunk
+    // written straight into it: collecting chunks and copying them out at
+    // the end doubles the memory peak, which on a phone is the difference
+    // between a conversion and a crash.
+    let out = new Uint8Array(Math.max(0, file.size));
     let got = 0;
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
-      if (value) {
-        chunks.push(value);
+      if (value && value.byteLength) {
+        if (got + value.byteLength > out.byteLength) {
+          const grown = new Uint8Array(got + value.byteLength);
+          grown.set(out.subarray(0, got));
+          out = grown;
+        }
+        out.set(value, got);
         got += value.byteLength;
       }
-      onStage({ label: "open", done: got, total });
+      onStage({ label: "open", done: Math.min(got, total), total });
     }
-    const out = new Uint8Array(got);
-    let at = 0;
-    for (const chunk of chunks) {
-      out.set(chunk, at);
-      at += chunk.byteLength;
+    if (got !== out.byteLength) {
+      const exact = new Uint8Array(got);
+      exact.set(out.subarray(0, got));
+      out = exact;
     }
     onStage({ label: "open", done: total, total });
     return out.buffer;
@@ -742,53 +765,144 @@ async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: numb
   const total = Math.min(doc.numPages, maxPages, MAX_PAGES);
   const pages: Gray[] = [];
   const thumbs: string[] = [];
-  for (let i = 0; i < total; i++) {
-    onStage({ label: "render", done: i, total });
-    const page = await doc.getPage(i + 1);
-    const base = page.getViewport({ scale: 1 });
-    const scale = Math.min(3, Math.max(1, 1900 / Math.max(1, base.width)));
-    const viewport = page.getViewport({ scale });
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.floor(viewport.width);
-    canvas.height = Math.floor(viewport.height);
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    if (!ctx) throw new ReadError("decode", "canvas");
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    try {
-      await page.render({ canvasContext: ctx, viewport } as unknown as Parameters<typeof page.render>[0]).promise;
-    } catch (error) {
-      // A page that will not draw is the same story as a page that will not
-      // open: the file itself is the problem, not the read.
-      throw pdfReadError(error);
+  // One canvas serves every page. Creating a fresh one per page leaves the
+  // old buffers to the garbage collector, and on a phone iOS kills the tab
+  // at its canvas memory ceiling long before a long score finishes. Setting
+  // width and height resets the drawing surface, so reuse is safe, and
+  // zeroing them at the end releases the last page's buffer at once.
+  const canvas = document.createElement("canvas");
+  try {
+    for (let i = 0; i < total; i++) {
+      onStage({ label: "render", done: i, total });
+      const page = await doc.getPage(i + 1);
+      const base = page.getViewport({ scale: 1 });
+      const scale = Math.min(3, Math.max(1, renderTargetWidth() / Math.max(1, base.width)));
+      const viewport = page.getViewport({ scale });
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx) throw new ReadError("decode", "canvas");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      try {
+        await page.render({ canvasContext: ctx, viewport } as unknown as Parameters<typeof page.render>[0]).promise;
+      } catch (error) {
+        // A page that will not draw is the same story as a page that will not
+        // open: the file itself is the problem, not the read.
+        throw pdfReadError(error);
+      }
+      pages.push(grayFromCanvas(canvas));
+      if (i === 0) thumbs.push(canvasToThumb(canvas));
+      page.cleanup();
     }
-    pages.push(grayFromCanvas(canvas));
-    if (i === 0) thumbs.push(canvasToThumb(canvas));
-    page.cleanup();
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
   }
   return { pages, thumbs, kind: "pdf", fileName: file.name, totalPages: doc.numPages };
 }
 
-async function decodeImage(file: File): Promise<Source> {
-  let bitmap: ImageBitmap;
+/** The widest a rendered page may be. A phone hits its canvas memory
+ *  ceiling long before a desktop does, so a mobile viewport renders
+ *  narrower: finding staff lines needs far less than that, and the read
+ *  finishes where the wider render would crash the tab. */
+function renderTargetWidth(): number {
   try {
-    bitmap = await createImageBitmap(file);
+    if (typeof window !== "undefined") {
+      const mobile =
+        typeof window.matchMedia === "function"
+          ? window.matchMedia("(max-width: 768px)").matches
+          : window.innerWidth <= 768;
+      if (mobile) return 1400;
+    }
   } catch {
-    throw new ReadError("unsupported", "bitmap");
+    // An odd embedding is no reason to fail the read: use the desktop width.
   }
+  return 1900;
+}
+
+/** Whether this file is an iPhone photo container (HEIC/HEIF), by MIME type
+ *  or name: Safari can open these through an <img>, most other decoders
+ *  cannot. */
+function looksHeic(file: File): boolean {
+  const mime = (file.type || "").toLowerCase();
+  if (mime === "image/heic" || mime === "image/heif") return true;
+  const name = (file.name || "").toLowerCase();
+  return name.endsWith(".heic") || name.endsWith(".heif");
+}
+
+/** Decode a picture through an <img> element, the way a page shows it. This
+ *  is the path Safari takes for iPhone HEIC photos, which createImageBitmap
+ *  rejects; the object URL is always revoked, on success or on failure. */
+function decodeViaImageElement(file: File): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    const settle = (ok: boolean) => {
+      URL.revokeObjectURL(url);
+      if (ok) resolve(img);
+      else reject(new Error("image decode failed"));
+    };
+    img.onload = () => settle(true);
+    img.onerror = () => settle(false);
+    img.src = url;
+  });
+}
+
+/** Decode the visitor's picture by whatever route this browser has. The
+ *  fast route is createImageBitmap; when it is missing or refuses the file
+ *  (a HEIC on iOS Safari, an older browser), an <img> with an object URL
+ *  decodes it. When neither route opens the file, the refusal names the
+ *  likely cause and the way forward instead of a generic error. */
+async function decodePicture(file: File): Promise<{
+  el: ImageBitmap | HTMLImageElement;
+  width: number;
+  height: number;
+  isBitmap: boolean;
+}> {
+  if (typeof createImageBitmap === "function") {
+    try {
+      const bitmap = await createImageBitmap(file);
+      return { el: bitmap, width: bitmap.width, height: bitmap.height, isBitmap: true };
+    } catch {
+      // iOS Safari cannot createImageBitmap a HEIC photo; the <img> route
+      // below can, so this is not yet a refusal.
+    }
+  }
+  try {
+    const img = await decodeViaImageElement(file);
+    return { el: img, width: img.naturalWidth, height: img.naturalHeight, isBitmap: false };
+  } catch {
+    // Both routes failed: the refusal below tells the visitor what to do.
+  }
+  throw looksHeic(file)
+    ? new ReadError(
+        "unsupported",
+        "heic",
+        "This looks like an iPhone photo in HEIC form, which this browser cannot open here. Convert it to JPG or PNG — on an iPhone, share the photo and choose Save as JPEG, or set Settings ▸ Camera ▸ Formats to Most Compatible — then pick that copy.",
+      )
+    : new ReadError(
+        "unsupported",
+        "bitmap",
+        "This browser could not open this image. Save the picture as a JPG or PNG file and pick that copy instead.",
+      );
+}
+
+async function decodeImage(file: File): Promise<Source> {
+  const picture = await decodePicture(file);
   // A small picture is still a picture the visitor handed over. It decodes, so
   // the read runs and finishes: it simply finds less on it. Only a file that
-  // cannot be decoded at all is an error, and that is caught above.
-  const scale = Math.min(1, 2000 / bitmap.width);
+  // cannot be decoded at all is an error, and decodePicture refuses that.
+  const scale = Math.min(1, 2000 / picture.width);
   const canvas = document.createElement("canvas");
-  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  canvas.width = Math.max(1, Math.round(picture.width * scale));
+  canvas.height = Math.max(1, Math.round(picture.height * scale));
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) throw new ReadError("decode", "canvas");
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
+  ctx.drawImage(picture.el, 0, 0, canvas.width, canvas.height);
+  if (picture.isBitmap) (picture.el as ImageBitmap).close();
   return {
     pages: [grayFromCanvas(canvas)],
     thumbs: [canvasToThumb(canvas)],
@@ -845,6 +959,12 @@ export function readDraft(
   for (let index = 0; index < pageLimit; index += 1) {
     const gray = source.pages[index];
     onStage({ label: "read", done: index, total: pageLimit });
+    // Soft budget, not a hard one: the read is synchronous and has no
+    // worker in this build, so a page cannot be interrupted mid-call. The
+    // clock is checked as each page ends, and a read that ran past the
+    // budget stops the score there with a way forward, instead of a page
+    // that hung freezing the tab with no word of why.
+    const pageStartedAt = Date.now();
     const result = analyzePage(
       gray,
       index + 1,
@@ -854,6 +974,13 @@ export function readDraft(
       read.voices,
       read.bars,
     );
+    if (Date.now() - pageStartedAt > PAGE_READ_TIMEOUT_MS) {
+      throw new ReadError(
+        "unknown",
+        "timeout",
+        "Reading this page took too long and was stopped. Try a sharper photo, or split a long score into smaller files, and run it again.",
+      );
+    }
     notes.push(...result.notes);
     parts = Math.max(parts, result.staves);
     pages.push({
