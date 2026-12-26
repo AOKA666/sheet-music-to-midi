@@ -480,6 +480,20 @@ main > .ss-section > .ss-container {
   max-inline-size: 58ch;
 }
 
+/* A step body split after its first sentence: the lead is the line a reader
+   scans under the bold step title, the detail after it sits quieter and a
+   step smaller, so a stack of long steps reads as scannable rows instead of
+   a wall (the same structure the points lists use). */
+.ss-step-body .ss-point-lead {
+  margin: 0;
+}
+
+.ss-step-body .ss-point-more {
+  margin: 0;
+  margin-block-start: 0.2rem;
+  font-size: var(--step--1);
+}
+
 /* ── Tables ─────────────────────────────────────────────────────────────── */
 .ss-table-figure {
   margin: 0;

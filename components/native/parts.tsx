@@ -129,9 +129,13 @@ export function StepList({ steps }: { steps: Step[] }) {
                 ))}
               </ul>
             ) : (
-              <p className="ss-step-body">
-                <RichText text={step.body} />
-              </p>
+              /* One dense paragraph is the wall a scan cannot enter: the first
+                 sentence is the line a reader takes in, the rest sits quieter
+                 under it. Every word of the body is kept (the same structure
+                 the points lists use). */
+              <div className="ss-step-body">
+                <SplitLead text={step.body} />
+              </div>
             )
           ) : null}
         </li>
