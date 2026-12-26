@@ -170,6 +170,9 @@ export function CopyTable({ table }: { table: CopyTable }) {
           {table.caption ? <caption className="ss-table-caption">{table.caption}</caption> : null}
           <thead>
             <tr>
+              {/* Rows carry their label in a leading th, so the header row
+                  needs a matching (empty) first cell for every column to line up. */}
+              {rows.some((row) => row.label) ? <th scope="col" /> : null}
               {columns.map((column) => (
                 <th key={column} scope="col">
                   {column}
@@ -185,13 +188,19 @@ export function CopyTable({ table }: { table: CopyTable }) {
               // stay lined up under their headers.
               const rowLabel = row.label ?? row.cells[0];
               const cells = row.label ? row.cells : row.cells.slice(1);
+              // The label column exists only in the older shape; there the
+              // header names it and every data label shifts one over. When a
+              // row carries its label, the label cell is the row's own heading
+              // (no column name above it) and the data labels line up from the
+              // first column on.
+              const offset = row.label ? 0 : 1;
               return (
                 <tr key={rowLabel ?? r}>
-                  <th scope="row" data-label={columns[0]}>
+                  <th scope="row" data-label={row.label ? undefined : columns[0]}>
                     {rowLabel}
                   </th>
                   {cells.map((cell, c) => (
-                    <td key={c} data-label={columns[c + 1]}>
+                    <td key={c} data-label={columns[c + offset]}>
                       <CellText text={cell} />
                     </td>
                   ))}
@@ -253,7 +262,13 @@ export function ContentSections({
             ))}
             {section.table ? <CopyTable table={section.table} /> : null}
             {section.items?.length ? (
-              <ItemGrid items={section.items} splitLead={section.id === "who-uses-it"} />
+              <ItemGrid
+                items={section.items}
+                /* Sections whose items run long ("who-uses-it", the home
+                   page's "what-you-get") lead each item with its first
+                   sentence, so a stack of long points stays scannable. */
+                splitLead={section.id === "who-uses-it" || section.id === "what-you-get"}
+              />
             ) : null}
             {/* Called, not used as a component, so the kit's own Section sees the
                 native <ol> of steps and can lay this section out as a reading

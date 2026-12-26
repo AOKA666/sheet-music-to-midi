@@ -28,11 +28,11 @@
         },
         {
           "title": "A review screen that answers \"where do I fix it?\"",
-          "body": "The score and the draft sit side by side, and flagged measures are the spots the reader was least sure about, so you check seconds, not the whole page."
+          "body": "The score and the draft sit side by side. Flagged measures are the spots the reader was least sure about, so you check seconds, not the whole page."
         },
         {
           "title": "The markings read with the notes",
-          "body": "Optical music recognition picks up the key signature, time signature and tempo marking along with the pitches, so the MIDI opens at the right speed and meter."
+          "body": "Optical music recognition picks up the key signature, time signature and tempo marking along with the pitches. The MIDI opens at the right speed and meter."
         },
         {
           "title": "Your file stays with you",
