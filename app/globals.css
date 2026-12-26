@@ -1155,6 +1155,16 @@ main > .ss-section > .ss-container {
   max-inline-size: 62ch;
 }
 
+/* The site's buttons come in exactly three looks, the same on every page:
+   primary (accent fill), secondary (paper fill, outlined) and quiet (no
+   fill). The kit's plan period toggle paints its selected label like the
+   primary look, so it takes the primary corner radius too — a filled button
+   never carries a different radius from the buttons it sits beside. */
+.ss-plan-periods,
+.ss-plan-periods > label {
+  border-radius: var(--radius-control);
+}
+
 .ss-pricing-open {
   max-inline-size: 62ch;
 }
