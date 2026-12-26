@@ -14,7 +14,7 @@
     {
       "id": "how-they-differ",
       "title": "How the four differ",
-      "body": "The table is the short version. The rows cover input types, what you can do free and what the paid tier buys.",
+      "body": "The table is the short version. The rows cover input types, what you can do free and what the paid tier buys. New to the process itself? The [how to convert sheet music to midi](/how-to-convert-sheet-music-to-midi/) walkthrough covers it step by step.",
       "table": {
         "caption": "Sheet music to MIDI converters compared",
         "columns": [
@@ -142,7 +142,7 @@
     {
       "id": "how-to-choose",
       "title": "How to choose",
-      "body": "Match the converter to the score in your drawer. Printed sheet music PDF, want the result on your own machine without an account: use the [converter on this site](/) and check the draft review. Multi-page PDF with several instruments and no privacy concern: TuttiKit's batches. Need Guitar Pro or LilyPond out the other end: Klangio. One or two scores a year and happy to pay per file: PureMIDI's credits. Not sure how the steps fit together? Read [how to convert sheet music to MIDI](/how-to-convert-sheet-music-to-midi/) first. Coming from MuseScore, the [MuseScore PDF to MIDI](/musescore-pdf-to-midi/) guide sorts the direct-export route from the convert-the-PDF route."
+      "body": "Match the converter to the score in your drawer. Printed sheet music PDF, want the result on your own machine without an account: use the [converter on this site](/) and check the draft review. Multi-page PDF with several instruments and no privacy concern: TuttiKit's batches. Need Guitar Pro or LilyPond out the other end: Klangio. One or two scores a year and happy to pay per file: PureMIDI's credits. Not sure how the steps fit together? Read [how to convert sheet music to MIDI](/how-to-convert-sheet-music-to-midi/) first. Coming from MuseScore, the [MuseScore PDF to MIDI](/musescore-pdf-to-midi/) guide sorts the direct-export route from the convert-the-PDF route. Working from a paper copy rather than a file, [scan sheet music to midi](/scan-sheet-music-to-midi/) shows how to photograph the page so it converts."
     }
   ],
   "faq": [

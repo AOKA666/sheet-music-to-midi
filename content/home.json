@@ -67,7 +67,7 @@
       "items": [
         {
           "title": "Printed scores only",
-          "body": "Handwritten manuscripts, engraving-style scans with heavy graphics, and recordings are outside what this converter reads. Scores from a music publisher or a clean printout work best."
+          "body": "Handwritten manuscripts, engraving-style scans with heavy graphics, and recordings are outside what this converter reads. Scores from a music publisher or a clean printout work best. Shooting the page by phone? The [scan sheet music to midi](/scan-sheet-music-to-midi/) guide shows how to get a clean shot."
         },
         {
           "title": "Very long scores belong to the paid plans",
@@ -87,7 +87,7 @@
       "id": "start-converting",
       "wide": true,
       "title": "Start converting",
-      "body": "Your first score is one drop away."
+      "body": "Your first score is one drop away. New to the process? The [how to convert sheet music to midi](/how-to-convert-sheet-music-to-midi/) walkthrough covers it step by step."
     }
   ],
   "faq": [

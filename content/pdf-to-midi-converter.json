@@ -19,7 +19,7 @@
     {
       "id": "how-pdf-conversion-works",
       "title": "From PDF to MIDI in three steps",
-      "body": "The whole job takes about a minute for a typical three-page score.",
+      "body": "The whole job takes about a minute for a typical three-page score. New to the process? The [how to convert sheet music to midi](/how-to-convert-sheet-music-to-midi/) walkthrough covers the same steps from any photo or scan.",
       "steps": [
         {
           "title": "Load the PDF",
@@ -46,7 +46,7 @@
         },
         {
           "title": "Clean scans at 300 dpi",
-          "body": "Straight, evenly lit scans convert with few errors. Skew and shadows are the usual cause of wrong pitches."
+          "body": "Straight, evenly lit scans convert with few errors. Skew and shadows are the usual cause of wrong pitches. Shooting the page by phone instead of scanning it? The [scan sheet music to midi](/scan-sheet-music-to-midi/) guide covers getting a clean shot."
         },
         {
           "title": "Single-staff and piano scores",
