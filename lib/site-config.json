@@ -1308,13 +1308,13 @@
     }
   ],
   "footerNote": "Sheet Music to MIDI is an independent site run by its owner and is not affiliated with any notation or scanning software. Recognised drafts are exactly that — always check them against the original score.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "owner_chose",
     "deferred": [
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-Q33QNTHVFT",
     "clarity": "zsovbf45sj",
