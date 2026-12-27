@@ -24,19 +24,19 @@
       "items": [
         {
           "title": "A .mid file you can open anywhere",
-          "body": "You download the midi file straight from the result screen. Open it in any DAW, notation software or MIDI player."
+          "body": "Download it straight from the result screen. It opens in any DAW or notation software."
         },
         {
           "title": "A review screen that answers \"where do I fix it?\"",
-          "body": "The score and the draft sit side by side. Flagged measures mark the spots to check first."
+          "body": "Score and draft sit side by side; flagged measures mark what to check."
         },
         {
           "title": "The markings read with the notes",
-          "body": "Key signature, time signature and tempo are read along with the pitches. The MIDI opens at the right speed and meter."
+          "body": "Key and time signatures and tempo come through with the pitches."
         },
         {
           "title": "Your file stays with you",
-          "body": "The conversion runs in your browser and never uploads your score. No sign-up stands between you and the result."
+          "body": "Everything runs in your browser — nothing uploads and no sign-up is required."
         }
       ]
     },
