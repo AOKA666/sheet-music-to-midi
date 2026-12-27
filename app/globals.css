@@ -490,7 +490,7 @@ main > .ss-section > .ss-container {
 
 .ss-step-body .ss-point-more {
   margin: 0;
-  margin-block-start: 0.2rem;
+  margin-block-start: var(--space-2xs);
   font-size: var(--step--1);
 }
 
@@ -656,20 +656,23 @@ main > .ss-section > .ss-container {
 .ss-section--how-it-works .ss-steps,
 .ss-section--check-demo .ss-steps,
 .ss-section--worked-example .ss-steps,
-.ss-section--how-to-convert .ss-steps {
+.ss-section--how-to-convert .ss-steps,
+.ss-section--how-pdf-conversion-works .ss-steps {
   grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
   gap: var(--space-m);
 }
 .ss-section--how-it-works .ss-step-body,
 .ss-section--check-demo .ss-step-body,
 .ss-section--worked-example .ss-step-body,
-.ss-section--how-to-convert .ss-step-body {
+.ss-section--how-to-convert .ss-step-body,
+.ss-section--how-pdf-conversion-works .ss-step-body {
   max-inline-size: 58ch;
 }
 .ss-section--how-it-works .ss-step,
 .ss-section--check-demo .ss-step,
 .ss-section--worked-example .ss-step,
-.ss-section--how-to-convert .ss-step {
+.ss-section--how-to-convert .ss-step,
+.ss-section--how-pdf-conversion-works .ss-step {
   background: none;
   border-radius: 0;
   padding: 0;
@@ -739,17 +742,20 @@ main > .ss-section > .ss-container {
   max-inline-size: 58ch;
 }
 
-/* The "who uses it" list: four audiences, each a bold name over a long
-   paragraph, stacked into a wall. Each entry reads as a row instead: the
-   audience name in a short label column, its description beside it in a
-   full measure, so every item can be taken in on its own. */
-.ss-section--who-uses-it .ss-points {
+/* The "who uses it" list on the home page and the "what you get" list:
+   four entries each opening with a bold phrase over a long paragraph,
+   stacked into a wall. Each entry reads as a row instead: its title in a
+   short label column, its text beside it in a full measure, so every item
+   can be taken in on its own. */
+.ss-section--who-uses-it .ss-points,
+.ss-section--what-you-get .ss-points {
   grid-template-columns: minmax(0, 1fr);
   max-inline-size: 78ch;
   gap: var(--space-s);
 }
 
-.ss-section--who-uses-it .ss-point {
+.ss-section--who-uses-it .ss-point,
+.ss-section--what-you-get .ss-point {
   background: none;
   border-radius: 0;
   padding: 0;
@@ -757,6 +763,7 @@ main > .ss-section > .ss-container {
 }
 
 .ss-section--who-uses-it .ss-point,
+.ss-section--what-you-get .ss-point,
 .ss-label-row {
   display: grid;
   grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr);
@@ -767,21 +774,24 @@ main > .ss-section > .ss-container {
   justify-items: start;
 }
 
-.ss-section--who-uses-it .ss-points > li::before {
+.ss-section--who-uses-it .ss-points > li::before,
+.ss-section--what-you-get .ss-points > li::before {
   content: none;
 }
 
-/* The audience name leads, the first sentence of its description is the line
-   a reader scans, and the detail after it sits quieter and smaller, so each
-   row reads at a glance instead of as a block of prose. */
-.ss-section--who-uses-it .ss-point-lead {
+/* The title leads, the first sentence of the text is the line a reader
+   scans, and the detail after it sits quieter and smaller, so each row
+   reads at a glance instead of as a block of prose. */
+.ss-section--who-uses-it .ss-point-lead,
+.ss-section--what-you-get .ss-point-lead {
   margin: 0;
   color: var(--text);
 }
 
-.ss-section--who-uses-it .ss-point-more {
+.ss-section--who-uses-it .ss-point-more,
+.ss-section--what-you-get .ss-point-more {
   margin: 0;
-  margin-block-start: 0.2rem;
+  margin-block-start: var(--space-2xs);
   font-size: var(--step--1);
 }
 /* The worked example's lead is one short line; beside its 681px-tall table it
