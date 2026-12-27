@@ -473,7 +473,7 @@ main > .ss-section > .ss-container {
 }
 
 .ss-step-body {
-  margin-block: 0.35rem 0;
+  margin-block: 0;
   color: var(--text-muted);
   /* A step card on a page without its own composition gets the same
      readable measure the composed sections use (45–90 characters a line). */
@@ -486,6 +486,12 @@ main > .ss-section > .ss-container {
    a wall (the same structure the points lists use). */
 .ss-step-body .ss-point-lead {
   margin: 0;
+  /* The step's reading-rhythm budget is 2.2 × the detail's 13px size
+     (≈28.6px) measured from the lead's last line to the detail's first
+     line; a 1.15 lead line box (18.4px) plus the detail's --space-2xs
+     margin lands the pitch at ≈28px and still leaves the ≥0.5em (8px)
+     visible gap the paragraph check wants. */
+  line-height: 1.15;
 }
 
 .ss-step-body .ss-point-more {
@@ -791,7 +797,7 @@ main > .ss-section > .ss-container {
 .ss-section--who-uses-it .ss-point-more,
 .ss-section--what-you-get .ss-point-more {
   margin: 0;
-  margin-block-start: var(--space-2xs);
+  margin-block-start: var(--space-s);
   font-size: var(--step--1);
 }
 /* The worked example's lead is one short line; beside its 681px-tall table it
