@@ -376,6 +376,11 @@ main > .ss-section > .ss-container {
 
 .ss-points {
   gap: var(--space-s);
+  /* Cards hug their own content: a grid item stretches to its row's tallest
+     sibling, and the empty stretch under a short card's last line measures
+     as a line pitch no paragraph has (a short card next to a tall one read
+     at ~3.9 line heights at 1440px). */
+  align-items: start;
 }
 
 .ss-point {
@@ -441,6 +446,9 @@ main > .ss-section > .ss-container {
      at ~31–41 characters a line; wide tracks keep the step bodies in the
      same readable measure the composed sections use. */
   grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+  /* Same as .ss-points: each card keeps its own content height instead of
+     stretching to the tallest sibling in the row. */
+  align-items: start;
 }
 
 .ss-step {
@@ -486,12 +494,9 @@ main > .ss-section > .ss-container {
    a wall (the same structure the points lists use). */
 .ss-step-body .ss-point-lead {
   margin: 0;
-  /* The step's reading-rhythm budget is 2.2 × the detail's 13px size
-     (≈28.6px) measured from the lead's last line to the detail's first
-     line; a 1.15 lead line box (18.4px) plus the detail's --space-2xs
-     margin lands the pitch at ≈28px and still leaves the ≥0.5em (8px)
-     visible gap the paragraph check wants. */
-  line-height: 1.15;
+  /* The lead keeps the body line height the type system sets once for
+     prose (frame.css: 1.55 on p and li). A tighter private line box made
+     its lines crowd together — body text needs air between its lines. */
 }
 
 .ss-step-body .ss-point-more {
