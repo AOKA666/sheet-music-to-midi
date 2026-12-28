@@ -237,7 +237,8 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
         err instanceof ReadError && err.detail
           ? err.detail
           : code === "image-decode" ? "The browser could not open this image. Export a fresh PNG or JPG and choose that copy."
-        : home && code === "decode" ? "The browser could not read this file. Check that it opens locally, then save a new copy."
+        : code === "decode"
+          ? home ? t.errGeneric : t.errDecode
         : code === "too-small"
           ? t.errTooSmall
           : code === "too-large"
@@ -248,9 +249,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
                   ? t.errPassword
                   : code === "damaged"
                     ? t.errDamaged
-                    : code === "decode"
-                      ? t.errDecode
-                      : code === "empty"
+                    : code === "empty"
                         ? t.errEmpty
                         : code === "no-staves"
                           ? t.errNoStaves
@@ -847,7 +846,8 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
                 stage.label === "read" ? "Conversion failed while reading notes" :
                 stage.label === "render" ? "Conversion failed while rendering the page" :
                 "Conversion failed while opening the file"}</strong>}
-              <p>{home && errorCode === "unknown" ? "The cause is unknown. Try again or choose another copy." : error}</p>
+              <p>{error}</p>
+              {error === t.errGeneric ? <p className="ss-error-hint">{t.retryHint}</p> : null}
               <div className="ss-error-actions">
                 {home ? attempt && (
                   <button type="button" className="ss-primary ss-start" onClick={onStart}>

@@ -2348,6 +2348,11 @@ select.ss-field-control {
   color: var(--accent-deep);
 }
 
+.ss-error-hint {
+  margin: 0;
+  color: var(--accent-deep);
+}
+
 .ss-limit {
   display: flex;
   flex-direction: column;
