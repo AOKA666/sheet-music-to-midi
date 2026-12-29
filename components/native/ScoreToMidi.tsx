@@ -60,6 +60,11 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
   const [loadedSource, setLoadedSource] = useState<Source | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [errorCode, setErrorCode] = useState<string | null>(null);
+  /** The reader's own line for why this run failed, when the failure came
+   *  back as a plain error the page can only describe generically (a pdf.js
+   *  message, say). A first failure must name its reason, not just show the
+   *  generic sentence, so the visitor knows what to change next. */
+  const [errorDetail, setErrorDetail] = useState<string | null>(null);
   const [stage, setStage] = useState<Stage>({ label: "open", done: 0, total: 1 });
   const [elapsed, setElapsed] = useState(0);
   /** The visitor asked for another read while this one was still running. */
@@ -239,7 +244,9 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       if (token !== undefined && token !== runTokenRef.current) return;
       const code = err instanceof ReadError
         ? home && err.code === "unsupported" && err.message === "bitmap" ? "image-decode" : err.code
-        : home ? "unknown" : "decode";
+        // A failure the reader did not classify is still a decode failure:
+        // naming it keeps a first-run failure classifiable, not "unknown".
+        : "decode";
       // The reader can carry a more specific sentence for this exact failure
       // (an iPhone HEIC photo it could not open, a page that read too long);
       // when it has one, that sentence is what the visitor reads.
@@ -264,14 +271,28 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
                         : code === "no-staves"
                           ? t.errNoStaves
                           : t.errGeneric;
+      // When the failure arrived as a plain error rather than the reader's
+      // own ReadError, its message is the specific reason the visitor reads
+      // beside the page's sentence: a first failure then names its cause
+      // instead of leaving only the generic text.
+      const reasonText =
+        !(err instanceof ReadError) && err instanceof Error && err.message.trim()
+          ? err.message.trim().slice(0, 300)
+          : null;
       setError(text);
+      setErrorDetail(reasonText);
       // The reason code travels with the state so the measurement kit can
       // report why a run failed instead of an unnamed error. The reader's
       // own reason ("heic", "bitmap", "timeout", "no_staves") is what makes
-      // task_error classifiable, so it leads when it is a usable token;
-      // anything else (a pdf.js message, say) falls back to the page-level
-      // code, which is always a safe token.
-      const rawReason = (err instanceof ReadError && err.message ? err.message : code)
+      // task_error classifiable, so it leads when it is a usable token; a
+      // plain error's message leads when it reduces to such a token, and
+      // anything longer falls back to the page-level code, which is always
+      // a safe token.
+      const rawReason = (err instanceof ReadError && err.message
+        ? err.message
+        : err instanceof Error && err.message
+          ? err.message
+          : code)
         .replace(/-/g, "_")
         .toLowerCase();
       const reason = /^[a-z][a-z0-9_]{1,39}$/.test(rawReason)
@@ -319,6 +340,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       if (next.notes.length === 0) {
         setError(t.errEmpty);
         setErrorCode("empty");
+        setErrorDetail(null);
         setPhase("error");
         stopAll();
         return;
@@ -360,6 +382,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       setPhase("working");
       setError(null);
       setErrorCode(null);
+      setErrorDetail(null);
       setBusy(false);
       // A finished draft stays on the page while a new file is read. If this
       // read fails, the visitor can still download what they already had.
@@ -395,6 +418,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
     setPlaying(false);
     setPhase("working");
     setError(null);
+    setErrorDetail(null);
     setDraft(null);
     setNotes([]);
     setPosition(0);
@@ -443,6 +467,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
     setPageCut(null);
     setError(null);
     setErrorCode(null);
+    setErrorDetail(null);
     setPhase("idle");
     setLoadedSource(null);
     setPosition(0);
@@ -573,6 +598,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
     setOpenName(null);
     setError(null);
     setErrorCode(null);
+    setErrorDetail(null);
     setPhase("idle");
     setBusy(false);
     if (fileInput.current) {
@@ -867,6 +893,11 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
                 stage.label === "render" ? "Conversion failed while rendering the page" :
                 "Conversion failed while opening the file"}</strong>}
               <p>{error}</p>
+              {errorDetail ? (
+                <p className="ss-error-reason">
+                  Reason: {errorDetail}
+                </p>
+              ) : null}
               {error === t.errGeneric ? <p className="ss-error-hint">{t.retryHint}</p> : null}
               {noStaffLines ? <p className="ss-error-hint">{t.noStavesGuide}</p> : null}
               <div className="ss-error-actions">
