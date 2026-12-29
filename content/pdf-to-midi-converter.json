@@ -1,6 +1,6 @@
 {
   "title": "PDF to MIDI Converter — Turn Score PDFs into MIDI",
-  "description": "Turn a score PDF into a downloadable MIDI file. The free conversion runs on your own device; a side-by-side review flags the measures to check first.",
+  "description": "Convert PDF to MIDI in your browser: a score PDF becomes a downloadable MIDI file without uploading. A side-by-side review flags the measures to check first.",
   "h1": "PDF to MIDI Converter",
   "heroText": "Load a PDF of printed staff notation and get a MIDI file you can open in any editor or player. The draft conversion is processed in your browser, so the file never leaves your device and no account is needed. A side-by-side draft review lists the measures most likely to need fixing, starting with the ones where the key signature was misread.",
   "ctas": [
@@ -68,9 +68,41 @@
         { "label": "Cost", "cells": ["Free, no account", "Paid plan (coming soon)"] }
       ]
     }
-  }
+  },
+    {
+      "id": "convert-pdf-to-midi",
+      "title": "Convert PDF to MIDI in your browser",
+      "body": "\"PDF to MIDI\" names the whole route this page runs: the converter reads the staff notation printed in the PDF, drafts the notes, tempo and tracks it finds, and hands you a .mid file to download. Because the recognition runs on your own device, converting a PDF to MIDI here is free and needs no account — and the score never leaves your browser."
+    },
+    {
+      "id": "pdf-to-midi-next-steps",
+      "title": "After a PDF to MIDI conversion: what opens the file",
+      "body": "The MIDI file a PDF to MIDI conversion produces opens anywhere MIDI does.",
+      "items": [
+        {
+          "title": "Notation editors",
+          "body": "MuseScore, Sibelius, Finale and Dorico open the file as editable notation. Coming from MuseScore? The [MuseScore PDF to MIDI](/musescore-pdf-to-midi/) guide covers the direct export from the source file too."
+        },
+        {
+          "title": "DAWs and players",
+          "body": "Ableton Live, Logic Pro, GarageBand and most media players load a .mid file straight in — pick an instrument sound and the converted score plays."
+        },
+        {
+          "title": "The full walkthrough",
+          "body": "New to MIDI files? The [how to convert sheet music to midi](/how-to-convert-sheet-music-to-midi/) guide covers what to do after the download, from any photo or scan."
+        }
+      ]
+    }
   ],
   "faq": [
+    {
+      "question": "Can I convert a PDF of sheet music to MIDI?",
+      "answer": "Yes — that is exactly what this page does. Load a PDF of printed staff notation and the converter drafts the notes, tempo and tracks as a downloadable MIDI file. Exported PDFs convert almost perfectly; clean 300 dpi scans convert with a few measures to check in the review."
+    },
+    {
+      "question": "How do I convert PDF sheet music to MIDI?",
+      "answer": "Three steps: load the PDF, check the flagged measures in the side-by-side review, and download the .mid file. The conversion runs on your own device, so there is nothing to sign up for and the score never leaves your browser."
+    },
     {
       "question": "Is the PDF to MIDI conversion free?",
       "answer": "Yes. The draft conversion runs on your own device, so there is no sign-in, no payment and no page count for it. Cloud reads, which handle harder scores with a stronger model, are sold on the paid plans only."

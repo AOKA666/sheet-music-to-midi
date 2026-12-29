@@ -49,7 +49,7 @@
       "path": "/pdf-to-midi-converter/",
       "contentKey": "pdf-to-midi-converter",
       "title": "PDF to MIDI Converter — Turn Score PDFs into MIDI",
-      "description": "Turn a score PDF into a downloadable MIDI file. The free conversion runs on your own device; a side-by-side review flags the measures to check first.",
+      "description": "Convert PDF to MIDI in your browser: a score PDF becomes a downloadable MIDI file without uploading. A side-by-side review flags the measures to check first.",
       "index": true,
       "canonical": "/pdf-to-midi-converter/",
       "navLabel": "PDF to MIDI",
@@ -543,6 +543,14 @@
           {
             "type": "prose",
             "source": "cloud-or-device"
+          },
+          {
+            "type": "prose",
+            "source": "convert-pdf-to-midi"
+          },
+          {
+            "type": "prose",
+            "source": "pdf-to-midi-next-steps"
           },
           {
             "type": "actions",
