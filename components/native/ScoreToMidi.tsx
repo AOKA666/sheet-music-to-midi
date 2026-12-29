@@ -35,6 +35,16 @@ function beatOf(note: ScoreNote, beatsPerBar: number): number {
   return note.bar * beatsPerBar + note.start;
 }
 
+/** Whether an error reason means the reader found no staff lines on this
+ *  file. The reader's own code is "no-staves"; upstream fields and older
+ *  passes spell the same failure "no-staff-lines" or "no-staffs", so every
+ *  spelling of that one reason counts: the file itself is the cause, and
+ *  reading the same file again fails the same way. */
+function isNoStaffLinesCode(code: string | null): boolean {
+  const normalized = (code ?? "").trim().toLowerCase().replace(/-/g, "_");
+  return normalized === "no_staves" || normalized === "no_staffs" || normalized === "no_staff_lines";
+}
+
 export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean }) {
   const alertRef = useRef<HTMLDivElement>(null);
   const [attempt, setAttempt] = useState<File | "demo" | null>(null);
@@ -498,6 +508,10 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
     [home, phase, loadedSource, readSource, fail],
   );
 
+  // No staff lines came off this file: reading the same file again fails the
+  // same way, so the way forward is a different file, not a retry.
+  const noStaffLines = phase === "error" && isNoStaffLinesCode(errorCode);
+
   const onStart = useCallback(() => {
     // One read at a time: a second press while the reader works changes
     // nothing, so the visitor is told why instead of watching a dead click.
@@ -506,6 +520,12 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       return;
     }
     if (home && phase === "error") {
+      // A file the reader found no staves on fails identically when run
+      // again: the main control asks for another file instead.
+      if (noStaffLines) {
+        fileInput.current?.click();
+        return;
+      }
       if (attempt === "demo") void runDemo();
       else if (attempt) void runFile(attempt);
       else fileInput.current?.click();
@@ -523,7 +543,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       return;
     }
     fileInput.current?.click();
-  }, [home, attempt, runDemo, draft, file, loadedSource, phase, readSource, runFile, fail]);
+  }, [home, attempt, noStaffLines, runDemo, draft, file, loadedSource, phase, readSource, runFile, fail]);
   const onExport = useCallback(() => {
     if (!draft) return;
     const blob = midiBlob({ ...draft, tempo }, notes);
@@ -782,7 +802,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
             {working
               ? formatMessage(t.startWorking, { page: Math.min(stage.done + 1, stage.total) })
               : home && phase === "error"
-                ? !attempt ? t.chooseAnother : attempt === "demo" ? "Retry demo" : "Retry this file"
+                ? noStaffLines || !attempt ? t.chooseAnother : attempt === "demo" ? "Retry demo" : "Retry this file"
               : draft
                 ? t.startDone
                 : file || loadedSource
@@ -879,17 +899,27 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
                 </p>
               ) : null}
               {error === t.errGeneric ? <p className="ss-error-hint">{t.retryHint}</p> : null}
+              {noStaffLines ? <p className="ss-error-hint">{t.noStavesGuide}</p> : null}
               <div className="ss-error-actions">
-                {home ? attempt && (
-                  <button type="button" className="ss-primary ss-start" onClick={onStart}>
-                    {attempt === "demo" ? "Retry demo" : "Retry this file"}
-                  </button>
-                ) : !["too-large", "unsupported", "password", "damaged"].includes(errorCode ?? "") && (
+                {home ? (
+                  // No staves on this file: running it again fails the same
+                  // way, so the retry is left out and choosing another file
+                  // becomes the primary action.
+                  attempt && !noStaffLines && (
+                    <button type="button" className="ss-primary ss-start" onClick={onStart}>
+                      {attempt === "demo" ? "Retry demo" : "Retry this file"}
+                    </button>
+                  )
+                ) : !noStaffLines && !["too-large", "unsupported", "password", "damaged"].includes(errorCode ?? "") && (
                   <button type="button" className="ss-demo" onClick={() => (file ? void runFile(file) : void runDemo())}>
                     {t.retry}
                   </button>
                 )}
-                <button type="button" className="ss-demo" onClick={chooseAnother}>
+                <button
+                  type="button"
+                  className={home && noStaffLines ? "ss-primary ss-start" : "ss-demo"}
+                  onClick={chooseAnother}
+                >
                   {t.chooseAnother}
                 </button>
               </div>
