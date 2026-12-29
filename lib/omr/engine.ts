@@ -69,6 +69,10 @@ export type ReadErrorCode =
   | "password"
   /** The PDF is damaged, or its embedded resources are missing. */
   | "damaged"
+  /** The reader's own first-run parts (its pdf.js module or worker script)
+   *  failed to load, twice: the file was never opened, so the fault is not
+   *  the file's, and picking the same file again normally reads it. */
+  | "cold-start"
   /** A page read ran past its time budget, or nothing else named the failure. */
   | "unknown";
 
@@ -702,6 +706,53 @@ function pdfReadError(error: unknown): ReadError {
   return new ReadError("decode", message || "decode");
 }
 
+/** Which first-run failures are the reader's own and not the file's. The
+ *  first conversion in a fresh browser must fetch the pdf.js module and its
+ *  worker script over the network before any page is decoded; a dropped
+ *  request there fails the read before the file is even opened — the failure
+ *  the live site saw as a first conversion error that a hand retry then read
+ *  fine. A locked, damaged, unsupported or oversized file fails the same way
+ *  every time, so it is never retried and never passed off as a cold start. */
+function isTransientSetupFailure(error: unknown): boolean {
+  if (error instanceof ReadError) return false;
+  const name = error && typeof error === "object" && "name" in error ? String((error as { name: unknown }).name) : "";
+  // pdf.js names the file's own faults distinctly; none of them is transient.
+  if (/^(?:Password|InvalidPDF|MissingPDF|UnexpectedResponse)Exception$/.test(name)) return false;
+  const message = error instanceof Error ? `${error.name}: ${error.message}` : String(error ?? "");
+  // The words a browser uses when a module or worker script did not arrive.
+  return /dynamically imported module|importing a module script|failed to fetch|networkerror|load failed|setting up fake worker failed/i.test(message);
+}
+
+/** How long the one internal retry pauses first: long enough for the failed
+ *  request to be well and truly over, short enough that the visitor sees the
+ *  reader trying again rather than a stalled bar. */
+const FIRST_RUN_RETRY_DELAY_MS = 350;
+
+/** Run one first-run setup step and, when it fails for a transient reason,
+ *  run it once more before giving up, so the very first conversion does not
+ *  make the visitor do the retry by hand. A second transient failure
+ *  surfaces as a "cold-start" ReadError that names the reason and the way
+ *  forward; a failure that names the file is thrown as it arrived, never
+ *  retried and never relabelled as transient. */
+async function withFirstRunRetry<T>(run: () => Promise<T>): Promise<T> {
+  try {
+    return await run();
+  } catch (error) {
+    if (!isTransientSetupFailure(error)) throw error;
+  }
+  await new Promise((resolve) => setTimeout(resolve, FIRST_RUN_RETRY_DELAY_MS));
+  try {
+    return await run();
+  } catch (error) {
+    if (!isTransientSetupFailure(error)) throw error;
+    throw new ReadError(
+      "cold-start",
+      error instanceof Error ? error.message : String(error ?? ""),
+      "The reader's own components could not load just now — usually a momentary network hiccup, not a problem with your file. Check your connection, then pick the same file again; a second try normally reads it.",
+    );
+  }
+}
+
 /** Read a picked file into memory, telling the page how far it has got.
  *
  *  The read of a big file over a slow line is the longest silent wait in the
@@ -746,18 +797,27 @@ async function readFileBytes(file: File, onStage: (s: Stage) => void): Promise<A
 }
 
 async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: number): Promise<Source> {
-  const pdfjs = await import("pdfjs-dist");
+  // The module import and the document open are the reader's first-run
+  // steps, and the only places a cold start can fail: each gets one internal
+  // retry on a transient failure before any error reaches the visitor.
+  const pdfjs = await withFirstRunRetry(() => import("pdfjs-dist"));
   pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
-  const data = new Uint8Array(await readFileBytes(file, onStage));
   let doc: Awaited<ReturnType<typeof pdfjs.getDocument>["promise"]>;
   try {
-    doc = await pdfjs.getDocument({
-      data,
-      cMapUrl: "/pdfjs/cmaps/",
-      cMapPacked: true,
-      standardFontDataUrl: "/pdfjs/standard_fonts/",
-    }).promise;
+    doc = await withFirstRunRetry(async () => {
+      // pdf.js takes the buffer it is handed — it transfers the bytes to its
+      // worker — so a second attempt reads the file's bytes again instead of
+      // reusing a buffer the failed attempt may already have detached.
+      const data = new Uint8Array(await readFileBytes(file, onStage));
+      return pdfjs.getDocument({
+        data,
+        cMapUrl: "/pdfjs/cmaps/",
+        cMapPacked: true,
+        standardFontDataUrl: "/pdfjs/standard_fonts/",
+      }).promise;
+    });
   } catch (error) {
+    if (error instanceof ReadError) throw error;
     // A locked or broken PDF is a common download, and it fails the same way
     // every time. Naming the reason lets the page offer a way forward.
     throw pdfReadError(error);
