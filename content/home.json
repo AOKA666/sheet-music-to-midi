@@ -70,8 +70,8 @@
           "body": "Handwritten manuscripts, engraving-style scans with heavy graphics, and recordings are outside what this converter reads. Scores from a music publisher or a clean printout work best. Shooting the page by phone? The [scan sheet music to midi](/scan-sheet-music-to-midi/) guide shows how to get a clean shot."
         },
         {
-          "title": "Very long scores belong to the paid plans",
-          "body": "A dense book of pages can outgrow what one browser session handles. Longer scores and batch conversion are sold on the [paid plans](/pricing/), which run the reading on a server for a more accurate result; the free conversion has no page count to watch."
+          "title": "How many pages you can convert for free",
+          "body": "The free plan includes 10 pages per month, with up to 5 pages per score. For longer scores or batch conversion, see the [paid plans](/pricing/)."
         },
         {
           "title": "It is a draft, not a finished engraving",
@@ -105,7 +105,7 @@
     },
     {
       "question": "Can I convert many pages or many scores at once?",
-      "answer": "For one long PDF now and then, the free conversion is the place to start and your device decides how far it gets. If you convert multi-page scores or whole folders regularly, batch handling on a server is what the paid plans sell."
+      "answer": "You can convert one score at a time for free, up to 5 pages per score and 10 pages per month. Paid plans support longer scores and batch conversion."
     }
   ],
   "schema": {

@@ -29,7 +29,7 @@
             "cells": [
               "Sheet Music to MIDI (this site)",
               "Photo, scan or sheet music PDF of printed notation",
-              "The whole conversion runs on your own device, no sign-up, no page count",
+              "The whole conversion runs on your own device, no sign-up required. Free for 10 pages per month, up to 5 pages per score",
               "Pro at $9 a month for 100 cloud pages; a $5 pack of 20 cloud pages that never expire",
               "A free draft in seconds, then a stronger cloud reading for tricky scores"
             ],
@@ -152,7 +152,7 @@
     },
     {
       "question": "Which converter is genuinely free without an account?",
-      "answer": "On this site, the full conversion runs in your browser with no sign-up and no page count, and the MIDI file never leaves your device. TuttiKit's base converter is free without an account but processes files on its server. Klangio and PureMIDI both gate their full results behind sign-in or credits; Klangio's free tier is a 12-bar demo that exports only PDF."
+      "answer": "On this site, the full conversion runs in your browser without sign-up, and the MIDI file stays on your device. The free plan includes 10 pages per month, with up to 5 pages per score. TuttiKit's base converter is free without an account but processes files on its server. Klangio and PureMIDI both gate their full results behind sign-in or credits; Klangio's free tier is a 12-bar demo that exports only PDF."
     },
     {
       "question": "What is the cheapest route for a multi-page PDF?",
@@ -197,7 +197,7 @@
             "name": "Which converter is genuinely free without an account?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "On this site, the full conversion runs in your browser with no sign-up and no page count, and the MIDI file never leaves your device. TuttiKit's base converter is free without an account but processes files on its server. Klangio and PureMIDI both gate their full results behind sign-in or credits; Klangio's free tier is a 12-bar demo that exports only PDF."
+              "text": "On this site, the full conversion runs in your browser without sign-up, and the MIDI file stays on your device. The free plan includes 10 pages per month, with up to 5 pages per score. TuttiKit's base converter is free without an account but processes files on its server. Klangio and PureMIDI both gate their full results behind sign-in or credits; Klangio's free tier is a 12-bar demo that exports only PDF."
             }
           },
           {

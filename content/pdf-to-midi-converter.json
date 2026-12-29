@@ -105,7 +105,7 @@
     },
     {
       "question": "Is the PDF to MIDI conversion free?",
-      "answer": "Yes. The draft conversion runs on your own device, so there is no sign-in, no payment and no page count for it. Cloud reads, which handle harder scores with a stronger model, are sold on the paid plans only."
+      "answer": "Yes. The draft conversion runs on your own device, so there is no sign-in or payment required. The free plan includes 10 pages per month, with up to 5 pages per score. Cloud reads, which handle harder scores with a stronger model, are sold on the paid plans only."
     },
     {
       "question": "Does a scanned PDF work as well as an exported one?",

@@ -65,7 +65,7 @@ const primary = {
   summaryNoBars: "0 bars, {tempo} BPM, {pages} pages read",
   summaryNoBarsCut: "0 bars, {tempo} BPM, read {read} of {total} pages",
   limitPages:
-    "This {total}-page file was read up to page {read}. There is no page limit to unlock — the reader stops only at the last page it can render.",
+    "This {total}-page file was read up to page {read}.",
   noStaves: "No printed staff notation turned up on these {pages} pages. It reads as text and figures rather than a score — try a page of music instead.",
   play: "Play",
   pause: "Pause",
