@@ -278,7 +278,7 @@ export function track(name: string, props: Readonly<Record<string, unknown>> = {
   // Older helpers pass untyped records. Filter before recording or forwarding.
   const body: Props = {};
   for (const [field, value] of Object.entries(props ?? {})) {
-    if (field === "__proto__" || field === "site_version_id") continue;
+    if (field === "__proto__" || field === "site_version_id" || field === "site_commit_sha") continue;
     if (typeof value === "string" || typeof value === "boolean" ||
         (typeof value === "number" && Number.isFinite(value))) body[field] = value;
   }
@@ -330,20 +330,21 @@ export function track(name: string, props: Readonly<Record<string, unknown>> = {
   // Only the site's own endpoint receives this marker. It is never a visit id.
   // A cached HTML document and its scripts can come from different releases.
   // Keep the event unassigned if two sources disagree, even on duplicate tags.
-  const versions = new Set<unknown>();
+  // Only the deployed build's own marker is trusted: a browser, a cached page
+  // or a caller can claim anything, so meta tags and event fields are never a
+  // source. Without a trusted marker the event is sent unassigned — never
+  // inferred from time, a branch or the request.
+  let version: unknown;
   try {
     const build = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID;
-    if (build) versions.add(build);
+    if (typeof build === "string" && build.trim()) version = build.trim();
   } catch { /* static bundles without process */ }
-  const selector = 'meta[name="shipsite-version"]';
-  const markers = w.document?.querySelectorAll?.(selector) ?? [w.document?.querySelector?.(selector)];
-  for (const marker of markers) if (marker?.content) versions.add(marker.content);
-  const version = versions.size === 1 ? versions.values().next().value : undefined;
   // Some deployed Workers take the first 12 properties before validating them.
   // Put attribution and exclusion fields ahead of optional tool details, only
   // after stripping disallowed identifiers and caller-provided versions.
   const tagged: Props = {};
   if (typeof version === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(version)) tagged.site_version_id = version;
+  else if (typeof version === "string" && /^[0-9a-f]{40}$/.test(version)) tagged.site_commit_sha = version;
   for (const field of ["probe", "entrance", "attempt_id", "ref", "retry", "sample", "demo", "source", "offer_id", "variant", "moment", "plan_id"]) {
     const value = firstParty[field];
     if (value !== undefined) tagged[field] = value;
