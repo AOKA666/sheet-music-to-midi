@@ -43,6 +43,34 @@ function appendScript(src: string, attributes?: Record<string, string>): HTMLScr
   return script;
 }
 
+/** Reports one Clarity custom event per conversion failure. The tool frame
+ *  carries its state as data-state with the reader's own reason in
+ *  data-error, so a failure is reported however it arrived — including an
+ *  error restored from an earlier attempt with no recorded click. Only the
+ *  reason code travels: never the file, its name or anything it contains.
+ *  A vendor's rejection is caught: measurement never blocks the tool. */
+function watchConversionFailures(clarity: (...args: unknown[]) => void): void {
+  let reported = 0;
+  const observer = new MutationObserver((changes) => {
+    for (const change of changes) {
+      const tool = change.target;
+      if (!(tool instanceof Element) || !tool.hasAttribute("data-tool")) continue;
+      if (change.oldValue === "error" || tool.getAttribute("data-state") !== "error") continue;
+      try {
+        const raw = (tool.getAttribute("data-error") || tool.getAttribute("data-task-reason") || "unknown").trim();
+        const reason = /^[a-z0-9_]{1,40}$/i.test(raw) ? raw.toLowerCase() : "unknown";
+        clarity("event", "conversion_failed");
+        clarity("set", "error_type", reason);
+      } catch { /* a vendor's failure is never the page's */ }
+      reported += 1;
+      if (reported >= 20) observer.disconnect();
+    }
+  });
+  try {
+    observer.observe(document.documentElement, { subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ["data-state"] });
+  } catch { /* the page keeps working */ }
+}
+
 export function AnalyticsTags() {
   useEffect(() => {
     // Measurement runs on the live site only: a preview build loads nothing.
@@ -81,6 +109,9 @@ export function AnalyticsTags() {
         (w.clarity!.q = w.clarity!.q || []).push(arguments);
       };
       appendScript(`https://www.clarity.ms/tag/${clarityId}`);
+      // With the owner's Clarity tag on the page, conversion failures are
+      // reported as Clarity custom events (see watchConversionFailures).
+      watchConversionFailures(w.clarity);
     }
 
     // Google Tag Manager: the dataLayer event, then the container loader.
