@@ -255,7 +255,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
           ? err.detail
           : code === "image-decode" ? "The browser could not open this image. Export a fresh PNG or JPG and choose that copy."
         : code === "decode"
-          ? home ? t.errGeneric : t.errDecode
+          ? home ? t.errUnreadable : t.errDecode
         : code === "too-small"
           ? t.errTooSmall
           : code === "too-large"
@@ -364,11 +364,24 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       // This read becomes the current one. Any read still running is now
       // stale: it may finish, but it must not write to the page.
       const token = ++runTokenRef.current;
+      // A new pick is a new attempt: the previous run's stage, file name,
+      // error and busy note must not survive into it. Resetting them before
+      // the refusal checks keeps a refused file's message from borrowing the
+      // last attempt's wording — a file refused before opening was never
+      // rendered, so its failure must never read as a rendering failure.
+      setAttempt(null);
+      setError(null);
+      setErrorCode(null);
+      setErrorDetail(null);
+      setBusy(false);
+      setStage({ label: "open", done: 0, total: 1 });
+      setFileName(picked.name);
+      setOpenName(picked.name);
+      setFileBytes(picked.size);
       // The same two checks the reader makes, made here before anything
       // starts: a file this reader cannot open, or one too heavy to hold in
       // the browser, is refused straight away. No conversion runs, no task
       // starts, and the visitor is told why in a sentence they can act on.
-      setAttempt(null);
       if (!isSupportedFile(picked)) {
         fail(new ReadError("unsupported", "type"), token);
         return;
@@ -380,18 +393,10 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       stopAll();
       setPlaying(false);
       setPhase("working");
-      setError(null);
-      setErrorCode(null);
-      setErrorDetail(null);
-      setBusy(false);
       // A finished draft stays on the page while a new file is read. If this
       // read fails, the visitor can still download what they already had.
       setPosition(0);
-      setFileName(picked.name);
-      setOpenName(picked.name);
-      setFileBytes(picked.size);
       setAttempt(picked);
-      setStage({ label: "open", done: 0, total: 1 });
       try {
         const source = await decodeSource(
           picked,
@@ -418,6 +423,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
     setPlaying(false);
     setPhase("working");
     setError(null);
+    setErrorCode(null);
     setErrorDetail(null);
     setDraft(null);
     setNotes([]);
@@ -620,6 +626,12 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
     }, 1000);
     return () => window.clearInterval(timer);
   }, [working]);
+  // The "one read at a time" note belongs to the running read alone: when
+  // the run ends (a draft, a failure or a clear), the note goes with it, so
+  // it cannot linger under a finished result or an error.
+  useEffect(() => {
+    if (phase !== "working") setBusy(false);
+  }, [phase]);
   // While the file is being read the bar follows the bytes that have
   // arrived, so a big download shows movement instead of an idle bar.
   useEffect(() => {
