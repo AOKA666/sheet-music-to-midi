@@ -211,12 +211,249 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// ---------------------------------------------------------------------------
+// POST /api/_site/events — the measurement kit's collector, answered in the
+// Worker runtime itself (task_31097b48587a463080a1). Pages send the kit's
+// single {name, path, props, sid}; rows land in the contract's shipsite_events
+// D1 table (migrations/0003_shipsite_events.sql), the record Shipsite and QA
+// read. These rules live here because a browser cannot be trusted to apply
+// them:
+//   - Same origin only: a request that declares an Origin or fetch metadata
+//     must name the serving host exactly — no wildcard hosts — else 403. A
+//     direct replay (curl, a script) declares neither and still answers, so
+//     the route verifies in isolation against the hosted preview origin.
+//     Nothing here ever sends an event or a probe anywhere.
+//   - x-shipsite-probe: 1 and x-shipsite-qa-visit mark the row props.probe = 1
+//     (production included); the kit's own automation flag is preserved and a
+//     page can never clear it. The qa-visit id also keys a rate limit.
+//   - Never stored from a page: raw URLs or query strings (the stored path is
+//     cut to a bare site path), visitor identifiers (sid-shaped props,
+//     attempt ids, checkout references, emails, tokens, fingerprints) and
+//     unvalidated utm parameters (only short utm_source/utm_medium/
+//     utm_campaign plus the bl_ placement code in utm_content survive).
+//   - The first-party build marker comes from the deployed build only: the
+//     kit's validated site_version_id when the page carried one, else
+//     env.SHIPSITE_EVENT_VERSION, else CF_VERSION_METADATA.id, else the
+//     trusted immutable 40-hex lowercase deployment commit as
+//     props.site_commit_sha — omitted when the deployment binds none. Nothing
+//     is inferred from the time, a branch or the request, and a browser-supplied
+//     site_commit_sha or invalid site_version_id is never stored.
+//   - Do Not Track and Global Privacy Control are honored: persistence is
+//     skipped (204, x-stored: 0) unless the visit consented (a valid
+//     session-mode sid) or the row is a marked probe QA has to read.
+//   - The server-only names — purchase, refund, paid_task, checkout_started,
+//     checkout_completed, checkout_error, checkout_expired, payment_failed —
+//     answer 400 and store nothing. Only the Worker's own code (backend/
+//     pay.mjs) writes them, straight into shipsite_events with evs_ + 16
+//     lowercase hex ids; stored history is never retagged.
+// ---------------------------------------------------------------------------
+const SERVER_ONLY_EVENTS = new Set([
+  "purchase", "refund", "paid_task", "checkout_started", "checkout_completed",
+  "checkout_error", "checkout_expired", "payment_failed",
+]);
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const SITE_VERSION_ID = /^ver_[A-Za-z0-9_.-]{1,124}$/;
+const COMMIT_SHA = /^[0-9a-f]{40}$/;
+const UTM_SOURCES = new Set(["utm_source", "utm_medium", "utm_campaign"]);
+const UTM_VALUE = /^[a-z0-9][a-z0-9_.-]{0,39}$/;
+const UTM_PLACEMENT = /^bl_[0-9a-f]{8}-[0-9a-f]{3}$/;
+const PROP_KEY = /^[a-z0-9_][a-z0-9_.:-]{0,39}$/i;
+const PROP_TEXT = /^[A-Za-z0-9][A-Za-z0-9 .,:+_-]{0,119}$/;
+const PROP_LANDING = /^\/[A-Za-z0-9\-._~\/]{0,119}$/;
+const PROP_IDENTIFIER = /^(?:sid|shipsite_sid|session_?id|attempt_?id|ref|sfr|shipsite_ref|email|e-?mail|user_?id|account_?id|visitor_?id|client_?id|customer_?id|order_?id|checkout_?id|payment_?intent|token|cookie|ip_?address|fingerprint)$/i;
+const MAX_EVENT_BODY_BYTES = 16_384;
+const MAX_EVENT_PROPS = 4_000;
+const MAX_EVENT_PROP_FIELDS = 24;
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX_PER_WINDOW = 240;
+const eventRateBuckets = new Map();
+
+const randomHexId = (bytes) =>
+  [...crypto.getRandomValues(new Uint8Array(bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+function eventsAnswer(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
+// The deployment's own marker, from trusted bindings and vars only. A page
+// claim never reaches here and nothing is inferred.
+function deploymentMarker(env) {
+  const version = typeof env.SHIPSITE_EVENT_VERSION === "string" ? env.SHIPSITE_EVENT_VERSION.trim() : "";
+  if (SITE_VERSION_ID.test(version)) return { site_version_id: version };
+  const deployed = env.CF_VERSION_METADATA?.id;
+  if (typeof deployed === "string" && /^[A-Za-z0-9][A-Za-z0-9-]{5,127}$/.test(deployed)) return { site_version_id: deployed };
+  const commit = typeof env.SHIPSITE_COMMIT_SHA === "string" ? env.SHIPSITE_COMMIT_SHA.trim().toLowerCase() : "";
+  if (COMMIT_SHA.test(commit)) return { site_commit_sha: commit };
+  return {};
+}
+
+// A prop value survives only as a short scalar that names or measures — never
+// a URL, a query string, an encoded fragment or an identifier's value.
+function cleanEventValue(key, value) {
+  if (PROP_IDENTIFIER.test(key)) return null;
+  if (key === "landing") return typeof value === "string" && PROP_LANDING.test(value.trim()) ? value.trim() : null;
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  if (typeof value === "boolean") return value;
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  if (!text) return null;
+  if (/[?&=@%]/.test(text) || /:\/\//.test(text) || /^[a-z][a-z0-9+.-]*:/i.test(text) ||
+      text.startsWith("/") || text.includes("\\") || /\s{2,}/.test(text)) return null;
+  return PROP_TEXT.test(text) ? text : null;
+}
+
+function cleanEventProps(raw) {
+  const clean = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return clean;
+  for (const [key, value] of Object.entries(raw)) {
+    if (typeof key !== "string" || Object.prototype.hasOwnProperty.call(clean, key)) continue;
+    if (key === "__proto__" || key === "constructor" || key === "prototype") continue;
+    if (key === "site_version_id" || key === "site_commit_sha") continue; // browser claims never stored
+    if (key === "probe") {
+      if (value === 1 || value === true || value === "1" || value === "true") clean.probe = 1;
+      continue;
+    }
+    if (key === "utm_content") {
+      const text = cleanEventValue(key, value);
+      if (typeof text === "string" && UTM_PLACEMENT.test(text)) clean[key] = text;
+      continue;
+    }
+    if (UTM_SOURCES.has(key)) {
+      const text = cleanEventValue(key, value);
+      if (typeof text === "string" && UTM_VALUE.test(text)) clean[key] = text;
+      continue;
+    }
+    if (/^utm_/i.test(key) || !PROP_KEY.test(key)) continue;
+    if (Object.keys(clean).length >= MAX_EVENT_PROP_FIELDS) continue;
+    const cleaned = cleanEventValue(key, value);
+    if (cleaned !== null) clean[key] = cleaned;
+  }
+  return clean;
+}
+
+// The stored path is the page only: query strings, fragments and anything
+// that is not a bare site path collapse to "/".
+function cleanEventPath(raw) {
+  let text = typeof raw === "string" ? raw : "";
+  const end = text.search(/[?#]/);
+  if (end >= 0) text = text.slice(0, end);
+  if (!text.startsWith("/") || text.length > 300 || text.includes("..") || !/^[A-Za-z0-9\-._~\/]*$/.test(text.slice(1))) return "/";
+  return text;
+}
+
+// Rate-limit per visitor, keyed on the visit id the checker itself declares
+// (QA's x-shipsite-qa-visit header when present).
+function visitorRateLimited(visitKey) {
+  const now = Date.now();
+  if (eventRateBuckets.size > 4_096) {
+    for (const [key, bucket] of eventRateBuckets) if (now - bucket.start >= RATE_WINDOW_MS) eventRateBuckets.delete(key);
+  }
+  const bucket = eventRateBuckets.get(visitKey);
+  if (!bucket || now - bucket.start >= RATE_WINDOW_MS) {
+    eventRateBuckets.set(visitKey, { start: now, count: 1 });
+    return false;
+  }
+  bucket.count += 1;
+  return bucket.count > RATE_MAX_PER_WINDOW;
+}
+
+// One short retry before the failure is logged and answered x-stored: 0, so a
+// transient D1 write failure does not silently drop a reported event. The
+// 90-day bound is kept by this occasional prune at write time — separate from
+// the add-only schema migration, with no automatic deletion trigger.
+async function storeSiteEvent(env, row, attempt = 0) {
+  if (!env.DB) return false;
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(`evt_${randomHexId(8)}`, row.name, row.path, JSON.stringify(row.props), new Date().toISOString(), row.sid)
+      .run();
+    if (Math.random() < 0.025) {
+      try {
+        await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+          .bind(new Date(Date.now() - 90 * 86_400_000).toISOString()).run();
+      } catch (error) { console.warn(`event-prune-failed: ${error?.message ?? error}`); }
+    }
+    return true;
+  } catch (error) {
+    if (attempt < 1) {
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      return storeSiteEvent(env, row, attempt + 1);
+    }
+    console.warn(`event-store-failed: ${error?.message ?? error}`);
+    return false;
+  }
+}
+
+export async function handleSiteEvents(request, env) {
+  if (request.method === "GET" || request.method === "HEAD") {
+    return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+  }
+  if (request.method !== "POST") return eventsAnswer({ stored: false, error: "method_not_allowed" }, 405);
+  const url = new URL(request.url);
+  const origin = request.headers.get("origin");
+  if (origin !== null) {
+    let host = "";
+    try { host = new URL(origin).host; } catch { host = ""; }
+    if (host !== url.host) return eventsAnswer({ stored: false, error: "cross_origin" }, 403);
+  } else if ((request.headers.get("sec-fetch-site") ?? "").toLowerCase() === "cross-site") {
+    return eventsAnswer({ stored: false, error: "cross_origin" }, 403);
+  }
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_EVENT_BODY_BYTES) {
+    return eventsAnswer({ stored: false, error: "payload_too_large" }, 413);
+  }
+  let body;
+  try { body = await request.json(); } catch { return eventsAnswer({ stored: false, error: "bad_request" }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return eventsAnswer({ stored: false, error: "bad_request" }, 400);
+  const name = typeof body.name === "string" ? body.name : "";
+  if (!EVENT_NAME.test(name)) return eventsAnswer({ stored: false, error: "bad_event_name" }, 400);
+  // A payment or an order lifecycle is only ever written by the Worker's own
+  // code: a browser can send anything, and a payment the page reported is no
+  // payment.
+  if (SERVER_ONLY_EVENTS.has(name)) return eventsAnswer({ stored: false, error: "server_only_event" }, 400);
+  const qaVisit = (request.headers.get("x-shipsite-qa-visit") ?? "").trim();
+  if (qaVisit && visitorRateLimited(qaVisit.slice(0, 64))) {
+    return eventsAnswer({ stored: false, error: "rate_limited" }, 429);
+  }
+  const probe = (request.headers.get("x-shipsite-probe") ?? "").trim() === "1" || qaVisit !== "";
+  const rawProps = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  const props = cleanEventProps(rawProps);
+  if (probe) props.probe = 1;
+  const claimed = typeof rawProps.site_version_id === "string" ? rawProps.site_version_id.trim() : "";
+  Object.assign(props, SITE_VERSION_ID.test(claimed) ? { site_version_id: claimed } : deploymentMarker(env));
+  const honored = (request.headers.get("dnt") ?? "").trim() === "1" || (request.headers.get("sec-gpc") ?? "").trim() === "1";
+  const sid = typeof body.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : "";
+  if (honored && !sid && !probe) {
+    return new Response(null, { status: 204, headers: { "cache-control": "no-store", "x-stored": "0" } });
+  }
+  if (JSON.stringify(props).length > MAX_EVENT_PROPS) return eventsAnswer({ stored: false, error: "props_too_large" }, 400);
+  const stored = await storeSiteEvent(env, { name, path: cleanEventPath(body.path), props, sid });
+  return new Response(null, { status: 204, headers: { "cache-control": "no-store", "x-stored": stored ? "1" : "0" } });
+}
+
 async function handleSite(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    // The site's own API (backend/api.mjs): contact, the measurement kit's
-    // events, and the pay routes the pricing contract declares. It answers
-    // before the asset layer, which knows nothing about /api/.
+    // The measurement kit's event collector is answered by the Worker runtime
+    // itself, ahead of backend/api.mjs: probe marking, consent and DNT/GPC,
+    // first-party build markers and the server-only name refusal are rules
+    // this Worker enforces, not the page (task_31097b48587a463080a1).
+    if (new URL(request.url).pathname === "/api/_site/events") {
+      const collected = await handleSiteEvents(request, env);
+      const headers = new Headers(collected.headers);
+      headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+      if (env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
+      else headers.set("X-Frame-Options", "DENY");
+      return new Response(collected.body, { status: collected.status, headers });
+    }
+    // The rest of the site's own API (backend/api.mjs): contact and the pay
+    // routes the pricing contract declares. It answers before the asset
+    // layer, which knows nothing about /api/.
     const apiResponse = await handleApi(request, env);
     if (apiResponse) {
       const headers = new Headers(apiResponse.headers);

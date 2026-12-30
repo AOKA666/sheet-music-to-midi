@@ -74,11 +74,33 @@ async function holderFor(env, request) {
   return { id, session: null, setCookie };
 }
 
-async function recordEvent(env, name, props) {
+// The first-party marker for rows the Worker's own code writes, from the
+// contract's two trusted sources only: the deployment's event version when
+// bound, else the trusted immutable 40-hex lowercase deployment commit as
+// site_commit_sha. Never a browser claim, never inferred from the time or a
+// branch; omitted when the deployment provides neither, so a payment is never
+// blocked for a missing binding.
+function eventVersionProps(env) {
+  const version = String(env.SHIPSITE_EVENT_VERSION ?? "").trim();
+  if (/^ver_[A-Za-z0-9_.-]{1,124}$/.test(version)) return { site_version_id: version };
+  const commit = String(env.SHIPSITE_COMMIT_SHA ?? "").trim().toLowerCase();
+  if (/^[0-9a-f]{40}$/.test(commit)) return { site_commit_sha: commit };
+  return {};
+}
+
+// Server-only funnels (checkout_started, purchase, refund, checkout_error):
+// rows are written straight into shipsite_events with evs_ + 16 lowercase hex
+// ids — never evt_ — so Shipsite counts them from evs_ rows only. A request
+// carrying x-shipsite-probe: 1 (Shipsite's own live check, an agent's browser
+// pressing buy) marks its row probe: 1; test-mode payments carry test: true.
+// Nothing the page sent is copied into props, and stored rows are never
+// retagged.
+async function recordEvent(env, name, props, request = null) {
   try {
-    const version = env.SHIPSITE_EVENT_VERSION;
+    const test = paymentMode(env) === "prod" ? {} : { test: true };
+    const probe = request && (request.headers.get("x-shipsite-probe") ?? "").trim() === "1" ? { probe: 1 } : {};
     await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)").bind(
-      `evt_${randomHex(12)}`, name, "/api/pay/", JSON.stringify(version ? { site_version_id: version, ...props } : props), nowIso(), null,
+      `evs_${randomHex(8)}`, name, "/api/pay/", JSON.stringify({ ...eventVersionProps(env), ...props, ...test, ...probe }), nowIso(), null,
     ).run();
   } catch (error) { console.warn(`pay-event-failed: ${error?.message ?? error}`); }
 }
@@ -259,6 +281,7 @@ const safeNextPath = (raw) => {
 export async function handleCheckout(env, request, url) {
   const tierId = url.searchParams.get("plan") ?? "";
   if (!PAID_TIER_IDS.includes(tierId) || !TIERS[tierId]) {
+    await recordEvent(env, "checkout_error", { reason: "invalid_plan" }, request);
     return json({ ok: false, error: "unknown_plan" }, 404);
   }
   const next = safeNextPath(url.searchParams.get("next"));
@@ -268,6 +291,7 @@ export async function handleCheckout(env, request, url) {
   const client = makeClient(env);
   const store = STORE_ID(env);
   if (!client || !store || !paymentKeysBound(env)) {
+    await recordEvent(env, "checkout_error", { reason: "other" }, request);
     const body = { ok: false, error: "payment_not_connected" };
     return wantsHtml(request) ? redirect("/pricing/?payment=not_connected") : json(body, 503);
   }
@@ -308,6 +332,11 @@ export async function handleCheckout(env, request, url) {
     }
   } catch (error) {
     await markOrderFailed(env, orderId, error?.message ?? "provider_error");
+    // One checkout_error with a contract reason code instead of
+    // checkout_started; the error's text is never stored.
+    const text = String(error?.message ?? "").toLowerCase();
+    const reason = /timeout|timed out|network|fetch failed|econn|socket|abort/.test(text) ? "timeout_or_network" : "other";
+    await recordEvent(env, "checkout_error", { reason }, request);
     const body = { ok: false, error: "provider_error" };
     return wantsHtml(request) ? redirect("/pricing/?payment=error") : json(body, 502);
   }
@@ -317,6 +346,7 @@ export async function handleCheckout(env, request, url) {
   const checkoutSessionId = created?.sessionId ?? created?.checkoutSessionId ?? created?.id ?? null;
   if (!checkoutUrl) {
     await markOrderFailed(env, orderId, "no checkout url");
+    await recordEvent(env, "checkout_error", { reason: "other" }, request);
     return wantsHtml(request) ? redirect("/pricing/?payment=error") : json({ ok: false, error: "provider_error" }, 502);
   }
   try {
@@ -325,7 +355,7 @@ export async function handleCheckout(env, request, url) {
   const digest = (await sha256Hex(orderId)).slice(0, 16);
   await recordEvent(env, "checkout_started", {
     provider: "waffo", order_id: digest, tier: tierId, period, amount_usd: amount, mode,
-  });
+  }, request);
   const headers = setCookie ? { "set-cookie": setCookie } : {};
   // Always a redirect: a plain link or form navigation follows it to the
   // provider's hosted checkout, and the kit's inline handoff (fetch with
