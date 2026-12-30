@@ -135,6 +135,8 @@ const primary = {
     "This PDF is password-protected, so it cannot be read here. Open it on your own computer, remove the password, save it again, and upload that copy.",
   errDamaged:
     "This PDF is damaged or incomplete, so it cannot be read here. Open it once on your own computer, save it again, and upload that copy.",
+  errUnreadable:
+    "Your browser could not read this file. It may be damaged or incomplete, or in a form this browser cannot open — save a fresh PDF export of the score, or a standard PNG or JPG copy, and choose that one.",
   errEmpty: "No staff lines came out of this file — it may not be printed music, or the photo is too soft to read. Try a sharper photo of a score page.",
   errNoStaves: "We found no staff lines on this page. This usually means the photo was blurry or taken at an angle, part of the staff was cut off, or the score is handwritten. Try a straight-on photo of a clearly printed page with all five staff lines visible, or use a PDF export instead.",
   noStavesGuide:
