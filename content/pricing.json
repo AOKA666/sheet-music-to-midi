@@ -2,7 +2,7 @@
   "title": "Pricing — Longer Scores, Batch Conversion and More",
   "description": "Plans for cloud reading of longer scores: a $5 one-time pack of 20 pages, Pro at $9 a month for 100 pages, Studio at $29 a month for 350. Cancel anytime.",
   "h1": "Pricing",
-  "heroText": "The free conversion runs on your own device and needs no plan. These plans buy the cloud reading: a stronger engine for longer scores, batch conversion and work where your file needs a more careful read. Pick a pack for a one-off project or a subscription for steady work.",
+  "heroText": "The free conversion runs on your own device and needs no plan. These plans buy the cloud reading: a stronger engine for longer scores, batch conversion and work where your file needs a more careful read. Pick a pack for a one-off project or a subscription for steady work. New here? The [how to convert sheet music to MIDI](/how-to-convert-sheet-music-to-midi/) walkthrough covers the whole conversion step by step.",
   "ctas": [
     {
       "label": "Convert free on my device",
@@ -96,7 +96,7 @@
     {
       "id": "checkout",
       "title": "Buy a plan",
-      "body": "Checkout opens for the plan you choose. Yearly plans bill once a year and renew at the same rate."
+      "body": "Checkout opens for the plan you choose. Yearly plans bill once a year and renew at the same rate. Reading a score that started in MuseScore? The [MuseScore PDF to MIDI guide](/musescore-pdf-to-midi/) shows when a direct export from the source file makes the cloud read unnecessary."
     }
   ],
   "faq": [
