@@ -238,7 +238,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
           ? err.detail
           : code === "image-decode" ? "The browser could not open this image. Export a fresh PNG or JPG and choose that copy."
         : code === "decode"
-          ? home ? t.errGeneric : t.errDecode
+          ? t.errDecode
         : code === "too-small"
           ? t.errTooSmall
           : code === "too-large"

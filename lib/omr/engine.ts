@@ -145,10 +145,63 @@ function binarize(g: Gray): Uint8Array {
       thr = t;
     }
   }
+  // On clean digital PDFs where >90% of pixels are near-white paper, thin
+  // antialiased 1px staff lines can sit at gray 130–175 while Otsu lands
+  // around 128. Lift the threshold slightly on bright pages so thin lines
+  // survive without adding background speckle.
+  let acc = 0;
+  let p90 = 255;
+  const target90 = total * 0.9;
+  for (let i = 0; i < 256; i++) {
+    acc += hist[i];
+    if (acc >= target90) {
+      p90 = i;
+      break;
+    }
+  }
+  if (p90 >= 235 && thr < 165) thr = 165;
   if (thr < 40) thr = 40;
-  if (thr > 200) thr = 200;
+  if (thr > 205) thr = 205;
   const bin = new Uint8Array(total);
   for (let i = 0; i < total; i++) bin[i] = g.data[i] <= thr ? 1 : 0;
+  return bin;
+}
+
+/** Local adaptive thresholding via a 2D integral image. Tracks uneven
+ *  lighting gradients across phone photos and ignores uniform dark desk/stand
+ *  borders where global Otsu wipes out staff lines. */
+function binarizeAdaptive(g: Gray): Uint8Array {
+  const { w, h, data } = g;
+  const stride = w + 1;
+  const sat = new Float64Array(stride * (h + 1));
+  for (let y = 0; y < h; y++) {
+    let rowSum = 0;
+    const srcOff = y * w;
+    const curOff = (y + 1) * stride;
+    const prevOff = y * stride;
+    for (let x = 0; x < w; x++) {
+      rowSum += data[srcOff + x];
+      sat[curOff + x + 1] = sat[prevOff + x + 1] + rowSum;
+    }
+  }
+  const r = Math.max(15, Math.min(45, Math.round(Math.min(w, h) * 0.025)));
+  const bin = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    const y0 = y > r ? y - r : 0;
+    const y1 = y + r < h ? y + r : h - 1;
+    const topOff = y0 * stride;
+    const botOff = (y1 + 1) * stride;
+    const boxH = y1 - y0 + 1;
+    const rowOff = y * w;
+    for (let x = 0; x < w; x++) {
+      const x0 = x > r ? x - r : 0;
+      const x1 = x + r < w ? x + r : w - 1;
+      const area = boxH * (x1 - x0 + 1);
+      const mean = (sat[botOff + x1 + 1] - sat[botOff + x0] - sat[topOff + x1 + 1] + sat[topOff + x0]) / area;
+      const v = data[rowOff + x];
+      bin[rowOff + x] = v < mean * 0.88 && mean - v >= 12 ? 1 : 0;
+    }
+  }
   return bin;
 }
 
@@ -287,40 +340,116 @@ function findStaffsPass(
   const staffs: StaffGeom[] = [];
   let i = 0;
   while (i + 4 < cands.length) {
-    const five = cands.slice(i, i + 5);
-    const gaps: number[] = [];
-    for (let k = 1; k < 5; k++) gaps.push(five[k].y - five[k - 1].y);
-    const med = [...gaps].sort((a, b) => a - b)[2];
-    let ok = med >= 3 && med <= 90;
-    if (ok) for (const g of gaps) if (g < med * 0.55 || g > med * 1.7) ok = false;
-    if (!ok) {
-      i++;
-      continue;
-    }
-    const top = five[0].y;
-    const bottom = five[4].y;
-    const my = Math.round(five[2].y);
-    let reached = 0;
-    let x0 = -1;
-    let x1 = -1;
-    for (let x = 0; x < w; x++) {
-      let dark = 0;
-      for (let dy = -1; dy <= 1; dy++) {
-        const yy = my + dy;
-        if (yy >= 0 && yy < h && bin[yy * w + x]) dark++;
+    let matched: StaffGeom | null = null;
+    // Allow beams, ledger lines or lyrics to sit between staff lines without
+    // breaking the 5-line equidistant match: try candidate i as line 0 and
+    // probe the next few candidates as line 1, then locate lines 2, 3, 4.
+    const maxJ = Math.min(cands.length - 4, i + 4);
+    for (let j = i + 1; j <= maxJ; j++) {
+      const d = cands[j].y - cands[i].y;
+      if (d < 3 || d > 90) continue;
+      const tol = Math.max(2.5, d * 0.28);
+      const five = [cands[i], cands[j]];
+      let searchFrom = j + 1;
+      let complete = true;
+      for (let k = 2; k < 5; k++) {
+        const expected = cands[i].y + k * d;
+        let bestIdx = -1;
+        let bestDiff = tol + 1;
+        for (let m = searchFrom; m < cands.length; m++) {
+          const diff = Math.abs(cands[m].y - expected);
+          if (diff <= tol && diff < bestDiff) {
+            bestDiff = diff;
+            bestIdx = m;
+          }
+          if (cands[m].y > expected + tol) break;
+        }
+        if (bestIdx < 0) {
+          complete = false;
+          break;
+        }
+        five.push(cands[bestIdx]);
+        searchFrom = bestIdx + 1;
       }
-      if (dark >= 2) {
-        if (x0 < 0) x0 = x;
-        x1 = x;
-        reached++;
+      if (!complete) continue;
+      const gaps: number[] = [];
+      for (let k = 1; k < 5; k++) gaps.push(five[k].y - five[k - 1].y);
+      const med = [...gaps].sort((a, b) => a - b)[2];
+      let ok = med >= 3 && med <= 90;
+      if (ok) for (const g of gaps) if (g < med * 0.58 || g > med * 1.55) ok = false;
+      if (!ok) continue;
+
+      const lineRows = five.map((c) => Math.round(c.y));
+      // Check horizontal continuity across all 5 lines (accepting crisp 1px
+      // staff lines where dark === 1, while requiring at least 3 of the 5
+      // lines to be present at column x so stray text/rules are rejected).
+      const cols = new Uint8Array(w);
+      for (let x = 0; x < w; x++) {
+        let linesHit = 0;
+        for (let l = 0; l < 5; l++) {
+          const ly = lineRows[l];
+          let hit = 0;
+          for (let dy = -1; dy <= 1; dy++) {
+            const yy = ly + dy;
+            if (yy >= 0 && yy < h && bin[yy * w + x]) {
+              hit = 1;
+              break;
+            }
+          }
+          linesHit += hit;
+        }
+        if (linesHit >= 3) cols[x] = 1;
       }
+      // Trim isolated margin specks: find the span of columns supported by
+      // at least a short local run (4+ hits in an 8px window).
+      let x0 = -1;
+      let x1 = -1;
+      let winSum = 0;
+      const win = 8;
+      for (let x = 0; x < w; x++) {
+        winSum += cols[x];
+        if (x >= win) winSum -= cols[x - win];
+        if (winSum >= 4) {
+          if (x0 < 0) x0 = Math.max(0, x - win + 1);
+          x1 = x;
+        }
+      }
+      if (x0 < 0 || x1 - x0 < med * 14) continue;
+      let reached = 0;
+      // A real staff runs continuously across the page (not word-spaced text
+      // blocks): measure the longest bridged run (tolerating <=2px scan gaps).
+      let curRun = 0;
+      let gap = 0;
+      let maxRun = 0;
+      for (let x = x0; x <= x1; x++) {
+        if (cols[x]) {
+          reached++;
+          curRun += 1 + gap;
+          gap = 0;
+          if (curRun > maxRun) maxRun = curRun;
+        } else {
+          gap++;
+          if (gap > 2) {
+            curRun = 0;
+            gap = 0;
+          }
+        }
+      }
+      if (reached < (x1 - x0) * 0.45 || maxRun < Math.max(med * 4, (x1 - x0) * 0.18)) continue;
+
+      const top = five[0].y;
+      const bottom = five[4].y;
+      matched = { top, bottom, spacing: (bottom - top) / 4, lines: five.map((c) => c.y), x0, x1 };
+      break;
     }
-    if (x0 < 0 || x1 - x0 < med * 18 || reached < (x1 - x0) * 0.5) {
+    if (matched) {
+      staffs.push(matched);
+      const skipPast = matched.bottom + matched.spacing * 0.4;
       i++;
-      continue;
+      while (i < cands.length && cands[i].y <= skipPast) i++;
+    } else {
+      i++;
     }
-    staffs.push({ top, bottom, spacing: (bottom - top) / 4, lines: five.map((c) => c.y), x0, x1 });
-    i += 5;
   }
   return staffs;
 }
@@ -444,57 +573,104 @@ function findHeads(bin: Uint8Array, w: number, h: number, s: StaffGeom): Head[] 
     band.set(bin.subarray(src, src + bw), y * bw);
   }
   // Length of the vertical dark run through every dark pixel: a bare staff
-  // line is a run of a few pixels, while the line a note head, a stem or a
-  // beam stands on continues into ink well above and below it. Erasing the
-  // line only where its run stays that short leaves a head as one blob
-  // instead of cutting it into the fragments the line crossed.
+  // line is a run of 1–3 pixels, while the line a note head, a stem or a
+  // beam stands on continues into ink well above and below it. Measure the
+  // actual staff-line thickness on this staff so dense scores (small sp) keep
+  // their noteheads intact instead of being sliced in half by a fixed 6px cut.
   const vlen = new Uint16Array(bw * bh);
   for (let x = 0; x < bw; x++) {
-    let start = 0;
-    for (let y = 1; y <= bh + 1; y++) {
-      const dark = y < bh ? band[y * bw + x] === 1 : false;
-      if (dark) continue;
-      const len = y - start;
-      if (len > 0) for (let yy = start; yy < y; yy++) vlen[yy * bw + x] = len;
-      start = y + 1;
+    let start = -1;
+    for (let y = 0; y <= bh; y++) {
+      const dark = y < bh && band[y * bw + x] === 1;
+      if (dark) {
+        if (start < 0) start = y;
+      } else if (start >= 0) {
+        const len = y - start;
+        for (let yy = start; yy < y; yy++) vlen[yy * bw + x] = len;
+        start = -1;
+      }
     }
   }
-  const minKeep = Math.max(6, Math.round(sp * 0.25));
+  const maxSampleThick = Math.max(4, Math.round(sp * 0.4));
+  const thickHist = new Uint32Array(maxSampleThick + 1);
+  let thickSamples = 0;
+  for (const ly of s.lines) {
+    const r = Math.round(ly) - y0;
+    if (r < 0 || r >= bh) continue;
+    const o = r * bw;
+    for (let x = 0; x < bw; x += 2) {
+      const v = vlen[o + x];
+      if (v >= 1 && v <= maxSampleThick) {
+        thickHist[v]++;
+        thickSamples++;
+      }
+    }
+  }
+  let lineThick = 2;
+  if (thickSamples > 0) {
+    let seen = 0;
+    const half = thickSamples >> 1;
+    for (let t = 1; t <= maxSampleThick; t++) {
+      seen += thickHist[t];
+      if (seen >= half) {
+        lineThick = t;
+        break;
+      }
+    }
+  }
+  const maxErase = Math.min(Math.max(2, lineThick + 1), Math.max(2, Math.floor(sp * 0.42)));
+  const eraseR = Math.max(1, Math.min(2, Math.ceil(lineThick / 2) + (lineThick >= 2 ? 1 : 0)));
   for (const ly of s.lines) {
     const centre = Math.round(ly) - y0;
-    for (let d = -2; d <= 2; d++) {
+    for (let d = -eraseR; d <= eraseR; d++) {
       const r = centre + d;
       if (r < 0 || r >= bh) continue;
       const o = r * bw;
       for (let x = 0; x < bw; x++) {
-        if (band[o + x] && vlen[o + x] < minKeep) band[o + x] = 0;
+        if (band[o + x] && vlen[o + x] <= maxErase) band[o + x] = 0;
       }
     }
   }
-  // A note head reads as a run of dark pixels a head's width across on every
-  // row it spans. Runs are taken per row over the whole band, so a barline or
-  // a stem standing beside a head in the same row is its own run and never
-  // widens the head; a run this narrow that persists a head's height, with
-  // each row overlapping the one before, is one head.
-  const minW = sp * 0.95;
-  const maxW = sp * 1.6;
-  const minH = sp * 0.52;
-  const maxH = sp * 1.3;
-  type Group = { minx: number; maxx: number; start: number; last: number; sumx: number; n: number };
+  // A solid note head reads as a run of dark pixels roughly a head's width
+  // across on every row it spans. Using 0.72*sp..1.85*sp captures standard
+  // oval noteheads (Bravura/MuseScore/LilyPond) whose upper/lower chords
+  // taper below 0.95*sp, while keeping thin stems and wide beams out.
+  const minW = Math.max(4, sp * 0.72);
+  const maxW = sp * 1.85;
+  const minH = Math.max(3, sp * 0.45);
+  const maxH = sp * 1.45;
+  type Group = { minx: number; maxx: number; start: number; last: number; sumx: number; sumw: number; n: number };
   let groups: Group[] = [];
   const heads: Head[] = [];
+  const pushHead = (cx: number, cy: number, open: boolean) => {
+    const gx = cx + x0;
+    const gy = cy + y0;
+    for (const h0 of heads) {
+      if (Math.abs(h0.x - gx) < sp * 0.6 && Math.abs(h0.y - gy) < sp * 0.45) return;
+    }
+    heads.push({ x: gx, y: gy, open });
+  };
   const close = (g: Group) => {
     const height = g.last - g.start + 1;
+    const meanW = g.sumw / Math.max(1, g.n);
     if (height >= minH && height <= maxH) {
+      // Reject wide flat beam fragments.
+      if (meanW / height > 2.6) return;
       const cy = (g.start + g.last) / 2;
       const cx = g.sumx / g.n;
-      heads.push({
-        x: cx + x0,
-        y: cy + y0,
-        open: isOpen(band, bw, bh, Math.round(cx), Math.round(cy)),
-      });
+      pushHead(cx, cy, isOpen(band, bw, bh, Math.round(cx), Math.round(cy)));
+    } else if (height > maxH && height <= sp * 4.5 && g.n >= minH) {
+      // Vertically stacked chord (2–4 touching noteheads): split along y.
+      const count = Math.max(2, Math.min(4, Math.round(height / sp)));
+      const cx = g.sumx / g.n;
+      const step = (g.last - g.start) / count;
+      for (let k = 0; k < count; k++) {
+        const cy = g.start + (k + 0.5) * step;
+        pushHead(cx, cy, false);
+      }
     }
   };
+  const maxRowGap = Math.max(3, Math.min(5, lineThick + 2));
   for (let y = 0; y < bh; y++) {
     const o = y * bw;
     const next: Group[] = [];
@@ -508,26 +684,238 @@ function findHeads(bin: Uint8Array, w: number, h: number, s: StaffGeom): Head[] 
       while (e < bw && band[o + e]) e += 1;
       const wd = e - x;
       if (wd >= minW && wd <= maxW) {
-        const g = groups.find((q) => x <= q.maxx && e - 1 >= q.minx && y - q.last <= 2);
+        const g = groups.find((q) => x <= q.maxx && e - 1 >= q.minx && y - q.last <= maxRowGap);
         if (g) {
           g.minx = Math.min(g.minx, x);
           g.maxx = Math.max(g.maxx, e - 1);
           g.last = y;
           g.sumx += (x + e - 1) / 2;
+          g.sumw += wd;
           g.n += 1;
           if (!next.includes(g)) next.push(g);
         } else {
-          next.push({ minx: x, maxx: e - 1, start: y, last: y, sumx: (x + e - 1) / 2, n: 1 });
+          next.push({ minx: x, maxx: e - 1, start: y, last: y, sumx: (x + e - 1) / 2, sumw: wd, n: 1 });
         }
       }
       x = e;
     }
-    for (const g of groups) if (!next.includes(g)) close(g);
+    for (const g of groups) {
+      if (next.includes(g)) continue;
+      if (y - g.last < maxRowGap) next.push(g);
+      else close(g);
+    }
     groups = next;
   }
   for (const g of groups) close(g);
+
+  // Hollow noteheads (half notes & whole notes): row-runs reject their center
+  // because the white interior splits each row into two thin rim segments.
+  // Detect enclosed white holes inside dark oval rims after the clef region.
+  const visited = new Uint8Array(bw * bh);
+  const queue = new Int32Array(bw * bh);
+  const clefSkipX = Math.max(0, Math.round(sp * 4.0));
+  const minHoleW = Math.max(2, sp * 0.24);
+  const maxHoleW = sp * 1.15;
+  const minHoleH = Math.max(2, sp * 0.2);
+  const maxHoleH = sp * 0.78;
+  const rimProbe = Math.max(2, Math.ceil(sp * 0.45));
+  for (let y = 1; y < bh - 1; y++) {
+    const rowOff = y * bw;
+    for (let x = Math.max(1, clefSkipX); x < bw - 1; x++) {
+      const idx = rowOff + x;
+      if (band[idx] || visited[idx]) continue;
+      let headPtr = 0;
+      let tailPtr = 0;
+      queue[tailPtr++] = idx;
+      visited[idx] = 1;
+      let touchesEdge = false;
+      let minx = x;
+      let maxx = x;
+      let miny = y;
+      let maxy = y;
+      let area = 0;
+      while (headPtr < tailPtr) {
+        const cur = queue[headPtr++];
+        const cx = cur % bw;
+        const cy = (cur - cx) / bw;
+        area++;
+        if (cx === 0 || cx === bw - 1 || cy === 0 || cy === bh - 1) touchesEdge = true;
+        if (cx < minx) minx = cx;
+        if (cx > maxx) maxx = cx;
+        if (cy < miny) miny = cy;
+        if (cy > maxy) maxy = cy;
+        if (area > sp * sp * 2) touchesEdge = true;
+        const n1 = cur - 1;
+        if (cx > 0 && !band[n1] && !visited[n1]) { visited[n1] = 1; queue[tailPtr++] = n1; }
+        const n2 = cur + 1;
+        if (cx + 1 < bw && !band[n2] && !visited[n2]) { visited[n2] = 1; queue[tailPtr++] = n2; }
+        const n3 = cur - bw;
+        if (cy > 0 && !band[n3] && !visited[n3]) { visited[n3] = 1; queue[tailPtr++] = n3; }
+        const n4 = cur + bw;
+        if (cy + 1 < bh && !band[n4] && !visited[n4]) { visited[n4] = 1; queue[tailPtr++] = n4; }
+      }
+      if (touchesEdge) continue;
+      const hw = maxx - minx + 1;
+      const hh = maxy - miny + 1;
+      if (hw < minHoleW || hw > maxHoleW || hh < minHoleH || hh > maxHoleH) continue;
+      const cx = (minx + maxx) / 2;
+      const cy = (miny + maxy) / 2;
+      const rx = Math.round(cx);
+      const ry = Math.round(cy);
+      // Verify dark rim pixels exist on all 4 sides and outer rim size matches a notehead.
+      let leftRim = 0;
+      let rightRim = 0;
+      let topRim = 0;
+      let botRim = 0;
+      for (let d = 1; d <= rimProbe; d++) {
+        if (minx - d >= 0 && band[ry * bw + (minx - d)]) leftRim = d;
+        if (maxx + d < bw && band[ry * bw + (maxx + d)]) rightRim = d;
+        if (miny - d >= 0 && band[(miny - d) * bw + rx]) topRim = d;
+        if (maxy + d < bh && band[(maxy + d) * bw + rx]) botRim = d;
+      }
+      if (!leftRim || !rightRim || !topRim || !botRim) continue;
+      const outerW = hw + leftRim + rightRim;
+      const outerH = hh + topRim + botRim;
+      if (outerW < sp * 0.8 || outerW > sp * 2.1 || outerH < sp * 0.55 || outerH > sp * 1.45) continue;
+      pushHead(cx, cy, true);
+    }
+  }
+
   heads.sort((a, b) => a.x - b.x);
   return heads;
+}
+
+/** Group staves on a page into chronological systems (e.g. 2-staff piano
+ *  grand staves vs 1-staff melody lines) so full multi-system pages read in
+ *  order instead of truncating after the top 2 staves. */
+function groupSystems(staffs: StaffGeom[], maxVoices: number): StaffGeom[][] {
+  if (staffs.length === 0) return [];
+  if (maxVoices > 0) {
+    const perSys = Math.min(maxVoices, staffs.length);
+    const systems: StaffGeom[][] = [];
+    for (let i = 0; i < staffs.length; i += perSys) {
+      systems.push(staffs.slice(i, i + perSys));
+    }
+    return systems;
+  }
+  if (staffs.length === 1) return [staffs];
+  if (staffs.length === 2) return [staffs];
+  // For 4+ even staves, detect piano grand-staff pairing: intra-system gaps
+  // (0-1, 2-3, ...) are consistently tighter than inter-system gaps (1-2, 3-4, ...).
+  if (staffs.length >= 4 && staffs.length % 2 === 0) {
+    let intraSum = 0;
+    let intraCount = 0;
+    let interSum = 0;
+    let interCount = 0;
+    for (let i = 0; i < staffs.length - 1; i++) {
+      const gap = staffs[i + 1].top - staffs[i].bottom;
+      if (i % 2 === 0) {
+        intraSum += gap;
+        intraCount++;
+      } else {
+        interSum += gap;
+        interCount++;
+      }
+    }
+    const intraAvg = intraSum / Math.max(1, intraCount);
+    const interAvg = interSum / Math.max(1, interCount);
+    if (intraAvg > 0 && interAvg > intraAvg * 1.22) {
+      const systems: StaffGeom[][] = [];
+      for (let i = 0; i < staffs.length; i += 2) systems.push(staffs.slice(i, i + 2));
+      return systems;
+    }
+  }
+  return staffs.map((s) => [s]);
+}
+
+function readSystems(
+  bin: Uint8Array,
+  w: number,
+  h: number,
+  staffs: StaffGeom[],
+  pageNo: number,
+  barOffset: number,
+  forcedClef: "treble" | "bass" | undefined,
+  beatsPerBar: number,
+  maxVoices: number,
+  maxBars: number,
+): PageAnalysis {
+  const systems = groupSystems(staffs, maxVoices);
+  const notes: ScoreNote[] = [];
+  const staffBars: number[] = [];
+  let pageBars = 0;
+  let maxParts = 0;
+  for (const system of systems) {
+    const remaining = maxBars > 0 ? Math.max(0, maxBars - (barOffset + pageBars)) : 0;
+    if (maxBars > 0 && remaining <= 0) break;
+    let systemBars = 0;
+    maxParts = Math.max(maxParts, system.length);
+    system.forEach((staff, part) => {
+      const clef = forcedClef ?? detectClef(bin, w, h, staff);
+      const ends = findBarlines(bin, w, staff);
+      const cuts = ends.filter((x) => x > staff.x0 + staff.spacing * 2);
+      // The last barline closes the system; the staff's right edge is not a bar.
+      if (cuts.length > 0 && staff.x1 - cuts[cuts.length - 1] < staff.spacing * 2.5) cuts.pop();
+      const bounds = [staff.x0, ...cuts, staff.x1];
+      let barCount = Math.max(1, bounds.length - 1);
+      if (remaining > 0 && remaining < barCount) barCount = remaining;
+      systemBars = Math.max(systemBars, barCount);
+      staffBars.push(barCount);
+      const heads = findHeads(bin, w, h, staff);
+      const baseLetter = clef === "treble" ? 2 : 4; // E4 on the bottom line, G2 for bass
+      const baseOctave = clef === "treble" ? 4 : 2;
+      const placed: { beat: number; midi: number; flagged: boolean; bar: number }[] = [];
+      heads.forEach((head) => {
+        let barIndex = 0;
+        for (let b = 0; b < barCount; b++) {
+          if (head.x >= bounds[b] && head.x < bounds[b + 1]) {
+            barIndex = b;
+            break;
+          }
+          if (head.x >= bounds[barCount]) barIndex = barCount - 1;
+        }
+        const left = bounds[barIndex];
+        const right = bounds[barIndex + 1];
+        const span = Math.max(1, right - left);
+        const raw = ((head.x - left) / span) * beatsPerBar;
+        const beat = Math.min(beatsPerBar - 0.25, Math.max(0, Math.round(raw * 4) / 4));
+        const residual = Math.abs(raw - beat);
+        const steps = Math.round((staff.bottom - head.y) / (staff.spacing / 2));
+        if (steps < -9 || steps > 13) return;
+        placed.push({
+          beat,
+          midi: diatonicMidi(baseLetter, baseOctave, steps),
+          flagged: residual > 0.3,
+          bar: barIndex,
+        });
+      });
+      placed.sort((a, b) => a.bar - b.bar || a.beat - b.beat);
+      for (let i = 0; i < placed.length; i++) {
+        const cur = placed[i];
+        let dur = beatsPerBar - cur.beat;
+        for (let k = i + 1; k < placed.length; k++) {
+          const next = placed[k];
+          if (next.bar !== cur.bar) break;
+          if (next.beat > cur.beat) {
+            dur = next.beat - cur.beat;
+            break;
+          }
+        }
+        dur = Math.min(beatsPerBar, Math.max(0.25, Math.round(dur * 4) / 4));
+        notes.push({
+          part,
+          page: pageNo,
+          bar: barOffset + pageBars + cur.bar,
+          start: cur.beat,
+          dur,
+          midi: cur.midi,
+          flagged: cur.flagged,
+        });
+      }
+    });
+    pageBars += systemBars;
+  }
+  return { notes, staves: maxParts, bars: pageBars, staffBars };
 }
 
 function diatonicMidi(baseLetter: number, baseOctave: number, steps: number): number {
@@ -549,76 +937,45 @@ export function analyzePage(
   maxVoices: number = 0,
   maxBars: number = 0,
 ): PageAnalysis {
-  const raw = binarize(g);
-  const { bin, staffs } = findStaffs(raw, g.w, g.h);
-  const notes: ScoreNote[] = [];
-  const staffBars: number[] = [];
-  let bars = 0;
-  // The visitor picks how many staves of the page to read: the top staves of
-  // a piano score are the ones a piano part is written on.
-  const readStaffs = maxVoices > 0 ? staffs.slice(0, maxVoices) : staffs;
-  // Bars already read across earlier pages: the visitor's bar limit counts the
-  // whole score, not the page.
-  const barAllowance = maxBars > 0 ? Math.max(0, maxBars - barOffset) : 0;
-  readStaffs.forEach((staff, part) => {
-    const clef = forcedClef ?? detectClef(bin, g.w, g.h, staff);
-    const ends = findBarlines(bin, g.w, staff);
-    const cuts = ends.filter((x) => x > staff.x0 + staff.spacing * 2);
-    // The last barline closes the system; the staff's right edge is not a bar.
-    if (cuts.length > 0 && staff.x1 - cuts[cuts.length - 1] < staff.spacing * 2.5) cuts.pop();
-    const bounds = [staff.x0, ...cuts, staff.x1];
-    let barCount = Math.max(1, bounds.length - 1);
-    // The bar limit truncates the score: bars past it are not read.
-    if (barAllowance > 0 && barAllowance < barCount) barCount = barAllowance;
-    bars = Math.max(bars, barCount);
-    staffBars.push(barCount);
-    const heads = findHeads(bin, g.w, g.h, staff);
-    const baseLetter = clef === "treble" ? 2 : 4; // E4 on the bottom line, G2 for bass
-    const baseOctave = clef === "treble" ? 4 : 2;
-    const placed: { beat: number; midi: number; flagged: boolean; bar: number }[] = [];
-    heads.forEach((head) => {
-      let barIndex = 0;
-      for (let b = 0; b < barCount; b++) {
-        if (head.x >= bounds[b] && head.x < bounds[b + 1]) {
-          barIndex = b;
-          break;
-        }
-        if (head.x >= bounds[barCount]) barIndex = barCount - 1;
-      }
-      const left = bounds[barIndex];
-      const right = bounds[barIndex + 1];
-      const span = Math.max(1, right - left);
-      const raw = ((head.x - left) / span) * beatsPerBar;
-      const beat = Math.min(beatsPerBar - 0.25, Math.max(0, Math.round(raw * 4) / 4));
-      const residual = Math.abs(raw - beat);
-      const steps = Math.round((staff.bottom - head.y) / (staff.spacing / 2));
-      if (steps < -9 || steps > 13) return;
-      placed.push({
-        beat,
-        midi: diatonicMidi(baseLetter, baseOctave, steps),
-        flagged: residual > 0.3,
-        bar: barIndex,
-      });
-    });
-    placed.sort((a, b) => a.bar - b.bar || a.beat - b.beat);
-    for (let i = 0; i < placed.length; i++) {
-      const cur = placed[i];
-      const next = placed[i + 1];
-      let dur = beatsPerBar - cur.beat;
-      if (next && next.bar === cur.bar) dur = next.beat - cur.beat;
-      dur = Math.min(beatsPerBar, Math.max(0.25, Math.round(dur * 4) / 4));
-      notes.push({
-        part,
-        page: pageNo,
-        bar: barOffset + cur.bar,
-        start: cur.beat,
-        dur,
-        midi: cur.midi,
-        flagged: cur.flagged,
-      });
-    }
-  });
-  return { notes, staves: readStaffs.length, bars, staffBars };
+  const globalRaw = binarize(g);
+  const globalFound = findStaffs(globalRaw, g.w, g.h);
+  let primary: PageAnalysis = { notes: [], staves: 0, bars: 0, staffBars: [] };
+  if (globalFound.staffs.length > 0) {
+    primary = readSystems(
+      globalFound.bin,
+      g.w,
+      g.h,
+      globalFound.staffs,
+      pageNo,
+      barOffset,
+      forcedClef,
+      beatsPerBar,
+      maxVoices,
+      maxBars,
+    );
+    if (primary.notes.length > 0) return primary;
+  }
+  // Phone photos with uneven lighting or dark borders around the sheet fail
+  // global Otsu thresholding. Retry with local adaptive binarization before
+  // reporting no staves or zero notes.
+  const adaptiveRaw = binarizeAdaptive(g);
+  const adaptiveFound = findStaffs(adaptiveRaw, g.w, g.h);
+  if (adaptiveFound.staffs.length > 0) {
+    const adaptive = readSystems(
+      adaptiveFound.bin,
+      g.w,
+      g.h,
+      adaptiveFound.staffs,
+      pageNo,
+      barOffset,
+      forcedClef,
+      beatsPerBar,
+      maxVoices,
+      maxBars,
+    );
+    if (adaptive.notes.length > 0 || primary.staves === 0) return adaptive;
+  }
+  return primary;
 }
 
 /* -------------------------------------------------------------- decoding */
@@ -689,17 +1046,31 @@ export function isTooLarge(file: File): boolean {
 
 /** Which failure a PDF.js error really is, so the visitor is told what to do
  * next instead of guessing. PDF.js reports a locked file as a password
- * exception and a broken file as an invalid or missing one. */
-function pdfReadError(error: unknown): ReadError {
+ * exception and a broken file as an invalid or missing one. Other errors are
+ * classified into short snake_case tokens so telemetry pinpoints worker,
+ * wasm, browser-compat, memory, open, or render failures. */
+function pdfReadError(error: unknown, stage: "open" | "render" = "open"): ReadError {
   const name = error && typeof error === "object" && "name" in error ? String((error as { name: unknown }).name) : "";
   const message = error instanceof Error ? error.message : String(error ?? "");
   if (name === "PasswordException" || /password/i.test(message)) {
-    return new ReadError("password", message || "password");
+    return new ReadError("password", "password");
   }
   if (name === "InvalidPDFException" || name === "MissingPDFException") {
-    return new ReadError("damaged", message || name);
+    return new ReadError("damaged", "damaged");
   }
-  return new ReadError("decode", message || "decode");
+  if (/worker|fake worker|failed to fetch dynamically imported/i.test(message)) {
+    return new ReadError("decode", "pdf_worker");
+  }
+  if (/wasm|jbig2|openjpeg|jpx/i.test(message) || name === "Jbig2Error" || name === "JpxError") {
+    return new ReadError("decode", "pdf_wasm");
+  }
+  if (/is not a function|not supported|undefined is not/i.test(message)) {
+    return new ReadError("decode", "pdf_compat");
+  }
+  if (/canvas|memory|allocation|rangeerror|out of memory/i.test(message)) {
+    return new ReadError("decode", "pdf_memory");
+  }
+  return new ReadError("decode", stage === "render" ? "pdf_render" : "pdf_open");
 }
 
 /** Read a picked file into memory, telling the page how far it has got.
@@ -746,21 +1117,28 @@ async function readFileBytes(file: File, onStage: (s: Stage) => void): Promise<A
 }
 
 async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: number): Promise<Source> {
-  const pdfjs = await import("pdfjs-dist");
+  // Always load the legacy build of pdfjs-dist so browsers without bleeding-edge
+  // ES2025/ES2026 APIs (Map.prototype.getOrInsertComputed, Math.sumPrecise,
+  // Promise.try, Uint8Array.fromBase64) do not crash on every PDF.
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
   pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
   const data = new Uint8Array(await readFileBytes(file, onStage));
+  let task: ReturnType<typeof pdfjs.getDocument> | null = null;
   let doc: Awaited<ReturnType<typeof pdfjs.getDocument>["promise"]>;
   try {
-    doc = await pdfjs.getDocument({
+    task = pdfjs.getDocument({
       data,
       cMapUrl: "/pdfjs/cmaps/",
       cMapPacked: true,
       standardFontDataUrl: "/pdfjs/standard_fonts/",
-    }).promise;
+      wasmUrl: "/pdfjs/wasm/",
+    });
+    doc = await task.promise;
   } catch (error) {
     // A locked or broken PDF is a common download, and it fails the same way
     // every time. Naming the reason lets the page offer a way forward.
-    throw pdfReadError(error);
+    if (task) await task.destroy().catch(() => {});
+    throw pdfReadError(error, "open");
   }
   const total = Math.min(doc.numPages, maxPages, MAX_PAGES);
   const pages: Gray[] = [];
@@ -771,25 +1149,27 @@ async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: numb
   // width and height resets the drawing surface, so reuse is safe, and
   // zeroing them at the end releases the last page's buffer at once.
   const canvas = document.createElement("canvas");
+  const maxPixels = maxCanvasPixels();
   try {
     for (let i = 0; i < total; i++) {
       onStage({ label: "render", done: i, total });
       const page = await doc.getPage(i + 1);
       const base = page.getViewport({ scale: 1 });
-      const scale = Math.min(3, Math.max(1, renderTargetWidth() / Math.max(1, base.width)));
+      const areaScale = Math.sqrt(maxPixels / Math.max(1, base.width * base.height));
+      const scale = Math.min(3, areaScale, Math.max(1, renderTargetWidth() / Math.max(1, base.width)));
       const viewport = page.getViewport({ scale });
-      canvas.width = Math.floor(viewport.width);
-      canvas.height = Math.floor(viewport.height);
+      canvas.width = Math.max(1, Math.floor(viewport.width));
+      canvas.height = Math.max(1, Math.floor(viewport.height));
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
       if (!ctx) throw new ReadError("decode", "canvas");
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       try {
-        await page.render({ canvasContext: ctx, viewport } as unknown as Parameters<typeof page.render>[0]).promise;
+        await page.render({ canvas, canvasContext: ctx, viewport } as unknown as Parameters<typeof page.render>[0]).promise;
       } catch (error) {
         // A page that will not draw is the same story as a page that will not
         // open: the file itself is the problem, not the read.
-        throw pdfReadError(error);
+        throw pdfReadError(error, "render");
       }
       pages.push(grayFromCanvas(canvas));
       if (i === 0) thumbs.push(canvasToThumb(canvas));
@@ -798,8 +1178,22 @@ async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: numb
   } finally {
     canvas.width = 0;
     canvas.height = 0;
+    if (task) await task.destroy().catch(() => {});
   }
   return { pages, thumbs, kind: "pdf", fileName: file.name, totalPages: doc.numPages };
+}
+
+function isMobileViewport(): boolean {
+  try {
+    if (typeof window !== "undefined") {
+      return typeof window.matchMedia === "function"
+        ? window.matchMedia("(max-width: 768px)").matches
+        : window.innerWidth <= 768;
+    }
+  } catch {
+    // An odd embedding is no reason to fail the read.
+  }
+  return false;
 }
 
 /** The widest a rendered page may be. A phone hits its canvas memory
@@ -807,18 +1201,13 @@ async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: numb
  *  narrower: finding staff lines needs far less than that, and the read
  *  finishes where the wider render would crash the tab. */
 function renderTargetWidth(): number {
-  try {
-    if (typeof window !== "undefined") {
-      const mobile =
-        typeof window.matchMedia === "function"
-          ? window.matchMedia("(max-width: 768px)").matches
-          : window.innerWidth <= 768;
-      if (mobile) return 1400;
-    }
-  } catch {
-    // An odd embedding is no reason to fail the read: use the desktop width.
-  }
-  return 1900;
+  return isMobileViewport() ? 1400 : 1900;
+}
+
+/** Ceiling on total canvas pixels so tall stitched images or oversized PDF
+ *  pages never exceed iOS Safari's ~16.7M-pixel canvas allocation limit. */
+function maxCanvasPixels(): number {
+  return isMobileViewport() ? 6_000_000 : 10_000_000;
 }
 
 /** Whether this file is an iPhone photo container (HEIC/HEIF), by MIME type
@@ -893,23 +1282,29 @@ async function decodeImage(file: File): Promise<Source> {
   // A small picture is still a picture the visitor handed over. It decodes, so
   // the read runs and finishes: it simply finds less on it. Only a file that
   // cannot be decoded at all is an error, and decodePicture refuses that.
-  const scale = Math.min(1, 2000 / picture.width);
+  const areaScale = Math.sqrt(maxCanvasPixels() / Math.max(1, picture.width * picture.height));
+  const scale = Math.min(1, 2000 / Math.max(1, picture.width), areaScale);
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(picture.width * scale));
   canvas.height = Math.max(1, Math.round(picture.height * scale));
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) throw new ReadError("decode", "canvas");
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(picture.el, 0, 0, canvas.width, canvas.height);
-  if (picture.isBitmap) (picture.el as ImageBitmap).close();
-  return {
-    pages: [grayFromCanvas(canvas)],
-    thumbs: [canvasToThumb(canvas)],
-    kind: "image",
-    fileName: file.name,
-    totalPages: 1,
-  };
+  try {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(picture.el, 0, 0, canvas.width, canvas.height);
+    return {
+      pages: [grayFromCanvas(canvas)],
+      thumbs: [canvasToThumb(canvas)],
+      kind: "image",
+      fileName: file.name,
+      totalPages: 1,
+    };
+  } finally {
+    if (picture.isBitmap) (picture.el as ImageBitmap).close();
+    canvas.width = 0;
+    canvas.height = 0;
+  }
 }
 
 export async function decodeSource(
@@ -928,7 +1323,15 @@ export async function decodeSource(
     return await decodeImage(file);
   } catch (error) {
     if (error instanceof ReadError) throw error;
-    throw new ReadError("decode", error instanceof Error ? error.message : "decode");
+    const message = error instanceof Error ? error.message : String(error ?? "");
+    const reason = /notreadable|file|stream|read/i.test(message)
+      ? "file_read"
+      : /import|module|chunk|loading/i.test(message)
+        ? "pdf_load"
+        : /canvas|memory|allocation|rangeerror/i.test(message)
+          ? "canvas_memory"
+          : "decode";
+    throw new ReadError("decode", reason);
   }
 }
 
@@ -947,8 +1350,8 @@ export function readDraft(
 ): Draft {
   const read: ReadSettings = {
     beatsPerBar: settings?.beatsPerBar ?? BEATS_PER_BAR,
-    voices: settings?.voices ?? 2,
-    bars: settings?.bars ?? 64,
+    voices: settings?.voices ?? 0,
+    bars: settings?.bars ?? 256,
     pages: settings?.pages ?? source.pages.length,
   };
   const notes: ScoreNote[] = [];
