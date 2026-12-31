@@ -146,6 +146,9 @@ const primary = {
   retryHint:
     "Trying the same file once more often works — and a better copy, such as a sharper photo or a clean PDF, usually reads through.",
   retry: "Try again",
+  skippedPagesLine:
+    "Some pages of this PDF could not be drawn and were skipped — the MIDI was written from every page that did render.",
+  skippedPageReason: "Page {page}: {reason}",
 
   // contact form
   contactEmail: "Your email",
