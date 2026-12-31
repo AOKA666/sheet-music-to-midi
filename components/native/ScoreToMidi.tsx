@@ -15,6 +15,7 @@ import {
   type Draft,
   type ScoreNote,
   type Source,
+  type SourcePageSkip,
   type Stage,
 } from "../../lib/omr/engine";
 import { midiBlob } from "../../lib/omr/midi";
@@ -79,6 +80,9 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
   const [audioBlocked, setAudioBlocked] = useState(false);
   const [over, setOver] = useState(false);
   const [pageCut, setPageCut] = useState<{ read: number; total: number } | null>(null);
+  /** PDF pages no render path could draw and this run skipped, so the
+   *  result names them instead of reading as a complete score. */
+  const [skippedPages, setSkippedPages] = useState<SourcePageSkip[]>([]);
   const [feedback, setFeedback] = useState(false);
 
   const fileInput = useRef<HTMLInputElement | null>(null);
@@ -331,6 +335,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       const pagesRead = Math.max(1, source.pages.length);
       const totalPages = Math.max(pagesRead, source.totalPages ?? pagesRead);
       setPageCut(totalPages > pagesRead ? { read: pagesRead, total: totalPages } : null);
+      setSkippedPages(source.skippedPages ?? []);
       // A read that finished is a result, whatever it found. Wiping a
       // completed read to zero bars here is what used to throw the visitor
       // back to the waiting state on a page with no printed music on it.
@@ -471,6 +476,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
     setNotes([]);
     setThumb(null);
     setPageCut(null);
+    setSkippedPages([]);
     setError(null);
     setErrorCode(null);
     setErrorDetail(null);
@@ -704,6 +710,12 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
               data-tool-input="score"
               onChange={(e) => {
                 const picked = e.target.files?.[0];
+                // The input is cleared the moment the pick is read: a file
+                // input keeps its value otherwise, and choosing the same
+                // file again — the first move after a failed conversion —
+                // then fires no change event at all. That silent swallow is
+                // the dead click the recordings caught after an error.
+                e.target.value = "";
                 if (!picked) return;
                 // One read at a time: picking a file while the reader works
                 // changes nothing, so the visitor is told why instead of
@@ -982,6 +994,17 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
                   <p className="ss-limit-line">
                     {formatMessage(t.limitPages, { total: pageCut.total, read: pageCut.read })}
                   </p>
+                </div>
+              ) : null}
+
+              {skippedPages.length ? (
+                <div className="ss-limit" data-limit>
+                  <p className="ss-limit-line">{t.skippedPagesLine}</p>
+                  {skippedPages.map((skip) => (
+                    <p key={skip.page} className="ss-limit-line">
+                      {formatMessage(t.skippedPageReason, { page: skip.page, reason: skip.reason })}
+                    </p>
+                  ))}
                 </div>
               ) : null}
 

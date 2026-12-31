@@ -645,6 +645,10 @@ function canvasToThumb(canvas: HTMLCanvasElement, maxWidth = 520): string {
   return out.toDataURL("image/jpeg", 0.72);
 }
 
+/** One page of a PDF that would not draw on any render path, kept with its
+ *  reason so the page can say what was left out instead of failing whole. */
+export type SourcePageSkip = { page: number; reason: string };
+
 export type Source = {
   pages: Gray[];
   thumbs: string[];
@@ -652,6 +656,9 @@ export type Source = {
   fileName: string;
   /** Pages the file really has, when more were skipped than the plan reads. */
   totalPages?: number;
+  /** PDF pages no render path could draw, when the fallbacks still let the
+   *  rest of the score finish. */
+  skippedPages?: SourcePageSkip[];
 };
 
 function isPdf(file: File): boolean {
@@ -704,6 +711,31 @@ function pdfReadError(error: unknown): ReadError {
     return new ReadError("damaged", message || name);
   }
   return new ReadError("decode", message || "decode");
+}
+
+/** The resource folders the build ships beside the pdf.js worker
+ *  (scripts/copy-pdf-assets.mjs), and whether the WASM font engine may run.
+ *  `wasmUrl` has to name the shipped folder: the letterforms of many real
+ *  scores are drawn with it, and without the address such a page fails in
+ *  the middle of rendering — the failure that stopped three conversions of
+ *  the same score. Built as one variable so the main open and the fallback
+ *  open share the same set of addresses. */
+function pdfOpenOptions(useWasm: boolean) {
+  return {
+    cMapUrl: "/pdfjs/cmaps/",
+    cMapPacked: true,
+    standardFontDataUrl: "/pdfjs/standard_fonts/",
+    wasmUrl: "/pdfjs/wasm/",
+    useWasm,
+  };
+}
+
+/** One line for why a page would not draw: the engine's own message, or the
+ *  reader's word when it failed without one. */
+function renderFailureReason(error: unknown): string {
+  if (error instanceof ReadError) return error.message || "render";
+  if (error instanceof Error && error.message.trim()) return error.message.trim().slice(0, 160);
+  return "render";
 }
 
 /** Which first-run failures are the reader's own and not the file's. The
@@ -809,12 +841,7 @@ async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: numb
       // worker — so a second attempt reads the file's bytes again instead of
       // reusing a buffer the failed attempt may already have detached.
       const data = new Uint8Array(await readFileBytes(file, onStage));
-      return pdfjs.getDocument({
-        data,
-        cMapUrl: "/pdfjs/cmaps/",
-        cMapPacked: true,
-        standardFontDataUrl: "/pdfjs/standard_fonts/",
-      }).promise;
+      return pdfjs.getDocument({ data, ...pdfOpenOptions(true) }).promise;
     });
   } catch (error) {
     if (error instanceof ReadError) throw error;
@@ -825,41 +852,133 @@ async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: numb
   const total = Math.min(doc.numPages, maxPages, MAX_PAGES);
   const pages: Gray[] = [];
   const thumbs: string[] = [];
+  /** Pages that would not draw on any path, kept with their reasons so a
+   *  score where most pages read can finish instead of failing whole. */
+  const skipped: SourcePageSkip[] = [];
   // One canvas serves every page. Creating a fresh one per page leaves the
   // old buffers to the garbage collector, and on a phone iOS kills the tab
   // at its canvas memory ceiling long before a long score finishes. Setting
   // width and height resets the drawing surface, so reuse is safe, and
   // zeroing them at the end releases the last page's buffer at once.
   const canvas = document.createElement("canvas");
+  /** Draw one page onto the shared canvas at one target width. */
+  const drawPage = async (
+    from: typeof doc,
+    pageNo: number,
+    targetWidth: number,
+    minScale = 1,
+  ): Promise<Gray> => {
+    const page = await from.getPage(pageNo);
+    const base = page.getViewport({ scale: 1 });
+    const scale = Math.min(3, Math.max(minScale, targetWidth / Math.max(1, base.width)));
+    const viewport = page.getViewport({ scale });
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) throw new ReadError("decode", "canvas");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    try {
+      await page.render({ canvasContext: ctx, viewport } as unknown as Parameters<typeof page.render>[0]).promise;
+    } catch (error) {
+      // A page that will not draw names its own reason where pdf.js gives
+      // one; the caller decides whether that stops the file or only skips
+      // this page.
+      throw pdfReadError(error);
+    }
+    const gray = grayFromCanvas(canvas);
+    page.cleanup();
+    return gray;
+  };
+  /** One page through the render ladder: the full target width first, then
+   *  the same page once more at about 60% of it, free to go under scale 1
+   *  where the first pass never is. A page that failed on the bigger
+   *  surface — canvas memory, a font edge, a resource that would not
+   *  arrive — often draws on the smaller one, and ~1,100 px is still far
+   *  above the smallest width the reader can measure. */
+  const drawWithLadder = async (from: typeof doc, pageNo: number): Promise<Gray> => {
+    try {
+      return await drawPage(from, pageNo, renderTargetWidth(), 1);
+    } catch {
+      /* first pass failed: the reduced one below is the fallback */
+    }
+    return drawPage(from, pageNo, Math.round(renderTargetWidth() * 0.6), 0.7);
+  };
+  // The document opened without the WASM font engine is the second fallback:
+  // it is opened only after a page failed the ladder on the document before
+  // it, and if it draws that page it carries the rest of the file — a
+  // browser that cannot fetch or run the WASM fonts fails every later page
+  // the same way, and this is where the score still finishes.
+  let activeDoc: typeof doc = doc;
+  let fallbackDoc: typeof doc | null = null;
+  let fallbackOpenFailed = false;
+  let lastFailure: unknown = null;
   try {
     for (let i = 0; i < total; i++) {
       onStage({ label: "render", done: i, total });
-      const page = await doc.getPage(i + 1);
-      const base = page.getViewport({ scale: 1 });
-      const scale = Math.min(3, Math.max(1, renderTargetWidth() / Math.max(1, base.width)));
-      const viewport = page.getViewport({ scale });
-      canvas.width = Math.floor(viewport.width);
-      canvas.height = Math.floor(viewport.height);
-      const ctx = canvas.getContext("2d", { willReadFrequently: true });
-      if (!ctx) throw new ReadError("decode", "canvas");
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const pageNo = i + 1;
+      let gray: Gray | null = null;
       try {
-        await page.render({ canvasContext: ctx, viewport } as unknown as Parameters<typeof page.render>[0]).promise;
+        gray = await drawWithLadder(activeDoc, pageNo);
       } catch (error) {
-        // A page that will not draw is the same story as a page that will not
-        // open: the file itself is the problem, not the read.
-        throw pdfReadError(error);
+        lastFailure = error;
       }
-      pages.push(grayFromCanvas(canvas));
-      if (i === 0) thumbs.push(canvasToThumb(canvas));
-      page.cleanup();
+      if (!gray) {
+        if (!fallbackDoc && !fallbackOpenFailed) {
+          try {
+            // The file's bytes are read again: pdf.js transferred the first
+            // copy to its worker when the main document opened. The re-read
+            // stays off the progress bar — the visitor is watching the
+            // render stage, not a second open.
+            const data = new Uint8Array(await readFileBytes(file, () => {}));
+            fallbackDoc = await pdfjs.getDocument({ data, ...pdfOpenOptions(false) }).promise;
+          } catch (openError) {
+            // A fallback that cannot open is not tried again: the pages
+            // after this one are skipped with their own reasons instead.
+            fallbackOpenFailed = true;
+            lastFailure = openError;
+          }
+        }
+        if (fallbackDoc) {
+          try {
+            gray = await drawWithLadder(fallbackDoc, pageNo);
+          } catch (error) {
+            lastFailure = error;
+          }
+          if (gray) activeDoc = fallbackDoc;
+        }
+      }
+      if (!gray) {
+        // No path drew this page. Skipping it keeps the rest of the score
+        // convertible; the skipped pages travel with the source, so the
+        // page can say exactly what was left out.
+        skipped.push({ page: pageNo, reason: renderFailureReason(lastFailure) });
+        continue;
+      }
+      pages.push(gray);
+      if (thumbs.length === 0) thumbs.push(canvasToThumb(canvas));
     }
   } finally {
     canvas.width = 0;
     canvas.height = 0;
   }
-  return { pages, thumbs, kind: "pdf", fileName: file.name, totalPages: doc.numPages };
+  // Not one page drew on any path: refuse the file the way it always was,
+  // now naming the pages and the reasons, so the way forward is concrete.
+  if (pages.length === 0) {
+    const refusal = pdfReadError(lastFailure ?? new Error("render"));
+    refusal.detail = `This PDF could not be drawn on any page${
+      skipped.length ? ` (${skipped.map((s) => `page ${s.page}: ${s.reason}`).join("; ")})` : ""
+    }. Save a fresh PDF export of the score — or a PNG or JPG of its pages — and pick that copy, or run the same file once more with the retry button.`;
+    throw refusal;
+  }
+  return {
+    pages,
+    thumbs,
+    kind: "pdf",
+    fileName: file.name,
+    totalPages: doc.numPages,
+    ...(skipped.length ? { skippedPages: skipped } : {}),
+  };
 }
 
 /** The widest a rendered page may be. A phone hits its canvas memory
@@ -1058,6 +1177,18 @@ export function readDraft(
   // draft that later reads as a generic "unknown" failure: surface it before
   // the build stage is announced, so the failure reads as a read failure.
   if (parts === 0) {
+    const skipped = source.skippedPages ?? [];
+    if (skipped.length > 0) {
+      // The pages that would not draw were skipped and nothing readable came
+      // off the rest: name both facts, so the failure is not mistaken for a
+      // blurry photo when the render was the problem.
+      const named = skipped.map((s) => `page ${s.page}: ${s.reason}`).join("; ");
+      throw new ReadError(
+        "no-staves",
+        "No staff lines were found on any page of this file.",
+        `The pages that could not be drawn were skipped (${named}), and the pages that did render carried no staff lines this read. Save a fresh PDF export of the score and pick that copy.`,
+      );
+    }
     throw new ReadError("no-staves", "No staff lines were found on any page of this file.");
   }
   onStage({ label: "build", done: pageLimit, total: pageLimit });
