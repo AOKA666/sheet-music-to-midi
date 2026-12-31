@@ -107,6 +107,9 @@ export function SiteFooter({
             {config.footerNote ? (
               <span className="ss-small-note">{config.footerNote}</span>
             ) : null}
+            <a className="ss-small-link" href="mailto:hello@sheetmusictomidi.online">
+              hello@sheetmusictomidi.online
+            </a>
             <a className="ss-small-link" href="https://shipsite.ai" rel="noopener">
               Built with Shipsite
             </a>
