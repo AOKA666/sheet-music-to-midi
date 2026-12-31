@@ -15,6 +15,7 @@ import {
   type Draft,
   type ScoreNote,
   type Source,
+  type SourcePageSkip,
   type Stage,
 } from "../../lib/omr/engine";
 import { midiBlob } from "../../lib/omr/midi";
@@ -35,6 +36,16 @@ function beatOf(note: ScoreNote, beatsPerBar: number): number {
   return note.bar * beatsPerBar + note.start;
 }
 
+/** Whether an error reason means the reader found no staff lines on this
+ *  file. The reader's own code is "no-staves"; upstream fields and older
+ *  passes spell the same failure "no-staff-lines" or "no-staffs", so every
+ *  spelling of that one reason counts: the file itself is the cause, and
+ *  reading the same file again fails the same way. */
+function isNoStaffLinesCode(code: string | null): boolean {
+  const normalized = (code ?? "").trim().toLowerCase().replace(/-/g, "_");
+  return normalized === "no_staves" || normalized === "no_staffs" || normalized === "no_staff_lines";
+}
+
 export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean }) {
   const alertRef = useRef<HTMLDivElement>(null);
   const [attempt, setAttempt] = useState<File | "demo" | null>(null);
@@ -50,6 +61,11 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
   const [loadedSource, setLoadedSource] = useState<Source | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [errorCode, setErrorCode] = useState<string | null>(null);
+  /** The reader's own line for why this run failed, when the failure came
+   *  back as a plain error the page can only describe generically (a pdf.js
+   *  message, say). A first failure must name its reason, not just show the
+   *  generic sentence, so the visitor knows what to change next. */
+  const [errorDetail, setErrorDetail] = useState<string | null>(null);
   const [stage, setStage] = useState<Stage>({ label: "open", done: 0, total: 1 });
   const [elapsed, setElapsed] = useState(0);
   /** The visitor asked for another read while this one was still running. */
@@ -64,6 +80,9 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
   const [audioBlocked, setAudioBlocked] = useState(false);
   const [over, setOver] = useState(false);
   const [pageCut, setPageCut] = useState<{ read: number; total: number } | null>(null);
+  /** PDF pages no render path could draw and this run skipped, so the
+   *  result names them instead of reading as a complete score. */
+  const [skippedPages, setSkippedPages] = useState<SourcePageSkip[]>([]);
   const [feedback, setFeedback] = useState(false);
 
   const fileInput = useRef<HTMLInputElement | null>(null);
@@ -229,7 +248,9 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       if (token !== undefined && token !== runTokenRef.current) return;
       const code = err instanceof ReadError
         ? home && err.code === "unsupported" && err.message === "bitmap" ? "image-decode" : err.code
-        : home ? "unknown" : "decode";
+        // A failure the reader did not classify is still a decode failure:
+        // naming it keeps a first-run failure classifiable, not "unknown".
+        : "decode";
       // The reader can carry a more specific sentence for this exact failure
       // (an iPhone HEIC photo it could not open, a page that read too long);
       // when it has one, that sentence is what the visitor reads.
@@ -238,7 +259,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
           ? err.detail
           : code === "image-decode" ? "The browser could not open this image. Export a fresh PNG or JPG and choose that copy."
         : code === "decode"
-          ? t.errDecode
+          ? home ? t.errUnreadable : t.errDecode
         : code === "too-small"
           ? t.errTooSmall
           : code === "too-large"
@@ -254,14 +275,28 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
                         : code === "no-staves"
                           ? t.errNoStaves
                           : t.errGeneric;
+      // When the failure arrived as a plain error rather than the reader's
+      // own ReadError, its message is the specific reason the visitor reads
+      // beside the page's sentence: a first failure then names its cause
+      // instead of leaving only the generic text.
+      const reasonText =
+        !(err instanceof ReadError) && err instanceof Error && err.message.trim()
+          ? err.message.trim().slice(0, 300)
+          : null;
       setError(text);
+      setErrorDetail(reasonText);
       // The reason code travels with the state so the measurement kit can
       // report why a run failed instead of an unnamed error. The reader's
       // own reason ("heic", "bitmap", "timeout", "no_staves") is what makes
-      // task_error classifiable, so it leads when it is a usable token;
-      // anything else (a pdf.js message, say) falls back to the page-level
-      // code, which is always a safe token.
-      const rawReason = (err instanceof ReadError && err.message ? err.message : code)
+      // task_error classifiable, so it leads when it is a usable token; a
+      // plain error's message leads when it reduces to such a token, and
+      // anything longer falls back to the page-level code, which is always
+      // a safe token.
+      const rawReason = (err instanceof ReadError && err.message
+        ? err.message
+        : err instanceof Error && err.message
+          ? err.message
+          : code)
         .replace(/-/g, "_")
         .toLowerCase();
       const reason = /^[a-z][a-z0-9_]{1,39}$/.test(rawReason)
@@ -300,6 +335,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       const pagesRead = Math.max(1, source.pages.length);
       const totalPages = Math.max(pagesRead, source.totalPages ?? pagesRead);
       setPageCut(totalPages > pagesRead ? { read: pagesRead, total: totalPages } : null);
+      setSkippedPages(source.skippedPages ?? []);
       // A read that finished is a result, whatever it found. Wiping a
       // completed read to zero bars here is what used to throw the visitor
       // back to the waiting state on a page with no printed music on it.
@@ -309,6 +345,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       if (next.notes.length === 0) {
         setError(t.errEmpty);
         setErrorCode("empty");
+        setErrorDetail(null);
         setPhase("error");
         stopAll();
         return;
@@ -332,11 +369,24 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       // This read becomes the current one. Any read still running is now
       // stale: it may finish, but it must not write to the page.
       const token = ++runTokenRef.current;
+      // A new pick is a new attempt: the previous run's stage, file name,
+      // error and busy note must not survive into it. Resetting them before
+      // the refusal checks keeps a refused file's message from borrowing the
+      // last attempt's wording — a file refused before opening was never
+      // rendered, so its failure must never read as a rendering failure.
+      setAttempt(null);
+      setError(null);
+      setErrorCode(null);
+      setErrorDetail(null);
+      setBusy(false);
+      setStage({ label: "open", done: 0, total: 1 });
+      setFileName(picked.name);
+      setOpenName(picked.name);
+      setFileBytes(picked.size);
       // The same two checks the reader makes, made here before anything
       // starts: a file this reader cannot open, or one too heavy to hold in
       // the browser, is refused straight away. No conversion runs, no task
       // starts, and the visitor is told why in a sentence they can act on.
-      setAttempt(null);
       if (!isSupportedFile(picked)) {
         fail(new ReadError("unsupported", "type"), token);
         return;
@@ -348,17 +398,10 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       stopAll();
       setPlaying(false);
       setPhase("working");
-      setError(null);
-      setErrorCode(null);
-      setBusy(false);
       // A finished draft stays on the page while a new file is read. If this
       // read fails, the visitor can still download what they already had.
       setPosition(0);
-      setFileName(picked.name);
-      setOpenName(picked.name);
-      setFileBytes(picked.size);
       setAttempt(picked);
-      setStage({ label: "open", done: 0, total: 1 });
       try {
         const source = await decodeSource(
           picked,
@@ -385,6 +428,8 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
     setPlaying(false);
     setPhase("working");
     setError(null);
+    setErrorCode(null);
+    setErrorDetail(null);
     setDraft(null);
     setNotes([]);
     setPosition(0);
@@ -431,8 +476,10 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
     setNotes([]);
     setThumb(null);
     setPageCut(null);
+    setSkippedPages([]);
     setError(null);
     setErrorCode(null);
+    setErrorDetail(null);
     setPhase("idle");
     setLoadedSource(null);
     setPosition(0);
@@ -473,6 +520,10 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
     [home, phase, loadedSource, readSource, fail],
   );
 
+  // No staff lines came off this file: reading the same file again fails the
+  // same way, so the way forward is a different file, not a retry.
+  const noStaffLines = phase === "error" && isNoStaffLinesCode(errorCode);
+
   const onStart = useCallback(() => {
     // One read at a time: a second press while the reader works changes
     // nothing, so the visitor is told why instead of watching a dead click.
@@ -481,6 +532,12 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       return;
     }
     if (home && phase === "error") {
+      // A file the reader found no staves on fails identically when run
+      // again: the main control asks for another file instead.
+      if (noStaffLines) {
+        fileInput.current?.click();
+        return;
+      }
       if (attempt === "demo") void runDemo();
       else if (attempt) void runFile(attempt);
       else fileInput.current?.click();
@@ -498,7 +555,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
       return;
     }
     fileInput.current?.click();
-  }, [home, attempt, runDemo, draft, file, loadedSource, phase, readSource, runFile, fail]);
+  }, [home, attempt, noStaffLines, runDemo, draft, file, loadedSource, phase, readSource, runFile, fail]);
   const onExport = useCallback(() => {
     if (!draft) return;
     const blob = midiBlob({ ...draft, tempo }, notes);
@@ -553,6 +610,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
     setOpenName(null);
     setError(null);
     setErrorCode(null);
+    setErrorDetail(null);
     setPhase("idle");
     setBusy(false);
     if (fileInput.current) {
@@ -574,6 +632,12 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
     }, 1000);
     return () => window.clearInterval(timer);
   }, [working]);
+  // The "one read at a time" note belongs to the running read alone: when
+  // the run ends (a draft, a failure or a clear), the note goes with it, so
+  // it cannot linger under a finished result or an error.
+  useEffect(() => {
+    if (phase !== "working") setBusy(false);
+  }, [phase]);
   // While the file is being read the bar follows the bytes that have
   // arrived, so a big download shows movement instead of an idle bar.
   useEffect(() => {
@@ -646,6 +710,12 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
               data-tool-input="score"
               onChange={(e) => {
                 const picked = e.target.files?.[0];
+                // The input is cleared the moment the pick is read: a file
+                // input keeps its value otherwise, and choosing the same
+                // file again — the first move after a failed conversion —
+                // then fires no change event at all. That silent swallow is
+                // the dead click the recordings caught after an error.
+                e.target.value = "";
                 if (!picked) return;
                 // One read at a time: picking a file while the reader works
                 // changes nothing, so the visitor is told why instead of
@@ -756,7 +826,7 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
             {working
               ? formatMessage(t.startWorking, { page: Math.min(stage.done + 1, stage.total) })
               : home && phase === "error"
-                ? !attempt ? t.chooseAnother : attempt === "demo" ? "Retry demo" : "Retry this file"
+                ? noStaffLines || !attempt ? t.chooseAnother : attempt === "demo" ? "Retry demo" : "Retry this file"
               : draft
                 ? t.startDone
                 : file || loadedSource
@@ -847,18 +917,33 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
                 stage.label === "render" ? "Conversion failed while rendering the page" :
                 "Conversion failed while opening the file"}</strong>}
               <p>{error}</p>
+              {errorDetail ? (
+                <p className="ss-error-reason">
+                  Reason: {errorDetail}
+                </p>
+              ) : null}
               {error === t.errGeneric ? <p className="ss-error-hint">{t.retryHint}</p> : null}
+              {noStaffLines ? <p className="ss-error-hint">{t.noStavesGuide}</p> : null}
               <div className="ss-error-actions">
-                {home ? attempt && (
-                  <button type="button" className="ss-primary ss-start" onClick={onStart}>
-                    {attempt === "demo" ? "Retry demo" : "Retry this file"}
-                  </button>
-                ) : !["too-large", "unsupported", "password", "damaged"].includes(errorCode ?? "") && (
+                {home ? (
+                  // No staves on this file: running it again fails the same
+                  // way, so the retry is left out and choosing another file
+                  // becomes the primary action.
+                  attempt && !noStaffLines && (
+                    <button type="button" className="ss-primary ss-start" onClick={onStart}>
+                      {attempt === "demo" ? "Retry demo" : "Retry this file"}
+                    </button>
+                  )
+                ) : !noStaffLines && !["too-large", "unsupported", "password", "damaged"].includes(errorCode ?? "") && (
                   <button type="button" className="ss-demo" onClick={() => (file ? void runFile(file) : void runDemo())}>
                     {t.retry}
                   </button>
                 )}
-                <button type="button" className="ss-demo" onClick={chooseAnother}>
+                <button
+                  type="button"
+                  className={home && noStaffLines ? "ss-primary ss-start" : "ss-demo"}
+                  onClick={chooseAnother}
+                >
                   {t.chooseAnother}
                 </button>
               </div>
@@ -909,6 +994,17 @@ export function ScoreToMidi({ t, home = false }: { t: UiStrings; home?: boolean 
                   <p className="ss-limit-line">
                     {formatMessage(t.limitPages, { total: pageCut.total, read: pageCut.read })}
                   </p>
+                </div>
+              ) : null}
+
+              {skippedPages.length ? (
+                <div className="ss-limit" data-limit>
+                  <p className="ss-limit-line">{t.skippedPagesLine}</p>
+                  {skippedPages.map((skip) => (
+                    <p key={skip.page} className="ss-limit-line">
+                      {formatMessage(t.skippedPageReason, { page: skip.page, reason: skip.reason })}
+                    </p>
+                  ))}
                 </div>
               ) : null}
 

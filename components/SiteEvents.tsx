@@ -55,6 +55,10 @@ function watch(): void {
   // auto-run ending in result/success still gets the normal pair of steps.
   const sampling = new WeakSet<Element>();
   const selecting = new WeakMap<Element, number>();
+  // A press inside the tool authorizes its start: the page's own demo run on
+  // load and bare effect re-runs have no visitor action behind them.
+  const pressed = new WeakMap<Element, number>();
+  const PRESS_MS = 30_000;
   const preparing = new WeakMap<Element, { at: number; path: string }>();
   const example = "[data-audio-example], [data-shipsite-example], [data-product-demo='public-sample'], [data-shipsite-sample]";
   const rootOf = (e: Event) => e.target instanceof Element ? e.target.closest(TOOL_FRAME) : null;
@@ -85,6 +89,8 @@ function watch(): void {
       sampling.add(root);
       runs.delete(root);
       preparing.delete(root);
+    } else {
+      pressed.set(root, Date.now());
     }
   }
   document.addEventListener("input", e => {
@@ -116,6 +122,11 @@ function watch(): void {
         preparing.set(root, { at, path: location.pathname });
         continue;
       }
+      // A working state with no visitor action behind it — the page-load demo
+      // run or a later effect re-run — is never a task_start. With no start
+      // recorded, toolStep also reports no completion for that run.
+      if (after === "working" && !run.open && at === undefined && !preparing.has(root)
+          && Date.now() - (pressed.get(root) ?? 0) > PRESS_MS) continue;
       const input = preparing.get(root);
       if (input) {
         if (after === "working") continue;

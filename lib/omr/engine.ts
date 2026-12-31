@@ -69,6 +69,10 @@ export type ReadErrorCode =
   | "password"
   /** The PDF is damaged, or its embedded resources are missing. */
   | "damaged"
+  /** The reader's own first-run parts (its pdf.js module or worker script)
+   *  failed to load, twice: the file was never opened, so the fault is not
+   *  the file's, and picking the same file again normally reads it. */
+  | "cold-start"
   /** A page read ran past its time budget, or nothing else named the failure. */
   | "unknown";
 
@@ -998,6 +1002,10 @@ function canvasToThumb(canvas: HTMLCanvasElement, maxWidth = 520): string {
   return out.toDataURL("image/jpeg", 0.72);
 }
 
+/** One page of a PDF that would not draw on any render path, kept with its
+ *  reason so the page can say what was left out instead of failing whole. */
+export type SourcePageSkip = { page: number; reason: string };
+
 export type Source = {
   pages: Gray[];
   thumbs: string[];
@@ -1005,6 +1013,9 @@ export type Source = {
   fileName: string;
   /** Pages the file really has, when more were skipped than the plan reads. */
   totalPages?: number;
+  /** PDF pages no render path could draw, when the fallbacks still let the
+   *  rest of the score finish. */
+  skippedPages?: SourcePageSkip[];
 };
 
 function isPdf(file: File): boolean {
@@ -1073,6 +1084,78 @@ function pdfReadError(error: unknown, stage: "open" | "render" = "open"): ReadEr
   return new ReadError("decode", stage === "render" ? "pdf_render" : "pdf_open");
 }
 
+/** The resource folders the build ships beside the pdf.js worker
+ *  (scripts/copy-pdf-assets.mjs), and whether the WASM font engine may run.
+ *  `wasmUrl` has to name the shipped folder: the letterforms of many real
+ *  scores are drawn with it, and without the address such a page fails in
+ *  the middle of rendering — the failure that stopped three conversions of
+ *  the same score. Built as one variable so the main open and the fallback
+ *  open share the same set of addresses. */
+function pdfOpenOptions(useWasm: boolean) {
+  return {
+    cMapUrl: "/pdfjs/cmaps/",
+    cMapPacked: true,
+    standardFontDataUrl: "/pdfjs/standard_fonts/",
+    wasmUrl: "/pdfjs/wasm/",
+    useWasm,
+  };
+}
+
+/** One line for why a page would not draw: the engine's own message, or the
+ *  reader's word when it failed without one. */
+function renderFailureReason(error: unknown): string {
+  if (error instanceof ReadError) return error.message || "render";
+  if (error instanceof Error && error.message.trim()) return error.message.trim().slice(0, 160);
+  return "render";
+}
+
+/** Which first-run failures are the reader's own and not the file's. The
+ *  first conversion in a fresh browser must fetch the pdf.js module and its
+ *  worker script over the network before any page is decoded; a dropped
+ *  request there fails the read before the file is even opened — the failure
+ *  the live site saw as a first conversion error that a hand retry then read
+ *  fine. A locked, damaged, unsupported or oversized file fails the same way
+ *  every time, so it is never retried and never passed off as a cold start. */
+function isTransientSetupFailure(error: unknown): boolean {
+  if (error instanceof ReadError) return false;
+  const name = error && typeof error === "object" && "name" in error ? String((error as { name: unknown }).name) : "";
+  // pdf.js names the file's own faults distinctly; none of them is transient.
+  if (/^(?:Password|InvalidPDF|MissingPDF|UnexpectedResponse)Exception$/.test(name)) return false;
+  const message = error instanceof Error ? `${error.name}: ${error.message}` : String(error ?? "");
+  // The words a browser uses when a module or worker script did not arrive.
+  return /dynamically imported module|importing a module script|failed to fetch|networkerror|load failed|setting up fake worker failed/i.test(message);
+}
+
+/** How long the one internal retry pauses first: long enough for the failed
+ *  request to be well and truly over, short enough that the visitor sees the
+ *  reader trying again rather than a stalled bar. */
+const FIRST_RUN_RETRY_DELAY_MS = 350;
+
+/** Run one first-run setup step and, when it fails for a transient reason,
+ *  run it once more before giving up, so the very first conversion does not
+ *  make the visitor do the retry by hand. A second transient failure
+ *  surfaces as a "cold-start" ReadError that names the reason and the way
+ *  forward; a failure that names the file is thrown as it arrived, never
+ *  retried and never relabelled as transient. */
+async function withFirstRunRetry<T>(run: () => Promise<T>): Promise<T> {
+  try {
+    return await run();
+  } catch (error) {
+    if (!isTransientSetupFailure(error)) throw error;
+  }
+  await new Promise((resolve) => setTimeout(resolve, FIRST_RUN_RETRY_DELAY_MS));
+  try {
+    return await run();
+  } catch (error) {
+    if (!isTransientSetupFailure(error)) throw error;
+    throw new ReadError(
+      "cold-start",
+      error instanceof Error ? error.message : String(error ?? ""),
+      "The reader's own components could not load just now — usually a momentary network hiccup, not a problem with your file. Check your connection, then pick the same file again; a second try normally reads it.",
+    );
+  }
+}
+
 /** Read a picked file into memory, telling the page how far it has got.
  *
  *  The read of a big file over a slow line is the longest silent wait in the
@@ -1117,32 +1200,35 @@ async function readFileBytes(file: File, onStage: (s: Stage) => void): Promise<A
 }
 
 async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: number): Promise<Source> {
-  // Always load the legacy build of pdfjs-dist so browsers without bleeding-edge
-  // ES2025/ES2026 APIs (Map.prototype.getOrInsertComputed, Math.sumPrecise,
-  // Promise.try, Uint8Array.fromBase64) do not crash on every PDF.
-  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  // Always load the legacy build of pdfjs-dist so browsers without ES2025/ES2026
+  // APIs (Map.prototype.getOrInsertComputed, Math.sumPrecise, Promise.try,
+  // Uint8Array.fromBase64) do not crash on every PDF. Both the module import
+  // and document open get one internal retry on transient cold-start failures.
+  const pdfjs = await withFirstRunRetry(() => import("pdfjs-dist/legacy/build/pdf.mjs"));
   pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
-  const data = new Uint8Array(await readFileBytes(file, onStage));
-  let task: ReturnType<typeof pdfjs.getDocument> | null = null;
+  const tasks: Array<ReturnType<typeof pdfjs.getDocument>> = [];
   let doc: Awaited<ReturnType<typeof pdfjs.getDocument>["promise"]>;
   try {
-    task = pdfjs.getDocument({
-      data,
-      cMapUrl: "/pdfjs/cmaps/",
-      cMapPacked: true,
-      standardFontDataUrl: "/pdfjs/standard_fonts/",
-      wasmUrl: "/pdfjs/wasm/",
+    doc = await withFirstRunRetry(async () => {
+      // pdf.js transfers the buffer to its worker, so a retry reads fresh bytes.
+      const data = new Uint8Array(await readFileBytes(file, onStage));
+      const t = pdfjs.getDocument({ data, ...pdfOpenOptions(true) });
+      tasks.push(t);
+      return t.promise;
     });
-    doc = await task.promise;
   } catch (error) {
+    for (const t of tasks) await t.destroy().catch(() => {});
+    if (error instanceof ReadError) throw error;
     // A locked or broken PDF is a common download, and it fails the same way
     // every time. Naming the reason lets the page offer a way forward.
-    if (task) await task.destroy().catch(() => {});
     throw pdfReadError(error, "open");
   }
   const total = Math.min(doc.numPages, maxPages, MAX_PAGES);
   const pages: Gray[] = [];
   const thumbs: string[] = [];
+  /** Pages that would not draw on any path, kept with their reasons so a
+   *  score where most pages read can finish instead of failing whole. */
+  const skipped: SourcePageSkip[] = [];
   // One canvas serves every page. Creating a fresh one per page leaves the
   // old buffers to the garbage collector, and on a phone iOS kills the tab
   // at its canvas memory ceiling long before a long score finishes. Setting
@@ -1150,37 +1236,115 @@ async function decodePdf(file: File, onStage: (s: Stage) => void, maxPages: numb
   // zeroing them at the end releases the last page's buffer at once.
   const canvas = document.createElement("canvas");
   const maxPixels = maxCanvasPixels();
+  /** Draw one page onto the shared canvas at one target width, bounded by maxPixels. */
+  const drawPage = async (
+    from: typeof doc,
+    pageNo: number,
+    targetWidth: number,
+    minScale = 1,
+  ): Promise<Gray> => {
+    const page = await from.getPage(pageNo);
+    const base = page.getViewport({ scale: 1 });
+    const areaScale = Math.sqrt(maxPixels / Math.max(1, base.width * base.height));
+    const scale = Math.min(3, areaScale, Math.max(minScale, targetWidth / Math.max(1, base.width)));
+    const viewport = page.getViewport({ scale });
+    canvas.width = Math.max(1, Math.floor(viewport.width));
+    canvas.height = Math.max(1, Math.floor(viewport.height));
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) throw new ReadError("decode", "canvas");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    try {
+      await page.render({ canvas, canvasContext: ctx, viewport } as unknown as Parameters<typeof page.render>[0]).promise;
+    } catch (error) {
+      throw pdfReadError(error, "render");
+    }
+    const gray = grayFromCanvas(canvas);
+    page.cleanup();
+    return gray;
+  };
+  /** One page through the render ladder: full width first, then 60% fallback. */
+  const drawWithLadder = async (from: typeof doc, pageNo: number): Promise<Gray> => {
+    try {
+      return await drawPage(from, pageNo, renderTargetWidth(), 1);
+    } catch {
+      /* first pass failed: the reduced one below is the fallback */
+    }
+    return drawPage(from, pageNo, Math.round(renderTargetWidth() * 0.6), 0.7);
+  };
+  let activeDoc: typeof doc = doc;
+  let fallbackDoc: typeof doc | null = null;
+  let fallbackOpenFailed = false;
+  let lastFailure: unknown = null;
   try {
     for (let i = 0; i < total; i++) {
       onStage({ label: "render", done: i, total });
-      const page = await doc.getPage(i + 1);
-      const base = page.getViewport({ scale: 1 });
-      const areaScale = Math.sqrt(maxPixels / Math.max(1, base.width * base.height));
-      const scale = Math.min(3, areaScale, Math.max(1, renderTargetWidth() / Math.max(1, base.width)));
-      const viewport = page.getViewport({ scale });
-      canvas.width = Math.max(1, Math.floor(viewport.width));
-      canvas.height = Math.max(1, Math.floor(viewport.height));
-      const ctx = canvas.getContext("2d", { willReadFrequently: true });
-      if (!ctx) throw new ReadError("decode", "canvas");
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const pageNo = i + 1;
+      let gray: Gray | null = null;
       try {
-        await page.render({ canvas, canvasContext: ctx, viewport } as unknown as Parameters<typeof page.render>[0]).promise;
+        gray = await drawWithLadder(activeDoc, pageNo);
       } catch (error) {
-        // A page that will not draw is the same story as a page that will not
-        // open: the file itself is the problem, not the read.
-        throw pdfReadError(error, "render");
+        lastFailure = error;
       }
-      pages.push(grayFromCanvas(canvas));
-      if (i === 0) thumbs.push(canvasToThumb(canvas));
-      page.cleanup();
+      if (!gray) {
+        if (!fallbackDoc && !fallbackOpenFailed) {
+          try {
+            // The file's bytes are read again: pdf.js transferred the first
+            // copy to its worker when the main document opened. The re-read
+            // stays off the progress bar — the visitor is watching the
+            // render stage, not a second open.
+            const data = new Uint8Array(await readFileBytes(file, () => {}));
+            const ft = pdfjs.getDocument({ data, ...pdfOpenOptions(false) });
+            tasks.push(ft);
+            fallbackDoc = await ft.promise;
+          } catch (openError) {
+            // A fallback that cannot open is not tried again: the pages
+            // after this one are skipped with their own reasons instead.
+            fallbackOpenFailed = true;
+            lastFailure = openError;
+          }
+        }
+        if (fallbackDoc) {
+          try {
+            gray = await drawWithLadder(fallbackDoc, pageNo);
+          } catch (error) {
+            lastFailure = error;
+          }
+          if (gray) activeDoc = fallbackDoc;
+        }
+      }
+      if (!gray) {
+        // No path drew this page. Skipping it keeps the rest of the score
+        // convertible; the skipped pages travel with the source, so the
+        // page can say exactly what was left out.
+        skipped.push({ page: pageNo, reason: renderFailureReason(lastFailure) });
+        continue;
+      }
+      pages.push(gray);
+      if (thumbs.length === 0) thumbs.push(canvasToThumb(canvas));
     }
   } finally {
     canvas.width = 0;
     canvas.height = 0;
-    if (task) await task.destroy().catch(() => {});
+    for (const t of tasks) await t.destroy().catch(() => {});
   }
-  return { pages, thumbs, kind: "pdf", fileName: file.name, totalPages: doc.numPages };
+  // Not one page drew on any path: refuse the file the way it always was,
+  // now naming the pages and the reasons, so the way forward is concrete.
+  if (pages.length === 0) {
+    const refusal = pdfReadError(lastFailure ?? new Error("render"), "render");
+    refusal.detail = `This PDF could not be drawn on any page${
+      skipped.length ? ` (${skipped.map((s) => `page ${s.page}: ${s.reason}`).join("; ")})` : ""
+    }. Save a fresh PDF export of the score — or a PNG or JPG of its pages — and pick that copy, or run the same file once more with the retry button.`;
+    throw refusal;
+  }
+  return {
+    pages,
+    thumbs,
+    kind: "pdf",
+    fileName: file.name,
+    totalPages: doc.numPages,
+    ...(skipped.length ? { skippedPages: skipped } : {}),
+  };
 }
 
 function isMobileViewport(): boolean {
@@ -1401,6 +1565,18 @@ export function readDraft(
   // draft that later reads as a generic "unknown" failure: surface it before
   // the build stage is announced, so the failure reads as a read failure.
   if (parts === 0) {
+    const skipped = source.skippedPages ?? [];
+    if (skipped.length > 0) {
+      // The pages that would not draw were skipped and nothing readable came
+      // off the rest: name both facts, so the failure is not mistaken for a
+      // blurry photo when the render was the problem.
+      const named = skipped.map((s) => `page ${s.page}: ${s.reason}`).join("; ");
+      throw new ReadError(
+        "no-staves",
+        "No staff lines were found on any page of this file.",
+        `The pages that could not be drawn were skipped (${named}), and the pages that did render carried no staff lines this read. Save a fresh PDF export of the score and pick that copy.`,
+      );
+    }
     throw new ReadError("no-staves", "No staff lines were found on any page of this file.");
   }
   onStage({ label: "build", done: pageLimit, total: pageLimit });
