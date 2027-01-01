@@ -75,6 +75,11 @@
       "body": "\"PDF to MIDI\" names the whole route this page runs: the converter reads the staff notation printed in the PDF, drafts the notes, tempo and tracks it finds, and hands you a .mid file to download. Because the recognition runs on your own device, converting a PDF to MIDI here is free and needs no account — and the score never leaves your browser."
     },
     {
+      "id": "pdf-to-midi-converter-on-this-page",
+      "title": "A PDF to MIDI converter that never uploads your score",
+      "body": "You can convert PDF to MIDI right on this page: the [PDF to MIDI converter](#converter) sits at the top, loads your score in the browser and drafts a downloadable .mid file in about a minute. The recognition runs on your own device, so the PDF is never uploaded and no account is needed. Program-exported scores come out almost note-perfect, and clean 300 dpi scans convert with a few measures to check in the review. When the draft is ready, download the MIDI and open it in whatever editor or player you already use."
+    },
+    {
       "id": "pdf-to-midi-next-steps",
       "title": "After a PDF to MIDI conversion: what opens the file",
       "body": "The MIDI file a PDF to MIDI conversion produces opens anywhere MIDI does.",
@@ -102,6 +107,10 @@
     {
       "question": "How do I convert PDF sheet music to MIDI?",
       "answer": "Three steps: load the PDF, check the flagged measures in the side-by-side review, and download the .mid file. The conversion runs on your own device, so there is nothing to sign up for and the score never leaves your browser."
+    },
+    {
+      "question": "Do I need to install anything to use the PDF to MIDI converter?",
+      "answer": "No. The PDF to MIDI converter runs entirely in your browser — open the [converter](#converter) at the top of this page, load your score and download the .mid file. There is nothing to install and no account to create; the score stays on your device the whole time."
     },
     {
       "question": "Is the PDF to MIDI conversion free?",
