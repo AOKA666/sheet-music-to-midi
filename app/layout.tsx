@@ -7,6 +7,10 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+// The site's own production tag loaders (site-owned module, not part of the
+// measurement kit the build regenerates): mounted once so every page loads
+// the missing third-party vendor exactly once, on production only.
+import ProductionAnalyticsTags from "../lib/production-analytics-tags";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -14,5 +18,10 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <ProductionAnalyticsTags />
+      {children}
+    </>
+  );
 }
