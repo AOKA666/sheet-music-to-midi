@@ -56,7 +56,7 @@
         },
         {
           "title": "Download the MIDI file",
-          "body": "Save the .mid and keep working in the app you already use. Multi-page PDFs have their own page at [PDF to MIDI](/pdf-to-midi-converter/), and editing tips live on [Sheet Music Maker](/sheet-music-maker/)."
+          "body": "Save the .mid and keep working in the app you already use. Multi-page PDFs have their own page at [PDF to MIDI](/pdf-to-midi-converter/), and editing tips live on [Sheet Music Maker](/sheet-music-maker/). Coming from MuseScore, the [MuseScore PDF to MIDI](/musescore-pdf-to-midi/) guide separates the direct export from converting the PDF, and the [how to convert sheet music to midi](/how-to-convert-sheet-music-to-midi/) walkthrough covers the whole capture-to-download process."
         }
       ]
     },
